@@ -30,7 +30,7 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 |-------------|-----|
 | Linux host, kernel ≥ 5.x | fanotify / auditd / eBPF for the IRR system monitor. macOS cannot host the IRR. |
 | Docker Engine (rootless not sufficient for P0a) | Disposable agent containers; host-side monitor must see container file events. |
-| Python 3.12 (pinned in `.python-version`), managed with `uv`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
+| Python 3.12 (pinned in `.python-version`), managed with `uv` 0.13.7 (pinned via `required-version`); `make`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
 | R ≥ 4.4 with `brms`, `cmdstanr`, `glmmTMB`, `posterior` | `analysis/R/`. |
 | CmdStan ≥ 2.36 | Bayesian models. |
 
@@ -284,7 +284,7 @@ Harness-level behaviors discovered during this study (e.g. a harness that stops 
 | Directory structure | done |
 | README, AGENTS.md, opencode.json | done |
 | Harness + model config stubs (`config/`) | done, values VERIFY |
-| Python package scaffold (`pyproject.toml`, `src/nsr_study/__init__.py`) | not started |
+| Phase S scaffold (`pyproject.toml`, `uv.lock`, `Makefile`, `nsr_study` package, smoke test) | accepted 2026-11-04 |
 | Design docs (`docs/design/`) | not started |
 | P0a IRR | not started |
 | P0b classifier + pseudo-agent | not started |

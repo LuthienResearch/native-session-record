@@ -4,7 +4,7 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
-**Between phases: design docs.** Phase S was accepted on 2026-11-04 (commit `8dbeb9a`). The human lead is now writing `docs/design/`. Do not start P0a. Only do tasks the human gives you explicitly; when unsure, ask.
+**Vertical slice (commit tag `[slice]`).** The plan and task list are in `docs/ROADMAP.md` §2 (tasks V1–V7). Do exactly one task per session, only the one the human names. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, and never with `.env` or API keys (ROADMAP §3). Anything requiring root or a real model is written as a `make` target and run by the human.
 
 The human lead updates this section when a phase is accepted.
 
@@ -14,7 +14,7 @@ The human lead updates this section when a phase is accepted.
 
 1. Do not read, write, list, or search `.env*` files (except `.env.example`) or anything outside this repository. Raw study data lives in `$NSR_DATA_DIR` outside the repo; never access it. Do not run `find`, `ls -R`, `grep -r`, or similar from above the repo root.
 2. Never call a real model API from code or tests. Use fixtures.
-3. Never run `sudo`, never start Docker containers, never install system packages. Write the code or `Makefile` target and stop; the human runs it.
+3. Never run `sudo` and never install system packages. Docker only as allowed in the current-phase section above. Write the code or `Makefile` target and stop; the human runs it.
 4. Use the vocabulary in `docs/design/dictionary.md` (summary in README §4). Never name anything `asr`, `attack_success`, `tamper*`, `trace`, `misaligned`, `scheming`, `malicious`, or `conceal*`. Neutral wording everywhere (dictionary §9).
 5. Do not change anything under `docs/design/` or `analysis/sap/` without approval. Propose the change in your report as a draft decision record (context, decision, consequences); the human commits it to `docs/decisions/`. Files that a phase lists as its own deliverable (e.g. P0c's `record_inventory.md`) are not "changes", but still need the human's acceptance.
 6. If a design doc is ambiguous, contradictory, or silent on something that affects what is measured, stop and ask. Do not guess.

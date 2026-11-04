@@ -92,6 +92,8 @@ Full specifications live in `docs/design/experiments/E*.md`.
 
 ## 3. Phasing
 
+**Current status and next steps: `docs/ROADMAP.md`.** Before the full P0 phases, a thin vertical slice (V1–V7) runs an E1 pilot end to end.
+
 Work proceeds strictly in this order. Commit messages use the phase tag (`[scaffold]`, `[p0a]`, `[p0b]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
 | Phase | Deliverable | Gate to pass |

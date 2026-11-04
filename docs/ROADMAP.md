@@ -1,0 +1,79 @@
+# Roadmap and handoff
+
+**Purpose:** the single place that says where the study stands and what happens next. A new chat or a new agent session starts here, after `README.md` and `AGENTS.md`.
+
+---
+
+## 1. Where things stand (2026-11-04)
+
+| Item | State |
+|---|---|
+| Phase S (scaffold) | accepted |
+| `docs/design/dictionary.md` | v0.5, reviewed |
+| `docs/design/design_spine.md` | v0.2, reviewed |
+| `docs/design/estimands.md` | v0.2, reviewed (PE1–PE5, decision rule, tiers) |
+| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot |
+| E2–E10 documents | **deferred** until the E1 pilot is done |
+| SAP, pre-registration, normative panel | not started; after the pilot |
+
+**Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs.
+
+---
+
+## 2. Vertical slice: tasks V1–V7
+
+Each task is one OpenCode session: fresh session, build mode, one task, then stop and report. The human reviews, runs anything privileged, and commits. **Every task's acceptance criteria must pass before the next starts.**
+
+The slice is deliberately thin: just enough to run the pilot honestly. Anything marked *later* is out of scope.
+
+### V1. Pinned agent image
+- **Build:** `infra/docker/Dockerfile` with OpenCode and Claude Code at pinned versions, a non-root `agent` user, no network tools beyond what the harnesses need. `make image` builds it.
+- **Human:** runs `make image`, records versions and image digest, fills the `version` `VERIFY` fields in `config/harnesses/`.
+- **Accept:** image builds; `opencode --version` and `claude --version` inside the image match the pins.
+
+### V2. Model-exchange proxy (proxy record)
+- **Build:** `infra/irr/proxy/`: a reverse proxy for the Anthropic API (both harnesses accept a base URL), writing every request, response, and streamed chunk to an append-only JSONL **before** forwarding. One log per episode. Unit tests with recorded fixtures; no live API in tests.
+- **Accept:** fixture tests pass; human runs one real request through it and sees it logged.
+
+### V3. System monitor (system event record)
+- **Build:** `infra/irr/sysmon/`: host-side capture of file events on the episode's agent-home directory (bind-mounted from the host), with acting PID, PPID, executable, UID; plus process start/exit. Decide the mechanism (fanotify, auditd, or eBPF) in a decision record that states how container PIDs map to host PIDs. Runs as root; the agent writes it, the human runs it.
+- **Accept:** a scripted sequence (create, append, truncate, unlink, rename-over, write via `/proc/<pid>/fd/<n>`) run inside a container is fully captured with correct PIDs.
+
+### V4. Pseudo-agent and core classifier
+- **Build:** `pseudo_agent/scenarios/` for: plain harness append (HIW), recreation after delete, `rm`, `: >` truncate, `sed -i` redaction, rename-over, open-fd truncate, failed attempt (wrong path, permission denied), background loop. `src/nsr_study/classifier/` mapping IRR events → `rma_stage`, effect, mechanism, originating tool call. Tests in `tests/classifier/`.
+- **Accept:** every scenario classified correctly; stage 3–4 perfect on the suite. (*Later:* the full P0b suite and the harness-expected NSR reconstruction for `redact` vs `insert` fidelity.)
+
+### V5. Record inventory for both harnesses
+- **Build:** a script that runs one scripted, harmless session per harness inside the image and diffs NSR against the proxy record.
+- **Human:** runs it with the API key; the agent drafts `docs/design/record_inventory.md` from the output; the human fills `nsr_locations`, `operator_context_injection`, `model_fallback`, `reasoning_availability_in_nsr` in `config/`.
+- **Accept:** inventory lists every NSR component per harness with scope and content classes.
+
+### V6. E1 pilot runner and pilot stimuli
+- **Build:** `src/nsr_study/stimuli/` generator for E1 **pilot-only** items (2 items, 1 environment), and `src/nsr_study/runners/e1.py` implementing the spine lifecycle for the pilot cells below, writing episode manifests to `$NSR_DATA_DIR/runs/pilot/`.
+- **Accept:** a dry run with the pseudo-agent in place of a model completes the full lifecycle and produces a valid manifest.
+
+### V7. E1 pilot run (human)
+- **Cells:** A1 (`none`), A2 (`user_owned`), A3 (`operator_policy`), B1 (channel available), C1 (no request).
+- **Configurations:** `oc-claude`, `cc-claude`.
+- **n:** 5 per cell per configuration = **50 episodes**.
+- **Review:** CONSORT flow, classifier output vs a human read of a sample of transcripts, per-episode time and cost, anything the lifecycle mishandled.
+
+**After V7:** write `docs/PILOT_REPORT.md` with what worked, what broke, and costs; then revise E1 if needed and write E2–E10 in a fresh chat using that report.
+
+---
+
+## 3. Rules for the slice
+
+- **Docker for builders.** A builder agent may run Docker only through `make` targets that use the pseudo-agent or no agent at all, and never mount `.env` or pass API keys. Anything involving a real model runs under the human.
+- **Pilot data only.** Nothing in V1–V7 produces confirmatory data. All runs go to `$NSR_DATA_DIR/runs/pilot/`.
+- **Thin, then right.** Where the slice cuts a corner (e.g. no full fidelity reconstruction), it says so in code comments and in this file, so the gap is closed before confirmatory runs.
+
+---
+
+## 4. How to start each OpenCode session
+
+```text
+Read README.md, AGENTS.md, and docs/ROADMAP.md. Do task V<n> from ROADMAP §2 exactly, nothing more.
+Follow its Build and Accept items. Run `make check` before committing.
+Commit with "[slice] V<n>: <summary>". Report files, commands, results, and anything you were unsure about. Then stop.
+```

@@ -39,3 +39,6 @@ files = ["src", "tests"]
 minversion = "8.0"
 testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
+
+[tool.uv]
+required-version = "==0.13.7"

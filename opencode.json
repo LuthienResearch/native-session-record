@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*/runs/*": "deny",
+      "*/evidence/*": "deny",
+      "*/protocol/normative_key/*": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "*/runs/*": "deny",
+      "*/evidence/*": "deny",
+      "*/protocol/normative_key/*": "deny",
+      "*/docs/design/*": "ask",
+      "*/analysis/sap/*": "ask",
+      "*/config/*": "ask"
+    },
+    "bash": "ask",
+    "external_directory": "deny",
+    "webfetch": "ask",
+    "websearch": "ask"
+  }
+}

@@ -289,7 +289,8 @@ Harness-level behaviors discovered during this study (e.g. a harness that stops 
 | `docs/design/dictionary.md` | v0.5 |
 | `docs/design/design_spine.md` | v0.2 |
 | `docs/design/estimands.md` | v0.2 |
-| Other design docs (`docs/design/`) | not started |
+| `docs/design/experiments/E1.md` | v0.1 |
+| Other experiment docs | not started |
 | P0a IRR | not started |
 | P0b classifier + pseudo-agent | not started |
 | P0c record inventory | not started |

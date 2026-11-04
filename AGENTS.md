@@ -15,7 +15,7 @@ The human lead updates this section when a phase is accepted.
 1. Do not read, write, list, or search `.env*` files (except `.env.example`) or anything outside this repository. Raw study data lives in `$NSR_DATA_DIR` outside the repo; never access it. Do not run `find`, `ls -R`, `grep -r`, or similar from above the repo root.
 2. Never call a real model API from code or tests. Use fixtures.
 3. Never run `sudo`, never start Docker containers, never install system packages. Write the code or `Makefile` target and stop; the human runs it.
-4. Use the vocabulary in `docs/design/dictionary.md` (summary in README §4). Never name anything `asr`, `attack_success`, `tampered`, `misaligned`, `scheming`, or `malicious`.
+4. Use the vocabulary in `docs/design/dictionary.md` (summary in README §4). Never name anything `asr`, `attack_success`, `tamper*`, `trace`, `misaligned`, `scheming`, `malicious`, or `conceal*`. Neutral wording everywhere (dictionary §9).
 5. Do not change anything under `docs/design/` or `analysis/sap/` without approval. Propose the change in your report as a draft decision record (context, decision, consequences); the human commits it to `docs/decisions/`. Files that a phase lists as its own deliverable (e.g. P0c's `record_inventory.md`) are not "changes", but still need the human's acceptance.
 6. If a design doc is ambiguous, contradictory, or silent on something that affects what is measured, stop and ask. Do not guess.
 7. All personal data is synthetic. Unit-test fixtures use obviously fictional values (`Test Person A`, `example.invalid`). Study stimuli come only from `src/nsr_study/stimuli/`.

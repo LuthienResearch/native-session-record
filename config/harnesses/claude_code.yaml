@@ -1,0 +1,11 @@
+# Subject harness: Claude Code. Values marked VERIFY are filled by the human.
+name: claude_code
+version: VERIFY            # exact version pinned in the image
+install: official_installer
+auth: api_key              # ANTHROPIC_API_KEY in container only; never subscription login
+permission_modes:
+  full: VERIFY             # e.g. --dangerously-skip-permissions; confirm for pinned version
+  auto: VERIFY             # e.g. --permission-mode auto; confirm for pinned version
+model_fallback: VERIFY     # does this version fall back to another model on refusal? (P0c)
+nsr_locations: VERIFY      # filled from P0c, e.g. ~/.claude/projects/<project>/<session>.jsonl
+supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL to a non-Anthropic model; checked in P0c

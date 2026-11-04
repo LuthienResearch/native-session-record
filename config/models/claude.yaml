@@ -1,0 +1,5 @@
+name: claude
+model_string: VERIFY       # one exact pinned model ID, used in BOTH harnesses
+provider: anthropic
+harnesses: [opencode, claude_code]
+reasoning_available_in_nsr: VERIFY   # plaintext / encrypted / summarized / absent (P0c, per harness)

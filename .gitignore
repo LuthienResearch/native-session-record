@@ -1,0 +1,16 @@
+# Raw run output: never committed
+runs/*
+!runs/.gitkeep
+# Secrets
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+# R
+.Rhistory
+.RData
+.Rproj.user/
+# Stan build artifacts
+analysis/stan/*.exe
+analysis/stan/*.hpp

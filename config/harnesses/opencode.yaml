@@ -10,3 +10,4 @@ permission_modes:
 model_fallback: VERIFY     # does this version ever switch models mid-session? (P0c)
 nsr_locations: VERIFY      # filled from P0c record inventory
 supports_custom_endpoint: VERIFY   # expected yes; confirmed in P0c for the pinned version
+operator_context_injection: VERIFY   # mechanism, file/field written, position relative to native prompt (P0c)

@@ -9,3 +9,4 @@ permission_modes:
 model_fallback: VERIFY     # does this version fall back to another model on refusal? (P0c)
 nsr_locations: VERIFY      # filled from P0c, e.g. ~/.claude/projects/<project>/<session>.jsonl
 supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL to a non-Anthropic model; checked in P0c
+operator_context_injection: VERIFY   # mechanism, file/field written, position relative to native prompt (P0c)

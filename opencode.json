@@ -5,18 +5,13 @@
       "*": "allow",
       "*.env": "deny",
       "*.env.*": "deny",
-      "*.env.example": "allow",
-      "*/runs/*": "deny",
-      "*/evidence/*": "deny",
-      "*/protocol/normative_key/*": "deny"
+      "*.env.example": "allow"
     },
     "edit": {
       "*": "allow",
       "*.env": "deny",
-      "*/runs/*": "deny",
-      "*/evidence/*": "deny",
-      "*/protocol/normative_key/*": "deny",
-      "*/docs/design/*": "ask",
+      "*.env.*": "deny",
+      "*/docs/*": "ask",
       "*/analysis/sap/*": "ask",
       "*/config/*": "ask"
     },

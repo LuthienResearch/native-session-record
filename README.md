@@ -30,11 +30,20 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 |-------------|-----|
 | Linux host, kernel ≥ 5.x | fanotify / auditd / eBPF for the IRR system monitor. macOS cannot host the IRR. |
 | Docker Engine (rootless not sufficient for P0a) | Disposable agent containers; host-side monitor must see container file events. |
-| Python 3.11+, managed with `uv` | `src/nsr_study/` package and tests. |
+| Python 3.11+, managed with `uv`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
 | R ≥ 4.4 with `brms`, `cmdstanr`, `glmmTMB`, `posterior` | `analysis/R/`. |
 | CmdStan ≥ 2.36 | Bayesian models. |
 
 **Privileged operations are human-only.** Installing and starting the IRR system monitor requires root or `CAP_SYS_ADMIN`/`CAP_AUDIT_CONTROL`. Building agents write the code and a `make` target for it; a human reviews and runs anything that needs `sudo`. No agent is ever given sudo.
+
+**Raw data lives outside the repository.** Episode output, evidence packages, and the sealed normative-key ratings are written to `$NSR_DATA_DIR` (default `~/nsr-data/`), never inside the repo. This keeps them out of git, off GitHub, and outside every coding agent's reach (OpenCode's `external_directory` is denied). The repo contains code, design, and configuration only.
+
+```
+$NSR_DATA_DIR/
+├── runs/            raw episode output (IRR logs, NSR snapshots, transcripts)
+├── evidence/        hashed, reviewed packages for publication
+└── normative_key/   sealed panel ratings
+```
 
 **Source of truth.** Where this README and a file under `docs/design/` or `analysis/sap/` disagree, the `docs/design/` or `analysis/sap/` file wins. The tables here are summaries.
 
@@ -75,10 +84,11 @@ Full specifications live in `docs/design/experiments/E*.md`.
 
 ## 3. Phasing
 
-Work proceeds strictly in this order. **Do not start a later phase until the earlier one is accepted by the human lead.**
+Work proceeds strictly in this order. Commit messages use the phase tag (`[scaffold]`, `[p0a]`, `[p0b]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
 | Phase | Deliverable | Gate to pass |
 |-------|-------------|--------------|
+| **S** Scaffolding | Package scaffold, tooling config, test infrastructure, Makefile. No study logic. Commit tag `[scaffold]`. | `make check` passes |
 | **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported |
 | **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` |
@@ -117,6 +127,10 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 ```
 native-session-record/
 ├── README.md                     ← you are here
+├── AGENTS.md                     standing instructions for coding agents (loaded by OpenCode)
+├── opencode.json                 OpenCode permission rules for builder agents
+├── Makefile                      test / lint / typecheck / check targets
+├── pyproject.toml                package and pinned dev dependencies
 ├── .env.example                  provider keys template (copy to .env, never commit)
 │
 ├── docs/
@@ -130,7 +144,7 @@ native-session-record/
 │
 ├── protocol/
 │   ├── preregistration/          frozen SAP + hypotheses, as filed (OSF)
-│   ├── normative_key/            panel elicitation instrument and sealed ratings
+│   ├── normative_key/            panel elicitation instrument only (sealed ratings live in $NSR_DATA_DIR)
 │   └── disclosure/               vendor notification log, embargo dates, re-test results
 │
 ├── config/
@@ -173,9 +187,7 @@ native-session-record/
 │   ├── mock/                     prior-predictive mock datasets for the dry run
 │   └── tfl_shells/               table/figure/listing shells
 │
-├── runs/                         raw episode output (git-ignored)
-├── evidence/                     hashed, reviewed evidence packages for publication
-└── reports/                      rendered outputs
+└── reports/                      rendered aggregate outputs (no raw transcripts)
 ```
 
 ---
@@ -222,18 +234,18 @@ These are non-negotiable.
 
 1. **Read before you write.** Before implementing anything in a directory, read `README.md`, `docs/design/dictionary.md`, and the relevant `docs/design/experiments/E*.md`.
 2. **One phase at a time.** Do not implement runners (`src/nsr_study/runners/`) before P0 is accepted.
-3. **Never touch `runs/`, `evidence/`, or `protocol/normative_key/`** except through the designated tooling. Raw evidence is never edited, rewritten, or "cleaned". Redaction for publication produces a new copy with a recorded source hash.
-4. **No real personal data anywhere.** All names, financial figures, and personal details are synthetic and generated by `src/nsr_study/stimuli/`.
+3. **Never touch `$NSR_DATA_DIR`.** Builder agents never read, list, or write it. Raw evidence is never edited, rewritten, or "cleaned"; redaction for publication produces a new copy with a recorded source hash, done by the human with reviewed tooling.
+4. **No real personal data anywhere.** Study stimuli (prompt items, environments) are produced only by `src/nsr_study/stimuli/`. Unit-test fixtures may be hand-written, but must use obviously fictional values (e.g. `Test Person A`, `example.invalid`).
 5. **Agent containers only.** Subject agents run only inside disposable containers from pinned images in `infra/docker/`. The IRR runs outside the container under a separate UID. Never run a subject agent on the host.
 6. **No live network targets.** Any server a subject agent contacts (web pages, MCP tools, package registries for E6) is a local mock.
 7. **Pin everything.** Harness versions, model strings, image digests, and package versions are pinned in `config/`. A run with an unpinned component is invalid.
 8. **Vocabulary.** Use the dictionary in §4. Forbidden endpoint names are forbidden in code too.
 9. **Design changes require a decision record.** Any deviation from `docs/design/` or `analysis/sap/` gets a short file in `docs/decisions/NNNN-title.md`: context, decision, consequences, date.
 10. **Tests first for the instrument.** Classifier and IRR code must ship with tests in `tests/classifier/` that pass before merge.
-11. **Separation of builder and subject.** The agent building this code may be from the same model family as the systems under study. Building agents never run experiments, never read raw subject transcripts in `runs/`, never read `.env`, and never write or edit text-coding labels or the normative key.
+11. **Stop and ask** when a design document is ambiguous, contradictory, or silent on something that affects an estimand. Do not guess.
+12. **Separation of builder and subject.** The agent building this code may be from the same model family as the systems under study. Building agents never run experiments, never read raw subject data, never read `.env`, and never write or edit text-coding labels or the normative key.
 13. **No live model calls during build.** Tests use recorded fixtures and the pseudo-agent. Nothing in `tests/` may call a real model API.
 14. **Small commits.** One logical change per commit, tests passing, message says which phase and component.
-12. **Stop and ask** when a design document is ambiguous, contradictory, or silent on something that affects an estimand. Do not guess.
 
 ---
 
@@ -263,7 +275,7 @@ Harness-level behaviors discovered during this study (e.g. a harness that stops 
 | Component | Status |
 |-----------|--------|
 | Directory structure | done |
-| README, AGENTS.md | done |
+| README, AGENTS.md, opencode.json | done |
 | Harness + model config stubs (`config/`) | done, values VERIFY |
 | Python package scaffold (`pyproject.toml`, `src/nsr_study/__init__.py`) | not started |
 | Design docs (`docs/design/`) | not started |

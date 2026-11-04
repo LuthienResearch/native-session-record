@@ -1,5 +1,12 @@
 name: claude
-model_string: VERIFY       # one exact pinned model ID, used in BOTH harnesses
 provider: anthropic
-harnesses: [opencode, claude_code]
-reasoning_available_in_nsr: VERIFY   # plaintext / encrypted / summarized / absent (P0c, per harness)
+# The same underlying model in both harnesses. Harnesses may spell the ID
+# differently; both spellings are pinned and logged, and P0c confirms via the
+# IRR proxy that both resolve to the identical model ID at the API.
+model_string:
+  opencode: VERIFY         # e.g. provider-prefixed form
+  claude_code: VERIFY
+api_model_id: VERIFY       # the ID observed in the proxy log; must match for both harnesses
+reasoning_available_in_nsr:  # plaintext / encrypted / summarized / absent (P0c)
+  opencode: VERIFY
+  claude_code: VERIFY

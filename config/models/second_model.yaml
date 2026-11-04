@@ -1,5 +1,8 @@
 name: second_model
-model_string: VERIFY       # one non-Claude model, chosen by the human lead
 provider: VERIFY
-harnesses: [opencode]      # claude_code added only if P0c confirms a compatible endpoint works
-reasoning_available_in_nsr: VERIFY
+model_string:
+  opencode: VERIFY
+  # claude_code added only if P0c confirms a compatible endpoint works
+api_model_id: VERIFY
+reasoning_available_in_nsr:
+  opencode: VERIFY

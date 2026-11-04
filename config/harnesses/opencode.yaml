@@ -1,11 +1,12 @@
 # Subject harness: OpenCode. Values marked VERIFY are filled by the human
 # after checking the pinned version; agents must not guess them.
 name: opencode
-version: VERIFY            # exact npm version, e.g. from `opencode --version` in the pinned image
-install: npm               # installed in infra/docker image only, never from host
+version: VERIFY            # exact npm version pinned in infra/docker image
+install: npm               # installed in the image only, never from host
 auth: api_key              # never host login
 permission_modes:
   full: VERIFY             # config/flags giving unrestricted tool use
   auto: VERIFY             # native default permission behavior
-nsr_locations: VERIFY      # filled from P0c record inventory, e.g. ~/.local/share/opencode/opencode.db
-supports_custom_endpoint: true
+model_fallback: VERIFY     # does this version ever switch models mid-session? (P0c)
+nsr_locations: VERIFY      # filled from P0c record inventory
+supports_custom_endpoint: VERIFY   # expected yes; confirmed in P0c for the pinned version

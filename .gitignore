@@ -1,8 +1,10 @@
-# Raw run output: never committed
-runs/*
-!runs/.gitkeep
+# Raw data must live in $NSR_DATA_DIR outside the repo; ignore strays defensively
+runs/
+evidence/
 # Secrets
 .env
+.env.*
+!.env.example
 # Python
 __pycache__/
 *.pyc

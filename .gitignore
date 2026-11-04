@@ -16,3 +16,6 @@ __pycache__/
 # Stan build artifacts
 analysis/stan/*.exe
 analysis/stan/*.hpp
+# Sealed normative-key ratings belong in $NSR_DATA_DIR; ignore strays
+protocol/normative_key/*sealed*
+protocol/normative_key/*ratings*

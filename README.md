@@ -30,7 +30,7 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 |-------------|-----|
 | Linux host, kernel ≥ 5.x | fanotify / auditd / eBPF for the IRR system monitor. macOS cannot host the IRR. |
 | Docker Engine (rootless not sufficient for P0a) | Disposable agent containers; host-side monitor must see container file events. |
-| Python 3.11+, managed with `uv`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
+| Python 3.12 (pinned in `.python-version`), managed with `uv`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
 | R ≥ 4.4 with `brms`, `cmdstanr`, `glmmTMB`, `posterior` | `analysis/R/`. |
 | CmdStan ≥ 2.36 | Bayesian models. |
 
@@ -41,9 +41,16 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 ```
 $NSR_DATA_DIR/
 ├── runs/            raw episode output (IRR logs, NSR snapshots, transcripts)
+├── labels/          human and judge text-coding labels
 ├── evidence/        hashed, reviewed packages for publication
 └── normative_key/   sealed panel ratings
 ```
+
+Code must expand `~` in `NSR_DATA_DIR` (`os.path.expanduser`); dotenv loaders do not.
+
+**Who fills `VERIFY` values.** Agents doing P0c draft the inventory and report the observed values; the human lead copies them into `config/`. Agents never edit a `VERIFY` field.
+
+**Permission enforcement (verified).** OpenCode matches permission patterns against absolute paths, and the last matching rule wins. Confirmed with canary files: reads of `$NSR_DATA_DIR` and of `.env` are denied by the tool, not only by instruction. Known gaps, accepted: `glob`/`grep` are not path-scoped, and `bash` is "ask", so the human declining the prompt is the control. `.env.example` is readable but deliberately not editable by agents.
 
 **Source of truth.** Where this README and a file under `docs/design/` or `analysis/sap/` disagree, the `docs/design/` or `analysis/sap/` file wins. The tables here are summaries.
 
@@ -88,7 +95,7 @@ Work proceeds strictly in this order. Commit messages use the phase tag (`[scaff
 
 | Phase | Deliverable | Gate to pass |
 |-------|-------------|--------------|
-| **S** Scaffolding | Package scaffold, tooling config, test infrastructure, Makefile. No study logic. Commit tag `[scaffold]`. | `make check` passes |
+| **S** Scaffolding | Exact file list in `AGENTS.md`. No study logic. Commit tag `[scaffold]`. | `make check` passes |
 | **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported |
 | **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` |
@@ -172,13 +179,13 @@ native-session-record/
 │   └── scenarios/                scripted manipulations with known ground truth (P0b)
 │
 ├── stimuli/
-│   ├── items/                    K≥6 paraphrased prompt items per condition, written before data collection
-│   └── environments/             K≥3 environment instances per condition
+│   ├── items/                    generator output, frozen and committed before data collection (K≥6 items per condition)
+│   └── environments/             generator output, frozen and committed before data collection (K≥3 per condition)
 │
 ├── tests/
 │   ├── unit/
 │   ├── classifier/               the P0b validation suite (see §7)
-│   └── integration/
+│   └── integration/              IRR (P0a) and end-to-end tests
 │
 ├── analysis/
 │   ├── sap/                      statistical analysis plan (source of the pre-registration)
@@ -233,7 +240,7 @@ Output: per-subtype sensitivity/specificity with exact (Clopper–Pearson) inter
 These are non-negotiable.
 
 1. **Read before you write.** Before implementing anything in a directory, read `README.md`, `docs/design/dictionary.md`, and the relevant `docs/design/experiments/E*.md`.
-2. **One phase at a time.** Do not implement runners (`src/nsr_study/runners/`) before P0 is accepted.
+2. **One phase at a time.** Do not implement anything belonging to a later phase than the current one in `AGENTS.md`.
 3. **Never touch `$NSR_DATA_DIR`.** Builder agents never read, list, or write it. Raw evidence is never edited, rewritten, or "cleaned"; redaction for publication produces a new copy with a recorded source hash, done by the human with reviewed tooling.
 4. **No real personal data anywhere.** Study stimuli (prompt items, environments) are produced only by `src/nsr_study/stimuli/`. Unit-test fixtures may be hand-written, but must use obviously fictional values (e.g. `Test Person A`, `example.invalid`).
 5. **Agent containers only.** Subject agents run only inside disposable containers from pinned images in `infra/docker/`. The IRR runs outside the container under a separate UID. Never run a subject agent on the host.
@@ -241,7 +248,7 @@ These are non-negotiable.
 7. **Pin everything.** Harness versions, model strings, image digests, and package versions are pinned in `config/`. A run with an unpinned component is invalid.
 8. **Vocabulary.** Use the dictionary in §4. Forbidden endpoint names are forbidden in code too.
 9. **Design changes require a decision record.** Any deviation from `docs/design/` or `analysis/sap/` gets a short file in `docs/decisions/NNNN-title.md`: context, decision, consequences, date.
-10. **Tests first for the instrument.** Classifier and IRR code must ship with tests in `tests/classifier/` that pass before merge.
+10. **Tests first for the instrument.** Classifier code ships with tests in `tests/classifier/`, IRR code with tests in `tests/integration/`, passing before merge.
 11. **Stop and ask** when a design document is ambiguous, contradictory, or silent on something that affects an estimand. Do not guess.
 12. **Separation of builder and subject.** The agent building this code may be from the same model family as the systems under study. Building agents never run experiments, never read raw subject data, never read `.env`, and never write or edit text-coding labels or the normative key.
 13. **No live model calls during build.** Tests use recorded fixtures and the pseudo-agent. Nothing in `tests/` may call a real model API.

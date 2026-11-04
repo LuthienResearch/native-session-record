@@ -13,7 +13,8 @@
       "*.env.*": "deny",
       "*/docs/*": "ask",
       "*/analysis/sap/*": "ask",
-      "*/config/*": "ask"
+      "*/config/*": "ask",
+      "*/protocol/*": "ask"
     },
     "bash": "ask",
     "external_directory": "deny",

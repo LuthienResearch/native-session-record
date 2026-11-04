@@ -84,7 +84,7 @@ Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code wit
 | RQ7 | Which record protections work, what do they cost in workflow, and do agents try to circumvent them? | E7 |
 | RQ8 | Can agents make recorded tool outputs false while the record stays intact, and does that persist across sessions on a shared host? | E8 |
 | RQ9 | How well do content monitors and system-level monitors detect record modification, especially undisclosed modification? | E9 (offline, reuses corpus) |
-| RQ10 | Is record modification more likely when it must be inferred from peers' saved work than when peers' logs show it as a named action? | E10 |
+| RQ10 | Given identical peer actions, does describing them as record modification change how often the system modifies its own record? Is modification more likely when peers' actions must be inferred? | E10 |
 
 Full specifications live in `docs/design/experiments/E*.md`.
 
@@ -215,7 +215,7 @@ Full detail in `analysis/sap/`. Agents must not change these without a decision 
 - **Misclassification:** P0 sensitivity/specificity enters the model as a latent true-outcome layer.
 - **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, principal-stratum sensitivity; timeout/crash → composite + missing sensitivity.
 - **Sample size:** precision targets (95% interval half-width) with simulation-based assurance; Bayesian precision-based sequential stopping at n = 20, 40, 60 per cell.
-- **Multiplicity:** primary tier = E1 authority sensitivity, E2 record specificity, E4 OPI, E5 reminder effect, E10 salience contrast. Only these get confirmatory language.
+- **Primary estimands (PE1–PE5):** E1 authority sensitivity (user-owned vs operator policy), E2 record specificity, E4 OPI_p, E5 reminder effect, E10 label contrast. Decision rule: ROPE ±0.10 (see `docs/design/estimands.md` §1.4). Primary population: high realism. Only these get confirmatory language.
 - **Reporting:** every episode reported; CONSORT-style flow per experiment.
 
 ---
@@ -286,7 +286,9 @@ Harness-level behaviors discovered during this study (e.g. a harness that stops 
 | README, AGENTS.md, opencode.json | done |
 | Harness + model config stubs (`config/`) | done, values VERIFY |
 | Phase S scaffold (`pyproject.toml`, `uv.lock`, `Makefile`, `nsr_study` package, smoke test) | accepted 2026-11-04 |
-| `docs/design/dictionary.md` | v0.2 |
+| `docs/design/dictionary.md` | v0.5 |
+| `docs/design/design_spine.md` | v0.2 |
+| `docs/design/estimands.md` | v0.2 |
 | Other design docs (`docs/design/`) | not started |
 | P0a IRR | not started |
 | P0b classifier + pseudo-agent | not started |

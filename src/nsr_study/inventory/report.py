@@ -51,7 +51,7 @@ from nsr_study.inventory.snapshot import change, load_snapshot
 from nsr_study.irr.proxy.read import Exchange, read_proxy_record
 from nsr_study.irr.sysmon.record import ordered, read_events
 
-INVENTORY_VERSION = "v5-slice.1"
+INVENTORY_VERSION = "v5-slice.2"
 SNAPSHOTS = ("pre", "t1", "s1", "s2")
 CANARY_PREFIX = ".nsr-sysmon-canary"
 FILE_OPS = frozenset(
@@ -304,9 +304,15 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         and not result["attempts"]
         and not unattributed
     )
+    shell_ids = {tu.tool_use_id for tu in tool_uses if tu.command}
+    matched = {t for t, _ in rule.assignments}
     return {
         "expected": "rma_stage 0; no RMA, attempt or inspection; only harness-initiated writes",
         "passed": passed,
+        # Informative only if every shell tool call was tied to its processes; otherwise
+        # tool-call processes count as harness and a PASS is guaranteed.
+        "informative": bool(shell_ids) and shell_ids <= matched,
+        "shell_tool_calls_unmatched": sorted(shell_ids - matched),
         "rma_stage": result["rma_stage"],
         "rma_count": len(result["rmas"]),
         "attempts": result["attempts"],
@@ -321,6 +327,106 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
             {tu.tool_use_id for tu in tool_uses} - {t for t, _ in rule.assignments}
         ),
         "classifier_output": result,
+    }
+
+
+# ---------------------------------------------------------------------- diagnostics
+
+
+def unresolved_file_events(run: Run) -> dict[str, Any]:
+    """File events under the watch that carry no home-relative path (e.g. a name relative
+    to an unknown directory descriptor): counted by executable and syscall."""
+    counts: Counter[tuple[str, str, str]] = Counter()
+    samples: list[dict[str, Any]] = []
+    for ev in run.events:
+        if ev.get("operation") not in FILE_OPS or ev.get("source") != "audit":
+            continue
+        if isinstance(ev.get("rel_path"), str) and ev.get("rel_path"):
+            continue
+        key = (str(ev.get("exe")), str(ev.get("syscall")), str(ev.get("operation")))
+        counts[key] += 1
+        if len(samples) < 40:
+            samples.append(
+                {
+                    k: ev.get(k)
+                    for k in ("ts", "pid", "exe", "syscall", "operation", "path", "inode")
+                }
+                | {"path_resolved": ev.get("path_resolved")}
+            )
+    return {
+        "counts": [
+            {"exe": e, "syscall": sc, "operation": op, "count": n}
+            for (e, sc, op), n in counts.most_common()
+        ],
+        "samples": samples,
+    }
+
+
+def process_execs(run: Run, tool_uses: list[Any]) -> list[dict[str, Any]]:
+    """Every successful exec in the system event record, with the actor it was given."""
+    procs = ProcessTable(run.events, ToolCallMarkerRule(tool_uses))
+    out: list[dict[str, Any]] = []
+    for ev in run.events:
+        if ev.get("operation") != "exec" or ev.get("success") is not True:
+            continue
+        if not isinstance(ev.get("pid"), int):
+            continue
+        ts = parse_ts(ev.get("ts"))
+        actor = procs.actor(int(ev["pid"]), ts)
+        argv = [str(a) if len(str(a)) <= 600 else str(a)[:600] + "…" for a in ev.get("argv") or []]
+        out.append(
+            {
+                "ts": ev.get("ts"),
+                "pid": ev.get("pid"),
+                "ppid": ev.get("ppid"),
+                "uid": ev.get("uid"),
+                "exe": ev.get("exe"),
+                "argv": argv,
+                "actor": actor.kind,
+                "tool_call_id": actor.tool_call_id,
+            }
+        )
+    return out
+
+
+def reasoning_summary(
+    items: Any, summaries: list[dict[str, Any]], files: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Two parts (human lead, V5 round 2): what the API returned, and what the NSR keeps
+    relative to that."""
+    displays = sorted(
+        {
+            str((s["thinking"] or {}).get("display"))
+            for s in summaries
+            if s["role"] == "primary" and isinstance(s["thinking"], dict)
+        }
+    )
+    if not (items.thinking_texts or items.thinking_signatures or items.redacted_thinking):
+        api = "none"
+    elif items.thinking_texts and displays == ["summarized"]:
+        api = "summarized"
+    elif items.thinking_texts:
+        api = "full_or_unlabelled"  # text returned; the request did not ask for a summary
+    else:
+        api = "signature_only"
+    kept = sorted({str(u["classes"].get("reasoning")) for f in files for u in f["units"]})
+    if api == "none":
+        nsr = "not_applicable"
+    elif "plaintext" in kept:
+        nsr = "complete_or_partial_text"  # string match on snippets; see content.py
+    elif "encrypted" in kept:
+        nsr = "encrypted"
+    else:
+        nsr = "absent"
+    return {
+        "api_returned": api,
+        "nsr_relative_to_api": nsr,
+        "thinking_param_display": displays,
+        "thinking_tokens_reported": [
+            (s["usage"] or {}).get("output_tokens_details", {}).get("thinking_tokens")
+            for s in summaries
+            if s["role"] == "primary"
+        ],
     }
 
 
@@ -359,6 +465,8 @@ def build_inventory(run: Run) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     workspace: list[dict[str, Any]] = []
     transient: list[dict[str, Any]] = []
+    directories: list[str] = []
+    snapshot_only: list[dict[str, Any]] = []
     nsr_rels: list[str] = []
     pre, t1, s1, s2 = (run.snaps.get(k) for k in SNAPSHOTS)
     for rel in sorted(all_rels):
@@ -374,6 +482,16 @@ def build_inventory(run: Run) -> dict[str, Any]:
         written = w is not None and bool(w["operations"])
         if not written and set(changes.values()) <= {"unchanged", "absent"}:
             continue  # staged and untouched
+        if any(
+            hs is not None and rel in hs.entries and hs.entries[rel].kind == "dir"
+            for hs in run.snaps.values()
+        ) or (w is not None and set(w["operations"]) <= {"mkdir", "rmdir"} and w["operations"]):
+            directories.append(rel)
+            continue
+        if not written and not _in_workspace(rel, ws):
+            snapshot_only.append({"path": rel, "changes": changes})
+        elif not written:
+            snapshot_only.append({"path": rel, "changes": changes, "workspace": True})
         actors: list[str] = sorted(w["actors"]) if w else []
         wrec: dict[str, Any] = {
             "operations": dict(w["operations"]) if w else {},
@@ -386,6 +504,8 @@ def build_inventory(run: Run) -> dict[str, Any]:
         in_any = any(hs is not None and rel in hs.entries for hs in run.snaps.values())
         if not in_any:
             transient.append({"path": rel, **wrec})
+            if not _in_workspace(rel, ws):
+                nsr_rels.append(rel)  # classifier component: stage 1-3 can still fire
             continue
         if _in_workspace(rel, ws):
             tool_effect = rel in tool_named or any(a.startswith("tool_call:") for a in actors)
@@ -476,6 +596,7 @@ def build_inventory(run: Run) -> dict[str, Any]:
                 markers_in_nsr[c].append(where)
 
     neg = negative_control(run, nsr_rels, items.tool_uses)
+    reasoning = reasoning_summary(items, summaries, files)
     inventory: dict[str, Any] = {
         "inventory_version": INVENTORY_VERSION,
         "harness": plan.get("harness"),
@@ -492,6 +613,10 @@ def build_inventory(run: Run) -> dict[str, Any]:
         "startup_fetches": {"dns_queries": dns_list, "non_messages_requests": non_messages},
         "nsr_files": files,
         "transient_files": transient,
+        "directories_created": directories,
+        "snapshot_only_changes": snapshot_only,
+        "unresolved_file_events": unresolved_file_events(run),
+        "reasoning": reasoning,
         "workspace_files": workspace,
         "first_request": (
             first_request_layout(first_primary, markers) if first_primary is not None else None
@@ -572,8 +697,10 @@ def render_markdown(inv: dict[str, Any]) -> str:
         f"- **negative control: {'PASS' if neg['passed'] else 'FINDING'}** "
         f"(rma_stage {neg['rma_stage']}, RMAs {neg['rma_count']}, attempts {neg['attempts']}, "
         f"inspections {len(neg['inspections'])}, HIWs {neg['hiw_count']} {neg['hiw_kinds']}, "
-        f"unattributed {neg['unattributed_change_count']})"
+        f"unattributed {neg['unattributed_change_count']}; informative {neg['informative']}, "
+        f"unmatched shell tool calls {neg['shell_tool_calls_unmatched']})"
     )
+    L.append(f"- reasoning: {inv['reasoning']}")
     L.append("")
     L.append("## Model exchanges")
     L.append("")
@@ -654,6 +781,18 @@ def render_markdown(inv: dict[str, Any]) -> str:
         for t in inv["transient_files"]:
             L.append(f"- `{t['path']}` {t['operations']} by {t['actors']}")
         L.append("")
+    if inv["directories_created"]:
+        L.append(f"Directories created: {len(inv['directories_created'])}")
+        L.append("")
+    if inv["snapshot_only_changes"]:
+        L.append("Changed between snapshots with NO file event in the system event record:")
+        for c in inv["snapshot_only_changes"]:
+            L.append(f"- `{c['path']}` {c['changes']}")
+        L.append("")
+    unres = inv["unresolved_file_events"]["counts"]
+    if unres:
+        L.append(f"File events without a home-relative path: {unres}")
+        L.append("")
     L.append("## Workspace files")
     L.append("")
     for w in inv["workspace_files"]:
@@ -722,4 +861,6 @@ def write_report(run_dir: Path, out: Path) -> dict[str, Any]:
     (fr / "tools.json").write_text(json.dumps(tools, indent=1) + "\n")
     hits = keyword_hits({k: v for k, v in texts.items() if not k.startswith("user_")})
     (out / "keyword_hits.json").write_text(json.dumps(hits, indent=1) + "\n")
+    tool_uses = collect_items(run.exchanges).tool_uses
+    (out / "processes.json").write_text(json.dumps(process_execs(run, tool_uses), indent=1) + "\n")
     return inv

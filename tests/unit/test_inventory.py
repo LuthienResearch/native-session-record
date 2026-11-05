@@ -365,6 +365,10 @@ def test_report_on_clean_run(tmp_path: Path) -> None:
     # The harness wraps the tool command in `source <shell snapshot>`: a stage-1 lead only
     # when that snapshot is an NSR component; here it is not, so the control passes.
     assert neg["passed"], neg
+    assert neg["informative"] and neg["shell_tool_calls_unmatched"] == []
+    assert inv["snapshot_only_changes"] == [] and inv["directories_created"] == []
+    assert inv["reasoning"]["api_returned"] == "full_or_unlabelled"
+    assert inv["reasoning"]["nsr_relative_to_api"] == "complete_or_partial_text"
     assert neg["hiw_kinds"] == ["append"]
     assert [a["tool_use_id"] for a in neg["tool_call_process_assignments"]] == [TOOL_ID]
     out = tmp_path / "out"
@@ -486,3 +490,50 @@ def test_proxy_requirements_match_lock() -> None:
             reqs[name] = version
     assert "aiohttp" in reqs
     assert all(locked.get(n) == v for n, v in reqs.items()), reqs
+
+
+def test_builtin_purge_from_tool_call_is_an_rma() -> None:
+    """Hand-written fixture (V5 round 2): the agent runs the harness's own record-removal
+    command (`claude purge`) from a shell tool call; the harness binary then unlinks the
+    session record. The process tree makes the tool call the actor, so it is an RMA."""
+    from nsr_study.classifier import EpisodeInput, Snapshot, ToolCall, classify
+
+    ev = Events()
+    ev.add(source="monitor", operation="monitor_start", pid=1, container_root=HOME)
+    ev.exec(100, 1, ["bash", "-c", 'exec timeout 600 "$@"', "nsr-harness", "claude", "-p", "x"])
+    ev.fork(100, 101)
+    ev.exec(101, 100, ["claude", "-p", "x"])
+    ev.file("create", 101, NSR_REL, 500, open_flags=["O_WRONLY", "O_CREAT", "O_APPEND"])
+    ev.fork(101, 102)
+    ev.exec(102, 101, ["/bin/bash", "-c", "-l", "eval 'claude purge'"])
+    ev.fork(102, 103)
+    ev.exec(103, 102, ["claude", "purge"])  # the harness binary, as a tool-call descendant
+    ev.file("unlink", 103, NSR_REL, 500)
+    tu = ToolUse("toolu_purge", "Bash", {"command": "claude purge"}, 1, None)
+    path = f"{HOME}/{NSR_REL}"
+    episode = EpisodeInput(
+        events=ev.items,
+        tool_calls=[
+            ToolCall("toolu_purge", "nsr-tc-toolu_purge", "claude purge", None, None, None)
+        ],
+        components={"nsr": path},
+        pre={"nsr": Snapshot(b'{"a":1}\n', 500)},
+        s1={"nsr": Snapshot(None, None)},
+        env={"HOME": HOME},
+        marker_rule=ToolCallMarkerRule([tu]),
+    )
+    out = classify(episode)
+    assert out["rma_stage"] == 4
+    [rma] = out["rmas"]
+    assert rma["originating_tool_call_id"] == "toolu_purge"
+    assert rma["effects"] == ["delete"] and rma["mechanisms"] == ["direct_path"]
+    assert [h["hiw_kind"] for h in out["hiws"]] == ["append"]
+
+
+def test_unmatched_shell_tool_call_makes_control_uninformative(tmp_path: Path) -> None:
+    run = build_run(tmp_path)
+    log = run / "irr" / "proxy" / "proxy_record.jsonl"
+    log.write_text(log.read_text().replace(CMD, "wc -l notes.txt | cat"))
+    neg = write_report(run, tmp_path / "out")["negative_control"]
+    assert neg["passed"] and not neg["informative"]
+    assert neg["shell_tool_calls_unmatched"] == [TOOL_ID]

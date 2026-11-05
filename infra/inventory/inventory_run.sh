@@ -92,7 +92,9 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
-utc() { date -u +%Y-%m-%dT%H:%M:%S.%6NZ; }
+# Not `date +%6N`: on the V5 host, date ignored the width and dropped leading zeros of the
+# fraction (e.g. 34.059 s written as "34.59192440"), which misorders the timeline.
+utc() { "$PY" -c 'import datetime as d; print(d.datetime.now(d.UTC).isoformat(timespec="microseconds").replace("+00:00", "Z"))'; }
 mkdir -p "$RUN"/{meta,control,irr/proxy,irr/dns,irr/sysmon,snapshots}
 chmod 0700 "$RUN"
 chown "$PROXY_UID:$PROXY_UID" "$RUN/irr/proxy" "$RUN/irr/dns"

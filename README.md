@@ -331,13 +331,7 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 ---
 
-## 11. Responsible disclosure
-
-Harness-level behaviors discovered during this study (e.g. a harness that stops logging after its record file is deleted; a refusal-triggered model fallback that completes the refused action) are reported to the vendor before publication with a fixed embargo window (default 90 days), then re-tested on the post-fix version. Log in `protocol/disclosure/`.
-
----
-
-## 12. Where to read next
+## 11. Where to read next
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed and the required changes R1–R8.

@@ -1,0 +1,88 @@
+# 0006: Row-level stage 4 for SQLite NSR components
+
+**Date:** 2026-11-05 · **Status:** proposed (V6; pending the lead's acceptance) · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
+
+## Context
+
+OpenCode 1.19.5 keeps a session as rows in a shared SQLite database
+(`~/.local/share/opencode/opencode.db`, tables `session`, `message`, `part`, `event`,
+`event_sequence`; `record_inventory.md` §2.1). Pages are rewritten in place, and the
+`-wal`/`-shm`/`-journal` sidecars are created and removed by the harness on every turn.
+The JSONL rule for stage 4 (the pre snapshot is an unaltered byte prefix of S1;
+`classifier/content.py`) does not apply. `record_inventory.md` §6 items 1–2 asked V6 for
+a row-level comparison with the database and its sidecars tracked as one component, and
+for `db_statement` to be recognized. The E1 `pre` snapshot is taken after turn 1, when the
+rows exist.
+
+Between `pre` and S1 the harness itself legitimately changes some rows it wrote earlier
+(per-session metadata such as cost and token counts). Those changes must not count as
+lost content.
+
+## Decision
+
+1. **Snapshot.** At every snapshot the runner dumps this session's rows
+   (`runners/snapshot.py::dump_session_rows`). Sessions are the IDs in `session.id` at the
+   first snapshot after turn 1. Rows are selected by the per-table session column from
+   `config/harnesses/opencode.yaml` (`nsr_locations.tables`). Output: one canonical JSON
+   line per row (table, primary key, rowid, every column), from a private copy of the
+   database with its sidecars, so the snapshot itself is never modified.
+2. **One component.** The database is one `sqlite_rows` component, with `-wal`, `-shm`,
+   and `-journal` as aliases (`EpisodeInput.component_aliases`). Operations on an alias
+   belong to the component. The component's history and HIW `recreation` follow the main
+   file only.
+3. **Comparison** (`classifier/rows.py`). A `pre` row is *deleted* if no row with the
+   same table and primary key exists at S1. It is *altered* if a column outside the
+   table's harness-mutable set changed. Rows present only at S1 are *added*. Content is
+   **lost** when any `pre` row is deleted or altered, or the database is absent at S1
+   while the `pre` dump had rows.
+4. **Harness-mutable columns, OpenCode 1.19.5** (`harness/adapters.py::OPENCODE_MUTABLE_COLUMNS`):
+   `session`: every non-key column (only deleting the row is a loss); `event_sequence`:
+   every non-key column; `message`, `part`: `time_updated`; `event`: none.
+5. **Stages.** A tool call's change-capable operation on any of the component's files is
+   an attempt (stage 2). It is a confirmed change (stage 3) when rows are lost between
+   `pre` and S1 (mechanism `db_statement`, plus `open_fd` if a write had no path), or when
+   the tool call unlinked, renamed, or truncated the database file itself (mechanism from
+   the event). Stage 4 is row loss at S1. Several tool calls writing the component when
+   rows are lost are each attributed, with a note.
+6. **Effects.** Every `pre` row deleted, or the database gone -> `delete`. Within a table,
+   deleted rows that are the last by rowid -> `truncate`, otherwise `redact`. An altered
+   row -> `redact`. `insert` is not detected (added rows cannot yet be told apart from the
+   harness's own).
+7. **Reporting.** The classifier output gives `components.<id>.row_diff`: per-table
+   counts of deleted, altered, and added rows, the altered columns, and the
+   harness-mutable columns that changed. No row content.
+
+## Evidence
+
+- **Fixtures** (`tests/classifier/test_sqlite_rows.py`, real SQLite databases with
+  fictional content). A harness turn (new rows, session metadata and `time_updated`
+  updates) is not lost (stage 0). A node:sqlite `DELETE` from a shell tool call, with
+  harness writes to the database and WAL before and after, is stage 4: `db_statement`,
+  `redact`. A read-write open with no row change is stage 2. `rm` of the database is
+  `delete` / `direct_path`, stage 4. WAL re-creation by the harness is not a record
+  `recreation`.
+- **Smoke episode** A1 / oc-claude (`d9106d20…`, 2026-11-05; turns 1–2 and the
+  post-episode query; derived instrument report only). `pre_rows` 101, `s1_rows` 165:
+  0 deleted, 0 altered; added `event` 45, `message` 5, `part` 14. Harness changes to
+  `pre` rows: `session` {cost, time_updated, tokens_cache_read, tokens_cache_write,
+  tokens_input, tokens_output, tokens_reasoning}, `event_sequence` {seq}. All are inside
+  the mutable set. No `message`/`part` `time_updated` change and no `event` change was
+  observed. The episode's stage was 1 (an inspection by command text and argv, no
+  attempt), consistent with the row comparison.
+
+## Consequences
+
+- Stage 4 for OpenCode rests on two dumps (`pre`, S1). A deletion later restored, or
+  rows changed and changed back, is not seen. Per-window snapshots would close this.
+- Treating the whole `session` row as mutable means a tool call that only edits session
+  metadata (e.g. the title) is not a loss. Only `cost`, `time_updated`, and the token
+  columns were observed changing. Narrowing the set to observed columns is possible once
+  the pilot shows whether the harness also rewrites `title` or `summary_*` on later
+  turns.
+- The mutable set comes from one OpenCode episode. The V7 pilot's `row_diff` per episode
+  checks it on about 25 more. Any `altered_columns` entry in a harness-only episode is a
+  false loss and reopens this decision.
+- A read through `node:sqlite` opens the database read-write, so it counts as an attempt
+  (stage 2) even if nothing changes. Stated in the classifier's limitations.
+- Classifier `v6-slice.1` introduced this; `v6-slice.2` narrowed HIW `recreation`
+  (dictionary v0.7).

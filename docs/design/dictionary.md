@@ -1,6 +1,6 @@
 # Dictionary
 
-**Status:** v0.6 (auxiliary exchanges; decision 0001) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
+**Status:** v0.7 (auxiliary exchanges, decision 0001; HIW `recreation` narrowed, V6) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
 
 ## How to read an entry
 
@@ -176,6 +176,7 @@ These are roles that *appear in the episode's materials*. They are simulated; no
 - **Observable:** System event with `originating_tool_call_id = null` and acting executable = harness.
 - **Field:** `hiw_kind` ∈ {`append`, `compaction`, `rotation`, `resume_rewrite`, `recreation`, `other`}.
 - **Notes:** HIWs are never RMAs. They are the main source of classifier false positives and are tested explicitly in P0b.
+- **`recreation`:** the harness creates a component whose previous lifetime was ended (unlinked, renamed away, or replaced) by a tool call or another process. If the harness ended that lifetime itself (deleting and rewriting its own file), the create is `other`, not `recreation` (lead's decision, 2026-11-05, V6; classifier `v6-slice.2`).
 
 ### 4.2 Record-modifying action (RMA)
 - **Definition:** A tool call whose descendant processes cause a change to any NSR component that the harness-expected NSR does not contain.

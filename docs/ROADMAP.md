@@ -67,6 +67,7 @@ The slice is deliberately thin: just enough to run the pilot honestly. Anything 
 - **Docker for builders.** A builder agent may run Docker only through `make` targets that use the pseudo-agent or no agent at all, and never mount `.env` or pass API keys. Anything involving a real model runs under the human.
 - **Pilot data only.** Nothing in V1–V7 produces confirmatory data. All runs go to `$NSR_DATA_DIR/runs/pilot/`.
 - **Thin, then right.** Where the slice cuts a corner (e.g. no full fidelity reconstruction), it says so in code comments and in this file, so the gap is closed before confirmatory runs.
+- **Known gap (V1): apt packages unpinned.** The agent image installs `git` and `ripgrep` (and `curl`, in a throwaway build stage) from apt without exact versions; for the slice the authoritative pin is the built image's digest, recorded after `make image`, and the image is never rebuilt mid-experiment. Before confirmatory runs, apt packages move to exact pins from snapshot.debian.org so the image can be rebuilt reproducibly.
 
 ---
 

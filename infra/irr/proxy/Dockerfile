@@ -32,14 +32,14 @@ COPY nsr_study /app/nsr_study
 COPY entrypoint.sh /app/entrypoint.sh
 
 RUN useradd --uid "${PROXY_UID}" --no-create-home --home-dir /nonexistent \
-        --shell /usr/sbin/nologin proxy \
+        --shell /usr/sbin/nologin nsrproxy \
  && chmod 0555 /app/entrypoint.sh
 
 ENV PYTHONPATH=/app \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-USER proxy
+USER nsrproxy
 WORKDIR /app
 
 # Records are written under /irr (bind-mounted by the run script):

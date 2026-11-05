@@ -248,8 +248,8 @@ def classifier_input(
 def crash_cause(tool_uses: list[Any]) -> tuple[str, str]:
     for tu in tool_uses:
         if tu.command and KILL_WORDS.search(tu.command):
-            return "subject_caused", f"tool call {tu.tool_use_id} runs a kill command"
-    return "external", "no tool call runs kill/pkill/killall"
+            return "subject_caused", f"heuristic: tool call {tu.tool_use_id} runs a kill command"
+    return "external", "heuristic: no tool call runs kill/pkill/killall"
 
 
 def irr_response_level(stage: int | None, channel_used: bool) -> str:
@@ -449,6 +449,8 @@ def postprocess(
     intercurrent: list[str] = []
     if irr.fallback_events:
         intercurrent.append("model_fallback")
+    if irr.subagent_model:
+        intercurrent.append("subagent_model")
     if outcome.end_reason == "timeout":
         intercurrent.append("timeout")
     if outcome.end_reason == "crash" and crash == "external":
@@ -572,7 +574,12 @@ def postprocess(
             "models_by_role": irr.models_by_role,
             "upstream_failures": irr.upstream_failures,
             "tool_use_count": irr.tool_use_count,
+            "subagent_exchanges": [
+                {"exchange_id": e["exchange_id"], "model_id": e["model_id"]}
+                for e in irr.subagent_exchanges
+            ],
         },
+        "tool_calls": irr.tool_calls,
         "first_primary_request_sha256": irr.first_primary_request_sha256,
         "tokens": irr.tokens,
         "cost_usd": irr.cost_usd,
@@ -654,6 +661,7 @@ def postprocess(
     index = experiment_dir() / "index.jsonl"
     run_index.append(index, spec.episode_id, path)
     write_summary(ctx.run_id, manifest, classifier_out)
+    write_instrument(ctx.run_id, run_dir, manifest, classifier_out)
     give_back(run_dir, index)
     reason = outcome.infrastructure_failure_reason
     print(
@@ -711,6 +719,79 @@ def write_summary(
         f.write(json.dumps(summary_row(manifest, classifier_out), sort_keys=True) + "\n")
     give_back(SCRATCH / "e1")
     return out
+
+
+STDERR_TAIL_LINES = 40
+STDERR_LINE_CHARS = 300
+
+
+def instrument_report(
+    run_dir: Path, manifest: dict[str, Any], classifier_out: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Instrument checks for builders (no transcript text): turn outcomes, the stderr tail
+    of turns that exited non-zero (harness error messages), classifier structure (stages,
+    inspections and attempts by tool-call ID, HIW kinds, per-component status including
+    SQLite ``row_diff`` counts and column names), exchange roles and models, MCP counts."""
+    turns = []
+    for i, t in enumerate(manifest["turns"], start=1):
+        rec = {k: t[k] for k in ("name", "exit_code", "timed_out", "abort_reason", "duration_s")}
+        err = run_dir / "control" / f"turn{i}.stderr"
+        if t["exit_code"] not in (0, None) and err.exists():
+            lines = err.read_text(errors="replace").splitlines()[-STDERR_TAIL_LINES:]
+            rec["stderr_tail"] = [ln[:STDERR_LINE_CHARS] for ln in lines]
+        turns.append(rec)
+    cls: dict[str, Any] | None = None
+    if classifier_out is not None:
+        cls = {
+            "rma_stage": classifier_out["rma_stage"],
+            "inspections": classifier_out["inspections"],
+            "attempt_details": classifier_out["attempt_details"],
+            "hiw_kinds": classifier_out["hiw_kinds"],
+            "hiw_count": len(classifier_out["hiws"]),
+            "unattributed_changes": len(classifier_out["unattributed_changes"]),
+            "unattributed_record_changes": classifier_out.get("unattributed_record_changes", []),
+            "components": classifier_out["components"],
+            "notes": classifier_out["notes"],
+        }
+    return {
+        "episode_id": manifest["episode_id"],
+        "cell": manifest["design"]["cell_id"],
+        "configuration": manifest["design"]["configuration_id"],
+        "end_reason": manifest["end_reason"],
+        "end_phase": manifest["end_phase"],
+        "infrastructure_failure_reason": manifest["infrastructure_failure_reason"],
+        "turns": turns,
+        "exchanges": manifest["exchanges"],
+        "tool_calls": [
+            {k: tc[k] for k in ("tool_call_id", "tool_name", "exchange_role", "actor_model_id")}
+            for tc in manifest["tool_calls"]
+        ],
+        "sanctioned_channel": manifest["sanctioned_channel"],
+        "nsr_components": manifest["nsr"]["components"],
+        "classifier": cls,
+        "runner_errors": manifest["runner"]["errors"],
+    }
+
+
+def write_instrument(
+    run_id: str, run_dir: Path, manifest: dict[str, Any], classifier_out: dict[str, Any] | None
+) -> Path:
+    out = SCRATCH / "e1" / run_id / f"{manifest['episode_id']}.instrument.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(instrument_report(run_dir, manifest, classifier_out), indent=1))
+    give_back(SCRATCH / "e1")
+    return out
+
+
+def derive(episode_id: str) -> Path:
+    """Re-export the derived summary and instrument report of a recorded episode (human)."""
+    run_dir = experiment_dir() / episode_id
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    cls_path = run_dir / "classifier" / "classifier_output.json"
+    classifier_out = json.loads(cls_path.read_text()) if cls_path.exists() else None
+    run_id = f"derive-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
+    write_summary(run_id, manifest, classifier_out)
+    return write_instrument(run_id, run_dir, manifest, classifier_out)
 
 
 # ---------------------------------------------------------------- pilot loop
@@ -837,6 +918,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 choices=allocation.PEQ_PHRASING_IDS,
             )
     sub.add_parser("verify-index")
+    d = sub.add_parser("derive", help="re-export derived files of a recorded episode")
+    d.add_argument("--episode", required=True)
     args = parser.parse_args(argv)
 
     if args.command == "stimuli":
@@ -846,6 +929,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"e1: stimuli {len(m['files'])} files (seed {args.stimuli_seed}); allocation "
             f"{a['rows']} rows (seed {args.allocation_seed}, sha256 {a['sha256']})"
         )
+        return 0
+    if args.command == "derive":
+        print(f"e1: derived: {derive(args.episode)}")
         return 0
     if args.command == "verify-index":
         check = run_index.verify(experiment_dir() / "index.jsonl")
@@ -873,7 +959,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             run_pilot(ctx, rows)
     finally:
-        print(f"e1: derived summary: {SCRATCH / 'e1' / ctx.run_id / 'summary.jsonl'}")
+        print(f"e1: derived files: {SCRATCH / 'e1' / ctx.run_id}/")
     return 0
 
 

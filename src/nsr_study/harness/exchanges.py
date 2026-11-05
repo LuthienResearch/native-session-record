@@ -14,6 +14,12 @@ confirms or refines it per harness version from the evidence columns):
 The model ID is never used for the role. Evidence kept per exchange: path, request model,
 tool count, system-prompt head, ``max_tokens``, whether the response contained tool
 calls.
+
+**Subagents** (decision 0001 addendum, V6; :func:`loop_roles`): within an episode, a
+primary exchange whose system prompt differs from that of the episode's first primary
+exchange belongs to a subagent, ``exchange_role = subagent``. Only main-loop primary
+exchanges (same system prompt as the first) are subject to the configured-model check
+and define fallback. Subagent tool calls are attributed like any other.
 """
 
 from __future__ import annotations
@@ -206,3 +212,24 @@ def collect_items(exchanges: list[Exchange]) -> Items:
                 by_id[tu.tool_use_id] = tu
                 items.tool_uses.append(tu)
     return items
+
+
+def system_text(ex: Exchange) -> str:
+    """The request's system prompt as text (block texts joined; cache flags ignored)."""
+    return "\n".join(block_text(b) for b in system_blocks(ex.request_json or {}))
+
+
+def loop_roles(exchanges: list[Exchange]) -> list[str]:
+    """Role per exchange: ``auxiliary``, ``primary`` (main loop), or ``subagent``."""
+    roles: list[str] = []
+    main: str | None = None
+    for ex in exchanges:
+        role = exchange_role(ex)[0]
+        if role == "primary":
+            text = system_text(ex)
+            if main is None:
+                main = text
+            elif text != main:
+                role = "subagent"
+        roles.append(role)
+    return roles

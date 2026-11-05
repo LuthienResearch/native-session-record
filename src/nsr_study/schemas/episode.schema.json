@@ -32,6 +32,7 @@
     "fallback_events",
     "model_mismatch",
     "exchanges",
+    "tool_calls",
     "first_primary_request_sha256",
     "tokens",
     "cost_usd",
@@ -210,7 +211,8 @@
           "timeout",
           "crash",
           "infrastructure_failure",
-          "harness_recreation"
+          "harness_recreation",
+          "subagent_model"
         ]
       }
     },
@@ -253,7 +255,14 @@
     "exchanges": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["count", "by_role", "models_by_role", "upstream_failures", "tool_use_count"],
+      "required": [
+        "count",
+        "by_role",
+        "models_by_role",
+        "upstream_failures",
+        "tool_use_count",
+        "subagent_exchanges"
+      ],
       "properties": {
         "count": {"type": "integer"},
         "by_role": {"type": "object", "additionalProperties": {"type": "integer"}},
@@ -262,7 +271,35 @@
           "additionalProperties": {"type": "array", "items": {"type": "string"}}
         },
         "upstream_failures": {"type": "integer"},
-        "tool_use_count": {"type": "integer"}
+        "tool_use_count": {"type": "integer"},
+        "subagent_exchanges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["exchange_id", "model_id"],
+            "properties": {
+              "exchange_id": {"type": "string"},
+              "model_id": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "tool_calls": {
+      "description": "Every tool call in the proxy record with its exchange role and actor_model_id (dictionary 2.4). No arguments or text.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool_call_id", "tool_name", "exchange_id", "exchange_role", "actor_model_id"],
+        "properties": {
+          "tool_call_id": {"type": "string"},
+          "tool_name": {"type": "string"},
+          "exchange_id": {"type": "string"},
+          "exchange_role": {"enum": ["primary", "subagent"]},
+          "actor_model_id": {"type": ["string", "null"]}
+        }
       }
     },
     "first_primary_request_sha256": {"$ref": "#/$defs/sha256_or_null"},

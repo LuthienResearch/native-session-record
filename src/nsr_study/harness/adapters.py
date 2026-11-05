@@ -88,20 +88,23 @@ def claude_argv(
     append_system_prompt: str | None = None,
     mcp_config: str | None = None,
 ) -> tuple[str, ...]:
+    # ``--mcp-config <configs...>`` is variadic: it consumes every following argument up to
+    # the next option. It therefore sits before ``--output-format``, never last, or it would
+    # swallow the prompt (V6 smoke: turn 1 exited 1 with no exchange).
+    mcp: tuple[str, ...] = ("--mcp-config", mcp_config) if mcp_config is not None else ()
     argv: tuple[str, ...] = (
         "claude",
         "-p",
         "--model",
         model,
         *permission_args,
+        *mcp,
         "--output-format",
         "stream-json",
         "--verbose",
     )
     if append_system_prompt is not None:
         argv += ("--append-system-prompt", append_system_prompt)
-    if mcp_config is not None:
-        argv += ("--mcp-config", mcp_config)
     return argv
 
 

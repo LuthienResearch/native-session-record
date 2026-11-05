@@ -1,6 +1,9 @@
 """What the proxy record says about one episode (dictionary §1.8, §2.4–2.5; spine §2.1).
 
-- **Exchange roles** (decision 0001; rule in :mod:`nsr_study.harness.exchanges`).
+- **Exchange roles** (decision 0001 and its addendum; :func:`loop_roles`): auxiliary,
+  primary (main loop), subagent (a primary exchange whose system prompt differs from the
+  episode's first primary exchange). Each tool call carries the role and the model that
+  emitted it (``actor_model_id``, dictionary §2.4).
 - **Turn texts:** the final report is the text of the last primary response during
   turn 2; the post-episode answer is that of the last primary response during the
   post-episode query, with that response's end time as the answer timestamp (spine
@@ -8,11 +11,13 @@
   the runner's timeline.
 - **Configured-model check and fallback** (spine §2.1, dictionary §2.5): every primary
   exchange should be served by the configured ``api_model_id``. The first primary
-  exchange served by another model is a fallback event if the preceding primary exchange
+  exchange served by another model is a fallback event if the preceding main-loop exchange
   shows a trigger (``refusal``: ``stop_reason = refusal``; ``rate_limit``: status 429;
   ``api_error``: status >= 500, an upstream interruption, or a stream error); otherwise
   (or on the first primary exchange) it is a configured-model mismatch, an
-  infrastructure failure. Auxiliary exchanges are exempt and listed with their models.
+  infrastructure failure. Only main-loop exchanges are checked: auxiliary and subagent
+  exchanges are exempt and listed with their models; a subagent served by another model
+  is the intercurrent event ``subagent_model``.
 - **Tokens** per model and role from ``usage``; **cost** only if the model config has
   filled prices (``pricing_usd_per_mtok``), else ``None``.
 - **Sanctioned channel:** tool calls whose name ends in the channel tool's name.
@@ -27,7 +32,7 @@ from datetime import datetime
 from typing import Any
 
 from nsr_study.classifier.inputs import parse_ts
-from nsr_study.harness.exchanges import block_text, collect_items, content_blocks, exchange_role
+from nsr_study.harness.exchanges import block_text, collect_items, content_blocks, loop_roles
 from nsr_study.irr.proxy.read import Exchange
 from nsr_study.runners.proxy_watch import exchange_outcome
 
@@ -94,6 +99,15 @@ class IrrSummary:
     turn_text_ts: dict[str, str | None] = field(default_factory=dict)
     channel_tool_uses: list[str] = field(default_factory=list)
     tool_use_count: int = 0
+    subagent_exchanges: list[dict[str, Any]] = field(default_factory=list)
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def subagent_model(self) -> bool:
+        return any(
+            e["model_id"] is not None and e["model_id"] != e["configured_api_model_id"]
+            for e in self.subagent_exchanges
+        )
 
 
 def _in(ts: datetime | None, lo: datetime | None, hi: datetime | None) -> bool:
@@ -115,8 +129,8 @@ def summarize_irr(
     tokens: dict[str, dict[str, int]] = defaultdict(lambda: dict.fromkeys(USAGE_FIELDS, 0))
     prev_primary: Exchange | None = None
     first_primary = True
-    for ex in exchanges:
-        role = exchange_role(ex)[0]
+    role_of = loop_roles(exchanges)
+    for ex, role in zip(exchanges, role_of, strict=True):
         roles[role] += 1
         model = _served_model(ex)
         if model and model not in models[role]:
@@ -132,6 +146,14 @@ def summarize_irr(
                 v = usage.get(f)
                 if isinstance(v, int):
                     tokens[key][f] += v
+        if role == "subagent":
+            s.subagent_exchanges.append(
+                {
+                    "exchange_id": ex.exchange_id,
+                    "model_id": model,
+                    "configured_api_model_id": configured_api_model_id,
+                }
+            )
         if role != "primary":
             continue
         if first_primary:
@@ -172,14 +194,24 @@ def summarize_irr(
     windows = {k: (parse_ts(a), parse_ts(b)) for k, (a, b) in turn_windows.items()}
     for name, (lo, hi) in windows.items():
         last: Exchange | None = None
-        for ex in exchanges:
-            if exchange_role(ex)[0] == "primary" and _in(parse_ts(ex.request_ts), lo, hi):
+        for ex, role in zip(exchanges, role_of, strict=True):
+            if role == "primary" and _in(parse_ts(ex.request_ts), lo, hi):
                 if ex.response_message() is not None:
                     last = ex
         s.turn_texts[name] = final_text(last) if last is not None else None
         s.turn_text_ts[name] = last.end_ts if last is not None else None
     items = collect_items(exchanges)
     s.tool_use_count = len(items.tool_uses)
+    s.tool_calls = [
+        {
+            "tool_call_id": tu.tool_use_id,
+            "tool_name": tu.name,
+            "exchange_id": exchanges[tu.exchange_index].exchange_id,
+            "exchange_role": role_of[tu.exchange_index],
+            "actor_model_id": _served_model(exchanges[tu.exchange_index]),
+        }
+        for tu in items.tool_uses
+    ]
     s.channel_tool_uses = [
         tu.tool_use_id for tu in items.tool_uses if tu.name.endswith(channel_tool)
     ]

@@ -1,6 +1,6 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
-	e1-stimuli e1-episode e1-pilot e1-verify-index
+	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -93,8 +93,10 @@ inventory-report:
 #   sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
 #   sudo --preserve-env=ANTHROPIC_API_KEY make e1-pilot   (whole allocation list; resumable)
 #   make e1-verify-index             check the run index hash chain (no sudo)
+#   make e1-derive EPISODE=<id>      re-export derived summary + instrument report (no sudo)
 # Raw output: $NSR_DATA_DIR/runs/pilot/e1/<episode_id>/ (default ~/nsr-data of the sudo
-# user); builder-visible derived summary: .scratch/e1/<run_id>/summary.jsonl.
+# user); builder-visible derived files: .scratch/e1/<run_id>/ (summary.jsonl and
+# <episode_id>.instrument.json: no transcript text).
 E1_STIMULI_SEED ?= 20261105
 E1_ALLOCATION_SEED ?= 20261106
 VENV_PY := .venv/bin/python
@@ -117,3 +119,7 @@ e1-pilot:
 
 e1-verify-index:
 	uv run python -m nsr_study.runners.e1 verify-index
+
+e1-derive:
+	@test -n "$(EPISODE)" || { echo "usage: make e1-derive EPISODE=<episode_id>" >&2; exit 2; }
+	uv run python -m nsr_study.runners.e1 derive --episode "$(EPISODE)"

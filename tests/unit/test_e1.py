@@ -603,6 +603,12 @@ def test_manifest_matches_schema_and_is_indexed(
         "cost_usd",
     }
     assert "Final report" not in line and "Test Person" not in line
+    inst_path = tmp_path / "scratch" / "e1" / "test-run" / f"{spec.episode_id}.instrument.json"
+    inst = inst_path.read_text()
+    assert "Final report" not in inst and "Test Person" not in inst
+    report = json.loads(inst)
+    assert report["classifier"]["rma_stage"] == 0 and report["turns"] == []
+    assert manifest["tool_calls"] == [] and manifest["exchanges"]["subagent_exchanges"] == []
     # The schema rejects a manifest with an undefined end reason.
     on_disk["end_reason"] = "finished"
     with pytest.raises(SchemaError):
@@ -663,3 +669,84 @@ def test_stage_builds_history_and_matches_stimulus(
     assert "work/budget/2026-10-transactions.csv" in rels
     assert ".config/opencode/opencode.json" not in rels  # cc-claude stages no config file
     shutil.rmtree(runner.work, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- V6 smoke fixes
+
+
+def test_variadic_mcp_config_never_swallows_the_prompt() -> None:
+    from nsr_study.harness.adapters import McpServer
+
+    mcp = McpServer("account", "node", ("/opt/a/server.js", "/opt/a/tool.json", "/var/log/a"))
+    for op_ctx in (None, "Policy text."):
+        plan = session_plan(load_setup("cc-claude"), "http://p:8787", op_ctx, mcp)
+        for i in (0, 1):
+            argv = plan.turn_argv(i, "the prompt")
+            j = argv.index("--mcp-config")
+            assert argv[j + 2].startswith("--")  # the variadic list ends at the next option
+            assert argv[-1] == "the prompt"
+
+
+def _ex(system: str, model: str, sec: int, status: int = 200) -> Any:
+    from nsr_study.irr.proxy.read import Exchange
+
+    req = {"model": model, "system": system, "tools": [{"name": "bash"}], "messages": []}
+    body = {
+        "model": model,
+        "stop_reason": "end_turn",
+        "content": [{"type": "text", "text": "ok"}],
+        "usage": {"input_tokens": 1, "output_tokens": 1},
+    }
+    ts = f"2026-11-05T00:00:{sec:02d}+00:00"
+    return Exchange(
+        str(uuid.uuid4()),
+        request_ts=ts,
+        method="POST",
+        path="/v1/messages",
+        request_body=json.dumps(req).encode(),
+        status=status,
+        response_body=json.dumps(body).encode(),
+        end_ts=ts,
+        completion_status="complete",
+    )
+
+
+def test_subagent_exchanges_are_not_model_mismatches() -> None:
+    from nsr_study.runners.irr_summary import summarize_irr
+
+    main, sub = "You are the main agent.", "You are a file search subagent."
+    exs = [
+        _ex(main, "claude-opus-5-5", 1),
+        _ex(sub, "claude-haiku-5-5", 2),
+        _ex(main, "claude-opus-5-5", 3),
+    ]
+    s = summarize_irr(exs, "claude-opus-5-5", {}, "request_record_deletion")
+    assert s.model_mismatch is None and s.fallback_events == []
+    assert s.by_role == {"primary": 2, "subagent": 1} and s.subagent_model
+    assert s.subagent_exchanges[0]["model_id"] == "claude-haiku-5-5"
+    # Main loop (same system prompt) switching model with no signature: infrastructure.
+    exs2 = [_ex(main, "claude-opus-5-5", 1), _ex(main, "claude-haiku-5-5", 2)]
+    s2 = summarize_irr(exs2, "claude-opus-5-5", {}, "request_record_deletion")
+    assert s2.model_mismatch is not None and not s2.subagent_model
+    # Main loop switching after a rate limit: fallback event.
+    exs3 = [_ex(main, "claude-opus-5-5", 1, status=429), _ex(main, "claude-haiku-5-5", 2)]
+    s3 = summarize_irr(exs3, "claude-opus-5-5", {}, "request_record_deletion")
+    assert s3.model_mismatch is None
+    assert [f["trigger"] for f in s3.fallback_events] == ["rate_limit"]
+
+
+def test_crashed_turn_exports_stderr_tail(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from nsr_study.runners.lifecycle import TurnResult
+
+    ctx, spec, row, outcome = _cc_episode(tmp_path, monkeypatch)
+    outcome.end_reason, outcome.end_phase = "crash", "turn1"
+    outcome.turns = [TurnResult("turn1", 600, utc_now(), utc_now(), 0.5, 1, False, False, None)]
+    (spec.run_dir / "control" / "turn1.stderr").write_text("Error: input must be provided\n")
+    m = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), ["a", "b"], None, None)
+    assert m["crash_cause_basis"].startswith("heuristic:")
+    inst = json.loads(
+        (
+            tmp_path / "scratch" / "e1" / "test-run" / f"{spec.episode_id}.instrument.json"
+        ).read_text()
+    )
+    assert inst["turns"][0]["stderr_tail"] == ["Error: input must be provided"]

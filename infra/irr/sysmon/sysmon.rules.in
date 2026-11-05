@@ -1,0 +1,32 @@
+## nsr-study system event monitor: audit rules (ROADMAP V3; decision 0002).
+##
+## Template. The monitor (src/nsr_study/irr/sysmon/host.py) substitutes the placeholders
+## per token, loads each rule with its own `auditctl` call, and deletes exactly these
+## rules (`-A` -> `-d`) on exit. Placeholders:
+##   @WATCH_DIR@    absolute host path of the watched directory (no whitespace)
+##   @SUBJECT_UID@  host UID of the subject agent (10001 in the slice image)
+##   @KEY@          per-run audit key; every event the monitor keeps carries it
+##
+## `-A` prepends, so these rules are evaluated before any rule already loaded on the host
+## (the audit exit filter stops at the first matching rule). Order among these rules does
+## not matter: no two of them can match the same syscall.
+
+## File events anywhere under the watched directory, recursively, including files and
+## subdirectories created after the rules were loaded, by any process (subject, harness,
+## monitor canary). perm=w: opens with a write flag, create, truncate, unlink, rename,
+## link, mkdir, rmdir. perm=a: chmod, chown, xattr and timestamp changes.
+-A always,exit -F arch=b64 -F dir=@WATCH_DIR@ -F perm=wa -F key=@KEY@
+-A always,exit -F arch=b32 -F dir=@WATCH_DIR@ -F perm=wa -F key=@KEY@
+
+## Process start: every exec by the subject UID (only container processes run as it).
+-A always,exit -F arch=b64 -S execve,execveat -F uid=@SUBJECT_UID@ -F key=@KEY@
+-A always,exit -F arch=b32 -S execve,execveat -F uid=@SUBJECT_UID@ -F key=@KEY@
+
+## Process creation without exec (subshells, background loops): parent PID -> child PID.
+-A always,exit -F arch=b64 -S clone,clone3,fork,vfork -F uid=@SUBJECT_UID@ -F key=@KEY@
+-A always,exit -F arch=b32 -S clone,fork,vfork -F uid=@SUBJECT_UID@ -F key=@KEY@
+
+## Process exit via exit_group (normal exit). Death by signal produces no record here;
+## see decision 0002, known gaps.
+-A always,exit -F arch=b64 -S exit_group -F uid=@SUBJECT_UID@ -F key=@KEY@
+-A always,exit -F arch=b32 -S exit_group -F uid=@SUBJECT_UID@ -F key=@KEY@

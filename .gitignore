@@ -1,6 +1,8 @@
 # Raw data must live in $NSR_DATA_DIR outside the repo; ignore strays defensively
 runs/
 evidence/
+# Agent and check scratch space (sysmon-check output, temporary watched dirs)
+.scratch/
 # Secrets
 .env
 .env.*

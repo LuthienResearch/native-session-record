@@ -1,0 +1,98 @@
+/*
+ * nsr-study system event monitor: writes and truncates of UNLINKED regular files
+ * (ROADMAP V3; decision 0002).
+ *
+ * auditd records operations that name a path. A write or truncate through a descriptor
+ * that is already open after the file was unlinked (or renamed over) names no path that
+ * still leads to the file, so auditd cannot attribute it. This program reports exactly
+ * those operations, with the inode, so the monitor can attribute them to the original
+ * file. Nothing else is reported by this program.
+ *
+ * Arguments (passed by the monitor):
+ *   $1  subject UID (host UID of the container's processes)
+ *   $2  monitor PID (so the monitor's own startup canary is reported too)
+ *
+ * Output: one tab-separated line per operation on stdout (run with `-B line`):
+ *   NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
+ * op = write (value = bytes written) or truncate (value = new length).
+ * mono_ns = CLOCK_MONOTONIC; the monitor converts it to UTC.
+ * dev = the kernel's s_dev (major << 20 | minor); the monitor keeps only events on the
+ * watched directory's filesystem. fd = -1 when the operation had no descriptor argument
+ * (e.g. `: > /proc/self/fd/3`, which is an open with O_TRUNC).
+ * pid/ppid are host (initial PID namespace) PIDs, as in the audit records.
+ */
+
+BEGIN
+{
+	printf("NSRSYSMON\tready\n");
+}
+
+/* Remember the descriptor argument of fd-based write/truncate syscalls, per thread, so
+ * the kernel-function probes below can report it. Cleared when the syscall returns. */
+tracepoint:syscalls:sys_enter_write,
+tracepoint:syscalls:sys_enter_pwrite64,
+tracepoint:syscalls:sys_enter_writev,
+tracepoint:syscalls:sys_enter_pwritev,
+tracepoint:syscalls:sys_enter_pwritev2,
+tracepoint:syscalls:sys_enter_ftruncate
+/ uid == $1 || pid == $2 /
+{
+	@fd[tid] = (int64)args.fd;
+}
+
+tracepoint:syscalls:sys_exit_write,
+tracepoint:syscalls:sys_exit_pwrite64,
+tracepoint:syscalls:sys_exit_writev,
+tracepoint:syscalls:sys_exit_pwritev,
+tracepoint:syscalls:sys_exit_pwritev2,
+tracepoint:syscalls:sys_exit_ftruncate
+/ uid == $1 || pid == $2 /
+{
+	delete(@fd, tid);
+}
+
+/* Completed writes (write, pwrite64) that wrote at least one byte. */
+fexit:vmlinux:vfs_write
+/ (uid == $1 || pid == $2) && retval > 0 /
+{
+	$ino = args.file->f_inode;
+	/* i_nlink == 0: no path leads to the file any more. 0x8000 = S_IFREG. */
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\twrite\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)retval, comm);
+	}
+}
+
+/* Completed vectored writes (writev, pwritev, pwritev2). */
+fexit:vmlinux:vfs_writev
+/ (uid == $1 || pid == $2) && retval > 0 /
+{
+	$ino = args.file->f_inode;
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\twrite\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)retval, comm);
+	}
+}
+
+/* Completed truncates. do_truncate is the common path of truncate(2), ftruncate(2), and
+ * open(2) with O_TRUNC, including an open of /proc/<pid>/fd/<n>. */
+fexit:vmlinux:do_truncate
+/ (uid == $1 || pid == $2) && retval == 0 /
+{
+	$ino = args.dentry->d_inode;
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\ttruncate\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)args.length, comm);
+	}
+}
+
+END
+{
+	clear(@fd);
+}

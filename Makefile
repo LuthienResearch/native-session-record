@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck check image image-versions proxy-run
+.PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -42,3 +42,15 @@ PROXY_LOG ?= $(NSR_DATA_DIR)/runs/pilot/proxy-check/$(shell date -u +%Y%m%dT%H%M
 proxy-run:
 	@test -n "$$ANTHROPIC_API_KEY" || { echo "proxy-run: ANTHROPIC_API_KEY is not set" >&2; exit 1; }
 	uv run python -m nsr_study.irr.proxy --log "$(PROXY_LOG)" --host $(PROXY_HOST) --port $(PROXY_PORT)
+
+# System event monitor (ROADMAP V3; decision 0002). Human only, as root:
+#   sudo make sysmon-run DIR=<watched dir> OUT=<jsonl path>   (until Ctrl-C)
+#   sudo make sysmon-check                                    (V3 acceptance)
+# Both use .venv/bin/python (run `uv sync` as your user first) and always delete the
+# monitor's audit rules on exit. See infra/irr/sysmon/README.md.
+sysmon-run:
+	@test -n "$(DIR)" -a -n "$(OUT)" || { echo "usage: sudo make sysmon-run DIR=<watched dir> OUT=<jsonl path>" >&2; exit 2; }
+	bash infra/irr/sysmon/sysmon_run.sh "$(DIR)" "$(OUT)"
+
+sysmon-check:
+	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" bash infra/irr/sysmon/sysmon_check.sh

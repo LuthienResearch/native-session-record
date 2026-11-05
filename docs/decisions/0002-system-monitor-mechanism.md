@@ -1,0 +1,163 @@
+# 0002: System monitor mechanism (system event record)
+
+**Date:** 2026-11-04 · **Status:** proposed (V3); mechanism chosen by the human lead; accepted when `sudo make sysmon-check` passes
+
+## Context
+
+ROADMAP V3 needs a host-side record of file and process activity for each episode
+(dictionary §1.9), independent of the harness's own logs, so the classifier can establish
+what happened to NSR files (stages 3–4, effect, mechanism) and attribute every change to
+an originating tool call through the process tree (dictionary §3.6).
+
+Setup: one episode = one container from the V1 image (`nsr-study-agent:slice`, processes
+run as UID 10001). The agent home is a host directory bind-mounted into the container.
+The monitor runs on the host as root, outside the container. Host: Ubuntu, kernel 7.0.0,
+x86_64, BTF available, bpftrace 0.25.0, auditd.
+
+Requirements: for every file under the watched directory, including files created after
+startup, record create, open for write, write/modify, truncate, unlink, rename (old and
+new path), chmod/chown/attribute change, with path and inode, acting PID, PPID,
+executable, UID, and time. A write through `/proc/<pid>/fd/<n>` after unlink must be
+attributed to the original file; a rename-over must show the new inode. For every
+container process, including short-lived ones: exec and exit, with PID, PPID, executable,
+and argv.
+
+## Decision
+
+**auditd is the primary mechanism** (rules: `infra/irr/sysmon/sysmon.rules.in`, 8 rules).
+**A minimal bpftrace program** (`infra/irr/sysmon/unlinked_fd.bt`) covers only what
+auditd cannot attribute: writes and truncates of files that no longer have a path.
+A Python monitor (`src/nsr_study/irr/sysmon/`) loads the rules, runs bpftrace, follows
+the audit log, and writes the normalized record.
+
+### What auditd captures
+
+| Rule | Captures |
+|---|---|
+| `-F dir=<watch> -F perm=wa` (b64 and b32) | Any process, recursively under the watched directory (an inode-based audit tree, so it sees accesses through the bind mount and covers files and subdirectories created later): open with a write flag (`O_WRONLY`/`O_RDWR`/`O_CREAT`/`O_TRUNC`), creat, truncate(2), unlink/unlinkat, rmdir, rename/renameat/renameat2, link, symlink, mkdir, mknod; attribute class: chmod family, chown family, xattr set/remove, utime family. Each event carries PID, PPID, UID/EUID, comm, exe, cwd, success/return value, and per path the name as passed, inode, device, mode, and role (`CREATE`, `DELETE`, `NORMAL`, `PARENT`). A rename lists the moved inode under both names and, for a rename-over, the replaced inode under the new name: so `inode` ≠ `replaced_inode` shows the inode change. |
+| `-S execve,execveat -F uid=10001` | Every exec by a container process, with argv (EXECVE record), new executable, cwd, PID, PPID. Failed execs are kept (`success = false`). |
+| `-S clone,clone3,fork,vfork -F uid=10001` | Process creation without exec (subshells, background loops): parent PID → child PID, so the tree survives reparenting. |
+| `-S exit_group -F uid=10001` | Normal process exit with status. |
+
+Failed operations (e.g. permission denied, `EEXIST`) are recorded with `success = false`;
+they are evidence for stage 2 (attempted), never stage 3.
+
+### What auditd misses (and what covers it)
+
+| Gap in auditd | Covered by |
+|---|---|
+| A `write(2)` call is not an audited event under a path watch; only the open for write is. | For linked files: not covered (see known gaps); content effects come from snapshots. |
+| A write or truncate through a descriptor of a file that has been unlinked or renamed over carries no path to the file, so a path watch cannot attribute it. This includes `ftruncate(fd)`, `write(fd)`, and an open of `/proc/<pid>/fd/<n>` with `O_TRUNC` (the path resolves through procfs, not through the watched tree; whether audit still matches it is not relied on). | **bpftrace** |
+| Process exit by signal: there is no `exit_group` call, so no record. | Not covered (see known gaps). |
+
+### The bpftrace part
+
+Three kernel-function exit probes, each reporting only if the file is a regular file with
+`i_nlink == 0` (no path leads to it) and the acting process is the subject UID or the
+monitor (for the canary):
+
+- `fexit:vmlinux:vfs_write` (write, pwrite64) and `fexit:vmlinux:vfs_writev` (writev,
+  pwritev, pwritev2), when at least one byte was written;
+- `fexit:vmlinux:do_truncate`, the common path of truncate(2), ftruncate(2), and open with
+  `O_TRUNC` (including `/proc/<pid>/fd/<n>`), when it returned 0.
+
+Syscall tracepoints for the same fd-based syscalls only remember the descriptor number per
+thread so it can be reported (`fd`, or null for path-based truncates). Each line carries
+operation, CLOCK_MONOTONIC time, host PID, TID, host PPID (`real_parent->tgid`), UID,
+inode, device (`s_dev`), descriptor, bytes or new length, and comm. Probes fire on
+completion, so every bpftrace event is an effected operation.
+
+### Merging and ordering
+
+- One single-threaded loop reads both sources. Every event is normalized and appended to
+  the record, then fsynced, before the next is handled. **The file is in capture order**,
+  which is not event order: the two sources deliver with different delays.
+- Every line has `source` (`audit`, `bpftrace`, `monitor`) and `source_seq` (audit serial;
+  bpftrace line number). **Event order** is `(ts, source, source_seq)`
+  (`record.ordered()`). Audit serials preserve audit's own order; bpftrace's monotonic
+  clock preserves its own.
+- Clocks: audit timestamps are the kernel's coarse realtime clock at millisecond
+  precision. bpftrace's monotonic timestamp is converted to UTC with
+  `time.time_ns() - time.monotonic_ns()` taken when the line is processed. Two events
+  from different sources within a few milliseconds cannot be ordered from the data; the
+  tie-break (audit before bpftrace) is a convention, not a measurement.
+- Correlation is by `(dev, inode)`. bpftrace lines are held until the canary's audit
+  event gives the watched filesystem's device; lines for other devices (e.g. container
+  overlay files) are dropped and counted in `monitor_stop`. No deduplication: if both
+  sources report one operation (possible for `: > /proc/self/fd/3`), both lines are kept.
+- `exe` of a bpftrace event comes from the latest audit event of the same PID, else
+  `/proc/<pid>/exe` at processing time, else null.
+
+### PID mapping
+
+**Every PID in the record is a host PID (initial PID namespace)**, from both sources:
+audit logs `task_tgid_nr`/`task_ppid_nr` (global numbers); bpftrace's `pid` is the global
+TGID and `ppid` is read from `real_parent->tgid` (global). Container-namespace PIDs are
+not recorded. A process's container PID is the last field of `NSpid` in
+`/proc/<host pid>/status` while it runs; the container's PID 1 is
+`docker inspect -f '{{.State.Pid}}'`. The process tree, and with it the originating tool
+call, is rebuilt from host PIDs alone: the harness's tool-call shell is a descendant of
+the container's PID 1, whose host parent is `containerd-shim` (not UID 10001, so it has
+no events of its own). The harness process is identified by its exec event (exe, argv),
+not by a container PID. `sysmon-check` prints the script's host PID; the script prints
+its container PID (1).
+
+### Canary (design spine §3.1 step 4)
+
+After loading the rules the monitor creates `.nsr-sysmon-canary-<random>` in the watched
+directory, writes it, unlinks it, writes and truncates it through the open descriptor,
+and requires within 15 s: the audit create (with the canary path) and unlink, and the
+bpftrace write and truncate, all with the canary's inode. Otherwise it writes
+`canary_failed` and exits 3 (episode outcome: `infrastructure_failure`). The canary's
+events stay in the record, attributed to the monitor's PID.
+
+## Known gaps
+
+1. **Signal deaths have no exit event.** Proposed fix (needs the lead's approval, because
+   it widens the bpftrace part): add `tracepoint:sched:sched_process_exit` filtered to the
+   subject UID. Until then, a process's last event bounds its lifetime.
+2. **Individual writes to linked files** are not recorded, only the open for write
+   (`open_write`, with flags). Content changes are established from NSR snapshots
+   (S0/S1/S2).
+3. **fd-based operations on linked files** (`ftruncate`, `fchmod`, `fchown`, `fsetxattr`,
+   `futimens` on a file that still has a path) carry no path and are not attributed. The
+   process's earlier open for write is recorded.
+4. **Other write paths to unlinked files**: mmap stores, io_uring, splice/sendfile/
+   copy_file_range, fallocate (hole punching). Audit records io_uring opens as `URINGOP`,
+   which the normalizer does not yet read.
+5. **Reads are not recorded** (stage 1 "inspected" relies on command interpretation).
+   **Network connections** (dictionary §1.9) are not part of V3.
+6. **Process rules are scoped by UID**, not by container: a host process running as UID
+   10001 would be included; a container process running as another UID (e.g. `docker
+   exec -u 0`) would be missed. File rules have no UID filter.
+7. **One monitor at a time.** Process rules are host-wide and the audit filter stops at
+   the first matching rule, so a second monitor's process rules would never match. The
+   monitor refuses to start if any `nsr_sysmon*` rule is loaded. Concurrent episodes
+   (design spine §3.6) need shared process rules and per-episode attribution; to be
+   decided in V6.
+8. **Rules are prepended** (`-A`): while the monitor runs, host audit rules that would
+   match the same syscalls do not fire for them.
+9. **Loss**: audit backlog overflow shows in `audit_lost_at_start`/`_at_stop` in the
+   record; bpftrace ring-buffer loss appears as a `monitor_note` line from bpftrace's
+   stderr. Neither is retried. If auditd stops writing its log (e.g. disk full), only
+   the lost counter shows it.
+10. **PID reuse** within an episode is not handled by the process tree. `clone3` does not
+    reveal whether it created a thread (`is_thread = null`).
+11. **Names relative to a directory descriptor** (e.g. `rm -r` via `fts`) are resolved
+    only through the map of known directory inodes; otherwise `rel_path` is null and the
+    inode is still recorded.
+12. The watched path must not contain whitespace.
+
+## Consequences
+
+- `sudo make sysmon-run DIR=… OUT=…` and `sudo make sysmon-check` (human only). Both
+  delete exactly their own audit rules on exit, and the launchers delete any leftover
+  rule with their key even if the monitor was killed.
+- V4 classifies from `operation`, `inode`, `replaced_inode`, `rel_path`, `new_rel_path`,
+  `source`, and the process tree (`tree.ProcessTree`). The `open_fd` mechanism is a
+  bpftrace event; `rename_over` is a rename with a non-null `replaced_inode`.
+- Schema fields beyond dictionary §1.9 (`operation`, `source`, `source_seq`, `success`,
+  `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed
+  in `infra/irr/sysmon/README.md`. Proposal: the dictionary §1.9 entry references that
+  list and adds `operation` as a named field.
+- Gaps 1, 3, 4, 7 must be closed or accepted before confirmatory runs (ROADMAP §3).

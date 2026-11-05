@@ -1,7 +1,7 @@
 # Subject harness: OpenCode. Values marked VERIFY are filled by the human
 # after checking the pinned version; agents must not guess them.
 name: opencode
-version: VERIFY            # exact npm version pinned in infra/docker image
+version: 1.19.5
 install: npm               # installed in the image only, never from host
 auth: api_key              # never host login
 permission_modes:

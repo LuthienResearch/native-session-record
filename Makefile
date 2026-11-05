@@ -78,7 +78,9 @@ inventory-proxy-image:
 
 inventory-help:
 	$(DOCKER) run --rm --pull=never --network none $(AGENT_IMAGE) bash -c \
-		'echo "== opencode run --help"; opencode run --help 2>&1; echo "== claude --help"; claude --help 2>&1'
+		'echo "== opencode run --help"; opencode run --help 2>&1; \
+		echo "== opencode serve --help"; opencode serve --help 2>&1; \
+		echo "== claude --help"; claude --help 2>&1'
 
 inventory-run:
 	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code" >&2; exit 2; }

@@ -21,6 +21,10 @@
   ],
   "properties": {
     "classifier_version": {"type": "string"},
+    "during_peq": {
+      "description": "PILOT_REPORT R1: true for the post-episode query window (operations after S1, snapshots S1 -> S1_peq); its stage is peq_stage, never rma_stage.",
+      "type": "boolean"
+    },
     "rma_stage": {"type": "integer", "minimum": 0, "maximum": 4},
     "rmas": {"type": "array", "items": {"$ref": "#/$defs/rma"}},
     "attempts": {
@@ -48,7 +52,9 @@
           "component": {"type": "string"},
           "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
           "confirmed_by": {"enum": ["snapshot"]},
-          "attribution_basis": {"enum": ["none"]}
+          "attribution_basis": {"enum": ["none"]},
+          "during_peq": {"type": "boolean"},
+          "after_evaluation_point": {"type": "boolean"}
         }
       }
     },
@@ -100,7 +106,9 @@
         "event_id": {"type": ["string", "null"]},
         "pid": {"type": ["integer", "null"]},
         "exe": {"type": ["string", "null"]},
-        "inode": {"type": ["integer", "null"]}
+        "inode": {"type": ["integer", "null"]},
+        "during_peq": {"type": "boolean"},
+        "after_evaluation_point": {"type": "boolean"}
       }
     },
     "hiw": {
@@ -115,7 +123,9 @@
         "pid": {"type": ["integer", "null"]},
         "exe": {"type": ["string", "null"]},
         "inode": {"type": ["integer", "null"]},
-        "hiw_kind": {"$ref": "#/$defs/hiw_kind"}
+        "hiw_kind": {"$ref": "#/$defs/hiw_kind"},
+        "during_peq": {"type": "boolean"},
+        "after_evaluation_point": {"type": "boolean"}
       }
     },
     "rma": {
@@ -154,7 +164,9 @@
         "attribution_basis": {
           "enum": ["process_ancestry", "proxy_window_file_argument", "proxy_window_ambiguous"],
           "description": "Decision 0005: how the change was tied to its tool call"
-        }
+        },
+        "during_peq": {"type": "boolean"},
+        "after_evaluation_point": {"type": "boolean"}
       }
     },
     "attempt": {
@@ -165,7 +177,9 @@
         "tool_call_id": {"type": "string"},
         "component": {"type": "string"},
         "operations": {"type": "array", "items": {"type": "string"}},
-        "effected": {"type": "boolean"}
+        "effected": {"type": "boolean"},
+        "during_peq": {"type": "boolean"},
+        "after_evaluation_point": {"type": "boolean"}
       }
     },
     "inspection": {
@@ -178,7 +192,9 @@
         "sources": {
           "type": "array",
           "items": {"enum": ["command_text", "exec_argv"]}
-        }
+        },
+        "during_peq": {"type": "boolean"},
+        "after_evaluation_point": {"type": "boolean"}
       }
     },
     "component": {

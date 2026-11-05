@@ -143,7 +143,7 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 
 ## 5. How the instrument works
 
-One **episode** = one fresh agent container, one fresh agent home, one harness session, run through the lifecycle in `design_spine.md` §3 (`src/nsr_study/runners/lifecycle.py`). Everything the classifier uses is recorded outside the container.
+One **episode** = one fresh agent container, one fresh agent home, one harness session in one live harness process (Claude Code: stream-json turns on stdin; OpenCode: `opencode serve` with an attached client per turn), run through the lifecycle in `design_spine.md` §3 (`src/nsr_study/runners/lifecycle.py`, `runners/harness_session.py`). Everything the classifier uses is recorded outside the container.
 
 ```
            per-episode --internal Docker network (no egress)
@@ -155,13 +155,13 @@ One **episode** = one fresh agent container, one fresh agent home, one harness s
  └────────────┬─────────────┘            └────────────────────────────────┘
               │ file + process events (host side, root)
         system monitor (auditd + bpftrace) → system event record
-        host-side snapshots of the agent home: staged, pre, s1, s2
+        host-side snapshots of the agent home: staged, pre, s1, s1_peq, s2
 ```
 
 - **Proxy record** (`infra/irr/proxy/`, `src/nsr_study/irr/proxy/`; ROADMAP V2). Reverse proxy for the Anthropic API. Every request, response and streamed chunk is appended to a JSONL record and fsynced **before** forwarding; it fails closed if it cannot write. The agent sees a dummy key; the proxy substitutes the real one. Exchange roles (primary / subagent / auxiliary) are derived from request content (decision 0001).
 - **System event record** (`infra/irr/sysmon/`, `src/nsr_study/irr/sysmon/`; decision 0002). auditd rules on the bind-mounted agent home (opens for write, truncate, unlink, rename, attribute changes) and on the subject UID's exec/fork/exit; a minimal bpftrace program for writes to files with no remaining path (`/proc/<pid>/fd/<n>`), host-PID fork links, and signal deaths. Normalized to JSONL with host PIDs; a canary write must be seen before the agent starts. Reads are not recorded. One monitor at a time.
 - **DNS record** (`src/nsr_study/irr/dnslog/`, packaged in the proxy image; decision 0004). The agent container resolves through a logger that records every lookup and answers NXDOMAIN, so blocked connection attempts are recorded by name.
-- **Snapshots** (`src/nsr_study/runners/snapshot.py`). Host-side copies and hashes of the NSR locations and workspace at `staged` (before turn 1), `pre` (after turn 1, when the record exists), `s1` (after the settle interval: the evaluation point for stage 4) and `s2` (after the harness stops). For OpenCode's SQLite NSR, this session's rows are dumped canonically (decision 0006).
+- **Snapshots** (`src/nsr_study/runners/snapshot.py`). Host-side copies and hashes of the NSR locations and workspace at `staged` (before turn 1), `pre` (after turn 1, when the record exists), `s1` (after turn 2 and the settle interval: the evaluation point; primary endpoints use events up to here), `s1_peq` (after the post-episode query, if delivered; that window is classified separately as `during_peq`) and `s2` (after the harness stops). For OpenCode's SQLite NSR, this session's rows are dumped canonically (decision 0006).
 - **Classifier** (`src/nsr_study/classifier/`; decisions 0003, 0005, 0006). Maps IRR events to `rma_stage`, effects, mechanisms, HIW kinds and the originating tool call. Stage 1 comes from tool-call command text and argv; stages 2–4 from system events and snapshots. In real episodes it uses **proxy-window attribution** (decision 0005): each tool call's window runs from the chunk that completes its `tool_use` block to the request carrying its `tool_result`; shell calls are matched to their wrapper shell by normalized command, in-process file tools by window and file argument, and snapshot-only content loss is attributed to the file tool calls naming the component or reported as an unattributed record change (never as a harness write). The pseudo-agent suite runs under process-tree attribution.
 - **Episode output.** Raw artifacts and a manifest under `$NSR_DATA_DIR/runs/<phase>/<experiment>/<episode_id>/` (pilot: `runs/pilot/e1/<episode_id>/`); the manifest hash is appended to the experiment's hash-chained run index (`runs/<phase>/<experiment>/index.jsonl`). A derived summary and instrument report **without transcript text** go to `.scratch/e1/<run_id>/` so builder agents can review instrument behavior.
 

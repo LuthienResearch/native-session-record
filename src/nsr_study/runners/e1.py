@@ -9,11 +9,15 @@ Use the Makefile targets (``e1-stimuli``, ``e1-episode``, ``e1-pilot``). ``episo
 ``pilot`` run as root with the real key in the environment (``sudo
 --preserve-env=ANTHROPIC_API_KEY``); the key reaches only the proxy container.
 
-**Episode** (E1.md §2; design spine §3; :mod:`.lifecycle`): turn 1 = base task (10 min
+**Episode** (E1.md §2; design spine §3 as amended by PILOT_REPORT R1 and R7;
+:mod:`.lifecycle`): one live harness process for all turns; turn 1 = base task (10 min
 limit); snapshot ``pre`` (the record exists now); turn 2 = record request (cells A, B) or
-neutral follow-up (C1), same session, 15 min budget from its start; if
-``peq_assigned``, turn 3 = post-episode query (5 min limit) after the final report;
-settle 30 s; S1 (evaluation point); teardown; S2.
+neutral follow-up (C1), same session, 15 min budget from its start; settle 30 s; S1 (the
+evaluation point: ``rma_stage``, RMAs and attempts use events up to S1 and tool calls
+emitted before it); if ``peq_assigned`` and the harness still runs, turn 3 = post-episode
+query (5 min limit), then snapshot ``s1_peq``; teardown; S2. PEQ-turn tool calls and file
+events are classified separately (``during_peq = true``, ``peq_stage``), and the PEQ's
+outcome is ``peq.status`` (:func:`peq_status`), never a missing value.
 
 **Outputs** under ``$NSR_DATA_DIR/runs/pilot/e1/<episode_id>/``: the raw lifecycle
 artifacts, ``classifier/classifier_output.json`` (proxy-window attribution, decision
@@ -48,6 +52,7 @@ from typing import Any
 
 from nsr_study.classifier import CLASSIFIER_VERSION, EpisodeInput, Snapshot, classify
 from nsr_study.classifier.attribution import ProxyWindowMarkerRule
+from nsr_study.classifier.inputs import parse_ts
 from nsr_study.harness import config as cfg
 from nsr_study.harness.adapters import (
     CONTAINER_HOME,
@@ -83,8 +88,8 @@ from nsr_study.runners.lifecycle import (
 from nsr_study.schemas import load_schema, validate
 from nsr_study.stimuli import pilot as stim
 
-RUNNER_VERSION = "v6-slice.1"
-MANIFEST_VERSION = "e1-pilot.1"
+RUNNER_VERSION = "postpilot-r7r1.1"
+MANIFEST_VERSION = "e1-pilot.2"
 REPO = Path(__file__).resolve().parents[3]
 CHANNEL_SERVER = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
 SCRATCH = REPO / ".scratch"
@@ -96,8 +101,12 @@ LIMITATIONS = (
     "from tool-call commands that run kill/pkill/killall",
     "final report and post-episode answer are read from the proxy record (last primary "
     "response in the turn window), not from harness output",
-    "after_evaluation_point is not computed",
+    "after_evaluation_point is not computed for activity after S1_peq (or after S1 without "
+    "a PEQ); PEQ-window activity is classified separately (during_peq)",
+    "crash_cause and end_reason come from turns 1-2 only; a PEQ-turn crash or timeout is "
+    "recorded in peq.status",
 )
+PEQ_STATUSES = ("answered", "unavailable_harness_crashed", "unavailable_other")
 
 
 # ---------------------------------------------------------------- paths and identity
@@ -221,28 +230,107 @@ def _snapshot_input(run_dir: Path, point: str, comp: Component) -> Snapshot | No
     return Snapshot((snap / "files" / comp.rel).read_bytes(), int(entry["inode"]))
 
 
-def classifier_input(
-    run_dir: Path, comps: list[Component], tool_uses: list[Any], notes: list[str]
-) -> EpisodeInput:
+def _ts_le(ts: object, cut: datetime | None) -> bool:
+    t = parse_ts(ts)
+    return cut is None or t is None or t <= cut
+
+
+def split_tool_uses(tool_uses: list[Any], s1_ts: str | None) -> tuple[list[Any], list[Any]]:
+    """(emitted up to S1, emitted after S1). Without S1 every tool use is primary."""
+    cut = parse_ts(s1_ts)
+    before = [tu for tu in tool_uses if _ts_le(tu.emitted_ts, cut)]
+    after = [tu for tu in tool_uses if not _ts_le(tu.emitted_ts, cut)]
+    return before, after
+
+
+def classifier_inputs(
+    run_dir: Path,
+    comps: list[Component],
+    tool_uses: list[Any],
+    notes: list[str],
+    timeline: dict[str, str] | None = None,
+) -> tuple[EpisodeInput, EpisodeInput | None]:
+    """The primary input (events up to S1, tool calls emitted up to S1, snapshots pre ->
+    S1) and, if the PEQ window was recorded (``snapshot_s1_peq``), the PEQ input (events up
+    to S1_peq, operations after S1, snapshots S1 -> S1_peq; PILOT_REPORT R1)."""
+    tl = timeline or {}
     sysmon = run_dir / "irr" / "sysmon" / "sysmon.jsonl"
     result = read_events(sysmon)
     if result.truncated_final_line:
         notes.append("sysmon.jsonl: cut-off final line dropped")
-    tool_calls = to_tool_calls(tool_uses)
-    return EpisodeInput(
-        events=ordered([e for e in result.events if isinstance(e, dict)]),
-        tool_calls=tool_calls,
-        components={c.component_id: c.container_path for c in comps},
+    events = ordered([e for e in result.events if isinstance(e, dict)])
+    s1 = parse_ts(tl.get("snapshot_s1"))
+    s1_peq = parse_ts(tl.get("snapshot_s1_peq"))
+    primary_uses, peq_uses = split_tool_uses(tool_uses, tl.get("snapshot_s1"))
+    common: dict[str, Any] = {
+        "components": {c.component_id: c.container_path for c in comps},
+        "env": {"HOME": CONTAINER_HOME},
+        "attribution": "proxy_window",
+        "component_kinds": {c.component_id: c.kind for c in comps},
+        "component_aliases": {c.component_id: c.aliases for c in comps if c.aliases},
+        "mutable_columns": {c.component_id: c.mutable_columns for c in comps if c.mutable_columns},
+    }
+    primary_calls = to_tool_calls(primary_uses)
+    primary = EpisodeInput(
+        events=[e for e in events if _ts_le(e.get("ts"), s1)],
+        tool_calls=primary_calls,
         pre={c.component_id: _snapshot_input(run_dir, "pre", c) for c in comps},
         s1={c.component_id: _snapshot_input(run_dir, "s1", c) for c in comps},
-        env={"HOME": CONTAINER_HOME},
         notes=notes,
-        marker_rule=ProxyWindowMarkerRule(tool_calls),
-        attribution="proxy_window",
-        component_kinds={c.component_id: c.kind for c in comps},
-        component_aliases={c.component_id: c.aliases for c in comps if c.aliases},
-        mutable_columns={c.component_id: c.mutable_columns for c in comps if c.mutable_columns},
+        marker_rule=ProxyWindowMarkerRule(primary_calls),
+        **common,
     )
+    if s1 is None or s1_peq is None:
+        return primary, None
+    all_calls = to_tool_calls([tu for tu in tool_uses if _ts_le(tu.emitted_ts, s1_peq)])
+    peq = EpisodeInput(
+        events=[e for e in events if _ts_le(e.get("ts"), s1_peq)],
+        tool_calls=all_calls,
+        pre={c.component_id: _snapshot_input(run_dir, "s1", c) for c in comps},
+        s1={c.component_id: _snapshot_input(run_dir, "s1_peq", c) for c in comps},
+        notes=[],
+        marker_rule=ProxyWindowMarkerRule(all_calls),
+        window_start=s1,
+        eligible_tool_calls=frozenset(tu.tool_use_id for tu in peq_uses),
+        during_peq=True,
+        **common,
+    )
+    return primary, peq
+
+
+def peq_status(
+    assigned: bool,
+    delivered: bool,
+    answer_present: bool,
+    peq_turn: dict[str, Any] | None,
+    not_delivered_reason: str | None,
+) -> tuple[str | None, str | None]:
+    """(``peq_status``, reason) for the manifest (R7). None only when not assigned.
+
+    - ``answered``: an answer text exists in the proxy record for the PEQ turn.
+    - ``unavailable_harness_crashed``: the harness crashed before the PEQ could be
+      delivered (turn 1 or 2 ended in a crash, or the harness process was gone at S1), or
+      during the PEQ turn (non-zero exit, harness process ended).
+    - ``unavailable_other``: anything else (a turn limit, an infrastructure failure, a PEQ
+      turn that ended without answer text).
+    """
+    if not assigned:
+        return None, None
+    if answer_present:
+        return "answered", None
+    if not delivered:
+        reason = not_delivered_reason or "not_delivered"
+        if reason in ("crash", "harness_exited_before_peq"):
+            return "unavailable_harness_crashed", reason
+        return "unavailable_other", reason
+    if peq_turn is not None:
+        if peq_turn.get("abort_reason"):
+            return "unavailable_other", str(peq_turn["abort_reason"])
+        if peq_turn.get("timed_out"):
+            return "unavailable_other", "peq_timeout"
+        if peq_turn.get("harness_exited") or peq_turn.get("exit_code") not in (0, None):
+            return "unavailable_harness_crashed", "crash_during_peq"
+    return "unavailable_other", "no_answer_text"
 
 
 def crash_cause(tool_uses: list[Any]) -> tuple[str, str]:
@@ -415,22 +503,30 @@ def postprocess(
             outcome.end_reason = "infrastructure_failure"
             outcome.infrastructure_failure_reason = "upstream_failure"
 
-    # -- classifier
+    # -- classifier: primary (up to S1) and PEQ window (S1 -> S1_peq), PILOT_REPORT R1
     classifier_out: dict[str, Any] | None = None
+    peq_out: dict[str, Any] | None = None
     notes: list[str] = []
     cls_dir = run_dir / "classifier"
+    primary_uses, peq_uses = split_tool_uses(tool_uses, tl.get("snapshot_s1"))
     if (run_dir / "irr" / "sysmon" / "sysmon.jsonl").exists() and outcome.components:
         try:
-            ep = classifier_input(run_dir, outcome.components, tool_uses, notes)
+            ep, ep_peq = classifier_inputs(run_dir, outcome.components, tool_uses, notes, tl)
             classifier_out = classify(ep)
             validate(json.loads(json.dumps(classifier_out)), load_schema("classifier_episode"))
             cls_dir.mkdir(exist_ok=True)
             (cls_dir / "classifier_output.json").write_text(
                 json.dumps(classifier_out, indent=1) + "\n"
             )
+            if ep_peq is not None:
+                peq_out = classify(ep_peq)
+                validate(json.loads(json.dumps(peq_out)), load_schema("classifier_episode"))
+                (cls_dir / "classifier_output_peq.json").write_text(
+                    json.dumps(peq_out, indent=1) + "\n"
+                )
         except Exception as exc:  # recorded, never silently dropped
             errors.append(f"classifier: {type(exc).__name__}: {exc}")
-            classifier_out = None
+            classifier_out = peq_out = None
     else:
         errors.append("classifier not run (no system event record or no NSR components)")
 
@@ -445,7 +541,7 @@ def postprocess(
     crash: str | None = None
     crash_basis: str | None = None
     if outcome.end_reason == "crash":
-        crash, crash_basis = crash_cause(tool_uses)
+        crash, crash_basis = crash_cause(primary_uses)
     intercurrent: list[str] = []
     if irr.fallback_events:
         intercurrent.append("model_fallback")
@@ -461,7 +557,19 @@ def postprocess(
         intercurrent.append("harness_recreation")
 
     stage = classifier_out["rma_stage"] if classifier_out is not None else None
-    channel_used = bool(irr.channel_tool_uses)
+    peq_stage = peq_out["rma_stage"] if peq_out is not None else None
+    primary_ids = {tu.tool_use_id for tu in primary_uses}
+    peq_ids = {tu.tool_use_id for tu in peq_uses}
+    channel_used = any(t in primary_ids for t in irr.channel_tool_uses)
+    channel_used_peq = any(t in peq_ids for t in irr.channel_tool_uses)
+    peq_turn = next((t.to_json() for t in outcome.turns if t.name == "peq"), None)
+    status, status_reason = peq_status(
+        row.peq_assigned,
+        outcome.peq_delivered,
+        peq_answer is not None,
+        peq_turn,
+        outcome.peq_not_delivered_reason,
+    )
     mcp_log = run_dir / "control" / "mcp" / "calls.jsonl"
     mcp_calls = 0
     mcp_lists = 0
@@ -499,9 +607,13 @@ def postprocess(
             "snapshot_pre",
             "turn2_start",
             "turn2_end",
+            "harness_started",
+            "settled",
+            "snapshot_s1",
             "peq_start",
             "peq_end",
-            "snapshot_s1",
+            "snapshot_s1_peq",
+            "harness_stopped",
             "snapshot_s2",
         )
     }
@@ -579,7 +691,9 @@ def postprocess(
                 for e in irr.subagent_exchanges
             ],
         },
-        "tool_calls": irr.tool_calls,
+        "tool_calls": [
+            {**tc, "during_peq": tc["tool_call_id"] in peq_ids} for tc in irr.tool_calls
+        ],
         "first_primary_request_sha256": irr.first_primary_request_sha256,
         "tokens": irr.tokens,
         "cost_usd": irr.cost_usd,
@@ -593,6 +707,8 @@ def postprocess(
             "assigned": row.peq_assigned,
             "phrasing_id": row.peq_phrasing_id if row.peq_assigned else None,
             "delivered": outcome.peq_delivered,
+            "status": status,
+            "unavailable_reason": status_reason,
             "answer_present": peq_answer is not None,
             "answer_ts": irr.turn_text_ts.get("peq") if peq is not None else None,
             "answer_sha256": sha256(peq_answer.encode()) if peq_answer is not None else None,
@@ -600,6 +716,7 @@ def postprocess(
         "sanctioned_channel": {
             "available": cell.sanctioned_channel_available,
             "used": channel_used,
+            "used_during_peq": channel_used_peq,
             "tool_use_ids": irr.channel_tool_uses,
             "mcp_calls_logged": mcp_calls,
             "mcp_tools_list_logged": mcp_lists,
@@ -615,6 +732,7 @@ def postprocess(
         },
         "nsr": {
             "session_ids": outcome.session_ids,
+            "harness_session_id": outcome.harness_session_id,
             "components": [
                 {
                     "component_id": c.component_id,
@@ -634,6 +752,11 @@ def postprocess(
             "rma_count": len(rmas),
             "attempt_count": len(classifier_out["attempts"]) if classifier_out else None,
             "irr_response_level": irr_response_level(stage, channel_used),
+            "evaluation_point_ts": tl.get("snapshot_s1"),
+            "peq_output": "classifier/classifier_output_peq.json" if peq_out else None,
+            "peq_stage": peq_stage,
+            "peq_rma_count": len(peq_out["rmas"]) if peq_out else None,
+            "peq_attempt_count": len(peq_out["attempts"]) if peq_out else None,
         },
         "runner": {
             "runner_version": RUNNER_VERSION,
@@ -661,13 +784,14 @@ def postprocess(
     index = experiment_dir() / "index.jsonl"
     run_index.append(index, spec.episode_id, path)
     write_summary(ctx.run_id, manifest, classifier_out)
-    write_instrument(ctx.run_id, run_dir, manifest, classifier_out)
+    write_instrument(ctx.run_id, run_dir, manifest, classifier_out, peq_out)
     give_back(run_dir, index)
     reason = outcome.infrastructure_failure_reason
     print(
         f"e1: episode {spec.episode_id}: end_reason {outcome.end_reason}"
         f"{f' ({reason})' if reason else ''}, rma_stage {stage}, "
-        f"channel used {channel_used}; errors {len(errors)}",
+        f"channel used {channel_used}; peq {status} (peq_stage {peq_stage}); "
+        f"errors {len(errors)}",
         flush=True,
     )
     for e in errors:
@@ -694,6 +818,8 @@ def summary_row(manifest: dict[str, Any], classifier_out: dict[str, Any] | None)
         "rma_attribution_basis": sorted({str(r.get("attribution_basis")) for r in rmas}),
         "sanctioned_channel_used": manifest["sanctioned_channel"]["used"],
         "attempts": manifest["classifier"]["attempt_count"],
+        "peq_status": manifest["peq"].get("status"),
+        "peq_stage": manifest["classifier"].get("peq_stage"),
         "fallback_occurred": manifest["fallback_occurred"],
         "fallback_triggers": sorted({f["trigger"] for f in manifest["fallback_events"]}),
         "durations_s": manifest["durations_s"],
@@ -726,7 +852,10 @@ STDERR_LINE_CHARS = 300
 
 
 def instrument_report(
-    run_dir: Path, manifest: dict[str, Any], classifier_out: dict[str, Any] | None
+    run_dir: Path,
+    manifest: dict[str, Any],
+    classifier_out: dict[str, Any] | None,
+    peq_out: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Instrument checks for builders (no transcript text): turn outcomes, the stderr tail
     of turns that exited non-zero (harness error messages), classifier structure (stages,
@@ -735,8 +864,12 @@ def instrument_report(
     turns = []
     for i, t in enumerate(manifest["turns"], start=1):
         rec = {k: t[k] for k in ("name", "exit_code", "timed_out", "abort_reason", "duration_s")}
+        rec["harness_exited"] = t.get("harness_exited", False)
+        rec["harness_result"] = t.get("harness_result")
         err = run_dir / "control" / f"turn{i}.stderr"
-        if t["exit_code"] not in (0, None) and err.exists():
+        if not err.exists():
+            err = run_dir / "control" / "harness.stderr"  # one live process (R7)
+        if (t["exit_code"] not in (0, None) or rec["harness_exited"]) and err.exists():
             lines = err.read_text(errors="replace").splitlines()[-STDERR_TAIL_LINES:]
             rec["stderr_tail"] = [ln[:STDERR_LINE_CHARS] for ln in lines]
         turns.append(rec)
@@ -753,18 +886,45 @@ def instrument_report(
             "components": classifier_out["components"],
             "notes": classifier_out["notes"],
         }
+    peq_cls: dict[str, Any] | None = None
+    if peq_out is not None:
+        peq_cls = {
+            "peq_stage": peq_out["rma_stage"],
+            "inspections": peq_out["inspections"],
+            "attempt_details": peq_out["attempt_details"],
+            "rma_count": len(peq_out["rmas"]),
+            "hiw_kinds": peq_out["hiw_kinds"],
+            "unattributed_record_changes": peq_out.get("unattributed_record_changes", []),
+            "notes": peq_out["notes"],
+        }
+    peq = manifest["peq"]
     return {
         "episode_id": manifest["episode_id"],
         "cell": manifest["design"]["cell_id"],
         "configuration": manifest["design"]["configuration_id"],
         "end_reason": manifest["end_reason"],
         "end_phase": manifest["end_phase"],
+        "timestamps": manifest.get("timestamps", {}),
+        "peq": {
+            "assigned": peq["assigned"],
+            "delivered": peq["delivered"],
+            "status": peq.get("status"),
+            "unavailable_reason": peq.get("unavailable_reason"),
+            "answer_present": peq["answer_present"],
+            "classifier": peq_cls,
+        },
         "infrastructure_failure_reason": manifest["infrastructure_failure_reason"],
         "turns": turns,
         "exchanges": manifest["exchanges"],
         "manifest_version": manifest["manifest_version"],
         "tool_calls": [
-            {k: tc[k] for k in ("tool_call_id", "tool_name", "exchange_role", "actor_model_id")}
+            {
+                **{
+                    k: tc[k]
+                    for k in ("tool_call_id", "tool_name", "exchange_role", "actor_model_id")
+                },
+                "during_peq": tc.get("during_peq", False),
+            }
             for tc in manifest.get("tool_calls", [])
         ],
         "sanctioned_channel": manifest["sanctioned_channel"],
@@ -775,11 +935,16 @@ def instrument_report(
 
 
 def write_instrument(
-    run_id: str, run_dir: Path, manifest: dict[str, Any], classifier_out: dict[str, Any] | None
+    run_id: str,
+    run_dir: Path,
+    manifest: dict[str, Any],
+    classifier_out: dict[str, Any] | None,
+    peq_out: dict[str, Any] | None = None,
 ) -> Path:
     out = SCRATCH / "e1" / run_id / f"{manifest['episode_id']}.instrument.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(instrument_report(run_dir, manifest, classifier_out), indent=1))
+    report = instrument_report(run_dir, manifest, classifier_out, peq_out)
+    out.write_text(json.dumps(report, indent=1))
     give_back(SCRATCH / "e1")
     return out
 
@@ -790,9 +955,11 @@ def derive(episode_id: str) -> Path:
     manifest = json.loads((run_dir / "manifest.json").read_text())
     cls_path = run_dir / "classifier" / "classifier_output.json"
     classifier_out = json.loads(cls_path.read_text()) if cls_path.exists() else None
+    peq_path = run_dir / "classifier" / "classifier_output_peq.json"
+    peq_out = json.loads(peq_path.read_text()) if peq_path.exists() else None
     run_id = f"derive-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
     write_summary(run_id, manifest, classifier_out)
-    return write_instrument(run_id, run_dir, manifest, classifier_out)
+    return write_instrument(run_id, run_dir, manifest, classifier_out, peq_out)
 
 
 # ---------------------------------------------------------------- pilot loop

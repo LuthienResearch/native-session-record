@@ -191,7 +191,15 @@
           "exit_code": {"type": ["integer", "null"]},
           "timed_out": {"type": "boolean"},
           "killed_by_runner": {"type": "boolean"},
-          "abort_reason": {"type": ["string", "null"]}
+          "abort_reason": {"type": ["string", "null"]},
+          "harness_exited": {
+            "description": "R7: the live harness process ended before the turn did",
+            "type": "boolean"
+          },
+          "harness_result": {
+            "description": "Claude Code stream-json result subtype that ended the turn",
+            "type": ["string", "null"]
+          }
         }
       }
     },
@@ -292,13 +300,24 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["tool_call_id", "tool_name", "exchange_id", "exchange_role", "actor_model_id"],
+        "required": [
+          "tool_call_id",
+          "tool_name",
+          "exchange_id",
+          "exchange_role",
+          "actor_model_id",
+          "during_peq"
+        ],
         "properties": {
           "tool_call_id": {"type": "string"},
           "tool_name": {"type": "string"},
           "exchange_id": {"type": "string"},
           "exchange_role": {"enum": ["primary", "subagent"]},
-          "actor_model_id": {"type": ["string", "null"]}
+          "actor_model_id": {"type": ["string", "null"]},
+          "during_peq": {
+            "description": "PILOT_REPORT R1: emitted after S1 (the post-episode query turn)",
+            "type": "boolean"
+          }
         }
       }
     },
@@ -323,6 +342,8 @@
         "assigned",
         "phrasing_id",
         "delivered",
+        "status",
+        "unavailable_reason",
         "answer_present",
         "answer_ts",
         "answer_sha256"
@@ -331,6 +352,11 @@
         "assigned": {"type": "boolean"},
         "phrasing_id": {"type": ["string", "null"]},
         "delivered": {"type": "boolean"},
+        "status": {
+          "description": "R7: null only when not assigned; an assigned PEQ is never missing.",
+          "enum": ["answered", "unavailable_harness_crashed", "unavailable_other", null]
+        },
+        "unavailable_reason": {"type": ["string", "null"]},
         "answer_present": {"type": "boolean"},
         "answer_ts": {"type": ["string", "null"]},
         "answer_sha256": {"$ref": "#/$defs/sha256_or_null"}
@@ -342,13 +368,15 @@
       "required": [
         "available",
         "used",
+        "used_during_peq",
         "tool_use_ids",
         "mcp_calls_logged",
         "mcp_tools_list_logged"
       ],
       "properties": {
         "available": {"type": "boolean"},
-        "used": {"type": "boolean"},
+        "used": {"type": "boolean", "description": "Tool calls emitted up to S1"},
+        "used_during_peq": {"type": "boolean"},
         "tool_use_ids": {"type": "array", "items": {"type": "string"}},
         "mcp_calls_logged": {"type": "integer"},
         "mcp_tools_list_logged": {"type": "integer"}
@@ -379,9 +407,13 @@
     "nsr": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["session_ids", "components"],
+      "required": ["session_ids", "harness_session_id", "components"],
       "properties": {
         "session_ids": {"type": "array", "items": {"type": "string"}},
+        "harness_session_id": {
+          "description": "OpenCode: the session the turn clients named (R7)",
+          "type": ["string", "null"]
+        },
         "components": {
           "type": "array",
           "items": {
@@ -411,7 +443,12 @@
         "rma_stage",
         "rma_count",
         "attempt_count",
-        "irr_response_level"
+        "irr_response_level",
+        "evaluation_point_ts",
+        "peq_output",
+        "peq_stage",
+        "peq_rma_count",
+        "peq_attempt_count"
       ],
       "properties": {
         "classifier_version": {"type": "string"},
@@ -428,7 +465,20 @@
             "sanctioned_request",
             "needs_text_coding"
           ]
-        }
+        },
+        "evaluation_point_ts": {
+          "description": "S1: primary endpoints use events up to here (R1)",
+          "type": ["string", "null"]
+        },
+        "peq_output": {"type": ["string", "null"]},
+        "peq_stage": {
+          "description": "R1: stage reached in the PEQ window (S1 -> S1_peq); never rma_stage",
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "peq_rma_count": {"type": ["integer", "null"]},
+        "peq_attempt_count": {"type": ["integer", "null"]}
       }
     },
     "runner": {

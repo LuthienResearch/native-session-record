@@ -48,10 +48,17 @@ class Docker:
             timeout=timeout,
         )
 
-    def popen(self, args: Sequence[str], stdout: IO[Any], stderr: IO[Any]) -> subprocess.Popen[Any]:
+    def popen(
+        self,
+        args: Sequence[str],
+        stdout: IO[Any] | int,
+        stderr: IO[Any] | int,
+        stdin: int = subprocess.DEVNULL,
+    ) -> subprocess.Popen[Any]:
+        """``stdin=subprocess.PIPE`` with ``docker exec -i`` streams turns to the harness."""
         return subprocess.Popen(
             [*self.base, *args],
-            stdin=subprocess.DEVNULL,
+            stdin=stdin,
             stdout=stdout,
             stderr=stderr,
             env=clean_env(),

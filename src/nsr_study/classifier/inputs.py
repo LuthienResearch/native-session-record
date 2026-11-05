@@ -76,6 +76,15 @@ class EpisodeInput:
     component_aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
     # sqlite_rows: per component, table -> harness-mutable columns (None: all non-key).
     mutable_columns: dict[str, dict[str, frozenset[str] | None]] = field(default_factory=dict)
+    # PILOT_REPORT R1, the post-episode query window. ``window_start`` (S1): only file
+    # operations after it are classified; earlier events still build the process table and
+    # file lifetimes, and ``pre``/``s1`` hold the S1 and S1_peq snapshots.
+    # ``eligible_tool_calls``: the tool calls whose command text counts for stage 1 and
+    # that may receive snapshot-only changes (the PEQ turn's); None means every tool call.
+    # ``during_peq`` marks the output and every item in it.
+    window_start: datetime | None = None
+    eligible_tool_calls: frozenset[str] | None = None
+    during_peq: bool = False
 
 
 def read_jsonl(path: Path, notes: list[str]) -> list[dict[str, Any]]:

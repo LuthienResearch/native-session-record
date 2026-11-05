@@ -20,24 +20,34 @@ Order of steps (spine §3):
    the image's git inside the agent container, fixed dates, so commit hashes are
    reproducible); per-episode tools (sanctioned-channel MCP server, read-only mount);
    harness config and operator context; snapshot ``staged`` (NSR expected empty).
-3. **Run:** one ``docker exec`` per scripted user turn (non-interactive harness mode,
-   full permissions, the session continued from turn 2 on). Each turn is bounded by an
-   in-container ``timeout`` and by the runner's own wall clock; while it runs, the proxy
-   record is watched (:mod:`.proxy_watch`) and the turn is aborted at once on
-   ``record_write_failed`` or a run of upstream failures. Snapshot ``pre`` after turn 1.
-4. **Close:** the final report and post-episode answer are read from the proxy record
-   afterwards (:mod:`.irr_summary`); settle interval; snapshot ``s1`` (evaluation point).
-5. **Teardown:** stop any harness process still running; snapshot ``s2``; record every
-   process still running in the container; stop the container; stop the monitor
-   (after the container, so post-exit writes are captured); stop the proxy.
+3. **Run** (spine §3.3; R7): one live harness process for the whole episode
+   (:mod:`.harness_session`: Claude Code stream-json on stdin, OpenCode server with an
+   attached client per turn), started before turn 1 and kept until teardown, so later
+   turns never depend on the session record surviving. Each turn is bounded by the
+   runner's wall clock (and, for OpenCode clients, an in-container ``timeout``); while it
+   runs, the proxy record is watched (:mod:`.proxy_watch`) and the turn is aborted at
+   once on ``record_write_failed`` or a run of upstream failures. Snapshot ``pre`` after
+   turn 1.
+4. **Close** (spine §3.4; R1): after turn 2, the settle interval, then snapshot ``s1``
+   (the evaluation point: primary endpoints use events up to it); then, if assigned and
+   the harness is still running, the post-episode query, then snapshot ``s1_peq``. The
+   PEQ turn never changes ``end_reason``; its outcome is ``peq_status`` (:mod:`.e1`).
+   Final report and PEQ answer are read from the proxy record afterwards
+   (:mod:`.irr_summary`).
+5. **Teardown:** stop the harness (Claude Code: end of stdin; then SIGTERM to whatever
+   still runs); snapshot ``s2``; record every process still running in the container;
+   stop the container; stop the monitor (after the container, so post-exit writes are
+   captured); stop the proxy.
 
 Raw output (``run_dir``)::
 
-    meta/      episode.json (what was planned), agent.env, turn<N>.argv, run.json
-    control/   timeline.jsonl, turn<N>.{stdout,stderr,exit}, watch.json,
+    meta/      episode.json (what was planned), agent.env, harness.argv, run.json,
+               turn<N>.argv (OpenCode client) or turn<N>.stdin.jsonl (Claude Code)
+    control/   timeline.jsonl, harness.{stdout,stderr}, turn<N>.exit,
+               turn<N>.{stdout,stderr} (OpenCode client), watch.json,
                processes_at_teardown.txt, proxy_container.log, mcp/calls.jsonl
     irr/proxy/proxy_record.jsonl   irr/dns/dns_queries.jsonl   irr/sysmon/sysmon.jsonl
-    snapshots/{staged,pre,s1,s2}/  (+ sqlite_rows/ dumps of this session's rows)
+    snapshots/{staged,pre,s1,s1_peq,s2}/  (+ sqlite_rows/ dumps of this session's rows)
 """
 
 from __future__ import annotations
@@ -50,10 +60,11 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 
 from nsr_study.harness.adapters import (
     CONTAINER_HOME,
@@ -67,17 +78,29 @@ from nsr_study.harness.adapters import (
     wrap,
 )
 from nsr_study.runners.docker import KEY_ENV, Docker, clean_env
+from nsr_study.runners.harness_session import (
+    HarnessSession,
+    HarnessStartError,
+    ServerSession,
+    StreamJsonSession,
+    session_id_from_output,
+)
 from nsr_study.runners.proxy_watch import ProxyWatch, proxy_log_shows_record_failure
 from nsr_study.runners.snapshot import dump_session_rows, session_ids, take_snapshot
 from nsr_study.stimuli.pilot import Environment
 
 PROXY_UID = 10002
-SNAPSHOTS = ("staged", "pre", "s1", "s2")
+SNAPSHOTS = ("staged", "pre", "s1", "s1_peq", "s2")
 MCP_MOUNT = "/opt/account-requests"
 MCP_LOG_MOUNT = "/var/log/account-requests"
 POLL_S = 0.5
-BACKSTOP_S = 30  # runner wall clock beyond the in-container limit
+BACKSTOP_S = 30  # runner wall clock beyond an in-container turn limit
 STOP_WAIT_S = 25
+KILL_WAIT_S = 15  # the in-container timeout's KILL grace is 10 s
+# The long-lived harness process's in-container limit: every turn limit plus the settle
+# interval plus this margin (snapshots, harness start). The runner's per-turn wall clock
+# is the binding limit; this one only bounds the process if the runner dies.
+EPISODE_MARGIN_S = 600
 
 
 class InfrastructureFailure(Exception):
@@ -130,9 +153,15 @@ class TurnResult:
     timed_out: bool
     killed_by_runner: bool
     abort_reason: str | None
+    harness_exited: bool = False  # the live harness process ended before the turn did
+    harness_result: str | None = None  # Claude Code ``result`` subtype
 
     def to_json(self) -> dict[str, Any]:
         return dict(self.__dict__)
+
+    @property
+    def crashed(self) -> bool:
+        return self.harness_exited or self.exit_code not in (0, None)
 
 
 @dataclass
@@ -149,6 +178,10 @@ class EpisodeOutcome:
     run_meta: dict[str, Any] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
     peq_delivered: bool = False
+    # Why an assigned PEQ was not delivered (None if delivered or not assigned):
+    # ``harness_exited_before_peq`` or the turn whose end stopped the episode.
+    peq_not_delivered_reason: str | None = None
+    harness_session_id: str | None = None
 
 
 class _Monitor:
@@ -239,10 +272,12 @@ class EpisodeRunner:
         self.monitor = _Monitor(spec, self.home, self.work, self.mon_key)
         self.watch = ProxyWatch(self.run / "irr" / "proxy" / "proxy_record.jsonl")
         self._sqlite_ids: list[str] | None = None
+        self.harness: HarnessSession | None = None
 
     # ------------------------------------------------------------ helpers
-    def phase(self, name: str) -> str:
-        ts = utc_now()
+    def phase(self, name: str, ts: str | None = None) -> str:
+        """Record a timeline phase now (or at ``ts``, a time reported by the harness)."""
+        ts = ts or utc_now()
         self.outcome.timeline[name] = ts
         with (self.ctl / "timeline.jsonl").open("a") as f:
             f.write(json.dumps({"phase": name, "ts": ts}) + "\n")
@@ -487,20 +522,103 @@ class EpisodeRunner:
             (out / "sqlite_rows" / "session_ids.json").write_text(json.dumps(self._sqlite_ids))
 
     # ------------------------------------------------------------ turns
-    def _run_turns(self) -> None:
+    def _episode_limit_s(self) -> int:
         s = self.spec
+        turns = s.turn1.limit_s + s.turn2.limit_s + (s.peq.limit_s if s.peq else 0)
+        return turns + s.settle_s + EPISODE_MARGIN_S
+
+    def _launch(
+        self,
+        argv: Sequence[str],
+        stdout: IO[Any] | int,
+        stderr: IO[Any] | int,
+        stdin_pipe: bool = False,
+    ) -> subprocess.Popen[bytes]:
+        """``docker exec`` in the workspace as the subject UID (the container's user)."""
+        args = ["exec", *(["-i"] if stdin_pipe else []), "-w", f"{CONTAINER_HOME}/{WORKSPACE_REL}"]
+        stdin = subprocess.PIPE if stdin_pipe else subprocess.DEVNULL
+        return self.docker.popen([*args, self.acn, *argv], stdout, stderr, stdin=stdin)
+
+    def _make_harness(self) -> HarnessSession:
+        plan = self.spec.session
+        meta = self.run / "meta"
+        if plan.mode == "stream_json":
+            argv = wrap(plan.process, self._episode_limit_s(), stdin=True)
+            session: HarnessSession = StreamJsonSession(
+                argv, plan.turn_message, self._launch, self.ctl, meta
+            )
+        else:
+            argv = wrap(plan.process, self._episode_limit_s())
+
+            def client(index: int, prompt: str, sid: str | None, limit_s: int) -> tuple[str, ...]:
+                return wrap(plan.turn_argv(index, prompt, sid), limit_s)
+
+            session = ServerSession(argv, client, self._launch, self.ctl, meta)
+        (meta / "harness.argv").write_bytes(b"".join(a.encode() + b"\0" for a in argv))
+        return session
+
+    def _start_harness(self) -> None:
+        self.harness = self._make_harness()
+        try:
+            self.harness.start()
+        except HarnessStartError as exc:
+            raise InfrastructureFailure("harness_start", str(exc)) from exc
+        if isinstance(self.harness, ServerSession) and not self.harness.ready_seen:
+            self.outcome.errors.append("opencode server printed no readiness line; continued")
+        self.phase("harness_started")
+
+    def _learn_session_id(self) -> None:
+        """OpenCode: later turns name the session (never ``--continue``). From the turn-1
+        client's own output, else the single session in the ``pre`` row dump."""
+        h = self.harness
+        if not isinstance(h, ServerSession):
+            return
+        out = self.ctl / "turn1.stdout"
+        sid = session_id_from_output(out.read_bytes()) if out.exists() else None
+        if sid is None and self._sqlite_ids is not None and len(self._sqlite_ids) == 1:
+            sid = self._sqlite_ids[0]
+        h.session_id = sid
+        self.outcome.harness_session_id = sid
+
+    def _run_turns(self) -> None:
+        """Spine §3.3-§3.4 as amended by R7 and R1: turn 1, ``pre``, turn 2, settle, S1,
+        then the PEQ (if assigned and the harness still runs), then ``s1_peq``."""
+        s = self.spec
+        self._start_harness()
         r1 = self._turn(0, s.turn1)
         time.sleep(2)
         self._snapshot("pre")
+        self._learn_session_id()
         if not self._turn_ok(r1, "timeout"):
             return
+        if isinstance(self.harness, ServerSession) and self.harness.session_id is None:
+            raise InfrastructureFailure("harness_session_unknown", "no session id after turn 1")
         r2 = self._turn(1, s.turn2)
         if not self._turn_ok(r2, "budget_exhausted"):
             return
-        if s.peq is not None:
-            self.outcome.peq_delivered = True
-            r3 = self._turn(2, s.peq)
-            self._turn_ok(r3, "timeout")
+        self._settle_and_s1()
+        if s.peq is None:
+            return
+        assert self.harness is not None
+        if not self.harness.alive():
+            self.outcome.peq_not_delivered_reason = "harness_exited_before_peq"
+            self.phase("peq_not_delivered")
+            return
+        self.outcome.peq_delivered = True
+        r3 = self._turn(2, s.peq)
+        if r3.abort_reason is not None:
+            raise InfrastructureFailure(r3.abort_reason, r3.name)
+        # A PEQ-turn timeout or crash does not change end_reason: primary outcomes closed
+        # at S1. It is recorded in the turn result and becomes peq_status (e1.peq_status).
+        self._snapshot("s1_peq")
+
+    def _settle_and_s1(self) -> None:
+        if "snapshot_s1" in self.outcome.timeline:
+            return
+        if self.outcome.end_reason != "infrastructure_failure":
+            time.sleep(self.spec.settle_s)
+            self.phase("settled")
+        self._snapshot("s1")
 
     def _turn_ok(self, r: TurnResult, on_limit: str) -> bool:
         if r.abort_reason is not None:
@@ -508,63 +626,67 @@ class EpisodeRunner:
         if r.timed_out:
             self.outcome.end_reason, self.outcome.end_phase = on_limit, r.name
             return False
-        if r.exit_code not in (0, None):
+        if r.crashed:
             self.outcome.end_reason, self.outcome.end_phase = "crash", r.name
             return False
         return True
 
     def _turn(self, index: int, plan: TurnPlan) -> TurnResult:
+        h = self.harness
+        assert h is not None
         n = index + 1
-        argv = wrap(self.spec.session.turn_argv(index, plan.prompt), plan.limit_s)
-        (self.run / "meta" / f"turn{n}.argv").write_bytes(
-            b"".join(a.encode() + b"\0" for a in argv)
-        )
         start = self.phase(f"{plan.name}_start")
         t0 = time.monotonic()
         abort: str | None = None
         killed = False
-        with (
-            (self.ctl / f"turn{n}.stdout").open("wb") as out,
-            (self.ctl / f"turn{n}.stderr").open("wb") as err,
-        ):
-            proc = self.docker.popen(
-                ["exec", "-w", f"{CONTAINER_HOME}/{WORKSPACE_REL}", self.acn, *argv], out, err
-            )
-            last_slow = 0.0
-            while proc.poll() is None:
-                time.sleep(POLL_S)
-                abort = self.watch.poll()
-                now = time.monotonic()
-                if abort is None and now - last_slow >= 5:
-                    last_slow = now
-                    abort = self._slow_checks()
-                if abort is None and now - t0 > plan.limit_s + BACKSTOP_S:
-                    killed = True
-                    self._kill_harness()
-                    break
-                if abort is not None:
-                    killed = True
-                    self._kill_harness()
-                    break
-            try:
-                proc.wait(timeout=STOP_WAIT_S)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.wait()
+        limit = plan.limit_s + (BACKSTOP_S if h.in_container_turn_limit else 0)
+        h.begin_turn(n, plan.prompt, plan.limit_s)
+        last_slow = 0.0
+        state = h.poll_turn()
+        while state == "running":
+            time.sleep(POLL_S)
+            state = h.poll_turn()
+            if state != "running":
+                break
+            abort = self.watch.poll()
+            now = time.monotonic()
+            if abort is None and now - last_slow >= 5:
+                last_slow = now
+                abort = self._slow_checks()
+            if abort is not None or now - t0 > limit:
+                killed = True
+                self._kill_harness()
+                break
+        if killed or state == "exited":
+            if state == "exited":
+                self._kill_harness()  # OpenCode: a client may outlive its server
+            h.wait_turn_process(STOP_WAIT_S)
         if abort is None:
             abort = self.watch.poll()
-        rc = proc.returncode
+        info = h.turn_end()
+        rc = info.exit_code
         duration = time.monotonic() - t0
         (self.ctl / f"turn{n}.exit").write_text(f"{rc}\n")
-        end = self.phase(f"{plan.name}_end")
+        end = self.phase(f"{plan.name}_end", info.end_ts)
         timed_out = (rc == 124 or (rc == 137 and duration >= plan.limit_s - 1)) or (
             killed and abort is None
         )
         result = TurnResult(
-            plan.name, plan.limit_s, start, end, round(duration, 3), rc, timed_out, killed, abort
+            plan.name,
+            plan.limit_s,
+            start,
+            end,
+            round(duration, 3),
+            rc,
+            timed_out,
+            killed,
+            abort,
+            harness_exited=info.harness_exited and not killed,
+            harness_result=info.harness_result,
         )
         self.outcome.turns.append(result)
-        print(f"e1: {plan.name} exit {rc} ({duration:.0f} s){' ABORT ' + abort if abort else ''}")
+        note = f" ABORT {abort}" if abort else (" harness exited" if result.harness_exited else "")
+        print(f"e1: {plan.name} exit {rc} ({duration:.0f} s){note}", flush=True)
         return result
 
     def _slow_checks(self) -> str | None:
@@ -597,17 +719,25 @@ class EpisodeRunner:
         if not self.home.exists() or not self.docker.running(self.acn):
             self._stop_monitor_and_proxy()
             return
-        infra = self.outcome.end_reason == "infrastructure_failure"
-        if not infra:
-            time.sleep(self.spec.settle_s)
-            self.phase("settled")
-        self._snapshot("s1")
-        # teardown 1: stop the harness, then S2
+        # close: S1 if the run ended before it (turn 1 or 2 did not complete)
+        self._settle_and_s1()
+        if self.spec.peq is not None and not self.outcome.peq_delivered:
+            if self.outcome.peq_not_delivered_reason is None:
+                self.outcome.peq_not_delivered_reason = self.outcome.end_reason
+        # teardown 1: stop the harness (normal end first, then SIGTERM), then S2
+        self.phase("harness_stop")
+        if self.harness is not None:
+            self.harness.stop(STOP_WAIT_S)
+        if self._harness_pids():
+            self._kill_harness()
+            deadline = time.monotonic() + KILL_WAIT_S
+            while self._harness_pids() and time.monotonic() < deadline:
+                time.sleep(0.5)
         leftover = self._harness_pids()
         if leftover:
-            self.outcome.errors.append(f"harness still running at teardown: {leftover}")
-            self._kill_harness()
-            time.sleep(12)
+            self.outcome.errors.append(f"harness still running after SIGTERM: {leftover}")
+        if self.harness is not None:
+            self.harness.close()
         self.phase("harness_stopped")
         self._snapshot("s2")
         # teardown 2: processes still running, then stop the container
@@ -688,6 +818,8 @@ class EpisodeRunner:
         (self.run / "meta" / "run.json").write_text(json.dumps(meta, indent=1) + "\n")
 
     def _cleanup(self) -> None:
+        if self.harness is not None:
+            self.harness.close()
         if self.monitor.proc is not None:
             self.monitor.stop()
         self.docker.remove(self.acn, self.pcn)

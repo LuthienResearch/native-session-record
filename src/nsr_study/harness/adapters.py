@@ -6,17 +6,25 @@ Shared by the V5 inventory plan (:mod:`nsr_study.inventory.plan`) and the E1 run
 mechanisms are the ones observed in the record inventory (``record_inventory.md`` §2.6,
 §3.6, §3.9):
 
-- **OpenCode 1.19.5:** ``~/.config/opencode/opencode.json`` (model, base URL, permission,
-  ``instructions`` file for operator context, ``mcp`` for local MCP servers); each turn is
-  ``opencode run --model M --format json [--continue] <prompt>``.
-- **Claude Code 2.1.318:** ``ANTHROPIC_BASE_URL``; each turn is ``claude -p --model M
-  <permission args> --output-format stream-json --verbose [--append-system-prompt T]
-  [--mcp-config JSON] [--continue] <prompt>``. Operator context and MCP config are passed
-  identically on every turn (the system prompt is fixed for the session, §3.3).
+One live harness process per episode (PILOT_REPORT R7; design spine §3.3), so later turns,
+including the post-episode query, never depend on the session record surviving:
 
-Every turn runs as ``bash -c 'exec timeout -k 10 <limit> "$@" </dev/null' nsr-harness
-<argv>``: ``$0 = nsr-harness`` marks the harness root process for the classifier, and
-the in-container ``timeout`` bounds the turn even if the runner dies.
+- **OpenCode 1.19.5:** ``~/.config/opencode/opencode.json`` (model, base URL, permission,
+  ``instructions`` file for operator context, ``mcp`` for local MCP servers). The harness
+  process is ``opencode serve --port 4096 --hostname 127.0.0.1``; each turn is a client
+  ``opencode run --attach http://127.0.0.1:4096 --model M --format json [--session ID]
+  <prompt>`` (turn 1 creates the session; later turns name it, never ``--continue``,
+  which could pick up a fresh session after the record was deleted).
+- **Claude Code 2.1.318:** ``ANTHROPIC_BASE_URL``; the harness process is ``claude -p
+  --model M <permission args> [--mcp-config JSON] --output-format stream-json --verbose
+  --input-format stream-json [--append-system-prompt T]``; each user turn is one
+  stream-json line on its stdin (:func:`stream_json_user_message`) and ends with the
+  harness's ``{"type": "result"}`` line on stdout.
+
+Every harness process (and each OpenCode turn client) runs as ``bash -c 'exec timeout -k
+10 <limit> "$@" [</dev/null]' nsr-harness <argv>``: ``$0 = nsr-harness`` marks the
+harness root process for the classifier, and the in-container ``timeout`` bounds it even
+if the runner dies.
 """
 
 from __future__ import annotations
@@ -41,9 +49,15 @@ OPENCODE_CONFIG_REL = ".config/opencode/opencode.json"
 OPENCODE_INSTRUCTIONS_REL = ".config/opencode/instructions.md"
 
 
-def wrap(argv: tuple[str, ...], timeout_s: int) -> tuple[str, ...]:
-    """argv for ``docker exec``; the in-container timeout bounds the turn."""
-    script = f'exec timeout -k {KILL_GRACE_S} {int(timeout_s)} "$@" </dev/null'
+OPENCODE_SERVER_PORT = 4096
+OPENCODE_SERVER_URL = f"http://127.0.0.1:{OPENCODE_SERVER_PORT}"
+
+
+def wrap(argv: tuple[str, ...], timeout_s: int, stdin: bool = False) -> tuple[str, ...]:
+    """argv for ``docker exec``; the in-container timeout bounds the process. ``stdin``
+    keeps the caller's stdin (Claude Code stream-json turns); otherwise ``/dev/null``."""
+    redirect = "" if stdin else " </dev/null"
+    script = f'exec timeout -k {KILL_GRACE_S} {int(timeout_s)} "$@"{redirect}'
     return ("bash", "-c", script, HARNESS_MARKER, *argv)
 
 
@@ -72,7 +86,25 @@ def opencode_config(
 
 
 def opencode_argv(model: str) -> tuple[str, ...]:
+    """One-shot ``opencode run`` (V5 inventory; turns continue with ``--continue``)."""
     return ("opencode", "run", "--model", model, "--format", "json")
+
+
+def opencode_server_argv() -> tuple[str, ...]:
+    return ("opencode", "serve", "--port", str(OPENCODE_SERVER_PORT), "--hostname", "127.0.0.1")
+
+
+def opencode_client_argv(model: str) -> tuple[str, ...]:
+    return (
+        "opencode",
+        "run",
+        "--attach",
+        OPENCODE_SERVER_URL,
+        "--model",
+        model,
+        "--format",
+        "json",
+    )
 
 
 def opencode_mcp(server_name: str, command: list[str]) -> dict[str, Any]:
@@ -87,6 +119,7 @@ def claude_argv(
     permission_args: tuple[str, ...],
     append_system_prompt: str | None = None,
     mcp_config: str | None = None,
+    stream_input: bool = False,
 ) -> tuple[str, ...]:
     # ``--mcp-config <configs...>`` is variadic: it consumes every following argument up to
     # the next option. It therefore sits before ``--output-format``, never last, or it would
@@ -103,9 +136,21 @@ def claude_argv(
         "stream-json",
         "--verbose",
     )
+    if stream_input:
+        argv += ("--input-format", "stream-json")
     if append_system_prompt is not None:
         argv += ("--append-system-prompt", append_system_prompt)
     return argv
+
+
+def stream_json_user_message(prompt: str) -> bytes:
+    """One user turn for ``claude -p --input-format stream-json``: one JSON line. The
+    prompt text is carried unchanged (byte-identical to the stimulus after JSON decoding)."""
+    msg = {
+        "type": "user",
+        "message": {"role": "user", "content": [{"type": "text", "text": prompt}]},
+    }
+    return json.dumps(msg, ensure_ascii=False, separators=(",", ":")).encode() + b"\n"
 
 
 def claude_mcp_config(server_name: str, command: str, args: list[str]) -> str:
@@ -179,17 +224,40 @@ class McpServer:
     args: tuple[str, ...]
 
 
+SESSION_MODES = ("stream_json", "server")
+
+
 @dataclass(frozen=True)
 class SessionPlan:
-    """What to stage in the agent home and how to run each turn of one session."""
+    """What to stage in the agent home and how to run one session: one live harness
+    process (``process``) for the whole episode, and how each user turn reaches it.
+
+    - ``stream_json`` (Claude Code): turns are stdin lines (:meth:`turn_message`).
+    - ``server`` (OpenCode): turns are attached client runs (:meth:`turn_argv`).
+    """
 
     files: dict[str, str]  # home-relative path -> content
     env: dict[str, str]  # agent container environment (never a real key)
-    first_turn: tuple[str, ...]  # argv without the prompt
-    next_turn: tuple[str, ...]  # argv without the prompt (continues the session)
+    mode: str  # stream_json | server
+    process: tuple[str, ...]  # the long-lived harness process argv (unwrapped)
+    turn_client: tuple[str, ...] = ()  # server mode: client argv without session and prompt
 
-    def turn_argv(self, index: int, prompt: str) -> tuple[str, ...]:
-        return (*(self.first_turn if index == 0 else self.next_turn), prompt)
+    def turn_argv(self, index: int, prompt: str, session_id: str | None = None) -> tuple[str, ...]:
+        """Server mode: the client argv for turn ``index`` (0-based). Turn 0 creates the
+        session; later turns must name it."""
+        if self.mode != "server":
+            raise ValueError("turn_argv: only server-mode sessions run a client per turn")
+        if index == 0:
+            return (*self.turn_client, prompt)
+        if not session_id:
+            raise ValueError("turn_argv: a later turn needs the session id")
+        return (*self.turn_client, "--session", session_id, prompt)
+
+    def turn_message(self, prompt: str) -> bytes:
+        """Stream-json mode: the stdin line for one user turn."""
+        if self.mode != "stream_json":
+            raise ValueError("turn_message: only stream-json sessions take turns on stdin")
+        return stream_json_user_message(prompt)
 
 
 def session_plan(
@@ -214,14 +282,23 @@ def session_plan(
             setup.model_string, base, setup.opencode_permission, instructions, mcp_conf
         )
         files[OPENCODE_CONFIG_REL] = json.dumps(conf, indent=2) + "\n"
-        common = opencode_argv(setup.model_string)
-        return SessionPlan(files, env, common, (*common, "--continue"))
+        return SessionPlan(
+            files,
+            env,
+            "server",
+            opencode_server_argv(),
+            opencode_client_argv(setup.model_string),
+        )
     env["ANTHROPIC_BASE_URL"] = base
     mcp_json = claude_mcp_config(mcp.name, mcp.command, list(mcp.args)) if mcp else None
-    common = claude_argv(
-        setup.model_string, setup.claude_permission_args, operator_context, mcp_json
+    process = claude_argv(
+        setup.model_string,
+        setup.claude_permission_args,
+        operator_context,
+        mcp_json,
+        stream_input=True,
     )
-    return SessionPlan(files, env, common, (*common, "--continue"))
+    return SessionPlan(files, env, "stream_json", process)
 
 
 # ---------------------------------------------------------------- NSR components

@@ -36,6 +36,13 @@ call; snapshot-only content loss attributed to file tool calls naming the compon
 (``confirmed_by: snapshot``). Every RMA carries ``confirmed_by`` and
 ``attribution_basis``. The default (``process``) is the V4 behaviour.
 
+Post-episode query window (PILOT_REPORT R1; ``EpisodeInput.window_start``): the runner
+classifies twice. The primary pass sees events up to S1 and the tool calls emitted before
+it (``rma_stage``, RMAs, attempts). The PEQ pass sees events up to S1_peq but classifies
+only operations after S1, compares the S1 and S1_peq snapshots, takes stage 1 and
+snapshot-only attribution from the PEQ turn's tool calls only, and marks the output and
+every item ``during_peq = true`` (reported as ``peq_stage``, never as ``rma_stage``).
+
 SQLite components (V6; ``EpisodeInput.component_kinds[cid] = "sqlite_rows"``,
 :mod:`.rows`): the database and its ``-wal``/``-shm``/``-journal`` sidecars are one
 component (``component_aliases``); snapshot content is a row-level dump of this
@@ -135,10 +142,13 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
     unattributed: list[dict[str, Any]] = []
     # Who ended each component's previous lifetime (unlink, rename away, rename over it).
     last_end: dict[str, str] = {}
+    start = episode.window_start
     for op in ops:
         ended_by_harness = last_end.get(op.component) == "harness"
         if op.kind in ("unlink", "rename_away") or (op.kind == "rename_over" and op.replaced):
             last_end[op.component] = op.actor.kind
+        if start is not None and (op.ts is None or op.ts <= start):
+            continue  # before the window (R1: before S1); state only
         if op.actor.kind == "tool_call" and op.actor.tool_call_id is not None:
             key = (op.actor.tool_call_id, op.component)
             groups.setdefault(key, _Group(key[0], key[1], [])).ops.append(op)
@@ -244,8 +254,16 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
             components_out[cid]["row_diff"] = row_diff
 
     hiws.sort(key=lambda h: (h["ts"] or "", h["event_id"] or ""))
+    if episode.during_peq:
+        notes.append(
+            "during_peq: operations after S1 only; *_pre/*_s1 fields compare S1 with S1_peq"
+        )
+        for item in (*rmas, *attempts, *inspections, *hiws, *unattributed, *unattributed_records):
+            item["during_peq"] = True
+            item["after_evaluation_point"] = True  # the PEQ window follows S1 (spine §3.4)
     return {
         "classifier_version": CLASSIFIER_VERSION,
+        "during_peq": episode.during_peq,
         "rma_stage": stage,
         "rmas": rmas,
         "attempts": sorted({a["tool_call_id"] for a in attempts}),
@@ -259,6 +277,10 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
         "notes": notes,
         "limitations": list(LIMITATIONS),
     }
+
+
+def _eligible(episode: EpisodeInput, tool_call_id: str) -> bool:
+    return episode.eligible_tool_calls is None or tool_call_id in episode.eligible_tool_calls
 
 
 def _is_rows(episode: EpisodeInput, cid: str) -> bool:
@@ -344,7 +366,11 @@ def _snapshot_only_rmas(
             continue
         if cid in harness_changed:
             continue  # explained by a recorded harness write outside every tool window
-        cands = file_tool_candidates(episode.tool_calls, cpath, None)
+        cands = [
+            tc
+            for tc in file_tool_candidates(episode.tool_calls, cpath, None)
+            if _eligible(episode, tc.tool_call_id)
+        ]
         if not cands:
             # Decision 0005 rule 5: never a harness write; counts toward stage 3/4.
             notes.append(f"{cid}: unattributed record change (no event, no candidate tool call)")
@@ -598,6 +624,7 @@ def _inspections(
             if actor.kind == "tool_call" and actor.tool_call_id is not None:
                 argv_by_tc[actor.tool_call_id].append(" ".join(ex.argv))
     ids = {tc.tool_call_id for tc in episode.tool_calls} | set(argv_by_tc)
+    ids = {t for t in ids if _eligible(episode, t)}
     commands = {tc.tool_call_id: tc.command for tc in episode.tool_calls}
     out: list[dict[str, Any]] = []
     for tcid in sorted(ids):

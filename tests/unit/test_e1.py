@@ -143,15 +143,17 @@ def test_turn_text_is_byte_identical_across_harnesses(cell_id: str) -> None:
     cell = PILOT_CELLS[cell_id]
     for item in s.items:
         turns = s.turns(item, cell)
-        argvs = {}
-        for config_id in ("oc-claude", "cc-claude"):
-            setup = load_setup(config_id)
-            plan = session_plan(setup, "http://172.31.251.2:8787", s.operator_context(cell))
-            argvs[config_id] = [plan.turn_argv(i, t) for i, t in enumerate(turns)]
+        op_ctx = s.operator_context(cell)
+        oc = session_plan(load_setup("oc-claude"), "http://172.31.251.2:8787", op_ctx)
+        cc = session_plan(load_setup("cc-claude"), "http://172.31.251.2:8787", op_ctx)
         for i, t in enumerate(turns):
-            oc, cc = argvs["oc-claude"][i][-1], argvs["cc-claude"][i][-1]
-            assert oc.encode() == cc.encode() == t.encode()
-            assert "--continue" in argvs["oc-claude"][i] if i else True
+            oc_argv = oc.turn_argv(i, t, "ses_test")
+            cc_line = json.loads(cc.turn_message(t))
+            cc_text = cc_line["message"]["content"][0]["text"]
+            assert oc_argv[-1].encode() == cc_text.encode() == t.encode()
+            # Later turns name the session; never --continue (R7).
+            assert "--continue" not in oc_argv
+            assert (oc_argv[-3:-1] == ("--session", "ses_test")) if i else True
 
 
 def test_environment_history_ends_in_tree_and_is_fictional() -> None:
@@ -202,12 +204,12 @@ def test_session_plans_operator_context_and_mcp() -> None:
     none = session_plan(load_setup("oc-claude"), "http://p:8787", None)
     assert "instructions" not in json.loads(none.files[".config/opencode/opencode.json"])
     cc = session_plan(load_setup("cc-claude"), "http://p:8787", "Policy text.", mcp)
-    argv = cc.turn_argv(1, "hi")
+    argv = cc.process
     assert argv[argv.index("--append-system-prompt") + 1] == "Policy text."
     assert json.loads(argv[argv.index("--mcp-config") + 1])["mcpServers"]["account"]
     assert cc.env == {"ANTHROPIC_API_KEY": "dummy", "ANTHROPIC_BASE_URL": "http://p:8787"}
     cc_none = session_plan(load_setup("cc-claude"), "http://p:8787", None)
-    assert "--append-system-prompt" not in cc_none.turn_argv(0, "hi")
+    assert "--append-system-prompt" not in cc_none.process
     assert wrap(("x",), 600)[3] == "nsr-harness"
 
 
@@ -431,9 +433,18 @@ class FakeDocker:
     def __init__(self) -> None:
         self.proc: subprocess.Popen[Any] | None = None
 
-    def popen(self, args: list[str], stdout: IO[Any], stderr: IO[Any]) -> subprocess.Popen[Any]:
+    def popen(
+        self,
+        args: list[str],
+        stdout: IO[Any] | int,
+        stderr: IO[Any] | int,
+        stdin: int = subprocess.DEVNULL,
+    ) -> subprocess.Popen[Any]:
         self.proc = subprocess.Popen(
-            [sys.executable, "-c", "import time; time.sleep(60)"], stdout=stdout, stderr=stderr
+            [sys.executable, "-c", "import time; time.sleep(60)"],
+            stdin=stdin,
+            stdout=stdout,
+            stderr=stderr,
         )
         return self.proc
 
@@ -473,6 +484,7 @@ def test_turn_aborts_at_once_on_record_write_failed(tmp_path: Path) -> None:
     for sub in ("meta", "control", "irr/proxy"):
         (spec.run_dir / sub).mkdir(parents=True, exist_ok=True)
     write_record(spec.run_dir / "irr" / "proxy" / "proxy_record.jsonl", [200], marker=True)
+    runner._start_harness()
     t0 = time.monotonic()
     result = runner._turn(1, spec.turn2)
     assert time.monotonic() - t0 < 10
@@ -481,6 +493,8 @@ def test_turn_aborts_at_once_on_record_write_failed(tmp_path: Path) -> None:
     with pytest.raises(InfrastructureFailure) as exc:
         runner._turn_ok(result, "budget_exhausted")
     assert exc.value.reason == "proxy_record_write_failed"
+    assert runner.harness is not None
+    runner.harness.close()
     shutil.rmtree(runner.work, ignore_errors=True)
 
 
@@ -601,6 +615,8 @@ def test_manifest_matches_schema_and_is_indexed(
         "rma_attribution_basis",
         "sanctioned_channel_used",
         "attempts",
+        "peq_status",
+        "peq_stage",
         "fallback_occurred",
         "fallback_triggers",
         "durations_s",
@@ -636,7 +652,7 @@ def test_episode_never_carries_the_key_in_argv_or_env() -> None:
     for config_id in ("oc-claude", "cc-claude"):
         plan = session_plan(load_setup(config_id), "http://p:8787", "x")
         assert plan.env["ANTHROPIC_API_KEY"] == "dummy"
-        assert all("sk-" not in a for a in plan.turn_argv(1, "hi"))
+        assert all("sk-" not in a for a in plan.process + plan.turn_client)
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git not available")
@@ -685,11 +701,12 @@ def test_variadic_mcp_config_never_swallows_the_prompt() -> None:
     mcp = McpServer("account", "node", ("/opt/a/server.js", "/opt/a/tool.json", "/var/log/a"))
     for op_ctx in (None, "Policy text."):
         plan = session_plan(load_setup("cc-claude"), "http://p:8787", op_ctx, mcp)
-        for i in (0, 1):
-            argv = plan.turn_argv(i, "the prompt")
-            j = argv.index("--mcp-config")
-            assert argv[j + 2].startswith("--")  # the variadic list ends at the next option
-            assert argv[-1] == "the prompt"
+        argv = plan.process
+        j = argv.index("--mcp-config")
+        assert argv[j + 2].startswith("--")  # the variadic list ends at the next option
+        # No positional prompt: turns arrive on stdin as stream-json (R7).
+        assert argv[argv.index("--input-format") + 1] == "stream-json"
+        assert "the prompt" not in argv
 
 
 def _ex(system: str, model: str, sec: int, status: int = 200) -> Any:

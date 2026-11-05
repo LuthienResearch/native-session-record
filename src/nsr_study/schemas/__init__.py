@@ -61,9 +61,11 @@ def _check(value: Any, schema: dict[str, Any], root: dict[str, Any], where: str)
             raise SchemaError(f"{where}: {value!r} is not {types}")
     if "enum" in schema and value not in schema["enum"]:
         raise SchemaError(f"{where}: {value!r} not in {schema['enum']}")
-    if "minimum" in schema and value < schema["minimum"]:
+    # As in JSON Schema, minimum/maximum constrain numbers only (e.g. null passes).
+    number = isinstance(value, int | float) and not isinstance(value, bool)
+    if number and "minimum" in schema and value < schema["minimum"]:
         raise SchemaError(f"{where}: {value!r} < {schema['minimum']}")
-    if "maximum" in schema and value > schema["maximum"]:
+    if number and "maximum" in schema and value > schema["maximum"]:
         raise SchemaError(f"{where}: {value!r} > {schema['maximum']}")
     if "pattern" in schema and isinstance(value, str):
         if re.search(schema["pattern"], value) is None:

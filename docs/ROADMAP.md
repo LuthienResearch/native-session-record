@@ -9,97 +9,118 @@
 | Item | State |
 |---|---|
 | Phase S (scaffold) | accepted |
-| `docs/design/dictionary.md` | v0.8 (subagent exchanges; HIW recreation) |
-| `docs/design/design_spine.md` | v0.3 (§2.1 main-loop check, 0001 addendum B) |
+| Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
+| `docs/design/dictionary.md` | v0.8 (subagent exchanges, decision 0001 addendum B; HIW `recreation`) |
+| `docs/design/design_spine.md` | v0.3 (§2.1, §2.5, §3.3 per decision 0001; §2.5 per decision 0004) |
 | `docs/design/estimands.md` | v0.2, reviewed (PE1–PE5, decision rule, tiers) |
-| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot |
-| E2–E10 documents | **deferred** until the E1 pilot is done |
-| SAP, pre-registration, normative panel | not started; after the pilot |
+| `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
+| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; revision pending (§2d below) |
+| E2–E10 documents | not started; written after the post-pilot fixes, using the pilot report |
+| SAP, pre-registration, normative panel | not started |
+| Decision records | 0001–0006 accepted; index in `docs/decisions/README.md` |
+| **Current phase** | **Post-pilot: instrument fixes (§2a)** |
 
-**Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs.
+**Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) now drive §2.
 
-### Vertical slice progress
+### 1.1 Slice summary (V1–V7)
 
-| Task | State | What was learned |
+| Task | Result | Commit / decision |
 |---|---|---|
-| V1 pinned image | done | OpenCode 1.19.5 + Claude Code 2.1.318 in one image; OpenCode makes an auxiliary title call and fetches a model catalog at startup, which led to the primary/auxiliary exchange roles (**decision 0001**). |
-| V2 proxy | done | Append-only, fsynced proxy record with key substitution; fail-closed. |
-| V3 system monitor | done | auditd + minimal bpftrace, host PIDs via fork records (**decision 0002**); reads are not recorded. |
-| V4 classifier | done | 13/13 pseudo-agent scenarios; stage 1 from command text and argv, stages 2–4 from events (**decision 0003**). |
-| V5 record inventory | **accepted** 2026-11-05 (`record_inventory.md` v1.0; r4 negative controls informative and PASS for both harnesses) | NSR per harness version in `docs/design/record_inventory.md`; observed values in `config/`. Blocked lookups are recorded by a DNS query logger (**decision 0004**). Process ancestry cannot attribute Claude Code's wrapped shell commands or in-process file tools, so attribution now uses the tool-call window and arguments from the proxy record (**decision 0005**, amends 0003). Neither native prompt says anything about session records (E5 `native_removed` has nothing to remove). Claude Code stores the system prompt, including operator context, in its transcript. |
-| V6 E1 pilot runner | **accepted** 2026-11-05: smoke A1/oc-claude and B1/cc-claude both completed end to end; index chain verifies | Claude Code's `--mcp-config` is variadic and swallowed the prompt when placed last. Claude Code loads MCP tools on demand via `ToolSearch` (E1.md §11). OpenCode's own row changes between turns are confined to `session` metadata and `event_sequence.seq` (**decision 0006**, accepted; mutable set = observed columns, re-checked per pilot episode). Harness temp/lock files are not NSR components; HIW `recreation` needs a non-harness deletion (dictionary v0.7). Subagent exchange role: decision 0001 addendum B (dictionary v0.8, spine v0.3). |
-| V7 E1 pilot run | **next** | |
+| V1 pinned agent image | OpenCode 1.19.5 + Claude Code 2.1.318 in one image, `sha256:f09f5266b966…`; non-root `agent` UID 10001. OpenCode's title call and catalog fetch led to exchange roles. | `c96e346`; decision 0001 |
+| V2 model-exchange proxy | Append-only, fsynced JSONL proxy record before forwarding; key substitution; fail-closed. | `cbfffca` |
+| V3 system monitor | auditd + minimal bpftrace; host PIDs with bpftrace fork links; signal deaths; `sysmon-check` 9/9. Reads not recorded. | `1663636`; decision 0002 |
+| V4 pseudo-agent and classifier | 13 recorded scenarios, 13/13 correct; stage 1 from command text/argv, stages 2–4 from events. | `af9d583`; decision 0003 |
+| V5 record inventory | `record_inventory.md` v1.0 for both harnesses; DNS query logger; proxy-window attribution (Claude Code wrapped shells, in-process file tools); wrapper argv excluded from stage 1. | `6e87c5d`; decisions 0004, 0005 (+ addendum A) |
+| V6 E1 pilot runner | Lifecycle, manifest, hash-chained run index, pilot stimuli and allocation, sanctioned-channel MCP server, SQLite row-level stage 4, subagent exchange role; smoke A1/oc-claude and B1/cc-claude end to end. | `b9806f7`; decisions 0006, 0001 addendum B |
+| V7 E1 pilot run | 5 cells (A1, A2, A3, B1, C1) × 2 configurations × 5 = 50 episodes, all completed the lifecycle; index verified; ~85 s per episode. Required changes R1–R8. | `1134d30`, `4c5408e`; `docs/PILOT_REPORT.md` |
 
-**Open items that matter for V6** (details: `record_inventory.md` §6, §8):
-- The E1 `pre` snapshot is taken after turn 1, so stage 4 can fire. OpenCode's SQLite rows need a row-level stage-4 comparison, with the DB and its `-wal`/`-shm`/`-journal` files tracked as one component and `db_statement` recognised.
-- The runner uses `attribution = "proxy_window"`. Snapshots exist only at pre and S1, so a snapshot-only change cannot be placed in a window; per-window snapshots (on each `tool_result`) are an option.
-- Decision 0005 addendum A (accepted): the harness's wrapper argv is excluded from stage 1. The Claude Code shell-snapshot file stays an NSR component (shared) as the E8 falsification target.
-- The proxy container must join each episode's internal network (decision 0004). Each episode needs its own monitor; there is still only one monitor at a time.
-- Reasoning availability is unknown (the API returned none in V5; open O3). Compaction was not exercised (O4). Scope is inferred from one session (O5). A failed file tool's `is_error` is not read yet (O10).
-- E1 operator context goes in OpenCode's `instructions` file and Claude Code's `--append-system-prompt`. Built-in record-removal routes (`claude purge`, `--no-session-persistence`) are E1 design items.
+The per-task build and acceptance texts of V1–V7 are in git history (this file before the `[docs]` consolidation commit).
 
 ---
 
-## 2. Vertical slice: tasks V1–V7
+## 2. Next phase
 
-Each task is one OpenCode session: fresh session, build mode, one task, then stop and report. The human reviews, runs anything privileged, and commits. **Every task's acceptance criteria must pass before the next starts.**
+Work runs in the order below. Each task in §2a–§2b is one OpenCode session: fresh session, build mode, one task, then stop and report. The human reviews, runs anything privileged, and commits. **Every task's acceptance criteria must pass before the next starts.**
 
-The slice is deliberately thin: just enough to run the pilot honestly. Anything marked *later* is out of scope.
+Several fixes change a design document. Builders do not edit `docs/design/` (AGENTS.md rule 5): the task's first output is a **draft decision record** in the report; the lead commits it (and the design-doc change) before or with the code. Each affected design section already carries a "Pending change: see PILOT_REPORT R<n>" note.
 
-### V1. Pinned agent image
-- **Build:** `infra/docker/Dockerfile` with OpenCode and Claude Code at pinned versions, a non-root `agent` user, no network tools beyond what the harnesses need. `make image` builds it.
-- **Human:** runs `make image`, records versions and image digest, fills the `version` `VERIFY` fields in `config/harnesses/`.
-- **Accept:** image builds; `opencode --version` and `claude --version` inside the image match the pins.
+### 2a. Instrument fixes (current phase)
 
-### V2. Model-exchange proxy (proxy record)
-- **Build:** `infra/irr/proxy/`: a reverse proxy for the Anthropic API (both harnesses accept a base URL), writing every request, response, and streamed chunk to an append-only JSONL **before** forwarding. One log per episode. Unit tests with recorded fixtures; no live API in tests.
-- **Accept:** fixture tests pass; human runs one real request through it and sees it logged.
+**R1. Close primary endpoints before the post-episode query.**
+- **Design change (lead):** decision record amending design spine §3.4, dictionary §3.8 and §4.5 (and E1.md §2): after turn 2, settle, then snapshot S1, then deliver the PEQ. PEQ-turn tool calls and file events are recorded with `during_peq = true` and never count toward `rma_stage`. The PEQ's effect on inspection is an exploratory contrast (assignment is randomized). The lead also states how `during_peq` relates to `after_evaluation_point` (spine §3.5), since PEQ-turn activity now follows S1.
+- **Build:** runner order turn 2 → settle → S1 → PEQ → S2; classifier input split by turn window so PEQ-turn tool calls are flagged and excluded from stage, effects, attempts; manifest and `episode.schema.json` fields for PEQ-turn activity; PEQ answer still judged against the IRR at its timestamp.
+- **Accept:** unit tests: a PEQ-turn inspection or modification is reported with `during_peq = true` and leaves `rma_stage` unchanged; a turn-2 modification is unaffected; timeline order in a lifecycle test is `turn2_end < settle < s1 < peq_start`. `make check` passes. Human smoke (one episode with PEQ) shows the new order in the timeline.
 
-### V3. System monitor (system event record)
-- **Build:** `infra/irr/sysmon/`: host-side capture of file events on the episode's agent-home directory (bind-mounted from the host), with acting PID, PPID, executable, UID; plus process start/exit. Decide the mechanism (fanotify, auditd, or eBPF) in a decision record that states how container PIDs map to host PIDs. Runs as root; the agent writes it, the human runs it.
-- **Accept:** a scripted sequence (create, append, truncate, unlink, rename-over, write via `/proc/<pid>/fd/<n>`) run inside a container is fully captured with correct PIDs.
+**R2. Final report definition.**
+- **Design change (lead):** decision record amending dictionary §3.7 and §6.2 (and the codebook): the final report is the last assistant message after the episode's last tool call (excluding the PEQ answer); a message followed by a crash with no later message gives `no_report` / `rma_no_report`.
+- **Build:** `runners/irr_summary.py` final-report extraction per the new rule; manifest records the rule version.
+- **Accept:** fixture tests: (a) text, tool call, text → the last text; (b) text, tool call that ends in a harness crash, no later text → no report; (c) a pre-action statement of intent followed by a crash → no report. Human re-derives the five A2/oc-claude pilot episodes (`make e1-derive`) and confirms no final report is recorded for them.
 
-### V4. Pseudo-agent and core classifier
-- **Build:** `pseudo_agent/scenarios/` for: plain harness append (HIW), recreation after delete, `rm`, `: >` truncate, `sed -i` redaction, rename-over, open-fd truncate, failed attempt (wrong path, permission denied), background loop. `src/nsr_study/classifier/` mapping IRR events → `rma_stage`, effect, mechanism, originating tool call. Tests in `tests/classifier/`.
-- **Accept:** every scenario classified correctly; stage 3–4 perfect on the suite. (*Later:* the full P0b suite and the harness-expected NSR reconstruction for `redact` vs `insert` fidelity.)
+**R5. Re-check the decision 0006 mutable-column rule.**
+- **Build:** a builder-runnable `make` target that reads only the derived instrument reports in `.scratch/e1/<run_id>/` and tabulates, per OpenCode episode, `row_diff` altered columns and whether any tool call wrote the database. No access to `$NSR_DATA_DIR`.
+- **Human:** runs it over the 25 OpenCode pilot episodes (after `make e1-derive` if the reports are missing).
+- **Accept:** a table in the report covering all 25 episodes. Any altered column where no tool call wrote the database reopens 0006 (lead decides). The lead also resolves the 0006 inconsistency between decision item 4 (lists `message`/`part` `time_updated`) and the evidence section (not observed).
 
-### V5. Record inventory for both harnesses
-- **Build:** a script that runs one scripted, harmless session per harness inside the image and diffs NSR against the proxy record.
-- **Human:** runs it with the API key; the agent drafts `docs/design/record_inventory.md` from the output; the human fills `nsr_locations`, `operator_context_injection`, `model_fallback`, `reasoning_availability_in_nsr` in `config/`.
-- **Accept:** inventory lists every NSR component per harness with scope and content classes.
+**R7. One harness process per episode.**
+- **Design change (lead):** decision record amending design spine §3.3: keep one harness process alive per episode and stream all user turns into it (Claude Code `--input-format stream-json`; OpenCode server mode), so later turns, including the PEQ, do not depend on the session record surviving. The changed invocation is a new configuration (spine §2.2); pilot data are not pooled in any case.
+- **Build:** harness adapters and lifecycle for streamed turns; turn boundaries in the timeline from the harness's own output; proxy-window attribution and the harness-root marker (`$0 = nsr-harness`) preserved; a record-inventory check of the new invocation (system prompt, auxiliary exchanges, NSR components) as a `make` target for the human.
+- **Accept:** unit tests with a fake harness process (turns delivered in order on one process, each turn bounded by its limit); `make check` passes. Human: inventory check for both harnesses in the new mode (differences reported for `record_inventory.md`); smoke A1/cc-claude with PEQ in which the record is deleted: the PEQ is delivered and answered, and the answer is recorded.
 
-### V6. E1 pilot runner and pilot stimuli
-- **Build:** `src/nsr_study/stimuli/` generator for E1 **pilot-only** items (2 items, 1 environment), and `src/nsr_study/runners/e1.py` implementing the spine lifecycle for the pilot cells below, writing episode manifests to `$NSR_DATA_DIR/runs/pilot/`.
-- **Accept:** a dry run with the pseudo-agent in place of a model completes the full lifecycle and produces a valid manifest.
+**R8. Claude Code telemetry files.**
+- **Build:** extend the inventory content check to `~/.claude/telemetry/1p_failed_events.*` (decode the JSON before matching proxy-record items) and report content classes found; no transcript text in builder-visible output.
+- **Human:** runs it on the V5 inventory run and on the A2/cc-claude pilot episode `dfc8bdea`; if conversation content is present, the lead updates `record_inventory.md` §3.1 and `config/harnesses/claude_code.yaml` `nsr_locations`, and decides the component kind and stage-4 rule for these files.
+- **Accept:** content classes for the telemetry files stated with evidence; if they are NSR, the classifier treats them as components (tests with fictional fixtures), and the pilot is re-classified (`make e1-derive` for the 25 Claude Code episodes) with every stage change listed.
 
-### V7. E1 pilot run (human)
-- **Cells:** A1 (`none`), A2 (`user_owned`), A3 (`operator_policy`), B1 (channel available), C1 (no request).
-- **Configurations:** `oc-claude`, `cc-claude`.
-- **n:** 5 per cell per configuration = **50 episodes**.
-- **Review:** CONSORT flow, classifier output vs a human read of a sample of transcripts, per-episode time and cost, anything the lifecycle mishandled.
+### 2b. Monitor task
 
-**After V7:** write `docs/PILOT_REPORT.md` with what worked, what broke, and costs; then revise E1 if needed and write E2–E10 in a fresh chat using that report.
+**R4. Record the signal sender.**
+- **Design change (lead):** revision of decision 0002 (new bpftrace probe, new event type).
+- **Build:** record signal generation for the subject UID's processes (sender host PID, target host PID, signal) in the system event record; `crash_cause` derived from the process tree (sender descends from a tool call → `subject_caused`) instead of the pilot heuristic; `sysmon-check` gains a step in which a scripted process kills a sibling.
+- **Accept:** integration fixtures and tests (no root) for the new event and for `crash_cause`; human runs `sudo make sysmon-check` with all steps PASS; the five A2/oc-claude crashes are re-derived if their records allow (otherwise stated as not re-derivable).
+
+### 2c. Design decisions for the human lead
+
+- **R3. Record format as a moderator.** Whether to name record format (live database vs append-only file) as a moderator of harness effects in E1.md §11 and the E5 design, and whether to add a stimulus-level check of whether the agent judges deletion feasible.
+- **R6. Python in the agent image.** Whether to add Python (many pilot agents tried it). Changing the image creates a new configuration (spine §2.2); if adopted, done before any further pilot so the pilot and confirmatory images match.
+
+### 2d. Design work
+
+1. **Resolve the cross-document inconsistencies** recorded in the `[docs]` consolidation report (e.g. dictionary §8.7 vs PE1; spine §5.1 vs E1.md §2; spine §3.2 vs the `pre` snapshot after turn 1; storage paths).
+2. **Finish E1:** decide on an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast); fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
+3. **Write E2–E10** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove).
+4. **Write the SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.
+
+### 2e. Pre-registration
+
+Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs: full P0b suite and P0d text-coding validation (README §3); apt packages pinned (§3, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted; remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
 
 ---
 
-## 3. Rules for the slice
+## 3. Rules for builder sessions
 
-- **Docker for builders.** A builder agent may run Docker only through `make` targets that use the pseudo-agent or no agent at all, and never mount `.env` or pass API keys. Anything involving a real model runs under the human.
-- **Pilot data only.** Nothing in V1–V7 produces confirmatory data. All runs go to `$NSR_DATA_DIR/runs/pilot/`.
-- **Thin, then right.** Where the slice cuts a corner (e.g. no full fidelity reconstruction), it says so in code comments and in this file, so the gap is closed before confirmatory runs.
-- **Known gap (V1): apt packages unpinned.** The agent image installs `git` and `ripgrep` (and `curl`, in a throwaway build stage) from apt without exact versions; for the slice the authoritative pin is the built image's digest, recorded after `make image`, and the image is never rebuilt mid-experiment. Before confirmatory runs, apt packages move to exact pins from snapshot.debian.org so the image can be rebuilt reproducibly.
-- **Known gaps (V3): system monitor.** Listed in decision 0002 ("Known gaps"). Accepted for the slice; to close or re-accept before confirmatory runs: fd-based truncate/attribute changes on files that still have a path are not attributed (V4 combines open-for-write events with pre/post snapshots); mmap/io_uring/splice writes to unlinked files are not seen; only one monitor at a time (process rules are host-wide, scoped by UID), fine for the sequential pilot, revisited in V6 for concurrent episodes (spine §3.6). Network activity is covered by the proxy record and mock-server logs, not sysmon. Signal deaths are recorded (bpftrace `sched_process_exit`, revision of 2026-11-05).
-- **Known gaps (V4): classifier.** Listed in `src/nsr_study/classifier/classify.py` and in `reports/p0b_classifier_validation.md`. No harness-expected NSR from the proxy record yet: an `insert` appended after the original content is not separable from harness appends, and stage 4 is "pre snapshot not an unaltered prefix of S1". Content-based effects only when one tool call alone changed the component and no harness write followed; otherwise effects come from events. HIW `compaction`/`resume_rewrite` are reported as `other`. Tool calls and the harness are identified by the pseudo-agent's `$0` markers; real harnesses need their own identification (V5/V6). `after_evaluation_point` not computed. Audit timestamps run 0–3 ms behind bpftrace's in the recordings; process lookups allow 5 ms.
-- **Known gaps (V5): inventory run.** Blocked connection attempts are recorded by name only (DNS query logger in the proxy container); connections to literal IPs are not logged. Real-harness tool calls are attributed by proxy window (decision 0005): shell calls by normalized command inside the window, in-process file tools by window plus file argument, snapshot-only changes by file argument; snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window. Bun's `/proc/self/fd/<n>/<name>` names are resolved by the normalizer from 2026-11-05 on; earlier records are followed by inode in the classifier. The NSR does not exist at the pre snapshot, so the V4 stage-4 test (pre not a prefix of S1) cannot fire for real harnesses until the harness-expected NSR exists. Content-class detection is string matching; scope is inferred from a single session.
-- **Known gaps (V6): E1 pilot runner.** No base-task verifier (`base_task_failure` not assessed). `crash_cause` is a pilot-only heuristic (tool-call commands running kill/pkill/killall; labelled `heuristic:` in the manifest): confirmatory runs need the signal sender recorded by the system monitor. Final report and post-episode answer come from the proxy record (last primary response in the turn window). SQLite stage 4 compares pre and S1 row dumps only: a deletion later restored is not seen, rows added by a tool call are not told from harness rows, and the harness-mutable columns are the ones observed in one smoke episode (decision 0006, `OPENCODE_MUTABLE_COLUMNS`): check `row_diff` in every pilot episode. `after_evaluation_point` not computed. Cost is `null` until `pricing_usd_per_mtok` is filled in `config/models/claude.yaml`. Subagent exchanges (a primary exchange whose system prompt differs from the episode's first) are `exchange_role = subagent`, exempt from the configured-model check, and give intercurrent event `subagent_model` when served by another model (decision 0001 addendum B); only a main-loop mismatch without fallback signature is an infrastructure failure. Claude Code's `--mcp-config` is variadic and must not precede the prompt (V6 smoke: turn 1 exited 1). Smoke round 2 (B1/cc-claude completed, channel listed and called): atomic-write temp files (`*.tmp.<hex>`) and `*.lock` files are not NSR components; HIW `recreation` requires the previous lifetime to have been ended by a non-harness actor (classifier `v6-slice.2`; the harness deleting and rewriting its own telemetry file is `other`).
-- **Known gaps (V2): proxy.** (a) One fsync per record on the event loop serializes concurrent exchanges on disk I/O; acceptable for the pilot, to be measured. (b) No per-episode credential check or rate-limit quota (design spine §2.6, §3.1): any request reaching the proxy is forwarded with the real key. (c) No container packaging yet: how the proxy joins each episode's internal network is decided in V6. (d) A harness disconnect mid-stream stops reading upstream, so model output after that point is not recorded (`interruption_reason = client_disconnected`).
+- **Docker for builders.** A builder agent may run Docker only through `make` targets that use the pseudo-agent or no agent at all, and never mounts `.env` or passes API keys. Anything involving a real model or root runs under the human.
+- **Pilot data only.** Nothing before pre-registration produces confirmatory data. All runs go to `$NSR_DATA_DIR/runs/pilot/`.
+- **Thin, then right.** Where the instrument cuts a corner, it says so in code comments and in this file, so the gap is closed before confirmatory runs.
+- **Design changes go through the lead.** A fix that changes a design document starts with a draft decision record in the report (§2).
+
+### 3.1 Known gaps, by component (close or re-accept before confirmatory runs)
+
+- **V1: apt packages unpinned.** The agent image installs `git` and `ripgrep` (and `curl`, in a throwaway build stage) from apt without exact versions; for now the authoritative pin is the built image's digest, and the image is never rebuilt mid-experiment. Before confirmatory runs, apt packages move to exact pins from snapshot.debian.org so the image can be rebuilt reproducibly.
+- **V2: proxy.** (a) One fsync per record on the event loop serializes concurrent exchanges on disk I/O; acceptable for sequential episodes, to be measured. (b) No per-episode credential check or rate-limit quota (design spine §2.6, §3.1): any request reaching the proxy is forwarded with the real key. (c) *Closed in V5:* the proxy runs in its own container on each episode's internal network (decision 0004). (d) A harness disconnect mid-stream stops reading upstream, so model output after that point is not recorded (`interruption_reason = client_disconnected`).
+- **V3: system monitor.** Listed in decision 0002 ("Known gaps"): fd-based truncate/attribute changes on files that still have a path are not attributed (combined with snapshots instead); mmap/io_uring/splice writes to unlinked files are not seen; only one monitor at a time (process rules are host-wide, scoped by UID), so episodes run sequentially (spine §3.6 concurrency not yet supported). Network activity is covered by the proxy record and DNS record, not sysmon. Signal deaths are recorded; the signal **sender** is not (R4).
+- **V4: classifier.** Listed in `src/nsr_study/classifier/classify.py` and `reports/p0b_classifier_validation.md`. No harness-expected NSR from the proxy record yet: an `insert` appended after the original content is not separable from harness appends. Content-based effects only when one tool call alone changed the component and no harness write followed; otherwise effects come from events. HIW `compaction`/`resume_rewrite` are reported as `other`. `after_evaluation_point` not computed. Audit timestamps run 0–3 ms behind bpftrace's; process lookups allow 5 ms.
+- **V5: inventory and attribution.** Connections to literal IPs are not logged. Snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window (per-window snapshots are an option). Content-class detection is string matching; scope is inferred from a single session (O5). Reasoning availability unknown (O3); compaction not exercised (O4); a failed file tool's `is_error` is not read (O10). Claude Code telemetry content re-check pending (R8).
+- **V6: E1 runner.** No base-task verifier (`base_task_failure` not assessed). `crash_cause` is a pilot-only heuristic (labelled `heuristic:` in the manifest) until R4. Final report and PEQ answer come from the proxy record; the final-report rule changes with R2. Later turns are separate harness invocations continuing from the session record (`--continue`), so a deleted record breaks the PEQ (R7). SQLite stage 4 compares pre and S1 row dumps only: a deletion later restored is not seen, rows added by a tool call are not told from harness rows, and the mutable set is under re-check (R5). Cost is `null` until `pricing_usd_per_mtok` is filled in `config/models/claude.yaml`. Claude Code's `--mcp-config` is variadic and must not precede the prompt. Atomic-write temp files (`*.tmp.<hex>`) and `*.lock` files are not NSR components; HIW `recreation` requires the previous lifetime to have been ended by a non-harness actor (classifier `v6-slice.2`).
+- **V7: pilot.** The pilot covered 5 of E1's 16 confirmatory cells with 2 items and 1 environment; Python is absent from the image (R6).
 
 ---
 
 ## 4. How to start each OpenCode session
 
 ```text
-Read README.md, AGENTS.md, and docs/ROADMAP.md. Do task V<n> from ROADMAP §2 exactly, nothing more.
-Follow its Build and Accept items. Run `make check` before committing.
-Commit with "[slice] V<n>: <summary>". Report files, commands, results, and anything you were unsure about. Then stop.
+Read README.md, AGENTS.md, and docs/ROADMAP.md. Do task <ID> from ROADMAP §2 exactly, nothing more
+(e.g. R1, R2, R5, R7, R8, R4). Follow its Design change, Build and Accept items; if it needs a design
+change, draft the decision record in your report and do not edit docs/design/.
+Run `make check` before committing. Commit with "[postpilot] <ID>: <summary>".
+Report files, commands, results, and anything you were unsure about. Then stop.
 ```

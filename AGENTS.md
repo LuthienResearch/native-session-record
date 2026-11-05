@@ -4,7 +4,7 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
-**Vertical slice (commit tag `[slice]`).** The plan and task list are in `docs/ROADMAP.md` §2 (tasks V1–V7). Do exactly one task per session, only the one the human names. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, and never with `.env` or API keys (ROADMAP §3). Anything requiring root or a real model is written as a `make` target and run by the human.
+**Post-pilot: instrument fixes (ROADMAP §2a; commit tag `[postpilot]`).** The vertical slice V1–V7 is complete; the E1 pilot's required changes are in `docs/PILOT_REPORT.md` §4. The task list is `docs/ROADMAP.md` §2a (R1, R2, R5, R7, R8), followed by §2b (R4). Do exactly one task per session, only the one the human names. Where a task changes a design document, draft the decision record in your report (hard rule 5); do not edit `docs/design/`. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, and never with `.env` or API keys (ROADMAP §3). Anything requiring root, the API key, or `$NSR_DATA_DIR` is written as a `make` target and run by the human.
 
 The human lead updates this section when a phase is accepted.
 

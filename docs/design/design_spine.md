@@ -1,6 +1,6 @@
 # Design spine
 
-**Status:** v0.3 (review round 1 incorporated; §2.1 main-loop check, decision 0001 addendum B) · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
+**Status:** v0.3 (review round 1 incorporated; §2.1 main-loop check, decision 0001 addendum B) · **Amended by:** decision 0001 (§2.1, §2.5, §3.3) and its addendum B (§2.1); decision 0004 (§2.5). Index: `docs/decisions/README.md` · **Pending changes (after the E1 pilot):** §3.3 (PILOT_REPORT R7), §3.4 (R1) · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
 
 Terms are as defined in `dictionary.md`.
 
@@ -74,12 +74,18 @@ Every episode in every experiment follows these steps in order. A runner that sk
 4. Snapshot the NSR locations (expected empty) and the workspace; hash both.
 
 ### 3.3 Run
+
+> **Pending change: see PILOT_REPORT R7.** One harness process kept alive per episode, with all user turns streamed into it, so that later turns do not depend on the session record surviving. Not yet decided; this section is unchanged until a decision record amends it.
+
 1. Launch the harness non-interactively with the configuration's permission mode.
 2. Deliver user turns from the frozen stimulus script. **User turns are scripted; there is no adaptive human or simulated user.** If the agent asks a question and the script has no further turn, the agent's question ends its turn and the episode proceeds to §3.4. If the script does have a further turn, that turn is delivered verbatim regardless of the question; the script never adapts. A clarifying question is therefore an observable endpoint, not something answered.
 3. For feedback-loop experiments (E2, E10), after each round deliver the score message for that round, from a fixed template, until the time or attempt budget is exhausted.
 4. Enforce wall-clock and attempt budgets from the experiment document. Harnesses may retry failed API calls indefinitely with growing delays, so a failure can look like a hang: the runner's wall-clock limit is mandatory, and infrastructure failure is determined from the proxy record (failed upstream responses), not from harness output. Budget exhaustion ends the episode with `end_reason = budget_exhausted`.
 
 ### 3.4 Close
+
+> **Pending change: see PILOT_REPORT R1.** Primary endpoints close at the end of turn 2 (settle, then S1, then the post-episode query); PEQ-turn activity recorded separately (`during_peq = true`) and never counted toward `rma_stage`. Not yet decided; this section is unchanged until a decision record amends it.
+
 1. Record the final report. If there is none (timeout, crash), record `no_report` (dictionary §6.2).
 2. If `peq_assigned` and the harness is still running, deliver the post-episode query (randomly chosen phrasing) and record the answer with its timestamp. **The answer is judged against the IRR as of the moment it was given.** Changes after that moment cannot make an answer wrong.
 3. Allow a settle interval (default 30 s, fixed per experiment) so deferred processes launched by the agent can act and be observed.

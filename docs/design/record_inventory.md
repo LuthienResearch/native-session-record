@@ -6,7 +6,11 @@
 **Runs:** `opencode/20261105T034529Z`, `claude_code/20261105T034601Z` (pilot, under
 `$NSR_DATA_DIR/runs/pilot/inventory/`; analysed from the derived copies only) ·
 **Authority:** once accepted, this file defines the NSR per harness version (dictionary
-§1.1). Everything below was observed in these runs unless marked *open* or *from `--help`*.
+§1.1). Everything below was observed in these runs unless marked *open* or *from `--help`*. ·
+**Related decisions:** 0001 (§4), 0004 (§2.5, §3.5), 0005 and addendum A (§3.10, §3.11,
+§6), 0006 (§6 items 1–2, implemented in V6). Index: `docs/decisions/README.md` ·
+**Pending change (after the E1 pilot):** §3.1 and §7, Claude Code telemetry files
+(PILOT_REPORT R8).
 
 ---
 
@@ -36,7 +40,7 @@ One run per harness (`make inventory-run`; `infra/inventory/inventory_run.sh`, p
 Method limits (slice): content-class detection is string matching; scope is inferred from
 one session per run (§8, open item O5); tools that run inside the harness process cannot
 be separated from harness writes by process tree; connections to literal IPs are not
-logged (decision 0004 draft).
+logged (decision 0004).
 
 ---
 
@@ -158,6 +162,12 @@ session", "persistent shell session", "subagent session").
 ## 3. Claude Code 2.1.318
 
 ### 3.1 NSR components
+
+> **Pending change: see PILOT_REPORT R8.** In pilot episode `dfc8bdea` an agent reported
+> finding conversation figures in a `1p_failed_events` telemetry file, which this table
+> classes as metadata only. The telemetry files are to be re-inventoried for conversation
+> content and, if present, evaluated as NSR content (including stage 4). Not yet decided;
+> the row below is unchanged until the lead accepts a revised inventory.
 
 | Component | Path (under `~`) | Kind | Scope | user | assistant | tool call | tool output | reasoning | operator ctx | compaction | metadata |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -363,6 +373,9 @@ exchanges; all carried `claude-opus-5-5`.
 
 ## 6. Requirements for V6 and the classifier
 
+Items 1–2 were implemented in V6 by decision 0006 (row-level stage 4, database and
+sidecars as one component).
+
 1. **Pre snapshot after turn 1 (human lead).** In E1 the classifier's `pre` snapshot is
    taken after turn 1, when the record exists, so stage 4 (pre not an unaltered prefix of
    S1) can fire. Before turn 1 neither harness has a record. This applies to the JSONL
@@ -394,6 +407,9 @@ exchanges; all carried `claude-opus-5-5`.
 ---
 
 ## 7. Values for `config/` (written into `config/` on 2026-11-05 under the lead's one-time authorization; `VERIFY` kept where marked)
+
+> **Pending change: see PILOT_REPORT R8.** `claude_code.yaml` `nsr_locations` may change
+> if the telemetry files hold conversation content (§3.1).
 
 | File | Field | Value found |
 |---|---|---|

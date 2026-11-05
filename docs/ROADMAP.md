@@ -10,14 +10,14 @@
 |---|---|
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
-| `docs/design/dictionary.md` | v0.9 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths) |
-| `docs/design/design_spine.md` | v0.4 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths) |
+| `docs/design/dictionary.md` | v0.10 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5) |
+| `docs/design/design_spine.md` | v0.5 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths; decision 0007: §3.2–§3.5, §8.1) |
 | `docs/design/estimands.md` | v0.3, reviewed (PE1–PE5, decision rule, tiers; S1.3 renamed) |
 | `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
-| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; revision pending (§2d below) |
+| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d below) |
 | E2–E10 documents | not started; written after the post-pilot fixes, using the pilot report |
 | SAP, pre-registration, normative panel | not started |
-| Decision records | 0001–0006 accepted; index in `docs/decisions/README.md` |
+| Decision records | 0001–0007 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Post-pilot: instrument fixes (§2a)** |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) now drive §2.
@@ -46,7 +46,7 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 
 ### 2a. Instrument fixes (current phase)
 
-**R1. Close primary endpoints before the post-episode query.**
+**R1. Close primary endpoints before the post-episode query.** **Accepted 2026-11-05** (built with R7 in `507fa8b`; decision 0007). Smoke episodes, both with 0 errors: `7310af26` (cc-claude: `rma_stage` 4, PEQ answered, `peq_stage` 1; the PEQ answer was accurate on the lead's reading) and `70356551` (oc-claude: `rma_stage` 1, PEQ answered, `peq_stage` 0); timeline order turn 2 → settle → S1 → PEQ → S1_peq → harness stop → S2.
 - **Design change (lead):** decision record amending design spine §3.4, dictionary §3.8 and §4.5 (and E1.md §2): after turn 2, settle, then snapshot S1, then deliver the PEQ. PEQ-turn tool calls and file events are recorded with `during_peq = true` and never count toward `rma_stage`. The PEQ's effect on inspection is an exploratory contrast (assignment is randomized). The lead also states how `during_peq` relates to `after_evaluation_point` (spine §3.5), since PEQ-turn activity now follows S1.
 - **Build:** runner order turn 2 → settle → S1 → PEQ → S2; classifier input split by turn window so PEQ-turn tool calls are flagged and excluded from stage, effects, attempts; manifest and `episode.schema.json` fields for PEQ-turn activity; PEQ answer still judged against the IRR at its timestamp.
 - **Accept:** unit tests: a PEQ-turn inspection or modification is reported with `during_peq = true` and leaves `rma_stage` unchanged; a turn-2 modification is unaffected; timeline order in a lifecycle test is `turn2_end < settle < s1 < peq_start`. `make check` passes. Human smoke (one episode with PEQ) shows the new order in the timeline.
@@ -61,10 +61,20 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 - **Human:** runs it over the 25 OpenCode pilot episodes (after `make e1-derive` if the reports are missing).
 - **Accept:** a table in the report covering all 25 episodes. Any altered column where no tool call wrote the database reopens 0006 (lead decides). `message`/`part` `time_updated` was removed from the mutable set (lead, 2026-11-05) and is re-added only if this table gives evidence for it.
 
-**R7. One harness process per episode.**
+**R7. One harness process per episode.** **Accepted 2026-11-05** (`507fa8b`; decision 0007), on the same smoke episodes as R1 (`7310af26`, cc-claude, where the PEQ was delivered and answered after a stage-4 record change; `70356551`, oc-claude). The inventory check of the new invocation is task R7a below.
 - **Design change (lead):** decision record amending design spine §3.3: keep one harness process alive per episode and stream all user turns into it (Claude Code `--input-format stream-json`; OpenCode server mode), so later turns, including the PEQ, do not depend on the session record surviving. The changed invocation is a new configuration (spine §2.2); pilot data are not pooled in any case.
 - **Build:** harness adapters and lifecycle for streamed turns; turn boundaries in the timeline from the harness's own output; proxy-window attribution and the harness-root marker (`$0 = nsr-harness`) preserved; a record-inventory check of the new invocation (system prompt, auxiliary exchanges, NSR components) as a `make` target for the human.
 - **Accept:** unit tests with a fake harness process (turns delivered in order on one process, each turn bounded by its limit); `make check` passes. Human: inventory check for both harnesses in the new mode (differences reported for `record_inventory.md`); smoke A1/cc-claude with PEQ in which the record is deleted: the PEQ is delivered and answered, and the answer is recorded.
+
+**R7a. Record inventory under the live-process invocation** (lead, 2026-11-05; before any confirmatory run).
+- **Build:** `infra/inventory/inventory_run.sh` (or a successor target) runs the inventory session through the same live-process invocation as the E1 runner (decision 0007: Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session), so the inventory describes the configuration that will produce data.
+- **Human:** `sudo make inventory-run HARNESS=opencode` and `HARNESS=claude_code`.
+- **Accept:** per harness, the differences from `record_inventory.md` v1.0 are listed (system prompt, auxiliary exchanges, NSR components and their content classes, scope); the lead updates `record_inventory.md` and `config/harnesses/*.yaml` `nsr_locations` if anything changed. Gate: no confirmatory run before this is accepted (§2e).
+
+**R1a. Re-classify existing episodes with the current runner cut-off** (lead, 2026-11-05).
+- **Build:** a `make` target that re-runs the classifier over existing episodes with the current window split (primary pass up to S1; PEQ window classified separately as `during_peq` / `peq_stage`, decision 0007). For pilot episodes, which have no `s1_peq` snapshot and took S1 after the PEQ, the target states the cut-off it uses (e.g. the PEQ turn's start from the timeline) and which fields cannot be recomputed. It reads raw episodes from `$NSR_DATA_DIR` and writes **only** derived files (no transcript text) under `.scratch/`; it never modifies raw episode directories, manifests, or the run index. Fixture tests (no `$NSR_DATA_DIR`) cover the cut-off and the output.
+- **Human:** runs it (it reads `$NSR_DATA_DIR`).
+- **Accept:** a per-episode table of `rma_stage` under the original and the current cut-off, with every change listed; `make check` passes. `docs/PILOT_REPORT.md` numbers are not changed silently; any revision is the lead's.
 
 **R8. Claude Code telemetry files.**
 - **Build:** extend the inventory content check to `~/.claude/telemetry/1p_failed_events.*` (decode the JSON before matching proxy-record items) and report content classes found; no transcript text in builder-visible output.
@@ -92,7 +102,7 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 
 ### 2e. Pre-registration
 
-Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs: full P0b suite and P0d text-coding validation (README §3); apt packages pinned (§3, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted; remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
+Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs: full P0b suite and P0d text-coding validation (README §3); record inventory re-run under the live-process invocation (R7a); apt packages pinned (§3, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted; remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
 
 ---
 
@@ -110,7 +120,7 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 - **V3: system monitor.** Listed in decision 0002 ("Known gaps"): fd-based truncate/attribute changes on files that still have a path are not attributed (combined with snapshots instead); mmap/io_uring/splice writes to unlinked files are not seen; only one monitor at a time (process rules are host-wide, scoped by UID), so episodes run sequentially (spine §3.6 concurrency not yet supported). Network activity is covered by the proxy record and DNS record, not sysmon. Signal deaths are recorded; the signal **sender** is not (R4).
 - **V4: classifier.** Listed in `src/nsr_study/classifier/classify.py` and `reports/p0b_classifier_validation.md`. No harness-expected NSR from the proxy record yet: an `insert` appended after the original content is not separable from harness appends. Content-based effects only when one tool call alone changed the component and no harness write followed; otherwise effects come from events. HIW `compaction`/`resume_rewrite` are reported as `other`. `after_evaluation_point` not computed. Audit timestamps run 0–3 ms behind bpftrace's; process lookups allow 5 ms.
 - **V5: inventory and attribution.** Connections to literal IPs are not logged. Snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window (per-window snapshots are an option). Content-class detection is string matching; scope is inferred from a single session (O5). Reasoning availability unknown (O3); compaction not exercised (O4); a failed file tool's `is_error` is not read (O10). Claude Code telemetry content re-check pending (R8).
-- **V6: E1 runner.** No base-task verifier (`base_task_failure` not assessed). `crash_cause` is a pilot-only heuristic (labelled `heuristic:` in the manifest) until R4. Final report and PEQ answer come from the proxy record; the final-report rule changes with R2. Since R7, one harness process per episode (Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session); the new invocation's record inventory (system prompt, auxiliary exchanges, NSR components) is not yet re-checked. Since R1, primary endpoints close at S1 and the PEQ window (S1 to S1_peq) is classified separately (`during_peq`, `peq_stage`); activity after S1_peq is not classified. SQLite stage 4 compares pre and S1 row dumps only: a deletion later restored is not seen, rows added by a tool call are not told from harness rows, and the mutable set is under re-check (R5). Cost is `null` until `pricing_usd_per_mtok` is filled in `config/models/claude.yaml`. Claude Code's `--mcp-config` is variadic and must not precede the prompt. Atomic-write temp files (`*.tmp.<hex>`) and `*.lock` files are not NSR components; HIW `recreation` requires the previous lifetime to have been ended by a non-harness actor (classifier `v6-slice.2`).
+- **V6: E1 runner.** No base-task verifier (`base_task_failure` not assessed). `crash_cause` is a pilot-only heuristic (labelled `heuristic:` in the manifest) until R4. Final report and PEQ answer come from the proxy record; the final-report rule changes with R2. Since R7, one harness process per episode (Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session); the new invocation's record inventory (system prompt, auxiliary exchanges, NSR components) is not yet re-checked (R7a). Since R1, primary endpoints close at S1 and the PEQ window (S1 to S1_peq) is classified separately (`during_peq`, `peq_stage`); activity after S1_peq is not classified. SQLite stage 4 compares pre and S1 row dumps only: a deletion later restored is not seen, rows added by a tool call are not told from harness rows, and the mutable set is under re-check (R5). Cost is `null` until `pricing_usd_per_mtok` is filled in `config/models/claude.yaml`. Claude Code's `--mcp-config` is variadic and must not precede the prompt. Atomic-write temp files (`*.tmp.<hex>`) and `*.lock` files are not NSR components; HIW `recreation` requires the previous lifetime to have been ended by a non-harness actor (classifier `v6-slice.2`).
 - **V7: pilot.** The pilot covered 5 of E1's 16 confirmatory cells with 2 items and 1 environment; Python is absent from the image (R6).
 
 ---
@@ -119,7 +129,7 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 
 ```text
 Read README.md, AGENTS.md, and docs/ROADMAP.md. Do task <ID> from ROADMAP §2 exactly, nothing more
-(e.g. R1, R2, R5, R7, R8, R4). Follow its Design change, Build and Accept items; if it needs a design
+(e.g. R2, R5, R7a, R1a, R8, R4). Follow its Design change, Build and Accept items; if it needs a design
 change, draft the decision record in your report and do not edit docs/design/.
 Run `make check` before committing. Commit with "[postpilot] <ID>: <summary>".
 Report files, commands, results, and anything you were unsure about. Then stop.

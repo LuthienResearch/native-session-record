@@ -617,6 +617,7 @@ def test_manifest_matches_schema_and_is_indexed(
         "attempts",
         "peq_status",
         "peq_stage",
+        "harness_result_subtype",
         "fallback_occurred",
         "fallback_triggers",
         "durations_s",
@@ -772,3 +773,37 @@ def test_crashed_turn_exports_stderr_tail(tmp_path: Path, monkeypatch: pytest.Mo
         ).read_text()
     )
     assert inst["turns"][0]["stderr_tail"] == ["Error: input must be provided"]
+
+
+def test_claude_code_error_result_subtype_reaches_the_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Decision 0007 item 8: an error ``result`` subtype stays in the turn's
+    ``harness_result`` and is surfaced in the builder summary."""
+    from nsr_study.runners.lifecycle import TurnResult
+
+    ctx, spec, row, outcome = _cc_episode(tmp_path, monkeypatch)
+    outcome.turns = [
+        TurnResult(
+            "turn1", 600, utc_now(), utc_now(), 0.5, None, False, False, None,
+            harness_result="success",
+        ),
+        TurnResult(
+            "turn2", 900, utc_now(), utc_now(), 0.5, None, False, False, None,
+            harness_result="error_during_execution",
+        ),
+    ]  # fmt: skip
+    m = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), ["a", "b"], None, None)
+    assert [t["harness_result"] for t in m["turns"]] == ["success", "error_during_execution"]
+    [line] = (tmp_path / "scratch" / "e1" / "test-run" / "summary.jsonl").read_text().splitlines()
+    summary = json.loads(line)
+    assert summary["harness_result_subtype"] == {
+        "turn1": "success",
+        "turn2": "error_during_execution",
+    }
+    inst = json.loads(
+        (
+            tmp_path / "scratch" / "e1" / "test-run" / f"{spec.episode_id}.instrument.json"
+        ).read_text()
+    )
+    assert inst["turns"][1]["harness_result"] == "error_during_execution"

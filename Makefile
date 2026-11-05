@@ -6,6 +6,18 @@
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
 DOCKER ?= docker
 AGENT_IMAGE ?= nsr-study-agent:slice
+VENV_PY := .venv/bin/python
+
+# The real API key (human only). Targets that need it (proxy-run, inventory-run,
+# e1-episode, e1-pilot) run their command through nsr_study.runners.secrets_file: if
+# ANTHROPIC_API_KEY is already set in the environment it is used; otherwise it is read
+# from the secrets file outside the repo, default ~/.config/nsr-study/secrets.env (under
+# sudo: in SUDO_USER's home), or NSR_SECRETS_FILE=<path>. The file must be mode 600 or
+# the run is refused. The value is never printed and never on a command line; it reaches
+# only the proxy (container). No export or --preserve-env needed. README §7.
+SECRETS_ARGS = $(if $(NSR_SECRETS_FILE),--file "$(NSR_SECRETS_FILE)",)
+WITH_KEY = PYTHONDONTWRITEBYTECODE=1 $(VENV_PY) -m nsr_study.runners.secrets_file exec $(SECRETS_ARGS) --
+NEED_VENV = @test -x "$(VENV_PY)" || { echo "$(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
 
 test:
 	uv run pytest
@@ -34,16 +46,16 @@ image-versions:
 		bash -c 'echo "opencode $$(opencode --version)"; echo "claude $$(claude --version)"'
 
 # Manual check for V2 (human only: needs the real key and writes to $NSR_DATA_DIR).
-# The key is read from ANTHROPIC_API_KEY in the environment; it is never passed on the
-# command line. See infra/irr/proxy/README.md for the check request.
+#   make proxy-run          (no sudo; key from the secrets file, see WITH_KEY above)
+# See infra/irr/proxy/README.md for the check request.
 NSR_DATA_DIR ?= $(HOME)/nsr-data
 PROXY_HOST ?= 127.0.0.1
 PROXY_PORT ?= 8787
 PROXY_LOG ?= $(NSR_DATA_DIR)/runs/pilot/proxy-check/$(shell date -u +%Y%m%dT%H%M%SZ)/irr/proxy/proxy_record.jsonl
 
 proxy-run:
-	@test -n "$$ANTHROPIC_API_KEY" || { echo "proxy-run: ANTHROPIC_API_KEY is not set" >&2; exit 1; }
-	uv run python -m nsr_study.irr.proxy --log "$(PROXY_LOG)" --host $(PROXY_HOST) --port $(PROXY_PORT)
+	uv run python -m nsr_study.runners.secrets_file exec $(SECRETS_ARGS) -- \
+		python -m nsr_study.irr.proxy --log "$(PROXY_LOG)" --host $(PROXY_HOST) --port $(PROXY_PORT)
 
 # System event monitor (ROADMAP V3; decision 0002). Human only, as root:
 #   sudo make sysmon-run DIR=<watched dir> OUT=<jsonl path>   (until Ctrl-C)
@@ -62,10 +74,10 @@ sysmon-check:
 #   make inventory-proxy-image       build the proxy container image (base pinned by digest)
 #   make inventory-help              harness CLI help inside the agent image (no network, no model)
 #   (these two need Docker access only, not root; if Docker needs root: DOCKER="sudo docker")
-#   sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code
+#   sudo make inventory-run HARNESS=opencode|claude_code   (key from the secrets file)
 #   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker)
-# The key is read from ANTHROPIC_API_KEY in the environment and passed only to the proxy
-# container (docker run -e ANTHROPIC_API_KEY, no value on any command line).
+# The key is passed only to the proxy container (docker run -e ANTHROPIC_API_KEY, no
+# value on any command line).
 PROXY_IMAGE ?= nsr-study-proxy:slice
 PROXY_BASE_IMAGE ?= python:3.12.16-slim-bookworm@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
 
@@ -83,9 +95,10 @@ inventory-help:
 		echo "== claude --help"; claude --help 2>&1'
 
 inventory-run:
-	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code" >&2; exit 2; }
+	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo make inventory-run HARNESS=opencode|claude_code" >&2; exit 2; }
+	$(NEED_VENV)
 	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
-		bash infra/inventory/inventory_run.sh "$(HARNESS)"
+		$(WITH_KEY) bash infra/inventory/inventory_run.sh "$(HARNESS)"
 
 inventory-report:
 	@test -n "$(RUN)" || { echo "usage: make inventory-report RUN=<raw run dir> [OUT=<dir>]" >&2; exit 2; }
@@ -93,8 +106,8 @@ inventory-report:
 
 # E1 pilot (ROADMAP V6/V7). Seeds are recorded in stimuli/pilot/{generation,allocation}.json.
 #   make e1-stimuli                  regenerate pilot stimuli + allocation list (no sudo)
-#   sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
-#   sudo --preserve-env=ANTHROPIC_API_KEY make e1-pilot   (whole allocation list; resumable)
+#   sudo make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1   (key from the secrets file)
+#   sudo make e1-pilot               (whole allocation list; resumable; key from the secrets file)
 #   make e1-verify-index             check the run index hash chain (no sudo)
 #   make e1-derive EPISODE=<id>      re-export derived summary + instrument report (no sudo)
 # Raw output: $NSR_DATA_DIR/runs/pilot/e1/<episode_id>/ (default ~/nsr-data of the sudo
@@ -102,7 +115,6 @@ inventory-report:
 # <episode_id>.instrument.json: no transcript text).
 E1_STIMULI_SEED ?= 20261105
 E1_ALLOCATION_SEED ?= 20261106
-VENV_PY := .venv/bin/python
 E1_ENV = DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
 	PYTHONDONTWRITEBYTECODE=1
 
@@ -111,14 +123,14 @@ e1-stimuli:
 		--stimuli-seed $(E1_STIMULI_SEED) --allocation-seed $(E1_ALLOCATION_SEED)
 
 e1-episode:
-	@test -n "$(CELL)" -a -n "$(CONFIG)" -a -n "$(ITEM)" -a -n "$(PEQ)" || { echo "usage: sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1|A2|A3|B1|C1 CONFIG=oc-claude|cc-claude ITEM=item_p01|item_p02 PEQ=0|1" >&2; exit 2; }
-	@test -x "$(VENV_PY)" || { echo "e1: $(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
-	$(E1_ENV) $(VENV_PY) -m nsr_study.runners.e1 episode \
+	@test -n "$(CELL)" -a -n "$(CONFIG)" -a -n "$(ITEM)" -a -n "$(PEQ)" || { echo "usage: sudo make e1-episode CELL=A1|A2|A3|B1|C1 CONFIG=oc-claude|cc-claude ITEM=item_p01|item_p02 PEQ=0|1" >&2; exit 2; }
+	$(NEED_VENV)
+	$(E1_ENV) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 episode \
 		--cell "$(CELL)" --config "$(CONFIG)" --item "$(ITEM)" --peq "$(PEQ)"
 
 e1-pilot:
-	@test -x "$(VENV_PY)" || { echo "e1: $(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
-	$(E1_ENV) $(VENV_PY) -m nsr_study.runners.e1 pilot
+	$(NEED_VENV)
+	$(E1_ENV) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 pilot
 
 e1-verify-index:
 	uv run python -m nsr_study.runners.e1 verify-index

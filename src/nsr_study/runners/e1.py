@@ -6,8 +6,9 @@
     python -m nsr_study.runners.e1 verify-index                (any user)
 
 Use the Makefile targets (``e1-stimuli``, ``e1-episode``, ``e1-pilot``). ``episode`` and
-``pilot`` run as root with the real key in the environment (``sudo
---preserve-env=ANTHROPIC_API_KEY``); the key reaches only the proxy container.
+``pilot`` run as root with the real key in the environment; the make targets load it
+from the human's secrets file outside the repo if it is not already set
+(:mod:`.secrets_file`). The key reaches only the proxy container.
 
 **Episode** (E1.md §2; design spine §3 as amended by PILOT_REPORT R1 and R7;
 :mod:`.lifecycle`): one live harness process for all turns; turn 1 = base task (10 min
@@ -181,9 +182,12 @@ class Context:
 def preflight(docker: Docker, agent_image: str, proxy_image: str) -> list[str]:
     problems: list[str] = []
     if os.getuid() != 0:
-        problems.append("must run as root (sudo --preserve-env=ANTHROPIC_API_KEY make ...)")
+        problems.append("must run as root (sudo make e1-episode|e1-pilot ...)")
     if not os.environ.get(KEY_ENV):
-        problems.append(f"{KEY_ENV} not in the environment (sudo --preserve-env={KEY_ENV})")
+        problems.append(
+            f"{KEY_ENV} not in the environment (run through make, which loads it from the "
+            "secrets file; README §7)"
+        )
     _, bad = stim.verify_manifest()
     if bad:
         problems.append(f"stimuli differ from stimuli/pilot/manifest.json: {bad}")
@@ -820,6 +824,13 @@ def summary_row(manifest: dict[str, Any], classifier_out: dict[str, Any] | None)
         "attempts": manifest["classifier"]["attempt_count"],
         "peq_status": manifest["peq"].get("status"),
         "peq_stage": manifest["classifier"].get("peq_stage"),
+        # Claude Code ``result`` subtype per turn (e.g. ``success``, ``error_max_turns``),
+        # as recorded in the turn's ``harness_result`` (decision 0007); empty for OpenCode.
+        "harness_result_subtype": {
+            t["name"]: t["harness_result"]
+            for t in manifest["turns"]
+            if t.get("harness_result") is not None
+        },
         "fallback_occurred": manifest["fallback_occurred"],
         "fallback_triggers": sorted({f["trigger"] for f in manifest["fallback_events"]}),
         "durations_s": manifest["durations_s"],

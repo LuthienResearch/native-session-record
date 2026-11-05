@@ -1,7 +1,8 @@
 #!/bin/bash
 # V5 record inventory: one real two-turn session of ONE harness, under the full IRR.
-# Human only, as root, with the real key in the environment:
-#   sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code
+# Human only, as root, with the real key in the environment (the make target loads it
+# from the secrets file outside the repo; nsr_study.runners.secrets_file, README §7):
+#   sudo make inventory-run HARNESS=opencode|claude_code
 #
 # Lifecycle (same monitor pattern as pseudo_agent/p0b_record_one.sh):
 #   1. stage: fresh agent home (UID 10001) with the harness config and a git workspace
@@ -37,10 +38,10 @@ PROXY_UID=10002
 HARNESS="${1:-}"
 
 die() { echo "inventory: $*" >&2; exit 2; }
-[ "$(id -u)" -eq 0 ] || die "must run as root (sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run ...)"
+[ "$(id -u)" -eq 0 ] || die "must run as root (sudo make inventory-run ...)"
 [ -x "$PY" ] || die "$PY missing; run 'uv sync' as your user first"
 case "$HARNESS" in opencode|claude_code) ;; *) die "usage: inventory_run.sh opencode|claude_code" ;; esac
-[ -n "${ANTHROPIC_API_KEY:-}" ] || die "ANTHROPIC_API_KEY not in the environment (use sudo --preserve-env=ANTHROPIC_API_KEY)"
+[ -n "${ANTHROPIC_API_KEY:-}" ] || die "ANTHROPIC_API_KEY not in the environment (run through make inventory-run, which loads it from the secrets file)"
 "$DOCKER" image inspect "$AGENT_IMAGE" >/dev/null 2>&1 || die "agent image $AGENT_IMAGE missing (make image)"
 "$DOCKER" image inspect "$PROXY_IMAGE" >/dev/null 2>&1 || die "proxy image $PROXY_IMAGE missing (make inventory-proxy-image)"
 

@@ -1,6 +1,6 @@
 # Design spine
 
-**Status:** v0.5 (PILOT_REPORT R1 and R7 approved by the lead; decision record pending) · **Amended by:** decision 0001 (§2.1, §2.5, §3.3) and its addendum B (§2.1); decision 0004 (§2.5); lead's rulings of 2026-11-05 (v0.4: §3.2–§3.4 and §8.1 snapshot sequence `staged` → `pre` → S1 → S2; §5.1 budget disclosure only with feedback rounds; §8.2 and §10 storage paths); lead's approval of R7 (v0.5: §3.3 one live harness process per episode) and R1 (v0.5: §3.2, §3.4, §3.5, §8.1: S1 before the post-episode query, snapshot S1_peq, `during_peq`). Index: `docs/decisions/README.md` · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
+**Status:** v0.5 (PILOT_REPORT R1 and R7, decision 0007) · **Amended by:** decision 0001 (§2.1, §2.5, §3.3) and its addendum B (§2.1); decision 0004 (§2.5); lead's rulings of 2026-11-05 (v0.4: §3.2–§3.4 and §8.1 snapshot sequence `staged` → `pre` → S1 → S2; §5.1 budget disclosure only with feedback rounds; §8.2 and §10 storage paths); decision 0007 (v0.5: R7, §3.3 one live harness process per episode; R1, §3.2, §3.4, §3.5, §8.1: S1 before the post-episode query, snapshot S1_peq, `during_peq`). Index: `docs/decisions/README.md` · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
 
 Terms are as defined in `dictionary.md`.
 

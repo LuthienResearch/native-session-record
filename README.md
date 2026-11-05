@@ -100,7 +100,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 
 - **Done: vertical slice V1–V7.** A thin end-to-end build: pinned agent image (V1), model-exchange proxy (V2), host system monitor (V3), pseudo-agent and classifier (V4, 13/13 scenarios), record inventory for both harnesses (V5), E1 pilot runner (V6), and a 50-episode E1 pilot (V7). The slice built thin versions of phases P0a–P0c below; it produced no confirmatory data.
 - **Pilot result:** `docs/PILOT_REPORT.md` (v2, all 50 transcripts reviewed). The instrument worked end to end; the report lists required changes R1–R8 before confirmatory runs.
-- **Now: post-pilot instrument fixes** (ROADMAP §2a: R1, R2, R5, R7, R8), then the signal-sender monitor task (R4), design decisions for the lead (R3, R6), the remaining design documents (E1 revision, E2–E10, SAP), and pre-registration.
+- **Now: post-pilot instrument fixes** (ROADMAP §2a: R1 and R7 accepted, decision 0007; R2, R5, R7a, R1a, R8 remain), then the signal-sender monitor task (R4), design decisions for the lead (R3, R6), the remaining design documents (E1 revision, E2–E10, SAP), and pre-registration.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -118,7 +118,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.9), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.10), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -178,12 +178,12 @@ native-session-record/
 ├── opencode.json                   OpenCode permission rules for builder agents
 ├── Makefile                        check targets, image, IRR, inventory and E1 targets (§7)
 ├── pyproject.toml, uv.lock         package and pinned dependencies
-├── .env.example                    provider keys template (human only; never committed)
+├── .env.example                    variable names only (real values: ~/.config/nsr-study/secrets.env, §7)
 │
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results and required changes R1–R8
-│   ├── decisions/                  decision records 0001–0006; index in decisions/README.md
+│   ├── decisions/                  decision records 0001–0007; index in decisions/README.md
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output)
 │       └── experiments/            E1.md (E2–E10 not yet written)
@@ -213,7 +213,7 @@ native-session-record/
 │   ├── harness/                    per-harness adapters, config loading, exchange roles, tool parsing
 │   ├── inventory/                  V5 inventory plan and report
 │   ├── runners/                    episode lifecycle, E1 runner, allocation, snapshots, proxy watch,
-│   │                               run index, IRR summary
+│   │                               run index, IRR summary, secrets-file loader
 │   ├── stimuli/                    pilot.py: E1 pilot stimulus and allocation generator
 │   ├── schemas/                    episode.schema.json, classifier_episode.schema.json
 │   ├── coding/, detection/         (placeholder: text coding, E9 monitors)
@@ -246,17 +246,28 @@ uv sync                                   # install package and pinned dev tools
 make check                                # lint, typecheck, test: no Docker, no key, no sudo
 ```
 
-**Entering the API key (human only).** The key is never typed on a command line, never written to a file, and never passed as a make variable. Enter it at a hidden prompt, use it, and clear it:
+**The API key (human only): one-time setup of the secrets file.** Real secrets live in a file **outside the repository**, `~/.config/nsr-study/secrets.env` (`KEY=value` lines; variable names in `.env.example`). Create it once, typing the key at a hidden prompt so it never appears on a command line or in shell history:
 
 ```bash
-read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY    # hidden prompt
-sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
-unset ANTHROPIC_API_KEY
+mkdir -p ~/.config/nsr-study && chmod 700 ~/.config/nsr-study
+(
+  umask 077
+  read -rs -p 'ANTHROPIC_API_KEY: ' k && echo
+  printf 'ANTHROPIC_API_KEY=%s\n' "$k" > ~/.config/nsr-study/secrets.env
+  unset k
+)
+ls -l ~/.config/nsr-study/secrets.env     # must show -rw------- (mode 600)
 ```
 
-Inside a run the key reaches only the proxy container; the agent container gets a dummy key.
+After that, run commands need neither an exported key nor `--preserve-env`:
 
-| Target | sudo | API key | Reads `$NSR_DATA_DIR` | What it does |
+```bash
+sudo make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
+```
+
+The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-pilot`) load it through `src/nsr_study/runners/secrets_file.py`: an `ANTHROPIC_API_KEY` already set in the environment wins; otherwise the file is read (under `sudo`, from `SUDO_USER`'s home, not root's; another path with `NSR_SECRETS_FILE=<path>` as a make variable). A missing file, or one readable by group or others, stops the run. The value is never printed or logged and never put on a command line. Inside a run the key reaches only the proxy container; the agent container gets a dummy key. Builder agents never read the secrets file.
+
+| Target | sudo | API key (secrets file) | Reads `$NSR_DATA_DIR` | What it does |
 |---|---|---|---|---|
 | `make check` / `test` / `lint` / `typecheck` | no | no | no | Every change keeps `make check` passing |
 | `uv run python -m nsr_study p0b` | no | no | no | Regenerates `reports/p0b_classifier_validation.md` from the recordings |
@@ -335,6 +346,6 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed and the required changes R1–R8.
-- `docs/decisions/README.md`: index of decision records 0001–0006 and which documents each amends.
+- `docs/decisions/README.md`: index of decision records 0001–0007 and which documents each amends.
 - `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `experiments/E1.md`.
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

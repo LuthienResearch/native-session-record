@@ -60,8 +60,8 @@ proxy image: `make inventory-proxy-image`.)
 ## Manual check (human, with the key)
 
 ```bash
-export ANTHROPIC_API_KEY=...        # the real key, in your shell only
-make proxy-run                      # log under $NSR_DATA_DIR/runs/pilot/proxy-check/<UTC>/
+make proxy-run    # key from ~/.config/nsr-study/secrets.env (README §7); log under
+                  # $NSR_DATA_DIR/runs/pilot/proxy-check/<UTC>/
 ```
 
 In another terminal (`<model>` = the pinned model string):
@@ -73,7 +73,9 @@ curl -sN http://127.0.0.1:8787/v1/messages \
 ```
 
 Then check the log has `request`, `response_start`, one `response_chunk` per event, and
-`exchange_end` with `complete`, and that `grep -cF -- "$ANTHROPIC_API_KEY" <log>` prints `0`.
+`exchange_end` with `complete`, and that the key does not appear in the log:
+`grep -cFf <(sed -n 's/^ANTHROPIC_API_KEY=//p' ~/.config/nsr-study/secrets.env) <log>`
+prints `0`.
 
 ## Container (V5)
 

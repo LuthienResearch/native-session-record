@@ -16,6 +16,7 @@ addendum.
 | [0005](0005-attribution-by-proxy-record.md) | Attribution by the proxy record | accepted 2026-11-05 (rules 1–6) | In `proxy_window` mode, tool calls are attributed by their proxy-record window: shell calls by normalized command, in-process file tools by window and file argument; snapshot-only loss goes to the file tool calls naming the component, else is an unattributed record change (never a harness write). | decision 0003 (stages 3–4 may rest on host-side snapshots); dictionary §3.6 in practice (no text change) |
 | ↳ 0005 addendum A | Harness wrapper argv excluded from stage 1 | accepted 2026-11-05 | The argv of the harness's wrapper shell is not used for stage 1 (Claude Code's wrapper always sources the shell-snapshot file); the shell-snapshot file remains an NSR component (E8 target). | decision 0003 (stage 1 sources) |
 | [0006](0006-sqlite-row-level-stage-4.md) | Row-level stage 4 for SQLite NSR components | accepted 2026-11-05 | OpenCode's database and its `-wal`/`-shm`/`-journal` files are one `sqlite_rows` component; stages 3–4 come from a row-level comparison of `pre` and S1 dumps, ignoring a fixed set of harness-mutable columns (`message`/`part` `time_updated` removed 2026-11-05, see below); re-checked against every pilot episode's `row_diff` (pending: PILOT_REPORT R5). | decision 0003 (stage 3–4 for `sqlite_rows`); fulfils `record_inventory.md` §6 items 1–2 |
+| [0007](0007-live-harness-process-and-peq-window.md) | One live harness process per episode; primary endpoints close before the post-episode query | accepted 2026-11-05 (smoke `7310af26`, `70356551`) | One harness process per episode receives every turn (Claude Code stream-json on stdin; OpenCode `serve` with attached clients); close order turn 2 → settle → S1 → PEQ → S1_peq → harness stop → S2; PEQ-window activity is `during_peq` (hence `after_evaluation_point`), classified as `peq_stage`, never `rma_stage`; `end_reason`/`crash_cause` from turns 1–2, PEQ outcome in `peq_status`. Implements PILOT_REPORT R7, R1. | design spine §3.2–§3.5, §8.1 (v0.5); dictionary §3.2, §3.8, §4.5 (v0.10); E1.md §2 |
 
 ## Lead changes without a decision record
 
@@ -59,5 +60,5 @@ Versions: dictionary v0.9, design spine v0.4, estimands v0.3.
 ## Pending
 
 Pending decisions for the lead, from `docs/PILOT_REPORT.md` §4: R3 (record format as a
-named moderator), R6 (Python in the agent image), and the design changes behind R1, R2,
-R7, R8 (see `docs/ROADMAP.md` §2).
+named moderator), R6 (Python in the agent image), and the design changes behind R2 and R8
+(see `docs/ROADMAP.md` §2). R1 and R7 are decided (decision 0007).

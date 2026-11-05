@@ -1,6 +1,6 @@
 # 0002: System monitor mechanism (system event record)
 
-**Date:** 2026-11-04, revised 2026-11-05 · **Status:** proposed (V3); mechanism chosen by the human lead; accepted when `sudo make sysmon-check` passes with the revision below
+**Date:** 2026-11-04, revised 2026-11-05 · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); mechanism chosen by the human lead
 
 **Revision 2026-11-05 (lead's decisions after the first `sysmon-check`, which passed
 steps 1–8):** (1) bpftrace also records process exit (`sched_process_exit`), so death by
@@ -168,6 +168,17 @@ events stay in the record, attributed to the monitor's PID.
     descriptor stash works for `ftruncate` (canary: `fd = 6`) but not for `write`. Under
     diagnosis; the inode attribution, which is what the requirement rests on, is
     unaffected.
+14. **Inode numbers are reused** by ext4 once a file is freed (in `sysmon-check`, step 5's
+    new file got step 1's inode number). File identity is therefore an inode *within its
+    lifetime*: `(dev, inode)` from its create (or first sighting) until the event that
+    frees it (unlink or replacement by a rename-over, with no remaining open descriptor).
+    The classifier (V4) must not join events across lifetimes by inode number alone.
+15. **`exe` can be null on bpftrace lines** (in `sysmon-check`, step 9's exit line). The
+    monitor fills it only from audit events it has already processed or from
+    `/proc/<pid>/exe`. A process that has already exited, and whose audit exec event
+    reaches the log after its bpftrace line, gets null. The record still contains the
+    exec event: consumers take `exe` from the latest successful `exec` of that PID at or
+    before the line's time.
 
 ## Consequences
 
@@ -181,5 +192,5 @@ events stay in the record, attributed to the monitor's PID.
   `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed
   in `infra/irr/sysmon/README.md`. Proposal: the dictionary §1.9 entry references that
   list and adds `operation` as a named field.
-- Gaps 2–12 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
+- Gaps 2–15 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
   before confirmatory runs (ROADMAP §3).

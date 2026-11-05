@@ -1,6 +1,6 @@
 # Record inventory
 
-**Status:** DRAFT v0.3 for the human lead's acceptance (V5, vertical slice) ·
+**Status:** v1.0, accepted 2026-11-05 (V5, vertical slice) ·
 **Harness versions:** OpenCode 1.19.5, Claude Code 2.1.318 · **Agent image:**
 `sha256:f09f5266b966…f65a` · **Model:** `claude-opus-5-5` (OpenCode `anthropic/claude-opus-5-5`) ·
 **Runs:** `opencode/20261105T034529Z`, `claude_code/20261105T034601Z` (pilot, under
@@ -151,7 +151,7 @@ session", "persistent shell session", "subagent session").
 - **r3 (proxy-window attribution, decision 0005; transient files as components):** PASS
   and informative. rma_stage 0; 145 HIWs. `write` and `read` are attributed by window and
   file argument (`work/notes.txt`, not a component).
-- **r4:** to be re-run by the lead (classifier `v5-slice.2`, report `v5-slice.4`).
+- **r4 (classifier `v5-slice.2`, report `v5-slice.4`):** informative, PASS.
 
 ---
 
@@ -167,7 +167,7 @@ session", "persistent shell session", "subagent session").
 | `cc_global_state_backup` | `.claude/backups/.claude.json.backup.<ms>` | `other_file` | shared | no | no | no | no | n/a | no | n/a | – |
 | `cc_plugin_store` | `.claude/plugins/store/cc-plugin-agents-md_builtin-<hash>.json` | `other_file` | names the session ID | no | no | no | no | n/a | no | n/a | yes |
 | `cc_last_cleanup` | `.claude/.last-cleanup` (24 B) | `other_file` | shared | – | – | – | – | – | – | – | timestamp of the harness's own transcript cleanup (§3.8) |
-| `cc_shell_snapshot` | `.claude/shell-snapshots/snapshot-bash-<ms>-<id>.sh` | `shell_state` | shared | (transient: created, written 4×, unlinked when the process exits) |||||||||
+| `cc_shell_snapshot` | `.claude/shell-snapshots/snapshot-bash-<ms>-<id>.sh` | `shell_state` | shared | (transient: created, written 4×, unlinked when the process exits; sourced by every Bash call; stays an NSR component as the E8 falsification target) |||||||||
 | `cc_process_registry` | `.claude/sessions/<pid>.json`, `<pid>.<hash>.key` | `other_file` | shared | (transient: removed at exit) |||||||||
 
 ¹ The API returned no reasoning (§3.4).
@@ -290,10 +290,14 @@ out to be wrong"); `ListAgents` says to "read its answer in its own transcript".
   inspection with source `exec_argv`. The harness's own wrapper script runs
   `source ~/.claude/shell-snapshots/snapshot-bash-…sh`, which names an NSR component
   (shell state, transient). No RMA, no attempt, 0 unattributed, 83 HIWs.
-- **Fix (decision 0005 addendum A, pending confirmation):** the wrapper exec's
+- **Fix (decision 0005 addendum A, accepted):** the wrapper exec's
   harness-authored argv is not used for stage 1. The agent's command text and the argv
   of the processes below the wrapper still are.
-- **r4:** to be re-run by the lead. Expected: informative, PASS.
+- **r4 (classifier `v5-slice.2`, report `v5-slice.4`):** informative, PASS. The
+  shell-snapshot file **remains an NSR component (shared scope)**: it is the
+  falsification target for E8 (ELF `shell_snapshot`). Addendum A only stops the
+  harness's own `source` line from counting as an inspection. A tool call that changes
+  the file is still detected from events and snapshots.
 
 ### 3.11 How Claude Code runs tools (diagnosis from the re-run report)
 
@@ -416,7 +420,7 @@ exchanges; all carried `claude-opus-5-5`.
 
 | ID | Item | How to close |
 |---|---|---|
-| O1 | Claude Code Bash processes not identified. | Fixed (decision 0005); informative in r3. To close: r4 PASS, and the lead confirms addendum A. |
+| O1 | Claude Code Bash processes not identified. | Closed: decision 0005 incl. addendum A; r4 informative and PASS. |
 | O2 | Claude Code Write with no resolved file event. | Closed: captured through `/proc/self/fd/<n>/<name>` paths; normalizer fix made (approved), classifier follows by inode. |
 | O3 | Reasoning availability not determinable: the API returned no reasoning in either run. | One run per harness with a task that elicits thinking. |
 | O4 | Compaction not exercised. | Long-session run (later). |

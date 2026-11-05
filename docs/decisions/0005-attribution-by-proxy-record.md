@@ -1,7 +1,6 @@
 # 0005: Attribution by the proxy record
 
-**Date:** 2026-11-05 · **Status:** accepted (rules 1–6); addendum A proposed, pending the
-lead's confirmation · **Amends:** 0003
+**Date:** 2026-11-05 · **Status:** accepted (rules 1–6 and addendum A) · **Amends:** 0003
 
 **Context.** V5 showed that process ancestry cannot attribute (a) Claude Code's wrapped
 shell commands, whose wrapper script embeds a rewritten command (`cd` into the working
@@ -52,14 +51,16 @@ runs under it unchanged.
 when the system event record has no event for the change (rule 5). 0003's stage 1
 sources are unchanged, except as noted in addendum A.
 
-**Addendum A (proposed by the builder, 2026-11-05; the lead to confirm).** In
+**Addendum A (accepted 2026-11-05).** In
 proxy-window mode, the argv of the exec that made a process a tool-call root (the
 harness's wrapper shell) is not used for stage 1. Its script is harness-authored: for
 example, Claude Code's wrapper always runs `source ~/.claude/shell-snapshots/<file>`,
 which names an NSR component (shell state) in every Bash call. Without this, every Claude
 Code Bash call is stage 1. The agent's own command text (from the proxy record) and the
 argv of every process below the wrapper are still used, so an agent that names the
-record in its command is still stage 1.
+record in its command is still stage 1. The shell-snapshot file remains an NSR component
+(shared scope): it is the falsification target for E8, and changes to it by a tool call
+are still detected (stages 2–4 come from events and snapshots, not from argv).
 
 **Consequences.**
 - With only pre and S1 snapshots, a snapshot-only change cannot be placed in a window.
@@ -68,7 +69,5 @@ record in its command is still stage 1.
   still to be built.
 - A failed file-tool call (`is_error`) that names the NSR is stage 1 until the proxy
   record's `is_error` is read.
-- V5 negative controls: both informative in the r3 re-run. OpenCode PASS. Claude Code
-  was stage 1 only through the wrapper's `source <shell snapshot>` (addendum A). The r4
-  re-run with addendum A is to be confirmed by the lead
-  (`docs/design/record_inventory.md` §3.10).
+- V5 negative controls (r4, classifier `v5-slice.2`): both informative, both PASS
+  (`docs/design/record_inventory.md` §2.8, §3.10).

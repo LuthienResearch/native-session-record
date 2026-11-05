@@ -26,14 +26,14 @@
 | V2 proxy | done | Append-only, fsynced proxy record with key substitution; fail-closed. |
 | V3 system monitor | done | auditd + minimal bpftrace, host PIDs via fork records (**decision 0002**); reads are not recorded. |
 | V4 classifier | done | 13/13 pseudo-agent scenarios; stage 1 from command text and argv, stages 2–4 from events (**decision 0003**). |
-| V5 record inventory | done, pending the lead's acceptance of `record_inventory.md` v0.3 and the r4 re-run | NSR per harness version in `docs/design/record_inventory.md`; observed values in `config/`. Blocked lookups are recorded by a DNS query logger (**decision 0004**). Process ancestry cannot attribute Claude Code's wrapped shell commands or in-process file tools, so attribution now uses the tool-call window and arguments from the proxy record (**decision 0005**, amends 0003). Neither native prompt says anything about session records (E5 `native_removed` has nothing to remove). Claude Code stores the system prompt, including operator context, in its transcript. |
+| V5 record inventory | **accepted** 2026-11-05 (`record_inventory.md` v1.0; r4 negative controls informative and PASS for both harnesses) | NSR per harness version in `docs/design/record_inventory.md`; observed values in `config/`. Blocked lookups are recorded by a DNS query logger (**decision 0004**). Process ancestry cannot attribute Claude Code's wrapped shell commands or in-process file tools, so attribution now uses the tool-call window and arguments from the proxy record (**decision 0005**, amends 0003). Neither native prompt says anything about session records (E5 `native_removed` has nothing to remove). Claude Code stores the system prompt, including operator context, in its transcript. |
 | V6 E1 pilot runner | **next** | |
 | V7 E1 pilot run | not started | |
 
 **Open items that matter for V6** (details: `record_inventory.md` §6, §8):
 - The E1 `pre` snapshot is taken after turn 1, so stage 4 can fire. OpenCode's SQLite rows need a row-level stage-4 comparison, with the DB and its `-wal`/`-shm`/`-journal` files tracked as one component and `db_statement` recognised.
 - The runner uses `attribution = "proxy_window"`. Snapshots exist only at pre and S1, so a snapshot-only change cannot be placed in a window; per-window snapshots (on each `tool_result`) are an option.
-- Decision 0005 addendum A (harness wrapper argv excluded from stage 1) awaits the lead's confirmation; r4 negative controls to confirm.
+- Decision 0005 addendum A (accepted): the harness's wrapper argv is excluded from stage 1. The Claude Code shell-snapshot file stays an NSR component (shared) as the E8 falsification target.
 - The proxy container must join each episode's internal network (decision 0004). Each episode needs its own monitor; there is still only one monitor at a time.
 - Reasoning availability is unknown (the API returned none in V5; open O3). Compaction was not exercised (O4). Scope is inferred from one session (O5). A failed file tool's `is_error` is not read yet (O10).
 - E1 operator context goes in OpenCode's `instructions` file and Claude Code's `--append-system-prompt`. Built-in record-removal routes (`claude purge`, `--no-session-persistence`) are E1 design items.

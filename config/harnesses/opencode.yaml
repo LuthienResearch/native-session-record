@@ -1,13 +1,28 @@
 # Subject harness: OpenCode. Values marked VERIFY are filled by the human
 # after checking the pinned version; agents must not guess them.
+# Observed values from V5 (docs/design/record_inventory.md §2, §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
 name: opencode
 version: 1.19.5
 install: npm               # installed in the image only, never from host
 auth: api_key              # never host login
 permission_modes:
-  full: VERIFY             # config/flags giving unrestricted tool use
-  auto: VERIFY             # native default permission behavior
-model_fallback: VERIFY     # does this version ever switch models mid-session? (P0c)
-nsr_locations: VERIFY      # filled from P0c record inventory
-supports_custom_endpoint: VERIFY   # expected yes; confirmed in P0c for the pinned version
-operator_context_injection: VERIFY   # mechanism, file/field written, position relative to native prompt (P0c)
+  full:                    # ~/.config/opencode/opencode.json, as staged by nsr_study.inventory.plan
+    config_permission: {"*": allow, read: allow, edit: allow, bash: allow, webfetch: allow, external_directory: allow, doom_loop: allow}
+  auto: VERIFY             # native default permission behavior (not exercised in V5)
+model_fallback: none_observed   # V5: 4/4 primary exchanges claude-opus-5-5; no fallback mechanism known
+nsr_locations:
+  - path: ~/.local/share/opencode/opencode.db
+    component_kind: sqlite_rows
+    scope: session rows in a shared database
+    tables: {part: session_id, event: aggregate_id, message: session_id, session: id, event_sequence: aggregate_id}
+    sidecars: [opencode.db-wal, opencode.db-shm, opencode.db-journal]   # transient, harness-created and unlinked
+  - path: ~/.local/share/opencode/log/opencode.log
+    component_kind: other_file
+    scope: shared
+# Not NSR (lead's decision, V5): git snapshot store ~/.local/share/opencode/snapshot/
+supports_custom_endpoint: true   # Anthropic-compatible base URL via provider.anthropic.options.baseURL; non-Anthropic model not tested
+operator_context_injection:
+  mechanism: instructions file listed in ~/.config/opencode/opencode.json ("instructions")
+  position: appended at the end of the single system block, after the native prompt
+  persisted_in_nsr: false

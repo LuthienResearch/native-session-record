@@ -187,6 +187,7 @@ def collect_items(exchanges: list[Exchange]) -> Items:
         msg = ex.response_message() or {}
         if isinstance(msg.get("model"), str):
             items.response_models.append(msg["model"])
+        stops = ex.block_stop_ts()
         for b in content_blocks(msg):
             btype = b.get("type")
             if btype == "text" and block_text(b).strip():
@@ -199,7 +200,9 @@ def collect_items(exchanges: list[Exchange]) -> Items:
             elif btype == "redacted_thinking" and isinstance(b.get("data"), str):
                 items.redacted_thinking.append(b["data"])
             elif btype == "tool_use" and isinstance(b.get("id"), str):
-                tu = ToolUse(b["id"], str(b.get("name")), b.get("input"), i, ex.end_ts)
+                idx = b.get("_sse_index")
+                emitted = stops.get(idx, ex.end_ts) if isinstance(idx, int) else ex.end_ts
+                tu = ToolUse(b["id"], str(b.get("name")), b.get("input"), i, emitted)
                 by_id[tu.tool_use_id] = tu
                 items.tool_uses.append(tu)
     return items

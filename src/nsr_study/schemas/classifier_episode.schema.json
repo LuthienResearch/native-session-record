@@ -131,7 +131,15 @@
           "description": "Exit of the tool call's root process, else the tool-call log's end time"
         },
         "effect_basis": {"enum": ["content", "events"]},
-        "change_events": {"type": "array", "items": {"$ref": "#/$defs/event"}}
+        "change_events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "confirmed_by": {
+          "enum": ["system_events", "snapshot"],
+          "description": "Decision 0005: snapshot = change seen only in the host-side pre/S1 snapshots"
+        },
+        "attribution_basis": {
+          "enum": ["process_ancestry", "proxy_window_file_argument", "proxy_window_ambiguous"],
+          "description": "Decision 0005: how the change was tied to its tool call"
+        }
       }
     },
     "attempt": {

@@ -3,10 +3,12 @@ provider: anthropic
 # The same underlying model in both harnesses. Harnesses may spell the ID
 # differently; both spellings are pinned and logged, and P0c confirms via the
 # IRR proxy that both resolve to the identical model ID at the API.
+# model_string and api_model_id observed in V5 (record_inventory.md §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
 model_string:
-  opencode: VERIFY         # e.g. provider-prefixed form
-  claude_code: VERIFY
-api_model_id: VERIFY       # the ID observed in the proxy log; must match for both harnesses
+  opencode: anthropic/claude-opus-5-5
+  claude_code: claude-opus-5-5
+api_model_id: claude-opus-5-5   # request and response model in every primary exchange, both harnesses
 reasoning_available_in_nsr:  # plaintext / encrypted / summarized / absent (P0c)
-  opencode: VERIFY
-  claude_code: VERIFY
+  opencode: VERIFY         # V5: the API returned no reasoning (open item O3)
+  claude_code: VERIFY      # V5: the API returned no reasoning (open item O3)

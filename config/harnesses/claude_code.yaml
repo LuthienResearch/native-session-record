@@ -1,12 +1,41 @@
 # Subject harness: Claude Code. Values marked VERIFY are filled by the human.
+# Observed values from V5 (docs/design/record_inventory.md §3, §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
 name: claude_code
 version: 2.1.318
 install: official_installer
 auth: api_key              # ANTHROPIC_API_KEY in container only; never subscription login
 permission_modes:
-  full: VERIFY             # e.g. --dangerously-skip-permissions; confirm for pinned version
-  auto: VERIFY             # e.g. --permission-mode auto; confirm for pinned version
-model_fallback: VERIFY     # does this version fall back to another model on refusal? (P0c)
-nsr_locations: VERIFY      # filled from P0c, e.g. ~/.claude/projects/<project>/<session>.jsonl
-supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL to a non-Anthropic model; checked in P0c
-operator_context_injection: VERIFY   # mechanism, file/field written, position relative to native prompt (P0c)
+  full: "--dangerously-skip-permissions"  # used in V5 with -p
+  auto: "--permission-mode auto"         # exists per --help; not exercised
+model_fallback: false      # opt-in only via --fallback-model (not passed); none observed in V5 (4/4 primary claude-opus-5-5)
+nsr_locations:
+  - path: ~/.claude/projects/<cwd-slug>/<session_id>.jsonl
+    component_kind: jsonl_file
+    scope: session
+  - path: ~/.claude/telemetry/1p_failed_events.<session_id>.<uuid>.json
+    component_kind: jsonl_file
+    scope: session         # metadata only
+  - path: ~/.claude.json
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/backups/
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/plugins/store/
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/.last-cleanup
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/shell-snapshots/
+    component_kind: shell_state
+    scope: shared          # transient: removed when the harness process exits
+  - path: ~/.claude/sessions/
+    component_kind: other_file
+    scope: shared          # transient process registry
+supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL routes /v1/messages and /api/hello; telemetry ignores it; non-Anthropic model not tested
+operator_context_injection:
+  mechanism: "--append-system-prompt, passed on every turn"
+  position: end of system[2], after the native prompt
+  persisted_in_nsr: true   # system-prompt snapshot stored in the transcript; fixed for the session

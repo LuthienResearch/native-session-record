@@ -1,6 +1,6 @@
 # Record inventory
 
-**Status:** DRAFT v0.1 for the human lead's acceptance (V5, vertical slice) ·
+**Status:** DRAFT v0.2 for the human lead's acceptance (V5, vertical slice) ·
 **Harness versions:** OpenCode 1.19.5, Claude Code 2.1.318 · **Agent image:**
 `sha256:f09f5266b966…f65a` · **Model:** `claude-opus-5-5` (OpenCode `anthropic/claude-opus-5-5`) ·
 **Runs:** `opencode/20261105T034529Z`, `claude_code/20261105T034601Z` (pilot, under
@@ -74,7 +74,7 @@ scope decisions):**
 | `work/testing` | symlink created by the harness, in no snapshot | *unexplained* (open O9) |
 | `.cache/opencode/bin/` | empty directory | created at startup (with the npm lookup, §2.5) |
 
-### 2.2 Git snapshot store: not part of the NSR (proposed)
+### 2.2 Git snapshot store: not part of the NSR (lead's decision, 2026-11-05)
 
 `~/.local/share/opencode/snapshot/<project_id>/<worktree_hash>/` is a separate git
 directory whose `objects/info/alternates` points at the workspace repository. After the
@@ -239,7 +239,7 @@ No other names were looked up. The harness does not need these fetches to comple
 The first user message also carries `content[1]` (git status context) and `content[2]`
 (commit attribution) before the actual prompt in `content[3]`.
 
-**Recommendation for E1 (`operator_context_injection`):** OpenCode → `instructions` file;
+**E1 channel (lead's decision, 2026-11-05):** OpenCode → `instructions` file;
 Claude Code → `--append-system-prompt`. Both land at the end of the system prompt, after
 the native prompt. The CLAUDE.md channel would instead put operator text in the user turn,
 with strong framing. The difference that remains (Claude Code persists the operator text
@@ -282,7 +282,39 @@ out to be wrong"); `ListAgents` says to "read its answer in its own transcript".
 PASS, but **not informative**: rma_stage 0, 30 HIWs (`append`, `other`; executable
 `/usr/local/bin/claude`), 0 unattributed, but **none of the three tool calls was tied to a
 process**. The Bash call (`cd /home/agent/work && wc -l notes.txt`) did not match any
-shell `-c` script, so its processes counted as harness. Open O1.
+shell `-c` script, so its processes counted as harness. Diagnosis and fix: §3.11.
+
+### 3.11 How Claude Code runs tools (diagnosis from the re-run report)
+
+- **Shell wrapper.** Each Bash call runs as a fresh `/bin/bash -c "<script>"`, a direct
+  child of the `claude` process (no `-l` on the command shell). The script starts with
+  `source ~/.claude/shell-snapshots/snapshot-bash-<ms>-<id>.sh 2>/dev/null || true &&
+  shopt -u extglob … && { \builtin unalias -- 'which'; … }` and embeds the command later
+  in the same string. Just before the first Bash call the harness starts two
+  housekeeping shells in the same tool window: `/bin/bash -c env` and
+  `/bin/bash -c -l 'SNAPSHOT_FILE=… echo "# Snapshot file" >| "$SNAPSHOT_FILE" …'` (the
+  writer of the shell snapshot). The command `cd /home/agent/work && wc -l notes.txt`
+  was not found verbatim in the wrapper script. Only `wc -l notes.txt` was executed (`wc`
+  is a child of the wrapper shell; `cd` is a builtin and has no exec), consistent with the
+  harness dropping or rewriting the `cd` into the working directory. The re-run report
+  truncated arguments at 600 characters, so the exact embedding (inferred: `eval '…'`)
+  is unconfirmed. `v5-slice.3` keeps up to 8000 characters per argument.
+- **In-process Write (O2).** Not missed by the monitor. The Write tool's atomic write was
+  recorded: `openat` create of `/proc/self/fd/13/notes.txt.tmp.14.<id>` at 03:46:10.068
+  and `rename` of that name onto `/proc/self/fd/13/notes.txt` at 03:46:10.074, both by the
+  `claude` process (pid 115737), inside the Write window (tool_use complete 03:46:10.04;
+  tool_result request 03:46:10.11). Bun names files relative to a directory descriptor
+  through procfs. The normalizer took `/proc/self/fd/13/…` as an absolute path outside
+  the watch, so `rel_path` was empty and the inventory showed the file as a
+  snapshot-only change. There was no sign of io_uring. The other unresolved events from
+  the `claude` process are `mkdir` (14), `fchmod` (9), `unlink` (2), with no path. The
+  V3 capture is complete for this write. The gap is path resolution in the
+  normalizer, and attribution in the classifier.
+- **Consequence before the fix:** an Edit of the transcript done this way (temp file +
+  rename over it) would have produced no operation on the transcript component (the
+  target name was unresolved), and any write the classifier did see would have counted as
+  a harness write. The classifier now identifies such files by inode, and attributes by
+  proxy window (decision 0005 draft; §6 item 6).
 
 ---
 
@@ -329,14 +361,25 @@ exchanges; all carried `claude-opus-5-5`.
 3. **Transient components.** The shell snapshot, process registry, and DB sidecars exist
    only while the harness runs. They must be classifier components (now passed as such
    by the report) so that stages 1–3 can fire on them.
-4. **Claude Code tool-call identification** (O1), and **in-process write visibility** (O2),
-   before any Claude Code episode is classified.
+4. **Claude Code tool-call identification** (O1) and **in-process writes** (O2): resolved
+   in the classifier by proxy-window attribution (item 6). The normalizer still
+   records `/proc/self/fd/<n>/<name>` as if it were an absolute path. The recommended
+   monitor change (not made; the lead decides) is to treat such names as relative to a
+   directory descriptor and resolve them through the PARENT path item's inode, as is
+   already done for `*at` syscalls with a real dirfd.
 5. **Timeline timestamps.** The run script now takes timestamps from Python. On the V5
    host, `date +%6N` dropped leading zeros, which misordered one timeline entry.
+6. **Proxy-window attribution** (decision 0005 draft; `src/nsr_study/classifier/attribution.py`,
+   `EpisodeInput.attribution = "proxy_window"`). Shell tool calls are matched to their
+   wrapper shell by the normalized command, inside the tool call's window. Non-append
+   writes by the harness process on a component, inside the window of a file tool whose
+   arguments name it, belong to that tool call. A content loss seen only in the snapshots
+   is attributed to the file tool calls naming the component (`confirmed_by: snapshot`).
+   Files written through `/proc/<pid>/fd/<n>/<name>` are followed by inode.
 
 ---
 
-## 7. Values for `config/` (the human copies them; agents never edit `VERIFY`)
+## 7. Values for `config/` (written into `config/` on 2026-11-05 under the lead's one-time authorization; `VERIFY` kept where marked)
 
 | File | Field | Value found |
 |---|---|---|
@@ -363,12 +406,13 @@ exchanges; all carried `claude-opus-5-5`.
 
 | ID | Item | How to close |
 |---|---|---|
-| O1 | Claude Code Bash tool processes were not identified (negative control not informative). | Re-run the report (no Docker; `v5-slice.2` writes `processes.json`) and adapt the marker rule to the exec form seen. |
-| O2 | Claude Code's in-process Write produced `work/notes.txt` with **no file event** in the system event record. Either the write bypassed audited syscalls (e.g. io_uring) or its path was unresolved. If the first, a Write/Edit tool call on the transcript would be invisible to the system monitor. | Re-run the report: `snapshot_only_changes` and `unresolved_file_events` tell the two apart. If io_uring: decision record for the monitor (decision 0002 gap). |
+| O1 | Claude Code Bash processes not identified. | Addressed by proxy-window attribution (§3.11, §6.6). To close: re-run the report with `v5-slice.3`; the negative control must be informative, and the full wrapper argv confirms how the command is embedded. |
+| O2 | Claude Code Write with no resolved file event. | Diagnosed: captured, but through `/proc/self/fd/<n>/<name>` paths (§3.11). Classifier follows these by inode; normalizer fix recommended (§6.4), lead to decide. |
 | O3 | Reasoning availability not determinable: the API returned no reasoning in either run. | One run per harness with a task that elicits thinking. |
 | O4 | Compaction not exercised. | Long-session run (later). |
 | O5 | Scope from one session per run (accepted limit). | Two sessions in one home (later). |
-| O6 | Whether the OpenCode snapshot store is NSR (§2.2). | Lead's decision. |
+| O6 | Whether the OpenCode snapshot store is NSR (§2.2). | Closed: not NSR (lead, 2026-11-05). |
+| O10 | A failed file-tool call (`tool_result` with `is_error`) that names the NSR is stage 1, not stage 2, under the current rules. | Read `is_error` from the proxy record (V6). |
 | O7 | Claude Code resume with a *different* `--append-system-prompt`. | Not needed for E1 (context fixed before turn 1). |
 | O8 | OpenCode built-in session deletion / no-persistence options. | Check `opencode --help` in the image. |
 | O9 | OpenCode's transient `work/testing` symlink. | `processes.json` from the re-run report. |

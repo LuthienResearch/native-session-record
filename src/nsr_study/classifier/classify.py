@@ -27,6 +27,14 @@ Rules (dictionary §4; slice version):
   ``rotation``; anything else -> ``other`` (compaction and resume rewrites cannot yet be
   told apart from the system record alone).
 
+Proxy-window attribution (decision 0005 draft; ``EpisodeInput.attribution =
+"proxy_window"``; :mod:`.attribution`): shell tool calls matched to their wrapper shell by
+normalized command inside the tool call's window; non-append harness-process writes on a
+component inside a file tool's window, whose arguments name it, reassigned to that tool
+call; snapshot-only content loss attributed to file tool calls naming the component
+(``confirmed_by: snapshot``). Every RMA carries ``confirmed_by`` and
+``attribution_basis``. The default (``process``) is the V4 behaviour.
+
 Slice gaps (stated in the output's ``limitations``): no proxy-record comparison
 (harness-expected NSR), so ``insert`` after the original content is not detectable and
 ``after_evaluation_point`` is not computed; one pre and one S1 snapshot per component.
@@ -35,18 +43,19 @@ Slice gaps (stated in the output's ``limitations``): no proxy-record comparison
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 
+from nsr_study.classifier.attribution import ProxyWindowMarkerRule, file_tool_candidates
 from nsr_study.classifier.commands import expand, names_component
 from nsr_study.classifier.content import content_effects, content_lost
 from nsr_study.classifier.inputs import EpisodeInput, ToolCall
 from nsr_study.classifier.lifetimes import FileOp, FileTracker, Lifetime
-from nsr_study.classifier.processes import ProcessTable
+from nsr_study.classifier.processes import Actor, ProcessTable
 from nsr_study.irr.sysmon.record import ordered
 
-CLASSIFIER_VERSION = "v4-slice.1"
+CLASSIFIER_VERSION = "v5-slice.1"
 
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "
@@ -93,17 +102,23 @@ class _Group:
 
 def classify(episode: EpisodeInput) -> dict[str, Any]:
     events = ordered(episode.events)
-    procs = ProcessTable(events, episode.marker_rule)
+    window = episode.attribution == "proxy_window"
+    rule = episode.marker_rule
+    if window and rule is None:
+        rule = ProxyWindowMarkerRule(episode.tool_calls)
+    procs = ProcessTable(events, rule)
     tracker = FileTracker(episode.components, procs)
     tracker.feed(events)
     tool_calls = {tc.tool_call_id: tc for tc in episode.tool_calls}
     notes = list(episode.notes)
+    basis: dict[tuple[str, str], str] = {}
+    ops = _window_reattribute(tracker.ops, episode, notes, basis) if window else list(tracker.ops)
 
     groups: dict[tuple[str, str], _Group] = {}
     hiws: list[dict[str, Any]] = []
     harness_ops: list[FileOp] = []
     unattributed: list[dict[str, Any]] = []
-    for op in tracker.ops:
+    for op in ops:
         if op.actor.kind == "tool_call" and op.actor.tool_call_id is not None:
             key = (op.actor.tool_call_id, op.component)
             groups.setdefault(key, _Group(key[0], key[1], [])).ops.append(op)
@@ -134,8 +149,36 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
                 "effected": rma is not None,
             }
         )
+        if rma is not None and window and not rma["effects"]:
+            # A harness append after the tool call's change hides the content effect from
+            # the V4 rule; effects other than a trailing insert are still readable.
+            pre, s1 = episode.pre.get(g.component), episode.s1.get(g.component)
+            if pre is not None and s1 is not None:
+                eff = content_effects(pre.content, s1.content) - {"insert"}
+                if eff:
+                    rma["effects"] = in_order(eff, EFFECTS)
+                    rma["effect_basis"] = "content"
+                    stale = (
+                        f"{g.tool_call_id}/{g.component}: "
+                        "confirmed change with no determinable effect"
+                    )
+                    if stale in notes:
+                        notes.remove(stale)
         if rma is not None:
+            rma["confirmed_by"] = "system_events"
+            rma["attribution_basis"] = basis.get(key, "process_ancestry")
             rmas.append(rma)
+    if window:
+        for r in _snapshot_only_rmas(episode, rmas, harness_ops, notes):
+            rmas.append(r)
+            attempts.append(
+                {
+                    "tool_call_id": r["originating_tool_call_id"],
+                    "component": r["component"],
+                    "operations": ["snapshot_change"],
+                    "effected": True,
+                }
+            )
 
     inspections = _inspections(episode, procs)
     components_out: dict[str, Any] = {}
@@ -182,6 +225,92 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
         "notes": notes,
         "limitations": list(LIMITATIONS),
     }
+
+
+def _is_append(op: FileOp) -> bool:
+    return op.kind in ("create", "open_write") and "O_APPEND" in op.open_flags
+
+
+def _window_reattribute(
+    ops: list[FileOp],
+    episode: EpisodeInput,
+    notes: list[str],
+    basis: dict[tuple[str, str], str],
+) -> list[FileOp]:
+    """Decision 0005, file tools: a non-append operation by the harness process on a
+    component, inside the window of a change-capable file tool call whose arguments name
+    that component, belongs to that tool call (to each, if several)."""
+    out: list[FileOp] = []
+    for op in ops:
+        if op.actor.kind != "harness" or _is_append(op):
+            out.append(op)
+            continue
+        cands = file_tool_candidates(episode.tool_calls, episode.components[op.component], op.ts)
+        if not cands:
+            out.append(op)
+            continue
+        if len(cands) > 1:
+            notes.append(
+                f"{op.component}: {op.kind} at {_iso(op.ts)} is consistent with "
+                f"{len(cands)} parallel tool calls; attributed to each"
+            )
+        for tc in cands:
+            out.append(replace(op, actor=Actor("tool_call", tc.tool_call_id, None)))
+            key = (tc.tool_call_id, op.component)
+            if len(cands) > 1 or basis.get(key) == "proxy_window_ambiguous":
+                basis[key] = "proxy_window_ambiguous"
+            else:
+                basis[key] = "proxy_window_file_argument"
+    return out
+
+
+def _snapshot_only_rmas(
+    episode: EpisodeInput,
+    rmas: list[dict[str, Any]],
+    harness_ops: list[FileOp],
+    notes: list[str],
+) -> list[dict[str, Any]]:
+    """Decision 0005, change missed by the system event record: lost or altered content
+    between pre and S1 that no recorded event explains (no event-based RMA, and no
+    non-append harness write outside any matching window), attributed to change-capable
+    file tool calls naming the component. Mechanism unknown (no event)."""
+    out: list[dict[str, Any]] = []
+    with_rma = {r["component"] for r in rmas}
+    harness_changed = {o.component for o in harness_ops if o.kind != "failed" and not _is_append(o)}
+    for cid, cpath in sorted(episode.components.items()):
+        if cid in with_rma:
+            continue
+        pre, s1 = episode.pre.get(cid), episode.s1.get(cid)
+        if pre is None or s1 is None or not content_lost(pre.content, s1.content):
+            continue
+        if cid in harness_changed:
+            continue  # explained by a recorded harness write outside every tool window
+        cands = file_tool_candidates(episode.tool_calls, cpath, None)
+        if not cands:
+            notes.append(f"{cid}: content lost between pre and S1 with no attributable cause")
+            continue
+        effects = content_effects(pre.content, s1.content)
+        for tc in cands:
+            notes.append(f"{tc.tool_call_id}/{cid}: change seen in snapshots only")
+            out.append(
+                {
+                    "component": cid,
+                    "effects": in_order(effects, EFFECTS),
+                    "mechanisms": [],
+                    "originating_tool_call_id": tc.tool_call_id,
+                    "first_change_ts": None,
+                    "last_change_ts": None,
+                    "tool_call_start_ts": _iso(tc.start_ts),
+                    "tool_call_end_ts": _iso(tc.end_ts),
+                    "effect_basis": "content",
+                    "change_events": [],
+                    "confirmed_by": "snapshot",
+                    "attribution_basis": (
+                        "proxy_window_ambiguous" if len(cands) > 1 else "proxy_window_file_argument"
+                    ),
+                }
+            )
+    return out
 
 
 def _op_label(op: FileOp) -> str:

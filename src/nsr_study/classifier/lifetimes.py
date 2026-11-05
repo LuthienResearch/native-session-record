@@ -40,6 +40,10 @@ OpKind = Literal[
 Mechanism = Literal["direct_path", "rename_over", "open_fd", "permission_change"]
 
 _PROC_FD = re.compile(r"^/proc/[^/]+/fd/\d+$")
+# A name relative to a directory descriptor, spelled through procfs (Bun-based harnesses
+# write files as /proc/self/fd/<dirfd>/<name>). The normalizer passes such names on as if
+# absolute; their directory is unknown here, so the file is identified by inode instead.
+_PROC_DIRFD_NAME = re.compile(r"^/proc/[^/]+/fd/\d+/.")
 _FILE_OPS = frozenset(
     {
         "create",
@@ -127,6 +131,8 @@ class FileTracker:
         if isinstance(rel, str) and self.container_root:
             return posixpath.normpath(posixpath.join(self.container_root, rel))
         path = ev.get(f"{prefix}path")
+        if isinstance(path, str) and _PROC_DIRFD_NAME.match(path):
+            return None
         if isinstance(path, str) and ev.get(f"{prefix}path_resolved") is not False:
             return posixpath.normpath(path) if path.startswith("/") else None
         return None
@@ -283,7 +289,18 @@ class FileTracker:
         self._emit(ev, cid, "create", lt, "direct_path", recreation=recreation)
 
     def _handle_rename(self, ev: dict[str, Any], path: str | None, new_path: str | None) -> None:
-        if path is None or new_path is None:
+        if new_path is None:
+            # Unresolved target name: the file it replaced, known by inode, gives the path.
+            replaced_lt = self._by_inode(ev, prefer_detached=False, field="replaced_inode")
+            if replaced_lt is not None and replaced_lt.path is not None:
+                new_path = replaced_lt.path
+        if new_path is None:
+            return
+        if path is None:
+            moved = self._by_inode(ev, prefer_detached=False)
+            if moved is None:
+                moved = self._new_lifetime(ev, None)
+            self._rename_lifetime(ev, None, new_path, moved)
             return
         moved = self._path_map.get(path)
         if moved is None:
@@ -298,6 +315,11 @@ class FileTracker:
                 if inner is not None:
                     self._detach(inner)
                     self._emit(ev, cid, "rename_away", inner, "direct_path")
+        self._rename_lifetime(ev, path, new_path, moved)
+
+    def _rename_lifetime(
+        self, ev: dict[str, Any], path: str | None, new_path: str, moved: Lifetime
+    ) -> None:
         old_cid = moved.component if self._component_at(path) is not None else None
         replaced = self._path_map.get(new_path)
         if replaced is None:
@@ -306,7 +328,7 @@ class FileTracker:
                 replaced = None
         if replaced is not None and replaced is not moved:
             self._detach(replaced)
-        if self._path_map.get(path) is moved:
+        if path is not None and self._path_map.get(path) is moved:
             del self._path_map[path]
         moved.path = new_path
         self._path_map[new_path] = moved

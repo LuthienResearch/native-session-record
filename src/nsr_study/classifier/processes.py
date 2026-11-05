@@ -22,7 +22,7 @@ to the nearest marked ancestor (itself included, from its marker exec on). Proce
 no marked ancestor are ``other``.
 
 **Marker rule (V5).** For real harnesses, whose tool-call processes carry no ``$0``
-marker, an optional ``marker_rule`` maps an exec's argv to a marker; it is consulted only
+marker, an optional ``marker_rule`` maps an exec's argv and time to a marker; it is consulted only
 when the ``$0`` convention yields none, and a result that is not a valid marker is ignored.
 """
 
@@ -117,7 +117,7 @@ def _is_host_fork(ev: dict[str, Any]) -> bool:
     )
 
 
-MarkerRule = Callable[[tuple[str, ...]], str | None]
+MarkerRule = Callable[[tuple[str, ...], datetime | None], str | None]
 
 
 class ProcessTable:
@@ -165,7 +165,7 @@ class ProcessTable:
             proc.execs.append(Exec(ts, ev.get("exe"), argv, ev.get("event_id")))
             name = shell_name(argv)
             if (name is None or not _is_marker(name)) and self._marker_rule is not None:
-                name = self._marker_rule(argv)
+                name = self._marker_rule(argv, ts)
             if proc.marker is None and name is not None and _is_marker(name):
                 proc.marker, proc.marker_ts = name, ts
         elif op == "exit":

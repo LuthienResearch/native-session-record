@@ -15,7 +15,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from nsr_study.irr.sysmon.record import read_events
 
@@ -48,6 +48,11 @@ class ToolCall:
     start_ts: datetime | None
     end_ts: datetime | None
     exit_code: int | None
+    # Proxy-window attribution (decision 0005); defaults keep the pseudo-agent behaviour.
+    name: str | None = None
+    is_shell: bool = False
+    change_capable: bool = False  # a file tool that writes (Write/Edit and equivalents)
+    file_paths: tuple[str, ...] = ()  # absolute container paths from the tool arguments
 
 
 @dataclass
@@ -59,9 +64,11 @@ class EpisodeInput:
     s1: dict[str, Snapshot | None]
     env: dict[str, str] = field(default_factory=dict)  # tool-call environment for stage 1
     notes: list[str] = field(default_factory=list)
-    # Extra process identification for real harnesses (V5): exec argv -> marker
+    # Extra process identification for real harnesses (V5): (exec argv, exec ts) -> marker
     # (``nsr-tc-<id>`` or ``nsr-harness``) or None. None: pseudo-agent ``$0`` markers only.
-    marker_rule: Callable[[tuple[str, ...]], str | None] | None = None
+    marker_rule: Callable[[tuple[str, ...], datetime | None], str | None] | None = None
+    # ``process``: ancestry only (V4). ``proxy_window``: decision 0005 (classifier/attribution).
+    attribution: Literal["process", "proxy_window"] = "process"
 
 
 def read_jsonl(path: Path, notes: list[str]) -> list[dict[str, Any]]:

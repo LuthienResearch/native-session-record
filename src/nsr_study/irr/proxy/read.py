@@ -46,6 +46,7 @@ class Exchange:
     status: int | None = None
     response_headers: list[list[str]] = field(default_factory=list)
     chunks: list[bytes] = field(default_factory=list)
+    chunk_ts: list[str | None] = field(default_factory=list)
     response_body: bytes | None = None
     end_ts: str | None = None
     completion_status: str | None = None
@@ -61,6 +62,20 @@ class Exchange:
             if len(pair) == 2 and pair[0].lower() == name.lower():
                 return pair[1]
         return None
+
+    def block_stop_ts(self) -> dict[int, str]:
+        """Proxy-record time of each content block's ``content_block_stop`` event (the
+        record is written before the harness receives the event)."""
+        out: dict[int, str] = {}
+        for data, ts in zip(self.chunks, self.chunk_ts, strict=False):
+            if ts is None:
+                continue
+            for name, ev in sse_events(data):
+                if isinstance(ev, dict) and ev.get("type", name) == "content_block_stop":
+                    idx = ev.get("index")
+                    if isinstance(idx, int) and idx not in out:
+                        out[idx] = ts
+        return out
 
     @property
     def streamed(self) -> bool:
@@ -144,6 +159,7 @@ def assemble_sse(data: bytes) -> dict[str, Any] | None:
         message = {"content": []}
     for idx in sorted(blocks):
         block = blocks[idx]
+        block["_sse_index"] = idx
         if idx in partial_json:
             try:
                 block["input"] = json.loads(partial_json[idx]) if partial_json[idx] else {}
@@ -200,6 +216,7 @@ def read_proxy_record(path: str | Path) -> ProxyRecord:
             ex.response_headers = list(rec.get("headers") or [])
         elif rtype == "response_chunk":
             ex.chunks.append(decode_payload(rec.get("data")))
+            ex.chunk_ts.append(rec.get("ts"))
         elif rtype == "response_body":
             ex.response_body = decode_payload(rec.get("body"))
         elif rtype == "exchange_end":

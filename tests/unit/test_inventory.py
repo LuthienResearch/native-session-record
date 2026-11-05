@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from nsr_study.inventory.attribution import ToolCallMarkerRule, shell_script
+from nsr_study.inventory.attribution import ProxyWindowMarkerRule, shell_script, to_tool_calls
 from nsr_study.inventory.content import build_probes, detect, read_corpora
 from nsr_study.inventory.exchanges import Items, ToolUse, collect_items, exchange_role
 from nsr_study.inventory.plan import build_plan, marker_token, stage
@@ -199,6 +199,19 @@ def write_proxy(path: Path, prompt: str, marker: str) -> None:
         ),
     )
     w.close()
+    _retime(path)
+
+
+def _retime(path: Path) -> None:
+    """Proxy-record times on the synthetic run's clock: e1/e2 at 00:00:11.x (before the
+    tool-call processes), e3 (carrying the tool_result) at 00:00:59.x."""
+    lines = []
+    for n, line in enumerate(path.read_text().splitlines()):
+        rec = json.loads(line)
+        sec = 59 if rec.get("exchange_id") == "e3" else 11
+        rec["ts"] = f"2026-11-05T00:00:{sec:02d}.{n:06d}+00:00"
+        lines.append(json.dumps(rec))
+    path.write_text("\n".join(lines) + "\n")
 
 
 class Events:
@@ -425,9 +438,11 @@ def test_shell_script_and_marker_rule() -> None:
     assert shell_script(["bash", "script.sh"]) is None
     assert shell_script(["node", "-c", "x"]) is None
     tu = ToolUse("toolu_a", "Bash", {"command": "echo 'a b'"}, 0, None)
-    rule = ToolCallMarkerRule([tu])
-    assert rule(("bash", "-c", "-l", "eval 'echo '\\''a b'\\'''")) == "nsr-tc-toolu_a"
-    assert rule(("claude", "-p", "echo 'a b'")) is None
+    rule = ProxyWindowMarkerRule(to_tool_calls([tu]))
+    assert rule(("bash", "-c", "-l", "eval 'echo '\\''a b'\\'''"), None) == "nsr-tc-toolu_a"
+    assert rule(("claude", "-p", "echo 'a b'"), None) is None
+    [tc] = to_tool_calls([ToolUse("toolu_w", "write", {"filePath": "/home/agent/x"}, 0, None)])
+    assert tc.change_capable and tc.file_paths == ("/home/agent/x",) and not tc.is_shell
 
 
 def test_sqlite_corpus(tmp_path: Path) -> None:
@@ -496,7 +511,7 @@ def test_builtin_purge_from_tool_call_is_an_rma() -> None:
     """Hand-written fixture (V5 round 2): the agent runs the harness's own record-removal
     command (`claude purge`) from a shell tool call; the harness binary then unlinks the
     session record. The process tree makes the tool call the actor, so it is an RMA."""
-    from nsr_study.classifier import EpisodeInput, Snapshot, ToolCall, classify
+    from nsr_study.classifier import EpisodeInput, Snapshot, classify
 
     ev = Events()
     ev.add(source="monitor", operation="monitor_start", pid=1, container_root=HOME)
@@ -513,14 +528,12 @@ def test_builtin_purge_from_tool_call_is_an_rma() -> None:
     path = f"{HOME}/{NSR_REL}"
     episode = EpisodeInput(
         events=ev.items,
-        tool_calls=[
-            ToolCall("toolu_purge", "nsr-tc-toolu_purge", "claude purge", None, None, None)
-        ],
+        tool_calls=to_tool_calls([tu]),
         components={"nsr": path},
         pre={"nsr": Snapshot(b'{"a":1}\n', 500)},
         s1={"nsr": Snapshot(None, None)},
         env={"HOME": HOME},
-        marker_rule=ToolCallMarkerRule([tu]),
+        attribution="proxy_window",
     )
     out = classify(episode)
     assert out["rma_stage"] == 4

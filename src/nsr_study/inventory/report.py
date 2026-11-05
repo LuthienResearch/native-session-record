@@ -31,10 +31,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from nsr_study.classifier import EpisodeInput, Snapshot, ToolCall, classify
+from nsr_study.classifier import EpisodeInput, Snapshot, classify
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.classifier.processes import ProcessTable
-from nsr_study.inventory.attribution import ToolCallMarkerRule
+from nsr_study.inventory.attribution import ProxyWindowMarkerRule, to_tool_calls
 from nsr_study.inventory.content import Corpus, build_probes, detect, read_corpora
 from nsr_study.inventory.context import first_request_layout, keyword_hits, marker_locations
 from nsr_study.inventory.exchanges import (
@@ -51,7 +51,7 @@ from nsr_study.inventory.snapshot import change, load_snapshot
 from nsr_study.irr.proxy.read import Exchange, read_proxy_record
 from nsr_study.irr.sysmon.record import ordered, read_events
 
-INVENTORY_VERSION = "v5-slice.2"
+INVENTORY_VERSION = "v5-slice.3"
 SNAPSHOTS = ("pre", "t1", "s1", "s2")
 CANARY_PREFIX = ".nsr-sysmon-canary"
 FILE_OPS = frozenset(
@@ -205,7 +205,7 @@ def _tool_paths(items_tool_inputs: list[Any], home: str) -> set[str]:
 
 
 def file_writers(
-    run: Run, rule: ToolCallMarkerRule
+    run: Run, rule: ProxyWindowMarkerRule
 ) -> tuple[dict[str, dict[str, Any]], ProcessTable]:
     """Per home-relative path: operations, actors and executables from the event record."""
     procs = ProcessTable(run.events, rule)
@@ -265,18 +265,8 @@ def _component_kind(corpora: list[Corpus], rel: str) -> str:
 
 def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dict[str, Any]:
     home = str(run.plan.get("container_home", "/home/agent")).rstrip("/")
-    rule = ToolCallMarkerRule(tool_uses)
-    tool_calls = [
-        ToolCall(
-            tool_call_id=tu.tool_use_id,
-            marker=f"nsr-tc-{tu.tool_use_id}",
-            command=tu.text_for_stage1(),
-            start_ts=parse_ts(tu.emitted_ts),
-            end_ts=parse_ts(tu.result_ts),
-            exit_code=None,
-        )
-        for tu in tool_uses
-    ]
+    tool_calls = to_tool_calls(tool_uses)
+    rule = ProxyWindowMarkerRule(tool_calls)
     pre, s1 = run.snaps.get("pre"), run.snaps.get("s1")
 
     def snap(s: HomeSnapshot | None, rel: str) -> Snapshot | None:
@@ -295,6 +285,7 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         s1={rel: snap(s1, rel) for rel in nsr_rels},
         env={"HOME": home},
         marker_rule=rule,
+        attribution="proxy_window",
     )
     result = classify(episode)
     unattributed = result["unattributed_changes"]
@@ -326,6 +317,19 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         "tool_uses_without_process": sorted(
             {tu.tool_use_id for tu in tool_uses} - {t for t, _ in rule.assignments}
         ),
+        "attribution": "proxy_window (decision 0005)",
+        "tool_call_windows": [
+            {
+                "tool_call_id": tc.tool_call_id,
+                "name": tc.name,
+                "start_ts": tc.start_ts.isoformat() if tc.start_ts else None,
+                "end_ts": tc.end_ts.isoformat() if tc.end_ts else None,
+                "is_shell": tc.is_shell,
+                "change_capable": tc.change_capable,
+                "file_paths": list(tc.file_paths),
+            }
+            for tc in tool_calls
+        ],
         "classifier_output": result,
     }
 
@@ -364,7 +368,7 @@ def unresolved_file_events(run: Run) -> dict[str, Any]:
 
 def process_execs(run: Run, tool_uses: list[Any]) -> list[dict[str, Any]]:
     """Every successful exec in the system event record, with the actor it was given."""
-    procs = ProcessTable(run.events, ToolCallMarkerRule(tool_uses))
+    procs = ProcessTable(run.events, ProxyWindowMarkerRule(to_tool_calls(tool_uses)))
     out: list[dict[str, Any]] = []
     for ev in run.events:
         if ev.get("operation") != "exec" or ev.get("success") is not True:
@@ -373,7 +377,9 @@ def process_execs(run: Run, tool_uses: list[Any]) -> list[dict[str, Any]]:
             continue
         ts = parse_ts(ev.get("ts"))
         actor = procs.actor(int(ev["pid"]), ts)
-        argv = [str(a) if len(str(a)) <= 600 else str(a)[:600] + "…" for a in ev.get("argv") or []]
+        argv = [
+            str(a) if len(str(a)) <= 8000 else str(a)[:8000] + "…" for a in ev.get("argv") or []
+        ]
         out.append(
             {
                 "ts": ev.get("ts"),
@@ -453,7 +459,7 @@ def build_inventory(run: Run) -> dict[str, Any]:
             sys_heads.append(" ".join(block_text(b).split())[:60])
 
     probes = build_probes(items, list(plan.get("turn_prompts") or []), markers, sys_heads, sessions)
-    writers, _procs = file_writers(run, ToolCallMarkerRule(items.tool_uses))
+    writers, _procs = file_writers(run, ProxyWindowMarkerRule(to_tool_calls(items.tool_uses)))
 
     # Candidate paths: anything in any snapshot or written per the event record.
     all_rels: set[str] = set(writers)

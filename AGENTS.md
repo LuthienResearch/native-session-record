@@ -4,11 +4,7 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
-**Post-pilot: instrument fixes (ROADMAP §2a; commit tag `[postpilot]`).** The vertical slice V1–V7 is complete; the E1 pilot's required changes are in `docs/PILOT_REPORT.md` §4. The task list is `docs/ROADMAP.md` §2a (R1, R2, R5, R7, R8), followed by §2b (R4). Do exactly one task per session, only the one the human names. Where a task changes a design document, draft the decision record in your report (hard rule 5); do not edit `docs/design/`. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, and never with `.env` or API keys (ROADMAP §3). Anything requiring root, the API key, or `$NSR_DATA_DIR` is written as a `make` target and run by the human.
-
-The human lead updates this section when a phase is accepted.
-
-**Design docs may not exist yet.** If a rule says to read a file under `docs/design/` and it is absent, note that in your report and continue only with work that does not depend on it.
+**Post-pilot: instrument fixes (commit tag `[postpilot]`).** Done: R1 (outcomes closed before the PEQ) and R7 (live harness process), decision 0007; secrets-file loading. Next, one task per session, only the one the human names: R2 (final-report definition), R5 (mutable-column check against all pilot episodes), R8 (telemetry files in the NSR), R7a (re-run the record inventory under the live-process invocation). See docs/ROADMAP.md §2a. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, never with `.env`, the secrets file, or API keys. Anything needing root or a real model is written as a `make` target and run by the human. The human lead updates this section when a phase is accepted.
 
 ## Hard rules
 

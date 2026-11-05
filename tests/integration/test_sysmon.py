@@ -71,7 +71,7 @@ def normalize_bpf(norm: Normalizer) -> list[Event]:
     out = []
     for line in BPF_OUT.splitlines():
         bev = bpf.parse_line(line)
-        if bev is not None and (bev.op == "exit" or bev.dev == "253:1"):
+        if bev is not None and (bev.op in bpf.PROCESS_OPERATIONS or bev.dev == "253:1"):
             out.append(norm.bpf_event(bev, WALL_OFFSET))
     return out
 
@@ -253,8 +253,14 @@ def test_exec_fork_exit(events: list[Event]) -> None:
     ex = one(events, operation="exec", pid=4102)
     assert ex["argv"] == ["sed", "-i", "s/alpha/beta/", "check/record.jsonl"]
     assert ex["ppid"] == 4100 and ex["exe"] == "/usr/bin/sed"
-    fork = one(events, operation="fork", child_pid=4106)
-    assert fork["pid"] == 4100 and fork["is_thread"] is False
+    # audit: clone()'s return value is the container-namespace PID, kept under its own name
+    afork = one(events, source="audit", operation="fork", child_pid_container=12)
+    assert afork["pid"] == 4100 and afork["is_thread"] is False
+    assert "child_pid" not in afork
+    # bpftrace (sched_process_fork): host PIDs for parent and child
+    bfork = one(events, source="bpftrace", operation="fork", child_pid=4106)
+    assert bfork["pid"] == 4100 and bfork["ppid"] == 4000
+    assert bfork["inode"] is None and bfork["dev"] is None and bfork["fd"] is None
     exit_ = one(events, source="audit", operation="exit", pid=4106)
     assert exit_["exit_status"] == 0 and exit_["success"] is None
 
@@ -318,7 +324,9 @@ def test_write_and_truncate_after_unlink_attributed_to_original_inode(
     fd_ops = [
         e
         for e in events
-        if e["source"] == "bpftrace" and e["pid"] == 4100 and e["operation"] != "exit"
+        if e["source"] == "bpftrace"
+        and e["pid"] == 4100
+        and e["operation"] in ("write", "truncate")
     ]
     assert {e["operation"] for e in fd_ops} == {"write", "truncate"}
     for e in fd_ops:
@@ -363,7 +371,7 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     mon.canary = _Canary(rel=".nsr-sysmon-canary-0123456789ab", inode=700, pid=3000)
     for line in BPF_OUT.splitlines():  # bpftrace output arrives before the audit log
         mon._handle_bpf_line(line)
-    assert mon.watch_dev is None and len(mon.pending_bpf) == 9
+    assert mon.watch_dev is None and len(mon.pending_bpf) == 17
     assert read_events(cfg.out).events == []
     for aev in audit_events():
         mon._handle_audit(aev)
@@ -372,11 +380,15 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     assert mon.canary.complete, mon.canary.missing
     written = read_events(cfg.out).events
     bpf_written = [e for e in written if e["source"] == "bpftrace"]
-    # The write on another filesystem (dev 0:42) is dropped; process exits are kept.
-    assert len(bpf_written) == 8
+    # The write on another filesystem (dev 0:42) is dropped; exits and forks are kept.
+    assert len(bpf_written) == 16
     assert mon.counts["bpftrace_other_dev"] == 1
-    assert {e["inode"] for e in bpf_written if e["operation"] != "exit"} == {700, 603}
+    assert {e["inode"] for e in bpf_written if e["operation"] not in bpf.PROCESS_OPERATIONS} == {
+        700,
+        603,
+    }
     assert len([e for e in bpf_written if e["operation"] == "exit"]) == 4
+    assert len([e for e in bpf_written if e["operation"] == "fork"]) == 8
 
 
 # ----------------------------------------------------------------------------- record file
@@ -422,6 +434,47 @@ def test_process_tree_reaches_the_script(events: list[Event]) -> None:
     assert tree.descends_from(4107, 4100)  # sleep <- background subshell <- script
     assert tree.descends_from(4104, 4100)
     assert not tree.descends_from(3000, 4100)  # the monitor
+    # container-namespace child PIDs from audit clone records never enter the tree
+    for container_pid in (7, 8, 12, 13, 14):
+        assert container_pid not in tree.parent
+
+
+def reparent_events() -> list[Event]:
+    """Tool-call shell 4200 (child of harness 4150) starts a background loop 4201 and
+    exits; the loop is reparented to the container's init (host 4100) and only then
+    appends to a session file."""
+    norm = make_normalizer()
+    evs = normalize_audit(norm, (FIXTURES / "reparent.audit.log").read_text())
+    for line in (FIXTURES / "reparent.bpftrace.txt").read_text().splitlines():
+        bev = bpf.parse_line(line)
+        if bev is not None:
+            evs.append(norm.bpf_event(bev, WALL_OFFSET))
+    return evs
+
+
+def test_reparented_child_stays_attributed_to_the_tool_call() -> None:
+    evs = reparent_events()
+    write = one(evs, operation="open_write", pid=4201)
+    assert write["ppid"] == 4100  # after reparenting: the container's init, not 4200
+    tree = ProcessTree(evs)
+    assert tree.descends_from(4201, 4200)  # via the host-PID fork record
+    assert tree.ancestors(4201)[:2] == [4200, 4150]
+    # Without the bpftrace fork record, the link to the tool call is lost ...
+    no_bpf_fork = [e for e in evs if not (e["source"] == "bpftrace" and e["operation"] == "fork")]
+    assert not ProcessTree(no_bpf_fork).descends_from(4201, 4200)
+    # ... and the audit clone record cannot restore it: its child PID (9) is a container PID.
+    afork = one(evs, source="audit", operation="fork")
+    assert afork["child_pid_container"] == 9 and afork["pid"] == 4200
+
+
+def test_checker_step_8_requires_the_host_pid_fork_record(events: list[Event]) -> None:
+    without = [
+        e
+        for e in events
+        if not (e["source"] == "bpftrace" and e["operation"] == "fork" and e["child_pid"] == 4106)
+    ]
+    results = Checker(without).run()
+    assert [r.number for r in results if not r.passed] == [8]
 
 
 def test_checker_passes_on_the_scripted_sequence(events: list[Event]) -> None:

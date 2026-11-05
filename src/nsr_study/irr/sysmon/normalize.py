@@ -270,6 +270,10 @@ class Normalizer:
             ev["exit_status"] = None if signal else (bev.value >> 8) & 0xFF
             ev["core_dumped"] = bool(bev.value & 0x80) if signal else False
             return ev
+        if bev.op == "fork":
+            # Host PID of the new task (sched_process_fork); the event's pid is the parent.
+            ev["child_pid"] = bev.value
+            return ev
         ev["inode"] = bev.inode
         ev["dev"] = bev.dev
         ev["fd"] = bev.fd
@@ -324,8 +328,11 @@ class Normalizer:
         if op == "exec":
             self._fill_exec(ev, aev, cwd, name or "", args)
         elif op == "fork":
+            # clone()'s return value is the child's PID in the caller's PID namespace (the
+            # container's), not a host PID: kept under its own name and not used for the
+            # process tree. Host-PID parent links come from bpftrace `fork` events.
             child = ev["syscall_exit"]
-            ev["child_pid"] = child if child is not None and child > 0 else None
+            ev["child_pid_container"] = child if child is not None and child > 0 else None
             if name == "clone" and args[0] is not None:
                 ev["is_thread"] = bool(args[0] & CLONE_THREAD)
             elif name in ("fork", "vfork"):

@@ -1,6 +1,6 @@
 # 0002: System monitor mechanism (system event record)
 
-**Date:** 2026-11-04, revised 2026-11-05 · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); mechanism chosen by the human lead
+**Date:** 2026-11-04, revised 2026-11-05 (twice) · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); revision 2 approved by the lead, verified by the next `sysmon-check` run; mechanism chosen by the human lead
 
 **Revision 2026-11-05 (lead's decisions after the first `sysmon-check`, which passed
 steps 1–8):** (1) bpftrace also records process exit (`sched_process_exit`), so death by
@@ -9,6 +9,16 @@ accepted for the pilot (episodes run sequentially); concurrency is revisited in 
 (3) The remaining gaps are accepted for the slice: for files that still have a path, V4
 combines open-for-write events with pre/post snapshots; network activity is covered by
 the proxy record and mock-server logs, not by this monitor.
+
+**Revision 2, 2026-11-05 (lead approved).** The accepted record showed that the child PID
+in audit clone/fork events is clone()'s return value, i.e. the PID in the *container's*
+namespace (the script, host PID 96472, got children 7, 8, … 17), contradicting "every PID
+is a host PID". Fix: (1) the audit field is renamed `child_pid_container` and is not used
+by the process tree; (2) bpftrace records `tracepoint:sched:sched_process_fork` for the
+subject UID, giving host-PID parent → child links (`child_pid`), which the process tree
+uses with precedence over `ppid`; (3) a reparented-child fixture and test; (4)
+`sysmon-check` step 8 requires the background loop's parent link to come from that
+host-PID fork record.
 
 ## Context
 
@@ -44,7 +54,7 @@ the audit log, and writes the normalized record.
 |---|---|
 | `-F dir=<watch> -F perm=wa` (b64 and b32) | Any process, recursively under the watched directory (an inode-based audit tree, so it sees accesses through the bind mount and covers files and subdirectories created later): open with a write flag (`O_WRONLY`/`O_RDWR`/`O_CREAT`/`O_TRUNC`), creat, truncate(2), unlink/unlinkat, rmdir, rename/renameat/renameat2, link, symlink, mkdir, mknod; attribute class: chmod family, chown family, xattr set/remove, utime family. Each event carries PID, PPID, UID/EUID, comm, exe, cwd, success/return value, and per path the name as passed, inode, device, mode, and role (`CREATE`, `DELETE`, `NORMAL`, `PARENT`). A rename lists the moved inode under both names and, for a rename-over, the replaced inode under the new name: so `inode` ≠ `replaced_inode` shows the inode change. |
 | `-S execve,execveat -F uid=10001` | Every exec by a container process, with argv (EXECVE record), new executable, cwd, PID, PPID. Failed execs are kept (`success = false`). |
-| `-S clone,clone3,fork,vfork -F uid=10001` | Process creation without exec (subshells, background loops): parent PID → child PID, so the tree survives reparenting. |
+| `-S clone,clone3,fork,vfork -F uid=10001` | Process creation without exec (subshells, background loops), with the parent's host PID. The child PID is clone()'s return value, which is in the container's PID namespace: recorded as `child_pid_container`, not used for the tree (revision 2). Host-PID child links come from bpftrace. |
 | `-S exit_group -F uid=10001` | Normal process exit with status. |
 
 Failed operations (e.g. permission denied, `EEXIST`) are recorded with `success = false`;
@@ -81,6 +91,12 @@ status, decoded to `exit_status` or `exit_signal` (+ `core_dumped`). It fires fo
 exit, including death by a signal. Normal exits therefore appear twice: an audit `exit`
 (`syscall = exit_group`) and a bpftrace `exit`; both are kept.
 
+Process creation (revision 2): `tracepoint:sched:sched_process_fork` for the subject UID,
+fired in the parent: `pid` = parent's host PID, `child_pid` = the new task's host PID
+(`args.child_pid`, the global PID). The tracepoint also fires for new threads; then
+`child_pid` is a TID that never appears as a PID elsewhere, which is harmless for the
+tree.
+
 ### Merging and ordering
 
 - One single-threaded loop reads both sources. Every event is normalized and appended to
@@ -97,25 +113,38 @@ exit, including death by a signal. Normal exits therefore appear twice: an audit
   tie-break (audit before bpftrace) is a convention, not a measurement.
 - Correlation is by `(dev, inode)`. bpftrace lines are held until the canary's audit
   event gives the watched filesystem's device; lines for other devices (e.g. container
-  overlay files) are dropped and counted in `monitor_stop` (bpftrace `exit` lines have no
-  file and are always kept). No deduplication: if both sources report one operation
+  overlay files) are dropped and counted in `monitor_stop` (bpftrace `exit` and `fork`
+  lines have no file and are always kept). No deduplication: if both sources report one operation
   (observed for `: > /proc/self/fd/3`; always for normal exits), both lines are kept.
 - `exe` of a bpftrace event comes from the latest audit event of the same PID, else
   `/proc/<pid>/exe` at processing time, else null.
 
 ### PID mapping
 
-**Every PID in the record is a host PID (initial PID namespace)**, from both sources:
-audit logs `task_tgid_nr`/`task_ppid_nr` (global numbers); bpftrace's `pid` is the global
-TGID and `ppid` is read from `real_parent->tgid` (global). Container-namespace PIDs are
-not recorded. A process's container PID is the last field of `NSpid` in
-`/proc/<host pid>/status` while it runs; the container's PID 1 is
-`docker inspect -f '{{.State.Pid}}'`. The process tree, and with it the originating tool
-call, is rebuilt from host PIDs alone: the harness's tool-call shell is a descendant of
-the container's PID 1, whose host parent is `containerd-shim` (not UID 10001, so it has
-no events of its own). The harness process is identified by its exec event (exe, argv),
-not by a container PID. `sysmon-check` prints the script's host PID; the script prints
-its container PID (1).
+**Every PID in the record is a host PID (initial PID namespace), with one named
+exception: `child_pid_container` on audit `fork` events.**
+
+- Host PIDs: audit's `pid`/`ppid` are `task_tgid_nr`/`task_ppid_nr` (global numbers);
+  bpftrace's `pid` is the global TGID, `ppid` is `real_parent->tgid` (global), and the
+  `fork` line's `child_pid` is the tracepoint's global child PID.
+- Container PIDs: audit's clone/fork records carry the syscall's return value, which the
+  kernel reports in the caller's PID namespace. It is kept as `child_pid_container` for
+  reference and never joined with host PIDs (revision 2; the first version of this
+  record called it `child_pid` and stated, wrongly, that it was a host PID).
+- A process's container PID can otherwise be read as the last field of `NSpid` in
+  `/proc/<host pid>/status` while it runs; the container's PID 1 is
+  `docker inspect -f '{{.State.Pid}}'`.
+
+The process tree, and with it the originating tool call, is rebuilt from host PIDs alone
+(`tree.ProcessTree`): parent links from bpftrace `fork` records take precedence, and
+every event's `ppid` fills in the rest. The fork record matters when a parent exits
+before its child: the child is reparented (inside the container, to the container's
+PID 1) and its later events show that new `ppid`, but the fork record keeps the link to
+the tool call that started it. The harness's tool-call shell descends from the
+container's PID 1, whose host parent is `containerd-shim` (not UID 10001, so it has no
+events of its own). The harness process is identified by its exec event (exe, argv), not
+by a container PID. `sysmon-check` prints the script's host PID; the script prints its
+container PID (1).
 
 ### Canary (design spine §3.1 step 4)
 
@@ -159,15 +188,18 @@ events stay in the record, attributed to the monitor's PID.
    stderr. Neither is retried. If auditd stops writing its log (e.g. disk full), only
    the lost counter shows it.
 10. **PID reuse** within an episode is not handled by the process tree. `clone3` does not
-    reveal whether it created a thread (`is_thread = null`).
+    reveal whether it created a thread (`is_thread = null` on audit fork events), and the
+    bpftrace `fork` lines include new threads (their `child_pid` is a TID). If a bpftrace
+    `fork` line is lost, the tree falls back to `ppid`, which after reparenting points to
+    the container's PID 1 instead of the tool call.
 11. **Names relative to a directory descriptor** (e.g. `rm -r` via `fts`) are resolved
     only through the map of known directory inodes; otherwise `rel_path` is null and the
     inode is still recorded.
 12. The watched path must not contain whitespace.
 13. **`fd` on bpftrace write events is null on the host** (first `sysmon-check`): the
-    descriptor stash works for `ftruncate` (canary: `fd = 6`) but not for `write`. Under
-    diagnosis; the inode attribution, which is what the requirement rests on, is
-    unaffected.
+    descriptor stash works for `ftruncate` (canary: `fd = 6`) but not for `write`. Not
+    diagnosed; accepted by the lead (2026-11-05). The inode attribution, which is what
+    the requirement rests on, is unaffected.
 14. **Inode numbers are reused** by ext4 once a file is freed (in `sysmon-check`, step 5's
     new file got step 1's inode number). File identity is therefore an inode *within its
     lifetime*: `(dev, inode)` from its create (or first sighting) until the event that
@@ -186,7 +218,8 @@ events stay in the record, attributed to the monitor's PID.
   delete exactly their own audit rules on exit, and the launchers delete any leftover
   rule with their key even if the monitor was killed.
 - V4 classifies from `operation`, `inode`, `replaced_inode`, `rel_path`, `new_rel_path`,
-  `source`, and the process tree (`tree.ProcessTree`). The `open_fd` mechanism is a
+  `source`, and the process tree (`tree.ProcessTree`, host-PID fork links). It never uses
+  `child_pid_container`. The `open_fd` mechanism is a
   bpftrace event; `rename_over` is a rename with a non-null `replaced_inode`.
 - Schema fields beyond dictionary §1.9 (`operation`, `source`, `source_seq`, `success`,
   `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed

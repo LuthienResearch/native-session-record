@@ -1,6 +1,6 @@
 /*
  * nsr-study system event monitor: writes and truncates of UNLINKED regular files, and
- * process exit (ROADMAP V3; decision 0002).
+ * process creation and exit with host PIDs (ROADMAP V3; decision 0002).
  *
  * auditd records operations that name a path. A write or truncate through a descriptor
  * that is already open after the file was unlinked (or renamed over) names no path that
@@ -14,12 +14,15 @@
  *
  * It also reports process exit for the subject UID (sched_process_exit), because auditd
  * records only exits through exit_group and misses death by a signal (lead's decision
- * of 2026-11-05, decision 0002).
+ * of 2026-11-05, decision 0002), and process creation (sched_process_fork), because the
+ * child PID in auditd's clone/fork records is clone()'s return value, i.e. the PID in the
+ * container's namespace, not a host PID (lead's decision of 2026-11-05).
  *
  * Output: one tab-separated line per operation on stdout (run with `-B line`):
  *   NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
- * op = write (value = bytes written), truncate (value = new length), or exit (value =
- * the kernel's wait status; inode, dev = 0 and fd = -1).
+ * op = write (value = bytes written), truncate (value = new length), exit (value = the
+ * kernel's wait status), or fork (value = the child's host PID; pid/tid = the parent).
+ * For exit and fork, inode and dev are 0 and fd is -1.
  * mono_ns = CLOCK_MONOTONIC; the monitor converts it to UTC.
  * dev = the kernel's s_dev (major << 20 | minor); the monitor keeps only events on the
  * watched directory's filesystem. fd = -1 when the operation had no descriptor argument
@@ -108,6 +111,17 @@ tracepoint:sched:sched_process_exit
 	printf("NSRSYSMON\texit\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
 	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
 	       (int64)curtask->exit_code, comm);
+}
+
+/* Process (and thread) creation: parent host PID -> child host PID. The tracepoint's
+ * child_pid is the new task's global PID; for a new process that is its PID, for a new
+ * thread its TID (which never appears as a PID elsewhere). Fires in the parent. */
+tracepoint:sched:sched_process_fork
+/ uid == $1 /
+{
+	printf("NSRSYSMON\tfork\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       (int64)args.child_pid, comm);
 }
 
 END

@@ -14,7 +14,9 @@ from dataclasses import dataclass
 
 TAG = "NSRSYSMON"
 READY = "ready"
-OPERATIONS = frozenset({"write", "truncate", "exit"})
+OPERATIONS = frozenset({"write", "truncate", "exit", "fork"})
+# Operations with no file (inode, dev, fd are placeholders).
+PROCESS_OPERATIONS = frozenset({"exit", "fork"})
 
 
 @dataclass(frozen=True)

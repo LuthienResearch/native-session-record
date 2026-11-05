@@ -1,9 +1,14 @@
 """Process tree from the system event record (dictionary §3.6).
 
-Parent links come from every event's ``ppid`` and from ``fork`` events (parent ``pid``
--> ``child_pid``). Fork events take precedence: after a parent exits, a child is
-reparented and later events show the new parent, but the fork event keeps the original
-link. PIDs are host PIDs. PID reuse within one episode is not handled (decision 0002).
+Parent links come from every event's ``ppid`` and, with precedence, from bpftrace ``fork``
+events (parent ``pid`` -> host ``child_pid``, recorded by ``sched_process_fork``). After a
+parent exits, its child is reparented and later events show the new parent; the fork
+record keeps the original link, which is what attributes a background process to the
+tool call that started it.
+
+Audit fork events are not used: their ``child_pid_container`` is in the container's PID
+namespace, while every other PID in the record is a host PID (decision 0002). PID reuse
+within one episode is not handled.
 """
 
 from __future__ import annotations
@@ -12,17 +17,27 @@ from collections.abc import Iterable
 from typing import Any
 
 
+def is_host_fork(ev: dict[str, Any]) -> bool:
+    """A fork record whose child PID is a host PID."""
+    return (
+        ev.get("operation") == "fork"
+        and ev.get("source") == "bpftrace"
+        and ev.get("child_pid") is not None
+        and ev.get("pid") is not None
+    )
+
+
 class ProcessTree:
     def __init__(self, events: Iterable[dict[str, Any]]) -> None:
         self.parent: dict[int, int] = {}
-        forked: dict[int, int] = {}
+        self.forked: dict[int, int] = {}  # child host PID -> parent host PID, from forks
         for ev in events:
             pid, ppid = ev.get("pid"), ev.get("ppid")
-            if ev.get("operation") == "fork" and ev.get("child_pid") and pid is not None:
-                forked[int(ev["child_pid"])] = int(pid)
+            if is_host_fork(ev) and pid is not None:
+                self.forked[int(ev["child_pid"])] = int(pid)
             if pid is not None and ppid is not None and int(pid) not in self.parent:
                 self.parent[int(pid)] = int(ppid)
-        self.parent.update(forked)
+        self.parent.update(self.forked)
 
     def ancestors(self, pid: int) -> list[int]:
         chain: list[int] = []

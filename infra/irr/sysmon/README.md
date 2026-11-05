@@ -6,7 +6,7 @@ Code: `src/nsr_study/irr/sysmon/`. Tests: `tests/integration/test_sysmon.py` (no
 | File | Role |
 |---|---|
 | `sysmon.rules.in` | auditd rules (template): file events under the watched directory; exec, fork, exit of the subject UID |
-| `unlinked_fd.bt` | bpftrace: writes and truncates of files with no remaining path (fd after unlink / rename-over); process exit including signal death |
+| `unlinked_fd.bt` | bpftrace: writes and truncates of files with no remaining path (fd after unlink / rename-over); process creation (host PIDs) and exit including signal death |
 | `sysmon_run.sh` | launcher for `make sysmon-run` |
 | `sysmon_check.sh`, `check_steps.sh` | `make sysmon-check`: scripted steps in the agent image, then PASS/FAIL per step |
 
@@ -38,7 +38,7 @@ cut-off final line (`record.read_events()` does).
 Every line has: `event_id` (UUIDv4), `ts` (UTC, ISO 8601, µs), `source` (`audit` |
 `bpftrace` | `monitor`), `source_seq`, `operation`, `syscall`, `success`, `pid`, `ppid`,
 `uid`, `exe`, `comm`, `path`, `rel_path`, `inode`, `dev` (`major:minor`), `fd`. Null when
-not applicable. PIDs are host PIDs.
+not applicable. PIDs are host PIDs, except `child_pid_container` on audit `fork` events.
 
 `path` is as the process named it, made absolute with its cwd (container paths for
 container processes). `rel_path` is relative to the watched directory. `path_resolved:
@@ -56,7 +56,8 @@ false` marks a name relative to an unknown directory descriptor.
 | `link`, `symlink` | audit | `new_path`, `new_rel_path` |
 | `attr_change` | audit | `new_mode` (chmod family) |
 | `exec` | audit | `argv`, `cwd`; `exe` = new executable |
-| `fork` | audit | `child_pid`, `is_thread` (null for clone3) |
+| `fork` | audit | `child_pid_container` (clone()'s return value: a **container-namespace** PID, not joinable with host PIDs), `is_thread` (null for clone3) |
+| `fork` | bpftrace (sched_process_fork) | `child_pid` (host PID; a TID for new threads), `tid`; `pid` = parent; no file fields. Used by `tree.ProcessTree` for parent links |
 | `exit` | audit (exit_group) | `exit_status` |
 | `exit` | bpftrace (every exit, incl. signal death) | `exit_status` or `exit_signal`, `core_dumped`, `wait_status`, `tid`; no file fields |
 | `other` | audit | any other syscall matched by the file rules |

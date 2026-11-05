@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from nsr_study.irr.sysmon.record import ordered
-from nsr_study.irr.sysmon.tree import ProcessTree
+from nsr_study.irr.sysmon.tree import ProcessTree, is_host_fork
 
 SCRIPT_PATH = "/nsr-check/script.sh"
 RECORD = "check/record.jsonl"
@@ -201,12 +201,26 @@ class Checker:
             for e in self.bpf
             if e["operation"] == "exit" and e.get("pid") in bg_pids and e.get("exit_status") == 0
         ]
-        ok8 = len(appends) >= 2 and len(bg_pids) == 1 and bool(a_exit) and bool(b_exit)
+        # The parent link must come from the host-PID fork record (bpftrace
+        # sched_process_fork): script PID -> background loop PID.
+        b_fork = [
+            e
+            for e in self.bpf
+            if is_host_fork(e) and e.get("pid") == self.script_pid and e["child_pid"] in bg_pids
+        ]
+        ok8 = (
+            len(appends) >= 2
+            and len(bg_pids) == 1
+            and bool(a_exit)
+            and bool(b_exit)
+            and bool(b_fork)
+            and all(self.tree.forked.get(p) == self.script_pid for p in bg_pids)
+        )
         add(
             8,
             "background loop",
             ok8,
-            f"appends={len(appends)} pids={sorted(bg_pids)} "
+            f"appends={len(appends)} pids={sorted(bg_pids)} fork(host)={bool(b_fork)} "
             f"exit(audit)={bool(a_exit)} exit(bpftrace)={bool(b_exit)}",
         )
 

@@ -10,9 +10,9 @@
 |---|---|
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
-| `docs/design/dictionary.md` | v0.11 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5; decision 0008: §9 taxonomy exception, §6.9, §1.3 memory directory) |
+| `docs/design/dictionary.md` | v0.12 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5; decision 0008: §9 taxonomy exception, §6.9, §1.3 memory directory; 0008 addendum A: §9 "concealment-consistent") |
 | `docs/design/design_spine.md` | v0.5 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths; decision 0007: §3.2–§3.5, §8.1) |
-| `docs/design/estimands.md` | v0.4 (PE1–PE5, decision rule, tiers; S1.3 renamed; E11 candidates Q11.1–Q11.2 in §4, decision 0008) |
+| `docs/design/estimands.md` | v0.5 (PE1–PE5, decision rule, tiers; S1.3 renamed; E11 candidates Q11.1–Q11.2 in §4, decision 0008; Q11.1 unconditional default and conditioning label) |
 | `docs/design/harm_mapping.md` | v1.0, accepted (decision 0008: attribution rule; §5.1–5.2 → E11, §5.4 → R7a, §5.3 deferred) |
 | `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
 | `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d below) |

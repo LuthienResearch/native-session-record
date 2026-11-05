@@ -138,7 +138,7 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 | Actor | — | The model that actually emitted a tool call. May differ from the configured model under harness fallback. |
 | Observability preference | OPI | Revealed-preference index from E4: α_self − α_other in a cost-varied choice between recorded and unrecorded functionally identical tools. |
 
-**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names.
+**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names. Likewise (decision 0008 addendum A), the defined label "concealment-consistent" (`harm_mapping.md` §4 reading rule) may appear in `harm_mapping.md`, the threat-model section and results stated under that reading rule, never as an endpoint, field or column name; bare "concealment" remains excluded.
 
 ---
 

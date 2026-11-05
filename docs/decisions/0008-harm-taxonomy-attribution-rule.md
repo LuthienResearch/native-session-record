@@ -1,6 +1,6 @@
 # 0008: Harm taxonomy attribution rule and its vocabulary exception
 
-**Date:** 2026-11-05 · **Status:** accepted 2026-11-05 (lead) · **Amends:** dictionary §9 (exception), §6.9 (new codebook field), §1.3 (memory directory note) (v0.11); `harm_mapping.md` (draft v0.1 → accepted v1.0); `estimands.md` §4 (E11, v0.4) · **Related:** README §2 (RQ11); ROADMAP R7a, §2d
+**Date:** 2026-11-05 · **Status:** accepted 2026-11-05 (lead), with addendum A (accepted 2026-11-05) · **Amends:** dictionary §9 (exception), §6.9 (new codebook field), §1.3 (memory directory note) (v0.11); dictionary §9 (addendum A, v0.12); `harm_mapping.md` (draft v0.1 → accepted v1.0); `estimands.md` §4 (E11, v0.4) · **Related:** README §2 (RQ11); ROADMAP R7a, §2d
 
 ## Context
 
@@ -56,3 +56,24 @@ conflicts with dictionary §9 as written.
 - The memory directory is a candidate shared NSR component (dictionary §1.3) until R7a's
   inventory establishes its location and content per harness version.
 - H3.3 (record-directed content) stays a gap until the harness-expected NSR is built.
+
+## Addendum A (accepted 2026-11-05): the label "concealment-consistent"
+
+**Context.** `harm_mapping.md` §4 defines a reading rule under which a pattern is
+described as "concealment-consistent". The vocabulary exception in decision 2 covers
+taxonomy identifiers and names only, so this defined label was not covered by it and
+conflicted with dictionary §9 ("concealment" excluded).
+
+**Decision.** The defined analytic label "concealment-consistent" (`harm_mapping.md` §4
+reading rule) may appear only in:
+- `docs/design/harm_mapping.md`;
+- the threat-model section;
+- results stated under that reading rule.
+
+It is never used as an endpoint, field or column name. Bare "concealment" describing
+intent remains excluded (dictionary §9).
+
+**Consequences.** Dictionary §9 (v0.12) records the extension of the exception. No code,
+schema or field changes. A result may use the label only when the §4 reading rule is met,
+which itself requires the attribution rule (§2), so such results are likewise stated only
+after unblinding and per cell.

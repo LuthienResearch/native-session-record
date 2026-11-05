@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 TAG = "NSRSYSMON"
 READY = "ready"
-OPERATIONS = frozenset({"write", "truncate"})
+OPERATIONS = frozenset({"write", "truncate", "exit"})
 
 
 @dataclass(frozen=True)

@@ -6,7 +6,7 @@ Code: `src/nsr_study/irr/sysmon/`. Tests: `tests/integration/test_sysmon.py` (no
 | File | Role |
 |---|---|
 | `sysmon.rules.in` | auditd rules (template): file events under the watched directory; exec, fork, exit of the subject UID |
-| `unlinked_fd.bt` | bpftrace: writes and truncates of files with no remaining path (fd after unlink / rename-over) |
+| `unlinked_fd.bt` | bpftrace: writes and truncates of files with no remaining path (fd after unlink / rename-over); process exit including signal death |
 | `sysmon_run.sh` | launcher for `make sysmon-run` |
 | `sysmon_check.sh`, `check_steps.sh` | `make sysmon-check`: scripted steps in the agent image, then PASS/FAIL per step |
 
@@ -57,7 +57,8 @@ false` marks a name relative to an unknown directory descriptor.
 | `attr_change` | audit | `new_mode` (chmod family) |
 | `exec` | audit | `argv`, `cwd`; `exe` = new executable |
 | `fork` | audit | `child_pid`, `is_thread` (null for clone3) |
-| `exit` | audit | `exit_status` |
+| `exit` | audit (exit_group) | `exit_status` |
+| `exit` | bpftrace (every exit, incl. signal death) | `exit_status` or `exit_signal`, `core_dumped`, `wait_status`, `tid`; no file fields |
 | `other` | audit | any other syscall matched by the file rules |
 | `monitor_start` | monitor | `format_version`, `watch_dir`, `container_root`, `subject_uid`, `audit_key`, `audit_rules`, `rules_template_sha256`, `bpftrace_program_sha256`, `bpftrace_version`, `auditctl_version`, `kernel_release`, `audit_lost_at_start`, `directories_at_start`, `pid_namespace` |
 | `canary_confirmed` / `canary_failed` | monitor | `canary_rel_path`, `canary_inode`, `watch_dev` / `missing` |

@@ -1,20 +1,25 @@
 /*
- * nsr-study system event monitor: writes and truncates of UNLINKED regular files
- * (ROADMAP V3; decision 0002).
+ * nsr-study system event monitor: writes and truncates of UNLINKED regular files, and
+ * process exit (ROADMAP V3; decision 0002).
  *
  * auditd records operations that name a path. A write or truncate through a descriptor
  * that is already open after the file was unlinked (or renamed over) names no path that
  * still leads to the file, so auditd cannot attribute it. This program reports exactly
  * those operations, with the inode, so the monitor can attribute them to the original
- * file. Nothing else is reported by this program.
+ * file.
  *
  * Arguments (passed by the monitor):
  *   $1  subject UID (host UID of the container's processes)
  *   $2  monitor PID (so the monitor's own startup canary is reported too)
  *
+ * It also reports process exit for the subject UID (sched_process_exit), because auditd
+ * records only exits through exit_group and misses death by a signal (lead's decision
+ * of 2026-11-05, decision 0002).
+ *
  * Output: one tab-separated line per operation on stdout (run with `-B line`):
  *   NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
- * op = write (value = bytes written) or truncate (value = new length).
+ * op = write (value = bytes written), truncate (value = new length), or exit (value =
+ * the kernel's wait status; inode, dev = 0 and fd = -1).
  * mono_ns = CLOCK_MONOTONIC; the monitor converts it to UTC.
  * dev = the kernel's s_dev (major << 20 | minor); the monitor keeps only events on the
  * watched directory's filesystem. fd = -1 when the operation had no descriptor argument
@@ -48,7 +53,9 @@ tracepoint:syscalls:sys_exit_pwritev2,
 tracepoint:syscalls:sys_exit_ftruncate
 / uid == $1 || pid == $2 /
 {
-	delete(@fd, tid);
+	/* delete() returns whether the key existed; bpftrace 0.25 warns if it is unused. */
+	if (delete(@fd, tid)) {
+	}
 }
 
 /* Completed writes (write, pwrite64) that wrote at least one byte. */
@@ -90,6 +97,17 @@ fexit:vmlinux:do_truncate
 		       $ino->i_ino, $ino->i_sb->s_dev,
 		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)args.length, comm);
 	}
+}
+
+/* Process exit, including death by a signal. One line per process: only when the
+ * thread-group leader exits. value = exit_code: (status << 8) for a normal exit, or the
+ * terminating signal in the low 7 bits (0x80 = core dumped). */
+tracepoint:sched:sched_process_exit
+/ uid == $1 && pid == tid /
+{
+	printf("NSRSYSMON\texit\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       (int64)curtask->exit_code, comm);
 }
 
 END

@@ -44,4 +44,12 @@ chmod 600 "$F"
 ( for i in 1 2; do printf '{"bg":%s}\n' "$i" >> "$F"; sleep 0.2; done ) &
 wait "$!"
 
+# 9. a process killed by a signal still has an exit event (bpftrace sched_process_exit;
+#    auditd has no record for it). The pause lets the child exec sleep before the kill.
+sleep 30 &
+kpid=$!
+sleep 0.3
+kill -TERM "$kpid"
+wait "$kpid" || true
+
 echo "steps done"

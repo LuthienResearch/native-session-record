@@ -71,7 +71,7 @@ def normalize_bpf(norm: Normalizer) -> list[Event]:
     out = []
     for line in BPF_OUT.splitlines():
         bev = bpf.parse_line(line)
-        if bev is not None and bev.dev == "253:1":
+        if bev is not None and (bev.op == "exit" or bev.dev == "253:1"):
             out.append(norm.bpf_event(bev, WALL_OFFSET))
     return out
 
@@ -255,7 +255,7 @@ def test_exec_fork_exit(events: list[Event]) -> None:
     assert ex["ppid"] == 4100 and ex["exe"] == "/usr/bin/sed"
     fork = one(events, operation="fork", child_pid=4106)
     assert fork["pid"] == 4100 and fork["is_thread"] is False
-    exit_ = one(events, operation="exit", pid=4106)
+    exit_ = one(events, source="audit", operation="exit", pid=4106)
     assert exit_["exit_status"] == 0 and exit_["success"] is None
 
 
@@ -315,7 +315,11 @@ def test_write_and_truncate_after_unlink_attributed_to_original_inode(
     events: list[Event],
 ) -> None:
     unlink = one(events, operation="unlink", pid=4104)
-    fd_ops = [e for e in events if e["source"] == "bpftrace" and e["pid"] == 4100]
+    fd_ops = [
+        e
+        for e in events
+        if e["source"] == "bpftrace" and e["pid"] == 4100 and e["operation"] != "exit"
+    ]
     assert {e["operation"] for e in fd_ops} == {"write", "truncate"}
     for e in fd_ops:
         assert e["inode"] == unlink["inode"] == 603
@@ -359,7 +363,7 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     mon.canary = _Canary(rel=".nsr-sysmon-canary-0123456789ab", inode=700, pid=3000)
     for line in BPF_OUT.splitlines():  # bpftrace output arrives before the audit log
         mon._handle_bpf_line(line)
-    assert mon.watch_dev is None and len(mon.pending_bpf) == 5
+    assert mon.watch_dev is None and len(mon.pending_bpf) == 9
     assert read_events(cfg.out).events == []
     for aev in audit_events():
         mon._handle_audit(aev)
@@ -368,9 +372,11 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     assert mon.canary.complete, mon.canary.missing
     written = read_events(cfg.out).events
     bpf_written = [e for e in written if e["source"] == "bpftrace"]
-    assert len(bpf_written) == 4  # the event on another filesystem (dev 0:42) is dropped
+    # The write on another filesystem (dev 0:42) is dropped; process exits are kept.
+    assert len(bpf_written) == 8
     assert mon.counts["bpftrace_other_dev"] == 1
-    assert {e["inode"] for e in bpf_written} == {700, 603}
+    assert {e["inode"] for e in bpf_written if e["operation"] != "exit"} == {700, 603}
+    assert len([e for e in bpf_written if e["operation"] == "exit"]) == 4
 
 
 # ----------------------------------------------------------------------------- record file
@@ -423,15 +429,38 @@ def test_checker_passes_on_the_scripted_sequence(events: list[Event]) -> None:
     results = checker.run()
     report = format_results(results, checker.script_pid)
     assert checker.script_pid == 4100
-    assert [r.number for r in results] == [1, 2, 3, 4, 5, 6, 7, 8]
+    assert [r.number for r in results] == [1, 2, 3, 4, 5, 6, 7, 8, 9]
     assert all(r.passed for r in results), report
     assert report.endswith("RESULT: PASS")
 
 
-def test_checker_fails_step_6_without_the_bpftrace_part(events: list[Event]) -> None:
+def test_checker_fails_steps_6_8_9_without_the_bpftrace_part(events: list[Event]) -> None:
     results = Checker([e for e in events if e["source"] != "bpftrace"]).run()
     failed = [r.number for r in results if not r.passed]
-    assert failed == [6]
+    assert failed == [6, 8, 9]
+
+
+def test_process_exit_from_bpftrace_including_signal_death(events: list[Event]) -> None:
+    bg = one(events, source="bpftrace", operation="exit", pid=4106)
+    assert bg["exit_status"] == 0 and bg["exit_signal"] is None and bg["ppid"] == 4100
+    assert bg["inode"] is None and bg["dev"] is None and bg["fd"] is None
+    killed = one(events, source="bpftrace", operation="exit", pid=4108)
+    assert killed["exit_signal"] == 15 and killed["exit_status"] is None
+    assert killed["exe"] == "/usr/bin/sleep"
+    # auditd has no record of the signal death
+    audit_exits = [e for e in events if e["source"] == "audit" and e["operation"] == "exit"]
+    assert 4108 not in {e["pid"] for e in audit_exits}
+
+
+@pytest.mark.parametrize(
+    ("value", "status", "sig", "core"),
+    [(0, 0, None, False), (256, 1, None, False), (9, None, 9, False), (0x86, None, 6, True)],
+)
+def test_wait_status_decoding(value: int, status: int | None, sig: int | None, core: bool) -> None:
+    bev = bpf.parse_line(f"NSRSYSMON\texit\t1\t2\t2\t1\t10001\t0\t0\t-1\t{value}\tx")
+    assert bev is not None
+    ev = make_normalizer().bpf_event(bev, 0)
+    assert (ev["exit_status"], ev["exit_signal"], ev["core_dumped"]) == (status, sig, core)
 
 
 def test_checker_rejects_events_outside_the_script_tree(events: list[Event]) -> None:

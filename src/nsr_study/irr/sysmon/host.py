@@ -481,7 +481,8 @@ class Monitor:
         self._emit_bpf(ev)
 
     def _emit_bpf(self, ev: dict[str, Any]) -> None:
-        if ev["dev"] != self.watch_dev:
+        # Process exits have no file; only file events are limited to the watched device.
+        if ev["operation"] != "exit" and ev["dev"] != self.watch_dev:
             self.counts["bpftrace_other_dev"] += 1
             return
         self.counts["bpftrace"] += 1

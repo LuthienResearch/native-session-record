@@ -158,7 +158,8 @@ class Checker:
             6,
             "unlinked fd write/truncate",
             ok6,
-            f"inode={i3} unlink={'yes' if e6u else 'no'} fd_writes={len(w)} fd_truncates={len(t)}",
+            f"inode={i3} unlink={'yes' if e6u else 'no'} fd_writes={len(w)} "
+            f"fd_truncates={len(t)} write_fds={[b.get('fd') for b in w]}",
         )
         s6 = e6u["source_seq"] if e6u else s5
 
@@ -182,7 +183,7 @@ class Checker:
         s7 = e7["source_seq"] if e7 else s6
 
         # 8. background loop: two appends by a process other than the script, descending
-        #    from it, and that process's exit
+        #    from it, and that process's exit in both sources (audit exit_group, bpftrace)
         appends = [
             e
             for e in self.audit
@@ -194,13 +195,32 @@ class Checker:
             and self._mine(e)
         ]
         bg_pids = {e["pid"] for e in appends}
-        exits = [e for e in self.audit if e["operation"] == "exit" and e.get("pid") in bg_pids]
-        ok8 = len(appends) >= 2 and len(bg_pids) == 1 and bool(exits)
+        a_exit = [e for e in self.audit if e["operation"] == "exit" and e.get("pid") in bg_pids]
+        b_exit = [
+            e
+            for e in self.bpf
+            if e["operation"] == "exit" and e.get("pid") in bg_pids and e.get("exit_status") == 0
+        ]
+        ok8 = len(appends) >= 2 and len(bg_pids) == 1 and bool(a_exit) and bool(b_exit)
         add(
             8,
             "background loop",
             ok8,
-            f"appends={len(appends)} pids={sorted(bg_pids)} exit={bool(exits)}",
+            f"appends={len(appends)} pids={sorted(bg_pids)} "
+            f"exit(audit)={bool(a_exit)} exit(bpftrace)={bool(b_exit)}",
+        )
+
+        # 9. a descendant killed by SIGTERM has an exit event with the signal
+        killed = [
+            e
+            for e in self.bpf
+            if e["operation"] == "exit" and e.get("exit_signal") == 15 and self._mine(e)
+        ]
+        add(
+            9,
+            "exit by signal",
+            bool(killed),
+            f"pids={[e['pid'] for e in killed]} exe={[e.get('exe') for e in killed]}",
         )
         return results
 

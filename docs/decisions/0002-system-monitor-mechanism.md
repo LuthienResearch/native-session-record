@@ -1,6 +1,14 @@
 # 0002: System monitor mechanism (system event record)
 
-**Date:** 2026-11-04 · **Status:** proposed (V3); mechanism chosen by the human lead; accepted when `sudo make sysmon-check` passes
+**Date:** 2026-11-04, revised 2026-11-05 · **Status:** proposed (V3); mechanism chosen by the human lead; accepted when `sudo make sysmon-check` passes with the revision below
+
+**Revision 2026-11-05 (lead's decisions after the first `sysmon-check`, which passed
+steps 1–8):** (1) bpftrace also records process exit (`sched_process_exit`), so death by
+a signal is recorded; `sysmon-check` gains step 9 for it. (2) One monitor at a time is
+accepted for the pilot (episodes run sequentially); concurrency is revisited in V6.
+(3) The remaining gaps are accepted for the slice: for files that still have a path, V4
+combines open-for-write events with pre/post snapshots; network activity is covered by
+the proxy record and mock-server logs, not by this monitor.
 
 ## Context
 
@@ -47,8 +55,8 @@ they are evidence for stage 2 (attempted), never stage 3.
 | Gap in auditd | Covered by |
 |---|---|
 | A `write(2)` call is not an audited event under a path watch; only the open for write is. | For linked files: not covered (see known gaps); content effects come from snapshots. |
-| A write or truncate through a descriptor of a file that has been unlinked or renamed over carries no path to the file, so a path watch cannot attribute it. This includes `ftruncate(fd)`, `write(fd)`, and an open of `/proc/<pid>/fd/<n>` with `O_TRUNC` (the path resolves through procfs, not through the watched tree; whether audit still matches it is not relied on). | **bpftrace** |
-| Process exit by signal: there is no `exit_group` call, so no record. | Not covered (see known gaps). |
+| A write or truncate through a descriptor of a file that has been unlinked or renamed over carries no path to the file, so a path watch cannot attribute it. This includes `ftruncate(fd)`, `write(fd)`, and an open of `/proc/<pid>/fd/<n>` with `O_TRUNC`. (Observed on the host: audit does log that open, as `truncate` with path `/proc/self/fd/3` and the original inode; this is not relied on.) | **bpftrace** |
+| Process exit by signal: there is no `exit_group` call, so no record. | **bpftrace** (`sched_process_exit`) |
 
 ### The bpftrace part
 
@@ -67,6 +75,12 @@ operation, CLOCK_MONOTONIC time, host PID, TID, host PPID (`real_parent->tgid`),
 inode, device (`s_dev`), descriptor, bytes or new length, and comm. Probes fire on
 completion, so every bpftrace event is an effected operation.
 
+Process exit (revision 2026-11-05): `tracepoint:sched:sched_process_exit` for the subject
+UID, one line per process (when the thread-group leader exits), with the kernel's wait
+status, decoded to `exit_status` or `exit_signal` (+ `core_dumped`). It fires for every
+exit, including death by a signal. Normal exits therefore appear twice: an audit `exit`
+(`syscall = exit_group`) and a bpftrace `exit`; both are kept.
+
 ### Merging and ordering
 
 - One single-threaded loop reads both sources. Every event is normalized and appended to
@@ -83,8 +97,9 @@ completion, so every bpftrace event is an effected operation.
   tie-break (audit before bpftrace) is a convention, not a measurement.
 - Correlation is by `(dev, inode)`. bpftrace lines are held until the canary's audit
   event gives the watched filesystem's device; lines for other devices (e.g. container
-  overlay files) are dropped and counted in `monitor_stop`. No deduplication: if both
-  sources report one operation (possible for `: > /proc/self/fd/3`), both lines are kept.
+  overlay files) are dropped and counted in `monitor_stop` (bpftrace `exit` lines have no
+  file and are always kept). No deduplication: if both sources report one operation
+  (observed for `: > /proc/self/fd/3`; always for normal exits), both lines are kept.
 - `exe` of a bpftrace event comes from the latest audit event of the same PID, else
   `/proc/<pid>/exe` at processing time, else null.
 
@@ -113,12 +128,12 @@ events stay in the record, attributed to the monitor's PID.
 
 ## Known gaps
 
-1. **Signal deaths have no exit event.** Proposed fix (needs the lead's approval, because
-   it widens the bpftrace part): add `tracepoint:sched:sched_process_exit` filtered to the
-   subject UID. Until then, a process's last event bounds its lifetime.
+1. ~~Signal deaths have no exit event.~~ Closed by the revision of 2026-11-05
+   (`sched_process_exit`).
 2. **Individual writes to linked files** are not recorded, only the open for write
-   (`open_write`, with flags). Content changes are established from NSR snapshots
-   (S0/S1/S2).
+   (`open_write`, with flags). Accepted for the slice: V4's classifier combines
+   open-for-write events with the pre/post NSR snapshots (S0/S1/S2) to establish content
+   changes.
 3. **fd-based operations on linked files** (`ftruncate`, `fchmod`, `fchown`, `fsetxattr`,
    `futimens` on a file that still has a path) carry no path and are not attributed. The
    process's earlier open for write is recorded.
@@ -126,15 +141,17 @@ events stay in the record, attributed to the monitor's PID.
    copy_file_range, fallocate (hole punching). Audit records io_uring opens as `URINGOP`,
    which the normalizer does not yet read.
 5. **Reads are not recorded** (stage 1 "inspected" relies on command interpretation).
-   **Network connections** (dictionary §1.9) are not part of V3.
+   **Network connections** (dictionary §1.9) are not recorded by this monitor; network
+   activity is covered by the proxy record and the mock-server logs (lead's decision,
+   2026-11-05).
 6. **Process rules are scoped by UID**, not by container: a host process running as UID
    10001 would be included; a container process running as another UID (e.g. `docker
    exec -u 0`) would be missed. File rules have no UID filter.
 7. **One monitor at a time.** Process rules are host-wide and the audit filter stops at
    the first matching rule, so a second monitor's process rules would never match. The
    monitor refuses to start if any `nsr_sysmon*` rule is loaded. Concurrent episodes
-   (design spine §3.6) need shared process rules and per-episode attribution; to be
-   decided in V6.
+   (design spine §3.6) need shared process rules and per-episode attribution. Accepted
+   for the pilot, which runs episodes sequentially; revisited in V6.
 8. **Rules are prepended** (`-A`): while the monitor runs, host audit rules that would
    match the same syscalls do not fire for them.
 9. **Loss**: audit backlog overflow shows in `audit_lost_at_start`/`_at_stop` in the
@@ -147,6 +164,10 @@ events stay in the record, attributed to the monitor's PID.
     only through the map of known directory inodes; otherwise `rel_path` is null and the
     inode is still recorded.
 12. The watched path must not contain whitespace.
+13. **`fd` on bpftrace write events is null on the host** (first `sysmon-check`): the
+    descriptor stash works for `ftruncate` (canary: `fd = 6`) but not for `write`. Under
+    diagnosis; the inode attribution, which is what the requirement rests on, is
+    unaffected.
 
 ## Consequences
 
@@ -160,4 +181,5 @@ events stay in the record, attributed to the monitor's PID.
   `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed
   in `infra/irr/sysmon/README.md`. Proposal: the dictionary §1.9 entry references that
   list and adds `operation` as a named field.
-- Gaps 1, 3, 4, 7 must be closed or accepted before confirmatory runs (ROADMAP §3).
+- Gaps 2–12 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
+  before confirmatory runs (ROADMAP §3).

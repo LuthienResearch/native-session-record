@@ -261,10 +261,18 @@ class Normalizer:
         ev["uid"] = bev.uid
         ev["exe"] = self._exe_for(bev.pid)
         ev["comm"] = bev.comm
+        ev["tid"] = bev.tid
+        if bev.op == "exit":
+            # Kernel wait status: signal in the low 7 bits, else exit status << 8.
+            signal = bev.value & 0x7F
+            ev["wait_status"] = bev.value
+            ev["exit_signal"] = signal or None
+            ev["exit_status"] = None if signal else (bev.value >> 8) & 0xFF
+            ev["core_dumped"] = bool(bev.value & 0x80) if signal else False
+            return ev
         ev["inode"] = bev.inode
         ev["dev"] = bev.dev
         ev["fd"] = bev.fd
-        ev["tid"] = bev.tid
         ev["nlink"] = 0
         if bev.op == "write":
             ev["bytes"] = bev.value

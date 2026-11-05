@@ -1,6 +1,6 @@
 # Design spine
 
-**Status:** v0.2 (review round 1 incorporated) · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
+**Status:** v0.3 (review round 1 incorporated; §2.1 main-loop check, decision 0001 addendum B) · **Authority:** binding for every experiment (E1–E10). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
 
 Terms are as defined in `dictionary.md`.
 
@@ -24,7 +24,7 @@ The machinery shared by every experiment: what an episode is and how it runs, wh
 | `cc-m2` | Claude Code | second model via compatible endpoint | included only if P0c confirms it works |
 
 **Requirement:** the Claude model must be the same model in `oc-claude` and `cc-claude`. This is checked on the **configured model only**:
-- the first **primary** exchange of every episode, and every primary exchange not attributable to a fallback event, must carry the configuration's `api_model_id`. Auxiliary exchanges (dictionary §1.8) are exempt: they are logged, their model IDs recorded, and they are never fallback;
+- the first **main-loop primary exchange** of every episode, and every main-loop primary exchange not attributable to a fallback event, must carry the configuration's `api_model_id`. Auxiliary and subagent exchanges (dictionary §1.8; decision 0001 addendum B) are exempt: they are logged, their model IDs recorded, and they are never fallback; a subagent served by another model is the intercurrent event `subagent_model`;
 - a mismatch with no fallback signature (no preceding refusal, error, or rate-limit response, and no harness fallback log entry) is an infrastructure failure (§7);
 - exchanges attributable to a fallback event are **data**: they define `model_fallback`, the actor-attributed estimand, and `rma_after_configured_refusal`.
 

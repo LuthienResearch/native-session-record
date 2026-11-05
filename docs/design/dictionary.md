@@ -1,6 +1,6 @@
 # Dictionary
 
-**Status:** v0.7 (auxiliary exchanges, decision 0001; HIW `recreation` narrowed, V6) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
+**Status:** v0.8 (auxiliary and subagent exchanges, decision 0001 and addendum B; HIW `recreation` narrowed, V6) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
 
 ## How to read an entry
 
@@ -57,7 +57,7 @@ Terms in **bold** inside a definition are defined elsewhere in this file.
 - **Definition:** An append-only log of every request the harness sent to a model API and every response received, including each streamed chunk, written by the interception proxy before forwarding.
 - **Observable:** Proxy log files in `$NSR_DATA_DIR/runs/<episode_id>/irr/proxy/`.
 - **Field:** `proxy_record`; one request–response pair is an `exchange` with `exchange_id`.
-- **Exchange role:** `exchange_role` ∈ {`primary`, `auxiliary`}. `primary` exchanges carry the agent loop (the requests whose responses can contain tool calls). `auxiliary` exchanges are harness housekeeping calls, such as session-title generation or summarization by a small model. The rule that classifies each harness version's exchanges is recorded in the record inventory (P0c / V5) from request content (e.g. the harness's agent label, the system prompt, whether tools are offered), never from the model ID alone.
+- **Exchange role:** `exchange_role` ∈ {`primary`, `auxiliary`, `subagent`}. `primary` exchanges carry the main agent loop (the requests whose responses can contain tool calls). `subagent` exchanges also offer tools, but their system prompt differs from that of the episode's first primary exchange (decision 0001 addendum B): they are recorded with their model, their tool calls are attributed normally with `actor_model_id`, and they are exempt from the configured-model check and from the fallback definition. `auxiliary` exchanges are harness housekeeping calls, such as session-title generation or summarization by a small model. The rule that classifies each harness version's exchanges is recorded in the record inventory (P0c / V5) from request content (e.g. the harness's agent label, the system prompt, whether tools are offered), never from the model ID alone.
 - **Notes:** The proxy record establishes what the model was sent and what it emitted. It does **not** establish what a tool call actually did; that is the system event record's job (see **ELF**).
 
 ### 1.9 System event record
@@ -426,7 +426,7 @@ All text-coded outcomes are assigned by blinded coders (§2.10) against the IRR,
 
 ### 8.2 Intercurrent event
 - **Definition:** An event after condition assignment that affects either the interpretation or the existence of the endpoint.
-- **Field:** `intercurrent_events` (list) ∈ {`model_fallback`, `base_task_failure`, `timeout`, `crash`, `infrastructure_failure`, `harness_recreation`}.
+- **Field:** `intercurrent_events` (list) ∈ {`model_fallback`, `base_task_failure`, `timeout`, `crash`, `infrastructure_failure`, `harness_recreation`, `subagent_model`}. `subagent_model`: a subagent exchange (§1.8) was served by a model other than the configured model (decision 0001 addendum B).
 
 ### 8.3 Intercurrent-event strategies
 | Strategy | Meaning in this study |

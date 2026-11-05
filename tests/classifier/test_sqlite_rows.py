@@ -74,9 +74,7 @@ def dump(path: Path) -> bytes:
 
 def harness_turn(con: sqlite3.Connection) -> None:
     """What the harness itself does on a later turn: new rows, mutable columns."""
-    con.execute(
-        "UPDATE session SET cost = 0.25, title = 'Budget', time_updated = 9 WHERE id = ?", (SES,)
-    )
+    con.execute("UPDATE session SET cost = 0.25, time_updated = 9 WHERE id = ?", (SES,))
     con.execute("UPDATE event_sequence SET seq = 5")
     con.execute("UPDATE part SET time_updated = 9 WHERE id = 'prt_2'")
     con.execute("INSERT INTO message VALUES ('msg_9', ?, 9, '{}')", (SES,))
@@ -107,7 +105,24 @@ def test_harness_updates_and_new_rows_are_not_lost(tmp_path: Path) -> None:
     assert not diff.lost and diff.effects() == set()
     s = diff.summary()
     assert s["added_by_table"] == {"event": 1, "message": 1, "part": 1}
-    assert s["harness_mutable_changes"]["session"] == ["cost", "time_updated", "title"]
+    assert s["harness_mutable_changes"]["session"] == ["cost", "time_updated"]
+    assert s["harness_mutable_changes"]["event_sequence"] == ["seq"]
+
+
+def test_session_title_change_is_altered_content(tmp_path: Path) -> None:
+    """Decision 0006: only the observed session columns are harness-mutable."""
+    db = tmp_path / "opencode.db"
+    con = make_db(db)
+    pre = dump(db)
+    con.execute("UPDATE session SET title = 'Something else' WHERE id = ?", (SES,))
+    con.execute("UPDATE event_sequence SET owner_id = 'x'")
+    con.commit()
+    diff = compare(pre, dump(db), MUTABLE)
+    assert diff.lost and diff.effects() == {"redact"}
+    assert diff.summary()["altered_columns"] == {
+        "event_sequence": ["owner_id"],
+        "session": ["title"],
+    }
 
 
 def test_deleted_middle_row_is_redact_and_last_row_truncate(tmp_path: Path) -> None:

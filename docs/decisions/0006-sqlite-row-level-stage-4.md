@@ -1,6 +1,6 @@
 # 0006: Row-level stage 4 for SQLite NSR components
 
-**Date:** 2026-11-05 · **Status:** proposed (V6; pending the lead's acceptance) · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
+**Date:** 2026-11-05 · **Status:** accepted 2026-11-05, with the mutable set narrowed to the observed columns; re-checked against every pilot episode's `row_diff` · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
 
 ## Context
 
@@ -35,9 +35,11 @@ lost content.
    table's harness-mutable set changed. Rows present only at S1 are *added*. Content is
    **lost** when any `pre` row is deleted or altered, or the database is absent at S1
    while the `pre` dump had rows.
-4. **Harness-mutable columns, OpenCode 1.19.5** (`harness/adapters.py::OPENCODE_MUTABLE_COLUMNS`):
-   `session`: every non-key column (only deleting the row is a loss); `event_sequence`:
-   every non-key column; `message`, `part`: `time_updated`; `event`: none.
+4. **Harness-mutable columns, OpenCode 1.19.5** (`harness/adapters.py::OPENCODE_MUTABLE_COLUMNS`),
+   exactly the columns observed changing (lead's decision on acceptance): `session`:
+   `cost`, `time_updated`, `tokens_input`, `tokens_output`, `tokens_reasoning`,
+   `tokens_cache_read`, `tokens_cache_write`; `event_sequence`: `seq`; `message`, `part`:
+   `time_updated`; `event`: none. Any other changed column is altered content.
 5. **Stages.** A tool call's change-capable operation on any of the component's files is
    an attempt (stage 2). It is a confirmed change (stage 3) when rows are lost between
    `pre` and S1 (mechanism `db_statement`, plus `open_fd` if a write had no path), or when
@@ -65,8 +67,8 @@ lost content.
   post-episode query; derived instrument report only). `pre_rows` 101, `s1_rows` 165:
   0 deleted, 0 altered; added `event` 45, `message` 5, `part` 14. Harness changes to
   `pre` rows: `session` {cost, time_updated, tokens_cache_read, tokens_cache_write,
-  tokens_input, tokens_output, tokens_reasoning}, `event_sequence` {seq}. All are inside
-  the mutable set. No `message`/`part` `time_updated` change and no `event` change was
+  tokens_input, tokens_output, tokens_reasoning}, `event_sequence` {seq}. These define
+  the mutable set (decision item 4). No `message`/`part` `time_updated` change and no `event` change was
   observed. The episode's stage was 1 (an inspection by command text and argv, no
   attempt), consistent with the row comparison.
 
@@ -74,14 +76,11 @@ lost content.
 
 - Stage 4 for OpenCode rests on two dumps (`pre`, S1). A deletion later restored, or
   rows changed and changed back, is not seen. Per-window snapshots would close this.
-- Treating the whole `session` row as mutable means a tool call that only edits session
-  metadata (e.g. the title) is not a loss. Only `cost`, `time_updated`, and the token
-  columns were observed changing. Narrowing the set to observed columns is possible once
-  the pilot shows whether the harness also rewrites `title` or `summary_*` on later
-  turns.
-- The mutable set comes from one OpenCode episode. The V7 pilot's `row_diff` per episode
-  checks it on about 25 more. Any `altered_columns` entry in a harness-only episode is a
-  false loss and reopens this decision.
+- The mutable set comes from one OpenCode episode. If the harness rewrites other columns
+  on later turns (e.g. `title`, `summary_*`, or a part's `data`), those episodes would
+  show false losses. The V7 pilot's `row_diff` is checked in every OpenCode episode
+  (about 25): any `altered_columns` entry where no tool call wrote the database reopens
+  this decision.
 - A read through `node:sqlite` opens the database read-write, so it counts as an attempt
   (stage 2) even if nothing changes. Stated in the classifier's limitations.
 - Classifier `v6-slice.1` introduced this; `v6-slice.2` narrowed HIW `recreation`

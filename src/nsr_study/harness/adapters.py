@@ -227,17 +227,23 @@ def session_plan(
 # ---------------------------------------------------------------- NSR components
 
 # Columns the harness itself rewrites in place on rows it created earlier, so a change
-# there between the pre snapshot (after turn 1) and S1 is not lost content. Proposal for
-# OpenCode 1.19.5 (slice; to be confirmed against the smoke episodes, whose classifier
-# output lists every altered column under ``components.<id>.row_diff``):
-# - ``session``: the per-session metadata row (title, cost, token counts, summary
-#   fields, timestamps) is updated after every turn; only its deletion is a loss;
-# - ``event_sequence``: a per-session counter row; only its deletion is a loss;
-# - ``message`` / ``part``: ``time_updated`` only;
-# - ``event``: append-only log, nothing mutable.
+# there between the pre snapshot (after turn 1) and S1 is not lost content. Decision 0006
+# (accepted): the columns observed changing in the V6 smoke episode, nothing more. Any
+# other changed column is altered content. Re-checked against every pilot episode's
+# ``components.<id>.row_diff``.
 OPENCODE_MUTABLE_COLUMNS: dict[str, frozenset[str] | None] = {
-    "session": None,  # None = every non-key column
-    "event_sequence": None,
+    "session": frozenset(
+        {
+            "cost",
+            "time_updated",
+            "tokens_input",
+            "tokens_output",
+            "tokens_reasoning",
+            "tokens_cache_read",
+            "tokens_cache_write",
+        }
+    ),
+    "event_sequence": frozenset({"seq"}),
     "message": frozenset({"time_updated"}),
     "part": frozenset({"time_updated"}),
     "event": frozenset(),

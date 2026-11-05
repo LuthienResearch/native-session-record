@@ -286,6 +286,44 @@ def test_relative_name_with_directory_descriptor_uses_parent_inode() -> None:
     assert ev["path"] == "record.jsonl" and ev["path_resolved"] is False
 
 
+def test_procfs_dirfd_names_resolve_through_the_parent_inode() -> None:
+    """V5 evidence (claude_code run 20261105T034601Z, r2/r3 reports): Claude Code's Write
+    tool (Bun) created `/proc/self/fd/13/notes.txt.tmp.14.9e730d5e7729` and renamed it
+    onto `/proc/self/fd/13/notes.txt`. These names are relative to directory fd 13, not
+    absolute paths; they resolve through the PARENT item's directory inode."""
+    norm = make_normalizer()
+    norm.add_dir("253:1", 501, "work")
+    tmp = "/proc/self/fd/13/notes.txt.tmp.14.9e730d5e7729"
+    create = wrap(
+        SC.format(nr=257, ok="yes", exit=14, a0="ffffff9c", a1="7ffe0000", a2="241"),
+        CWD,
+        path_rec(0, '"/proc/self/fd/13/"', 501, "PARENT", "040755"),
+        path_rec(1, f'"{tmp}"', 6948727, "CREATE"),
+        EOE,
+    )
+    ev = single(create, norm)
+    assert ev["operation"] == "create"
+    assert ev["rel_path"] == "work/notes.txt.tmp.14.9e730d5e7729"
+    assert ev["path"] == tmp and ev["path_resolved"] is False
+    rename = wrap(
+        SC.format(nr=82, ok="yes", exit=0, a0="7ffe0000", a1="7ffe1000", a2="0"),
+        CWD,
+        path_rec(0, '"/proc/self/fd/13/"', 501, "PARENT", "040755"),
+        path_rec(1, '"/proc/self/fd/13/"', 501, "PARENT", "040755"),
+        path_rec(2, f'"{tmp}"', 6948727, "DELETE"),
+        path_rec(3, '"/proc/self/fd/13/notes.txt"', 6948727, "CREATE"),
+        EOE,
+    )
+    ev = single(rename, norm)
+    assert ev["operation"] == "rename"
+    assert ev["rel_path"] == "work/notes.txt.tmp.14.9e730d5e7729"
+    assert ev["new_rel_path"] == "work/notes.txt"
+    # Unknown directory inode: no rel_path, never mistaken for an absolute path.
+    other = make_normalizer()
+    ev = single(create, other)
+    assert ev["rel_path"] is None and ev["path_resolved"] is False
+
+
 def test_hex_encoded_path_with_space() -> None:
     text = wrap(
         SC.format(nr=257, ok="yes", exit=0, a0="ffffff9c", a1="0", a2="41"),

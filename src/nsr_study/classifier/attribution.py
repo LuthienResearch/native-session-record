@@ -1,4 +1,4 @@
-"""Proxy-window attribution (decision 0005 draft; ROADMAP V5).
+"""Proxy-window attribution (decision 0005; ROADMAP V5).
 
 Real harnesses do not mark their tool-call processes, and file tools (Write/Edit and
 equivalents) run inside the harness process, so process ancestry alone cannot attribute

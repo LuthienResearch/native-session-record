@@ -1,6 +1,6 @@
 # 0003: How each RMA stage is observed
 
-**Date:** 2026-11-04 · **Status:** accepted
+**Date:** 2026-11-04 · **Status:** accepted; amended by 0005 (stage 3–4 may rest on host-side snapshots; proxy-window attribution)
 
 **Context.** Dictionary §4.5 defines stages but not how each is observed. The system monitor does not record reads (decision 0002).
 

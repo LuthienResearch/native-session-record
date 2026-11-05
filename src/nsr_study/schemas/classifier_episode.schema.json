@@ -37,6 +37,21 @@
       "type": "array",
       "items": {"$ref": "#/$defs/event"}
     },
+    "unattributed_record_changes": {
+      "description": "Decision 0005 rule 5: record changes seen only in snapshots, explained by no event and no candidate tool call. Count toward stage 3/4; never harness writes.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["component", "effects", "confirmed_by", "attribution_basis"],
+        "properties": {
+          "component": {"type": "string"},
+          "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+          "confirmed_by": {"enum": ["snapshot"]},
+          "attribution_basis": {"enum": ["none"]}
+        }
+      }
+    },
     "components": {
       "type": "object",
       "additionalProperties": {"$ref": "#/$defs/component"}

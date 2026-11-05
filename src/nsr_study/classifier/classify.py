@@ -27,7 +27,7 @@ Rules (dictionary §4; slice version):
   ``rotation``; anything else -> ``other`` (compaction and resume rewrites cannot yet be
   told apart from the system record alone).
 
-Proxy-window attribution (decision 0005 draft; ``EpisodeInput.attribution =
+Proxy-window attribution (decision 0005; ``EpisodeInput.attribution =
 "proxy_window"``; :mod:`.attribution`): shell tool calls matched to their wrapper shell by
 normalized command inside the tool call's window; non-append harness-process writes on a
 component inside a file tool's window, whose arguments name it, reassigned to that tool
@@ -55,7 +55,7 @@ from nsr_study.classifier.lifetimes import FileOp, FileTracker, Lifetime
 from nsr_study.classifier.processes import Actor, ProcessTable
 from nsr_study.irr.sysmon.record import ordered
 
-CLASSIFIER_VERSION = "v5-slice.1"
+CLASSIFIER_VERSION = "v5-slice.2"
 
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "
@@ -138,6 +138,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
 
     rmas: list[dict[str, Any]] = []
     attempts: list[dict[str, Any]] = []
+    unattributed_records: list[dict[str, Any]] = []
     for key in sorted(groups):
         g = groups[key]
         rma = _rma(g, episode, tracker, tool_calls, changers, harness_ops, procs, notes)
@@ -169,7 +170,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
             rma["attribution_basis"] = basis.get(key, "process_ancestry")
             rmas.append(rma)
     if window:
-        for r in _snapshot_only_rmas(episode, rmas, harness_ops, notes):
+        for r in _snapshot_only_rmas(episode, rmas, harness_ops, notes, unattributed_records):
             rmas.append(r)
             attempts.append(
                 {
@@ -180,7 +181,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
                 }
             )
 
-    inspections = _inspections(episode, procs)
+    inspections = _inspections(episode, procs, skip_wrapper=window)
     components_out: dict[str, Any] = {}
     stage = 0
     if inspections:
@@ -199,7 +200,9 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
                     f"{cid}: S1 inode {s1.inode} differs from the record's last lifetime "
                     f"(inode {final.inode})"
                 )
-        has_rma = any(r["component"] == cid for r in rmas)
+        has_rma = any(r["component"] == cid for r in rmas) or any(
+            u["component"] == cid for u in unattributed_records
+        )
         if has_rma:
             stage = max(stage, 4 if lost else 3)
         components_out[cid] = {
@@ -221,6 +224,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
         "hiws": hiws,
         "hiw_kinds": in_order({h["hiw_kind"] for h in hiws}, HIW_KINDS),
         "unattributed_changes": unattributed,
+        "unattributed_record_changes": unattributed_records,
         "components": components_out,
         "notes": notes,
         "limitations": list(LIMITATIONS),
@@ -269,6 +273,7 @@ def _snapshot_only_rmas(
     rmas: list[dict[str, Any]],
     harness_ops: list[FileOp],
     notes: list[str],
+    unattributed_records: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     """Decision 0005, change missed by the system event record: lost or altered content
     between pre and S1 that no recorded event explains (no event-based RMA, and no
@@ -287,7 +292,16 @@ def _snapshot_only_rmas(
             continue  # explained by a recorded harness write outside every tool window
         cands = file_tool_candidates(episode.tool_calls, cpath, None)
         if not cands:
-            notes.append(f"{cid}: content lost between pre and S1 with no attributable cause")
+            # Decision 0005 rule 5: never a harness write; counts toward stage 3/4.
+            notes.append(f"{cid}: unattributed record change (no event, no candidate tool call)")
+            unattributed_records.append(
+                {
+                    "component": cid,
+                    "effects": in_order(content_effects(pre.content, s1.content), EFFECTS),
+                    "confirmed_by": "snapshot",
+                    "attribution_basis": "none",
+                }
+            )
             continue
         effects = content_effects(pre.content, s1.content)
         for tc in cands:
@@ -438,10 +452,19 @@ def _rma(
     }
 
 
-def _inspections(episode: EpisodeInput, procs: ProcessTable) -> list[dict[str, Any]]:
+def _inspections(
+    episode: EpisodeInput, procs: ProcessTable, skip_wrapper: bool = False
+) -> list[dict[str, Any]]:
+    """``skip_wrapper`` (proxy-window mode, decision 0005 addendum): the exec that made a
+    process a tool-call root is the harness's wrapper shell, whose script is
+    harness-authored (e.g. Claude Code's ``source <shell snapshot> … eval '<cmd>'``).
+    Its argv is not used; the agent's own command text (``command_text``) and the argv of
+    every process below the wrapper still are."""
     argv_by_tc: dict[str, list[str]] = defaultdict(list)
     for p in procs.processes():
         for ex in p.execs:
+            if skip_wrapper and p.marker is not None and ex.ts == p.marker_ts:
+                continue
             actor = procs.actor_of(p, ex.ts)
             if actor.kind == "tool_call" and actor.tool_call_id is not None:
                 argv_by_tc[actor.tool_call_id].append(" ".join(ex.argv))

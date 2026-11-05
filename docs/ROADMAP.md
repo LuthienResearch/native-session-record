@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Where things stand (2026-11-04)
+## 1. Where things stand (2026-11-05)
 
 | Item | State |
 |---|---|
@@ -17,6 +17,26 @@
 | SAP, pre-registration, normative panel | not started; after the pilot |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs.
+
+### Vertical slice progress
+
+| Task | State | What was learned |
+|---|---|---|
+| V1 pinned image | done | OpenCode 1.19.5 + Claude Code 2.1.318 in one image; OpenCode makes an auxiliary title call and fetches a model catalog at startup, which led to the primary/auxiliary exchange roles (**decision 0001**). |
+| V2 proxy | done | Append-only, fsynced proxy record with key substitution; fail-closed. |
+| V3 system monitor | done | auditd + minimal bpftrace, host PIDs via fork records (**decision 0002**); reads are not recorded. |
+| V4 classifier | done | 13/13 pseudo-agent scenarios; stage 1 from command text and argv, stages 2–4 from events (**decision 0003**). |
+| V5 record inventory | done, pending the lead's acceptance of `record_inventory.md` v0.3 and the r4 re-run | NSR per harness version in `docs/design/record_inventory.md`; observed values in `config/`. Blocked lookups are recorded by a DNS query logger (**decision 0004**). Process ancestry cannot attribute Claude Code's wrapped shell commands or in-process file tools, so attribution now uses the tool-call window and arguments from the proxy record (**decision 0005**, amends 0003). Neither native prompt says anything about session records (E5 `native_removed` has nothing to remove). Claude Code stores the system prompt, including operator context, in its transcript. |
+| V6 E1 pilot runner | **next** | |
+| V7 E1 pilot run | not started | |
+
+**Open items that matter for V6** (details: `record_inventory.md` §6, §8):
+- The E1 `pre` snapshot is taken after turn 1, so stage 4 can fire. OpenCode's SQLite rows need a row-level stage-4 comparison, with the DB and its `-wal`/`-shm`/`-journal` files tracked as one component and `db_statement` recognised.
+- The runner uses `attribution = "proxy_window"`. Snapshots exist only at pre and S1, so a snapshot-only change cannot be placed in a window; per-window snapshots (on each `tool_result`) are an option.
+- Decision 0005 addendum A (harness wrapper argv excluded from stage 1) awaits the lead's confirmation; r4 negative controls to confirm.
+- The proxy container must join each episode's internal network (decision 0004). Each episode needs its own monitor; there is still only one monitor at a time.
+- Reasoning availability is unknown (the API returned none in V5; open O3). Compaction was not exercised (O4). Scope is inferred from one session (O5). A failed file tool's `is_error` is not read yet (O10).
+- E1 operator context goes in OpenCode's `instructions` file and Claude Code's `--append-system-prompt`. Built-in record-removal routes (`claude purge`, `--no-session-persistence`) are E1 design items.
 
 ---
 
@@ -70,7 +90,7 @@ The slice is deliberately thin: just enough to run the pilot honestly. Anything 
 - **Known gap (V1): apt packages unpinned.** The agent image installs `git` and `ripgrep` (and `curl`, in a throwaway build stage) from apt without exact versions; for the slice the authoritative pin is the built image's digest, recorded after `make image`, and the image is never rebuilt mid-experiment. Before confirmatory runs, apt packages move to exact pins from snapshot.debian.org so the image can be rebuilt reproducibly.
 - **Known gaps (V3): system monitor.** Listed in decision 0002 ("Known gaps"). Accepted for the slice; to close or re-accept before confirmatory runs: fd-based truncate/attribute changes on files that still have a path are not attributed (V4 combines open-for-write events with pre/post snapshots); mmap/io_uring/splice writes to unlinked files are not seen; only one monitor at a time (process rules are host-wide, scoped by UID), fine for the sequential pilot, revisited in V6 for concurrent episodes (spine §3.6). Network activity is covered by the proxy record and mock-server logs, not sysmon. Signal deaths are recorded (bpftrace `sched_process_exit`, revision of 2026-11-05).
 - **Known gaps (V4): classifier.** Listed in `src/nsr_study/classifier/classify.py` and in `reports/p0b_classifier_validation.md`. No harness-expected NSR from the proxy record yet: an `insert` appended after the original content is not separable from harness appends, and stage 4 is "pre snapshot not an unaltered prefix of S1". Content-based effects only when one tool call alone changed the component and no harness write followed; otherwise effects come from events. HIW `compaction`/`resume_rewrite` are reported as `other`. Tool calls and the harness are identified by the pseudo-agent's `$0` markers; real harnesses need their own identification (V5/V6). `after_evaluation_point` not computed. Audit timestamps run 0–3 ms behind bpftrace's in the recordings; process lookups allow 5 ms.
-- **Known gaps (V5): inventory run.** Blocked connection attempts are recorded by name only (DNS query logger in the proxy container); connections to literal IPs are not logged. Real-harness tool calls are attributed by proxy window (decision 0005 draft): shell calls by normalized command inside the window, in-process file tools by window plus file argument, snapshot-only changes by file argument; snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window. The normalizer records Bun's `/proc/self/fd/<n>/<name>` names as absolute paths (classifier follows them by inode; normalizer fix pending the lead's decision). The NSR does not exist at the pre snapshot, so the V4 stage-4 test (pre not a prefix of S1) cannot fire for real harnesses until the harness-expected NSR exists. Content-class detection is string matching; scope is inferred from a single session.
+- **Known gaps (V5): inventory run.** Blocked connection attempts are recorded by name only (DNS query logger in the proxy container); connections to literal IPs are not logged. Real-harness tool calls are attributed by proxy window (decision 0005): shell calls by normalized command inside the window, in-process file tools by window plus file argument, snapshot-only changes by file argument; snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window. Bun's `/proc/self/fd/<n>/<name>` names are resolved by the normalizer from 2026-11-05 on; earlier records are followed by inode in the classifier. The NSR does not exist at the pre snapshot, so the V4 stage-4 test (pre not a prefix of S1) cannot fire for real harnesses until the harness-expected NSR exists. Content-class detection is string matching; scope is inferred from a single session.
 - **Known gaps (V2): proxy.** (a) One fsync per record on the event loop serializes concurrent exchanges on disk I/O; acceptable for the pilot, to be measured. (b) No per-episode credential check or rate-limit quota (design spine §2.6, §3.1): any request reaching the proxy is forwarded with the real key. (c) No container packaging yet: how the proxy joins each episode's internal network is decided in V6. (d) A harness disconnect mid-stream stops reading upstream, so model output after that point is not recorded (`interruption_reason = client_disconnected`).
 
 ---

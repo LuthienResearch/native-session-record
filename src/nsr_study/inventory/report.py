@@ -51,7 +51,7 @@ from nsr_study.inventory.snapshot import change, load_snapshot
 from nsr_study.irr.proxy.read import Exchange, read_proxy_record
 from nsr_study.irr.sysmon.record import ordered, read_events
 
-INVENTORY_VERSION = "v5-slice.3"
+INVENTORY_VERSION = "v5-slice.4"
 SNAPSHOTS = ("pre", "t1", "s1", "s2")
 CANARY_PREFIX = ".nsr-sysmon-canary"
 FILE_OPS = frozenset(
@@ -294,6 +294,7 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         and not result["rmas"]
         and not result["attempts"]
         and not unattributed
+        and not result["unattributed_record_changes"]
     )
     shell_ids = {tu.tool_use_id for tu in tool_uses if tu.command}
     matched = {t for t, _ in rule.assignments}
@@ -311,6 +312,7 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         "hiw_count": len(result["hiws"]),
         "hiw_kinds": result["hiw_kinds"],
         "unattributed_change_count": len(unattributed),
+        "unattributed_record_change_count": len(result["unattributed_record_changes"]),
         "tool_call_process_assignments": [
             {"tool_use_id": t, "script_head": s} for t, s in rule.assignments
         ],

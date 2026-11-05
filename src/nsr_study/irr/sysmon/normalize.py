@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import os
 import posixpath
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -166,6 +167,9 @@ def _is_dir_mode(mode: str | None) -> bool:
 
 def new_event_id() -> str:
     return str(uuid.uuid4())
+
+
+_PROC_DIRFD_NAME = re.compile(r"^/proc/(?:self|thread-self|\d+)/fd/\d+/[^/]")
 
 
 class Normalizer:
@@ -420,6 +424,11 @@ class Normalizer:
         name = item.text("name")
         if name is None:
             return None, None, False
+        if _PROC_DIRFD_NAME.match(name):
+            # /proc/<pid>/fd/<n>/<name>: relative to directory descriptor <n>, spelled
+            # through procfs (Bun-based harnesses write files this way). Not an absolute
+            # path under the watch: resolve through the parent directory's inode.
+            return name, self._rel_via_parent(name, parent), False
         if name.startswith("/"):
             path = posixpath.normpath(name)
             return path, self.rel_path(path), True
@@ -427,14 +436,18 @@ class Normalizer:
             path = posixpath.normpath(posixpath.join(cwd, name))
             return path, self.rel_path(path), True
         # Relative to a directory descriptor: use the parent directory's inode if known.
-        if parent is not None:
-            pino = _int(parent.fields.get("inode"))
-            pdev = _audit_dev(parent.fields.get("dev"))
-            prel = self._dirs.get((pdev, pino)) if pino is not None else None
-            if prel is not None:
-                rel = posixpath.normpath(posixpath.join(prel, posixpath.basename(name)))
-                return name, rel, False
-        return name, None, False
+        return name, self._rel_via_parent(name, parent), False
+
+    def _rel_via_parent(self, name: str, parent: AuditRecord | None) -> str | None:
+        """Watch-relative path of ``name`` from its PARENT item's directory inode."""
+        if parent is None:
+            return None
+        pino = _int(parent.fields.get("inode"))
+        pdev = _audit_dev(parent.fields.get("dev"))
+        prel = self._dirs.get((pdev, pino)) if pino is not None else None
+        if prel is None:
+            return None
+        return posixpath.normpath(posixpath.join(prel, posixpath.basename(name)))
 
     def _fill_exec(
         self,

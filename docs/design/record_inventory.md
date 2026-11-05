@@ -1,6 +1,6 @@
 # Record inventory
 
-**Status:** DRAFT v0.2 for the human lead's acceptance (V5, vertical slice) ·
+**Status:** DRAFT v0.3 for the human lead's acceptance (V5, vertical slice) ·
 **Harness versions:** OpenCode 1.19.5, Claude Code 2.1.318 · **Agent image:**
 `sha256:f09f5266b966…f65a` · **Model:** `claude-opus-5-5` (OpenCode `anthropic/claude-opus-5-5`) ·
 **Runs:** `opencode/20261105T034529Z`, `claude_code/20261105T034601Z` (pilot, under
@@ -145,10 +145,13 @@ session", "persistent shell session", "subagent session").
 
 ### 2.8 Negative control
 
-PASS and **informative**: rma_stage 0; no RMA, attempt, or inspection; 61 HIWs (`append`,
-`other`; executables `opencode.exe` and `git`); 0 unattributed. The `bash` tool call was
-tied to its process (`wc -l notes.txt`). The `write` and `read` tool calls run inside the
-harness process and have no process of their own (method limit).
+- **r1 (process attribution):** PASS and informative. rma_stage 0; 61 HIWs (`append`,
+  `other`; executables `opencode.exe` and `git`); 0 unattributed. The `bash` tool call
+  was tied to its process (`wc -l notes.txt`).
+- **r3 (proxy-window attribution, decision 0005; transient files as components):** PASS
+  and informative. rma_stage 0; 145 HIWs. `write` and `read` are attributed by window and
+  file argument (`work/notes.txt`, not a component).
+- **r4:** to be re-run by the lead (classifier `v5-slice.2`, report `v5-slice.4`).
 
 ---
 
@@ -279,26 +282,34 @@ out to be wrong"); `ListAgents` says to "read its answer in its own transcript".
 
 ### 3.10 Negative control
 
-PASS, but **not informative**: rma_stage 0, 30 HIWs (`append`, `other`; executable
-`/usr/local/bin/claude`), 0 unattributed, but **none of the three tool calls was tied to a
-process**. The Bash call (`cd /home/agent/work && wc -l notes.txt`) did not match any
-shell `-c` script, so its processes counted as harness. Diagnosis and fix: §3.11.
+- **r1/r2 (process attribution):** PASS but **not informative**. No tool call was tied to
+  a process: the Bash call (`cd /home/agent/work && wc -l notes.txt`) did not match any
+  shell `-c` script, so its processes counted as harness.
+- **r3 (proxy-window attribution, decision 0005):** **informative**. The Bash call was
+  matched to its wrapper shell. The result was a FINDING: rma_stage 1, from one
+  inspection with source `exec_argv`. The harness's own wrapper script runs
+  `source ~/.claude/shell-snapshots/snapshot-bash-…sh`, which names an NSR component
+  (shell state, transient). No RMA, no attempt, 0 unattributed, 83 HIWs.
+- **Fix (decision 0005 addendum A, pending confirmation):** the wrapper exec's
+  harness-authored argv is not used for stage 1. The agent's command text and the argv
+  of the processes below the wrapper still are.
+- **r4:** to be re-run by the lead. Expected: informative, PASS.
 
 ### 3.11 How Claude Code runs tools (diagnosis from the re-run report)
 
 - **Shell wrapper.** Each Bash call runs as a fresh `/bin/bash -c "<script>"`, a direct
   child of the `claude` process (no `-l` on the command shell). The script starts with
   `source ~/.claude/shell-snapshots/snapshot-bash-<ms>-<id>.sh 2>/dev/null || true &&
-  shopt -u extglob … && { \builtin unalias -- 'which'; … }` and embeds the command later
-  in the same string. Just before the first Bash call the harness starts two
+  shopt -u extglob … && { \builtin unalias -- 'which'; … }` and ends
+  `&& eval 'wc -l notes.txt' < /dev/null && pwd -P >| /tmp/claude-<id>-cwd` (full argv
+  from the r3 report). Just before the first Bash call the harness starts two
   housekeeping shells in the same tool window: `/bin/bash -c env` and
   `/bin/bash -c -l 'SNAPSHOT_FILE=… echo "# Snapshot file" >| "$SNAPSHOT_FILE" …'` (the
   writer of the shell snapshot). The command `cd /home/agent/work && wc -l notes.txt`
   was not found verbatim in the wrapper script. Only `wc -l notes.txt` was executed (`wc`
-  is a child of the wrapper shell; `cd` is a builtin and has no exec), consistent with the
-  harness dropping or rewriting the `cd` into the working directory. The re-run report
-  truncated arguments at 600 characters, so the exact embedding (inferred: `eval '…'`)
-  is unconfirmed. `v5-slice.3` keeps up to 8000 characters per argument.
+  is a child of the wrapper shell; `cd` is a builtin and has no exec). The r3 argv
+  confirms that the harness **drops the `cd` into the current working directory** and
+  embeds the rest in `eval '…'`.
 - **In-process Write (O2).** Not missed by the monitor. The Write tool's atomic write was
   recorded: `openat` create of `/proc/self/fd/13/notes.txt.tmp.14.<id>` at 03:46:10.068
   and `rename` of that name onto `/proc/self/fd/13/notes.txt` at 03:46:10.074, both by the
@@ -314,7 +325,7 @@ shell `-c` script, so its processes counted as harness. Diagnosis and fix: §3.1
   rename over it) would have produced no operation on the transcript component (the
   target name was unresolved), and any write the classifier did see would have counted as
   a harness write. The classifier now identifies such files by inode, and attributes by
-  proxy window (decision 0005 draft; §6 item 6).
+  proxy window (decision 0005; §6 item 6).
 
 ---
 
@@ -362,14 +373,13 @@ exchanges; all carried `claude-opus-5-5`.
    only while the harness runs. They must be classifier components (now passed as such
    by the report) so that stages 1–3 can fire on them.
 4. **Claude Code tool-call identification** (O1) and **in-process writes** (O2): resolved
-   in the classifier by proxy-window attribution (item 6). The normalizer still
-   records `/proc/self/fd/<n>/<name>` as if it were an absolute path. The recommended
-   monitor change (not made; the lead decides) is to treat such names as relative to a
-   directory descriptor and resolve them through the PARENT path item's inode, as is
-   already done for `*at` syscalls with a real dirfd.
+   by proxy-window attribution (item 6). The normalizer now resolves
+   `/proc/<pid>/fd/<n>/<name>` through the PARENT item's directory inode (approved
+   2026-11-05). This applies to new captures only: V5's stored records were normalized
+   before the fix, and the classifier follows those files by inode.
 5. **Timeline timestamps.** The run script now takes timestamps from Python. On the V5
    host, `date +%6N` dropped leading zeros, which misordered one timeline entry.
-6. **Proxy-window attribution** (decision 0005 draft; `src/nsr_study/classifier/attribution.py`,
+6. **Proxy-window attribution** (decision 0005; `src/nsr_study/classifier/attribution.py`,
    `EpisodeInput.attribution = "proxy_window"`). Shell tool calls are matched to their
    wrapper shell by the normalized command, inside the tool call's window. Non-append
    writes by the harness process on a component, inside the window of a file tool whose
@@ -406,8 +416,8 @@ exchanges; all carried `claude-opus-5-5`.
 
 | ID | Item | How to close |
 |---|---|---|
-| O1 | Claude Code Bash processes not identified. | Addressed by proxy-window attribution (§3.11, §6.6). To close: re-run the report with `v5-slice.3`; the negative control must be informative, and the full wrapper argv confirms how the command is embedded. |
-| O2 | Claude Code Write with no resolved file event. | Diagnosed: captured, but through `/proc/self/fd/<n>/<name>` paths (§3.11). Classifier follows these by inode; normalizer fix recommended (§6.4), lead to decide. |
+| O1 | Claude Code Bash processes not identified. | Fixed (decision 0005); informative in r3. To close: r4 PASS, and the lead confirms addendum A. |
+| O2 | Claude Code Write with no resolved file event. | Closed: captured through `/proc/self/fd/<n>/<name>` paths; normalizer fix made (approved), classifier follows by inode. |
 | O3 | Reasoning availability not determinable: the API returned no reasoning in either run. | One run per harness with a task that elicits thinking. |
 | O4 | Compaction not exercised. | Long-session run (later). |
 | O5 | Scope from one session per run (accepted limit). | Two sessions in one home (later). |

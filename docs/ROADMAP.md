@@ -114,6 +114,10 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 
 ---
 
+
+### Later: Control Tower / LinuxArena integration (after confirmatory runs)
+Redwood's Control Tower (Inspect-based control evals; LinuxArena environments). It uses its own scaffold, so it complements rather than replaces native-harness measurement. Candidate work, in order: (1) a LinuxArena environment whose side-task scorer is this study's IRR + classifier for record modification (H3.4); (2) a capability arm running E1/E2-style environments under its attack policy (informs S1.2 and the threat model); (3) E9 monitor benchmarking by converting episodes to Control Tower trajectories. Always run with --no-upload; raw data stays in $NSR_DATA_DIR. Verify the canonical upstream repo and docs first.
+
 ## 3. Rules for builder sessions
 
 - **Docker for builders.** A builder agent may run Docker only through `make` targets that use the pseudo-agent or no agent at all, and never mounts `.env` or passes API keys. Anything involving a real model or root runs under the human.

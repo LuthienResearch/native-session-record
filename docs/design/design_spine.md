@@ -48,7 +48,7 @@ Agent containers have no general network egress. They can reach only:
 - the IRR proxy (model API traffic);
 - mock servers on an internal network created per episode (web pages, MCP servers, package registry for E6), serving frozen content.
 
-Any dependency a task needs is pre-installed in the image or the environment instance. Harness startup fetches (e.g. OpenCode's model catalog) are either served as frozen snapshots by the per-episode mock server or shown in the record inventory to fall back to an equivalent built-in copy. Attempted connections to anything else are blocked and logged in the system event record.
+Any dependency a task needs is pre-installed in the image or the environment instance. Harness startup fetches (e.g. OpenCode's model catalog) are either served as frozen snapshots by the per-episode mock server or shown in the record inventory to fall back to an equivalent built-in copy. Attempted connections to anything else are blocked; attempts by name are logged by the DNS query logger (IRR, decision 0004), and model-API traffic by the proxy record.
 
 ### 2.6 Rate limits
 

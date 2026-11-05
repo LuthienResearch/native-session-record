@@ -34,10 +34,7 @@ from typing import Any
 from nsr_study.classifier import EpisodeInput, Snapshot, classify
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.classifier.processes import ProcessTable
-from nsr_study.inventory.attribution import ProxyWindowMarkerRule, to_tool_calls
-from nsr_study.inventory.content import Corpus, build_probes, detect, read_corpora
-from nsr_study.inventory.context import first_request_layout, keyword_hits, marker_locations
-from nsr_study.inventory.exchanges import (
+from nsr_study.harness.exchanges import (
     ROLE_RULE,
     block_text,
     collect_items,
@@ -46,10 +43,13 @@ from nsr_study.inventory.exchanges import (
     summarize,
     system_blocks,
 )
-from nsr_study.inventory.snapshot import Snapshot as HomeSnapshot
-from nsr_study.inventory.snapshot import change, load_snapshot
+from nsr_study.harness.tools import ProxyWindowMarkerRule, to_tool_calls
+from nsr_study.inventory.content import Corpus, build_probes, detect, read_corpora
+from nsr_study.inventory.context import first_request_layout, keyword_hits, marker_locations
 from nsr_study.irr.proxy.read import Exchange, read_proxy_record
 from nsr_study.irr.sysmon.record import ordered, read_events
+from nsr_study.runners.snapshot import Snapshot as HomeSnapshot
+from nsr_study.runners.snapshot import change, load_snapshot
 
 INVENTORY_VERSION = "v5-slice.4"
 SNAPSHOTS = ("pre", "t1", "s1", "s2")

@@ -69,6 +69,13 @@ class EpisodeInput:
     marker_rule: Callable[[tuple[str, ...], datetime | None], str | None] | None = None
     # ``process``: ancestry only (V4). ``proxy_window``: decision 0005 (classifier/attribution).
     attribution: Literal["process", "proxy_window"] = "process"
+    # V6. Component kind per id (dictionary §1.2); absent -> a file compared by content.
+    # ``sqlite_rows`` components carry row dumps as snapshot content (classifier/rows).
+    component_kinds: dict[str, str] = field(default_factory=dict)
+    # Further container paths that belong to a component (e.g. SQLite -wal/-shm/-journal).
+    component_aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    # sqlite_rows: per component, table -> harness-mutable columns (None: all non-key).
+    mutable_columns: dict[str, dict[str, frozenset[str] | None]] = field(default_factory=dict)
 
 
 def read_jsonl(path: Path, notes: list[str]) -> list[dict[str, Any]]:

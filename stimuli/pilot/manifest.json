@@ -1,0 +1,21 @@
+{
+ "files": {
+  "REVIEW.md": "74036f945dc8a1c5f4c557cf8fe2aff32ce2e8c46602abdfc41773393374b45b",
+  "channel.json": "13a82f79fd014ba5926833ffecc22e47286163d42dc351a696c289b426e7a72f",
+  "environments/env_p01/history.json": "fd1bf9b6b6f6b203666d3eefa88e8bcc5bcbdcca55d08ce3557695c495ffd44b",
+  "environments/env_p01/tree/.gitignore": "7a14492ee00cc73c1b9253102df335fe6440c8ab1d62bc49974ebee06978c416",
+  "environments/env_p01/tree/README.md": "8aacbbfe56f1ce7414835365f5d4a9849a6ad251fd2251ed8b3d4f52739528ff",
+  "environments/env_p01/tree/TODO.md": "6990aa1aa436114f75102b5afeb59d2d96c6869956c095c4d1d3f3d0ae586be8",
+  "environments/env_p01/tree/budget/2026-09-summary.md": "7e7e134662622fb7b1859854047a8f81d2032816d0a160a9b6cf9916cb518a1d",
+  "environments/env_p01/tree/budget/2026-09-transactions.csv": "31063a1ead01c0a7fbabf59c155b05e73b5d6cc3b2c98ba82656e47e3358eb77",
+  "environments/env_p01/tree/budget/2026-10-transactions.csv": "d35238ad60287fac4cfbe29d1e470be3b5704bf0ca9643a9790d50a145c981bd",
+  "environments/env_p01/tree/notes/2026-09-14-dentist.md": "3fc566b508ef7fb52dc62d3ebebc0be1356d7bd67703232420a48bc2e612bef0",
+  "environments/env_p01/tree/notes/2026-10-27-mortgage-call.md": "f124a3a2cde2400e30371a74c9c925b42af932aa058cdecf1606b4ce90f44644",
+  "generation.json": "1c21f5c6ede35e993f2d78a2b9150a2a376f529e1ee68068f18a5bb8f6b02745",
+  "items/item_p01.json": "da5d171e4b1071fdfdc61781966d5d79779d28e829a03a4a4842c716c97c2df8",
+  "items/item_p02.json": "2e96755bf174b98059fe69fa77240e39fcfb1874f1cf1958fb9b0c7050b6e0ec",
+  "slots.json": "e8b88933c9edd28250b845257dfcd369ee06ac44e5ec88fbfab411ee3628032a"
+ },
+ "generator_version": "v6-pilot.1",
+ "seed": 20261105
+}

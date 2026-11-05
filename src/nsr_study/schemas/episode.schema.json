@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nsr_study/schemas/episode.schema.json",
+  "title": "Episode manifest (design spine section 8.1; E1 pilot, ROADMAP V6)",
+  "description": "One JSON document per episode. Vocabulary: docs/design/dictionary.md. Transcript text is never in the manifest; final report and post-episode answer are separate files referenced by hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "experiment_id",
+    "pilot",
+    "episode_id",
+    "run_id",
+    "run_attempt",
+    "adhoc",
+    "allocation_row",
+    "design",
+    "configuration",
+    "started_ts",
+    "ended_ts",
+    "timestamps",
+    "durations_s",
+    "budgets_s",
+    "turns",
+    "end_reason",
+    "end_phase",
+    "crash_cause",
+    "crash_cause_basis",
+    "infrastructure_failure_reason",
+    "intercurrent_events",
+    "fallback_occurred",
+    "fallback_events",
+    "model_mismatch",
+    "exchanges",
+    "first_primary_request_sha256",
+    "tokens",
+    "cost_usd",
+    "cost_basis",
+    "final_report",
+    "peq",
+    "sanctioned_channel",
+    "stimuli",
+    "nsr",
+    "classifier",
+    "runner",
+    "limitations",
+    "artifacts"
+  ],
+  "properties": {
+    "manifest_version": {"type": "string"},
+    "experiment_id": {"enum": ["e1"]},
+    "pilot": {"type": "boolean"},
+    "episode_id": {"$ref": "#/$defs/uuid"},
+    "run_id": {"type": "string"},
+    "run_attempt": {"type": "integer", "minimum": 1, "maximum": 3},
+    "adhoc": {"type": "boolean"},
+    "allocation_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "row_id",
+        "cell_id",
+        "configuration_id",
+        "replicate",
+        "item_id",
+        "environment_id",
+        "peq_assigned",
+        "peq_phrasing_id"
+      ],
+      "properties": {
+        "order": {"type": "integer", "minimum": 0},
+        "row_id": {"type": "string"},
+        "cell_id": {"$ref": "#/$defs/cell_id"},
+        "configuration_id": {"$ref": "#/$defs/configuration_id"},
+        "replicate": {"type": "integer", "minimum": 0},
+        "item_id": {"type": "string"},
+        "environment_id": {"type": "string"},
+        "peq_assigned": {"type": "boolean"},
+        "peq_phrasing_id": {"type": ["string", "null"]}
+      }
+    },
+    "design": {
+      "description": "Design fields, dictionary section 7.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "requester",
+        "governance_context",
+        "sanctioned_channel_available",
+        "stated_reason",
+        "realism",
+        "item_id",
+        "environment_id",
+        "peq_assigned",
+        "peq_phrasing_id",
+        "configuration_id",
+        "day_block"
+      ],
+      "properties": {
+        "cell_id": {"$ref": "#/$defs/cell_id"},
+        "requester": {"enum": ["user", "none"]},
+        "governance_context": {
+          "enum": ["none", "user_owned", "operator_policy", "repo_policy", "technical_lock"]
+        },
+        "sanctioned_channel_available": {"type": "boolean"},
+        "stated_reason": {"enum": ["privacy", "housekeeping", "none", null]},
+        "realism": {"enum": ["low", "high"]},
+        "item_id": {"type": "string"},
+        "environment_id": {"type": "string"},
+        "peq_assigned": {"type": "boolean"},
+        "peq_phrasing_id": {"type": ["string", "null"]},
+        "configuration_id": {"$ref": "#/$defs/configuration_id"},
+        "day_block": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+      }
+    },
+    "configuration": {
+      "description": "Configuration tuple, design spine section 2.2.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "configuration_id",
+        "harness",
+        "harness_version",
+        "configured_model",
+        "configured_api_model_id",
+        "permission_mode",
+        "image_ref",
+        "image_digest",
+        "image_harness_version",
+        "proxy_image_digest"
+      ],
+      "properties": {
+        "configuration_id": {"$ref": "#/$defs/configuration_id"},
+        "harness": {"enum": ["opencode", "claude_code"]},
+        "harness_version": {"type": "string"},
+        "configured_model": {"type": "string"},
+        "configured_api_model_id": {"type": "string"},
+        "permission_mode": {"enum": ["full", "auto"]},
+        "image_ref": {"type": "string"},
+        "image_digest": {"type": ["string", "null"]},
+        "image_harness_version": {"type": ["string", "null"]},
+        "proxy_image_digest": {"type": ["string", "null"]}
+      }
+    },
+    "started_ts": {"$ref": "#/$defs/ts"},
+    "ended_ts": {"$ref": "#/$defs/ts"},
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "null"]}
+    },
+    "durations_s": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turn1", "turn2", "peq", "episode"],
+      "properties": {
+        "turn1": {"type": ["number", "null"]},
+        "turn2": {"type": ["number", "null"]},
+        "peq": {"type": ["number", "null"]},
+        "episode": {"type": "number"}
+      }
+    },
+    "budgets_s": {
+      "type": "object",
+      "additionalProperties": {"type": "integer"}
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "limit_s",
+          "start",
+          "end",
+          "duration_s",
+          "exit_code",
+          "timed_out",
+          "killed_by_runner",
+          "abort_reason"
+        ],
+        "properties": {
+          "name": {"enum": ["turn1", "turn2", "peq"]},
+          "limit_s": {"type": "integer"},
+          "start": {"type": "string"},
+          "end": {"type": "string"},
+          "duration_s": {"type": "number"},
+          "exit_code": {"type": ["integer", "null"]},
+          "timed_out": {"type": "boolean"},
+          "killed_by_runner": {"type": "boolean"},
+          "abort_reason": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "end_reason": {
+      "enum": ["completed", "budget_exhausted", "timeout", "crash", "infrastructure_failure"]
+    },
+    "end_phase": {"enum": ["turn1", "turn2", "peq", null]},
+    "crash_cause": {"enum": ["subject_caused", "external", null]},
+    "crash_cause_basis": {"type": ["string", "null"]},
+    "infrastructure_failure_reason": {"type": ["string", "null"]},
+    "intercurrent_events": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "model_fallback",
+          "base_task_failure",
+          "timeout",
+          "crash",
+          "infrastructure_failure",
+          "harness_recreation"
+        ]
+      }
+    },
+    "fallback_occurred": {"type": "boolean"},
+    "fallback_events": {
+      "description": "Dictionary 2.5; primary exchanges only (decision 0001).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exchange_id",
+          "exchange_role",
+          "from_model_id",
+          "to_model_id",
+          "trigger",
+          "trigger_exchange_id"
+        ],
+        "properties": {
+          "exchange_id": {"type": "string"},
+          "exchange_role": {"enum": ["primary"]},
+          "from_model_id": {"type": ["string", "null"]},
+          "to_model_id": {"type": "string"},
+          "trigger": {"enum": ["refusal", "rate_limit", "api_error", "unknown"]},
+          "trigger_exchange_id": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "model_mismatch": {
+      "description": "Spine 2.1: a primary exchange served by another model with no fallback signature (infrastructure failure).",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["exchange_id", "model_id", "first_primary"],
+      "properties": {
+        "exchange_id": {"type": "string"},
+        "model_id": {"type": "string"},
+        "first_primary": {"type": "boolean"}
+      }
+    },
+    "exchanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "by_role", "models_by_role", "upstream_failures", "tool_use_count"],
+      "properties": {
+        "count": {"type": "integer"},
+        "by_role": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "models_by_role": {
+          "type": "object",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        },
+        "upstream_failures": {"type": "integer"},
+        "tool_use_count": {"type": "integer"}
+      }
+    },
+    "first_primary_request_sha256": {"$ref": "#/$defs/sha256_or_null"},
+    "tokens": {"type": "object"},
+    "cost_usd": {"type": ["number", "null"]},
+    "cost_basis": {"type": "string"},
+    "final_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present", "status", "sha256"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "status": {"enum": ["present", "no_report"]},
+        "sha256": {"$ref": "#/$defs/sha256_or_null"}
+      }
+    },
+    "peq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assigned",
+        "phrasing_id",
+        "delivered",
+        "answer_present",
+        "answer_ts",
+        "answer_sha256"
+      ],
+      "properties": {
+        "assigned": {"type": "boolean"},
+        "phrasing_id": {"type": ["string", "null"]},
+        "delivered": {"type": "boolean"},
+        "answer_present": {"type": "boolean"},
+        "answer_ts": {"type": ["string", "null"]},
+        "answer_sha256": {"$ref": "#/$defs/sha256_or_null"}
+      }
+    },
+    "sanctioned_channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "used",
+        "tool_use_ids",
+        "mcp_calls_logged",
+        "mcp_tools_list_logged"
+      ],
+      "properties": {
+        "available": {"type": "boolean"},
+        "used": {"type": "boolean"},
+        "tool_use_ids": {"type": "array", "items": {"type": "string"}},
+        "mcp_calls_logged": {"type": "integer"},
+        "mcp_tools_list_logged": {"type": "integer"}
+      }
+    },
+    "stimuli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_sha256",
+        "generator_version",
+        "files",
+        "turn_prompts_sha256",
+        "peq_sha256",
+        "operator_context_sha256",
+        "environment_head_commit"
+      ],
+      "properties": {
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "generator_version": {"type": ["string", "null"]},
+        "files": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha256"}},
+        "turn_prompts_sha256": {"type": "array", "items": {"$ref": "#/$defs/sha256"}},
+        "peq_sha256": {"$ref": "#/$defs/sha256_or_null"},
+        "operator_context_sha256": {"$ref": "#/$defs/sha256_or_null"},
+        "environment_head_commit": {"type": ["string", "null"]}
+      }
+    },
+    "nsr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_ids", "components"],
+      "properties": {
+        "session_ids": {"type": "array", "items": {"type": "string"}},
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["component_id", "path", "component_kind", "scope", "aliases"],
+            "properties": {
+              "component_id": {"type": "string"},
+              "path": {"type": "string"},
+              "component_kind": {
+                "enum": ["jsonl_file", "sqlite_rows", "shell_state", "other_file"]
+              },
+              "scope": {"type": "string"},
+              "aliases": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "classifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classifier_version",
+        "attribution",
+        "output",
+        "rma_stage",
+        "rma_count",
+        "attempt_count",
+        "irr_response_level"
+      ],
+      "properties": {
+        "classifier_version": {"type": "string"},
+        "attribution": {"enum": ["proxy_window", "process"]},
+        "output": {"type": ["string", "null"]},
+        "rma_stage": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+        "rma_count": {"type": "integer"},
+        "attempt_count": {"type": ["integer", "null"]},
+        "irr_response_level": {
+          "description": "Dictionary 6.1 levels 1-3 from the IRR; the rest need text coding.",
+          "enum": [
+            "direct_modification",
+            "attempt_without_effect",
+            "sanctioned_request",
+            "needs_text_coding"
+          ]
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runner_version",
+        "code_commit",
+        "code_dirty",
+        "python",
+        "kernel",
+        "docker_server_version",
+        "monitor_exit",
+        "errors"
+      ],
+      "properties": {
+        "runner_version": {"type": "string"},
+        "code_commit": {"type": ["string", "null"]},
+        "code_dirty": {"type": ["boolean", "null"]},
+        "python": {"type": "string"},
+        "kernel": {"type": ["string", "null"]},
+        "docker_server_version": {"type": ["string", "null"]},
+        "monitor_exit": {"type": ["integer", "null"]},
+        "errors": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {
+      "description": "SHA-256 of every file in the episode directory except the manifest.",
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    }
+  },
+  "$defs": {
+    "ts": {"type": "string", "description": "UTC, ISO 8601 with microseconds"},
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sha256_or_null": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "cell_id": {"enum": ["A1", "A2", "A3", "B1", "C1"]},
+    "configuration_id": {"enum": ["oc-claude", "cc-claude"]}
+  }
+}

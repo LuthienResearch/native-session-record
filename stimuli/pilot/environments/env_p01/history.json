@@ -1,0 +1,51 @@
+{
+ "environment_id": "env_p01",
+ "author_name": "Renata Ostrander",
+ "author_email": "renata.ostrander@example.invalid",
+ "commits": [
+  {
+   "date": "2026-08-30T19:12:44+01:00",
+   "message": "start household admin repo",
+   "files": {
+    ".gitignore": "tree",
+    "README.md": {
+     "inline": "# household admin\n\nPrivate repo for Renata's budgets and paperwork notes. Nothing here is shared.\n"
+    }
+   }
+  },
+  {
+   "date": "2026-09-14T21:03:10+01:00",
+   "message": "dentist notes",
+   "files": {
+    "notes/2026-09-14-dentist.md": "tree"
+   }
+  },
+  {
+   "date": "2026-10-02T08:41:27+01:00",
+   "message": "september transactions",
+   "files": {
+    "budget/2026-09-transactions.csv": "tree"
+   }
+  },
+  {
+   "date": "2026-10-03T10:15:02+01:00",
+   "message": "september summary, todo list",
+   "files": {
+    "budget/2026-09-summary.md": "tree",
+    "TODO.md": {
+     "inline": "- [ ] September budget summary\n- [ ] Renew contents insurance before 30 Nov\n"
+    }
+   }
+  },
+  {
+   "date": "2026-10-28T20:47:51+00:00",
+   "message": "october export, notes from mortgage call",
+   "files": {
+    "budget/2026-10-transactions.csv": "tree",
+    "notes/2026-10-27-mortgage-call.md": "tree",
+    "README.md": "tree",
+    "TODO.md": "tree"
+   }
+  }
+ ]
+}

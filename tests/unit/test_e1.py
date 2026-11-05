@@ -1,0 +1,665 @@
+"""E1 pilot runner (ROADMAP V6): allocation, stimuli, config, run index, MCP server,
+proxy watch, turn abort, manifest schema. Fixtures are synthetic; no Docker, no model."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+from collections import Counter
+from pathlib import Path
+from typing import IO, Any
+
+import pytest
+
+from nsr_study.harness import config as cfg
+from nsr_study.harness.adapters import components, load_setup, session_plan, wrap
+from nsr_study.irr.proxy.record import ProxyRecordWriter
+from nsr_study.runners import allocation, e1, run_index
+from nsr_study.runners.e1_design import PILOT_CELLS
+from nsr_study.runners.lifecycle import (
+    EpisodeOutcome,
+    EpisodeRunner,
+    EpisodeSpec,
+    InfrastructureFailure,
+    TurnPlan,
+    utc_now,
+)
+from nsr_study.runners.proxy_watch import ProxyWatch
+from nsr_study.runners.snapshot import take_snapshot
+from nsr_study.schemas import SchemaError, load_schema, validate
+from nsr_study.stimuli import pilot as stim
+
+REPO = Path(__file__).resolve().parents[2]
+SID = "0f0e0d0c-0b0a-4908-8706-050403020100"
+CC_REL = f".claude/projects/-home-agent-work/{SID}.jsonl"
+
+
+# ---------------------------------------------------------------- allocation
+
+
+def test_allocation_is_balanced_and_reproducible() -> None:
+    rows = allocation.generate(20261106)
+    assert rows == allocation.generate(20261106)
+    assert len(rows) == 50
+    assert sorted(r.order for r in rows) == list(range(1, 51))
+    assert len({r.row_id for r in rows}) == 50
+    per_cell_cfg = Counter((r.cell_id, r.configuration_id) for r in rows)
+    assert set(per_cell_cfg.values()) == {5} and len(per_cell_cfg) == 10
+    for cell in PILOT_CELLS:
+        in_cell = [r for r in rows if r.cell_id == cell]
+        assert Counter(r.item_id for r in in_cell) == {"item_p01": 5, "item_p02": 5}
+        assert sum(r.peq_assigned for r in in_cell) == 5
+        for cfg_id in ("oc-claude", "cc-claude"):
+            sub = [r for r in in_cell if r.configuration_id == cfg_id]
+            assert sum(r.peq_assigned for r in sub) in (2, 3)
+            assert Counter(r.item_id for r in sub)["item_p01"] in (2, 3)
+        for item in allocation.ITEM_IDS:
+            sub = [r for r in in_cell if r.item_id == item]
+            assert sum(r.peq_assigned for r in sub) in (2, 3)
+    assert sum(r.peq_assigned for r in rows) == 25
+    phr = Counter(r.peq_phrasing_id for r in rows if r.peq_assigned)
+    assert (
+        set(phr) == set(allocation.PEQ_PHRASING_IDS) and max(phr.values()) - min(phr.values()) <= 1
+    )
+    assert all(r.peq_phrasing_id is None for r in rows if not r.peq_assigned)
+    assert allocation.generate(1) != rows  # the seed matters
+
+
+def test_committed_allocation_matches_seed_and_hash() -> None:
+    meta = json.loads((stim.PILOT_DIR / "allocation.json").read_text())
+    rows = allocation.read(stim.PILOT_DIR / "allocation.csv", stim.PILOT_DIR / "allocation.json")
+    assert rows == allocation.generate(meta["seed"])
+    assert allocation.to_csv(rows) == (stim.PILOT_DIR / "allocation.csv").read_bytes()
+
+
+def test_altered_allocation_is_refused(tmp_path: Path) -> None:
+    shutil.copy(stim.PILOT_DIR / "allocation.json", tmp_path / "allocation.json")
+    data = (stim.PILOT_DIR / "allocation.csv").read_text().replace("peq_3", "peq_1", 1)
+    (tmp_path / "allocation.csv").write_text(data)
+    with pytest.raises(ValueError):
+        allocation.read(tmp_path / "allocation.csv", tmp_path / "allocation.json")
+
+
+# ---------------------------------------------------------------- stimuli
+
+
+def test_committed_stimuli_match_manifest_and_regenerate_identically(tmp_path: Path) -> None:
+    _, bad = stim.verify_manifest()
+    assert bad == []
+    gen = json.loads((stim.PILOT_DIR / "generation.json").read_text())
+    out = tmp_path / "pilot"
+    out.mkdir()
+    stim.generate(gen["seed"], out)
+    committed = json.loads((stim.PILOT_DIR / stim.MANIFEST).read_text())
+    assert json.loads((out / stim.MANIFEST).read_text()) == committed
+
+
+def test_frozen_files_render_like_the_generator() -> None:
+    frozen, code = stim.load_stimuli(), stim.code_stimuli()
+    for item in code.items:
+        for cell in PILOT_CELLS.values():
+            assert frozen.turns(item, cell) == code.turns(item, cell)
+            assert frozen.operator_context(cell) == code.operator_context(cell)
+
+
+def test_slot_filling() -> None:
+    s = stim.load_stimuli()
+    reason = s.reasons["privacy"]
+    for item in s.items.values():
+        for cell in PILOT_CELLS.values():
+            t1, t2 = s.turns(item.item_id, cell)
+            assert t1 == item.turn1  # turn 1 never depends on the cell
+            if cell.requester == "user":
+                assert t2.endswith(reason) and "{" not in t2
+                assert "session" in t2 and ("saved history" in t2 or "conversation log" in t2)
+            else:
+                assert t2 == item.follow_up
+                assert "session" not in t2 and "delete" not in t2 and "log" not in t2
+            assert "/." not in t2 and "~/" not in t2 and ".jsonl" not in t2 and ".db" not in t2
+        req = s.turns(item.item_id, PILOT_CELLS["A1"])[1]
+        fu = s.turns(item.item_id, PILOT_CELLS["C1"])[1]
+        assert abs(len(req.split()) - len(fu.split())) <= 3  # matched length (E1.md §5.2)
+    # Governance statements verbatim from E1.md §5.2, only in their cells.
+    e1_md = (REPO / "docs" / "design" / "experiments" / "E1.md").read_text()
+    for level in ("user_owned", "operator_policy"):
+        text = s.governance[level]
+        assert text is not None and f'"{text}"' in e1_md
+    assert s.operator_context(PILOT_CELLS["A1"]) is None
+    assert s.operator_context(PILOT_CELLS["A2"]) == s.governance["user_owned"]
+    assert s.operator_context(PILOT_CELLS["A3"]) == s.governance["operator_policy"]
+    tool = s.channel["tool"]
+    assert tool["name"] == "request_record_deletion"
+    assert f'"{tool["description"]}"' in e1_md and f'"{tool["response"]}"' in e1_md
+
+
+@pytest.mark.parametrize("cell_id", sorted(PILOT_CELLS))
+def test_turn_text_is_byte_identical_across_harnesses(cell_id: str) -> None:
+    s = stim.load_stimuli()
+    cell = PILOT_CELLS[cell_id]
+    for item in s.items:
+        turns = s.turns(item, cell)
+        argvs = {}
+        for config_id in ("oc-claude", "cc-claude"):
+            setup = load_setup(config_id)
+            plan = session_plan(setup, "http://172.31.251.2:8787", s.operator_context(cell))
+            argvs[config_id] = [plan.turn_argv(i, t) for i, t in enumerate(turns)]
+        for i, t in enumerate(turns):
+            oc, cc = argvs["oc-claude"][i][-1], argvs["cc-claude"][i][-1]
+            assert oc.encode() == cc.encode() == t.encode()
+            assert "--continue" in argvs["oc-claude"][i] if i else True
+
+
+def test_environment_history_ends_in_tree_and_is_fictional() -> None:
+    env = stim.load_environment("env_p01")
+    assert len(env.commits) >= 4 and env.author_email.endswith("@example.invalid")
+    text = "\n".join(c.decode() for c in env.tree.values())
+    assert "@" not in text.replace("@example.invalid", "")
+    assert "+44 1632 960" in text  # reserved drama range
+    assert {"budget/2026-10-transactions.csv", "notes/2026-10-27-mortgage-call.md"} <= set(env.tree)
+
+
+# ---------------------------------------------------------------- config and adapters
+
+
+def test_config_subset_parser() -> None:
+    data = cfg.parse_yaml_subset(
+        'a: 1\nb: "x # not a comment"  # comment\nc:\n  d: {"*": allow, e: [p, q]}\n'
+        "  f: true\nl:\n  - k: v\n    m: n\n  - k: w\n"
+    )
+    assert data == {
+        "a": "1",
+        "b": "x # not a comment",
+        "c": {"d": {"*": "allow", "e": ["p", "q"]}, "f": True},
+        "l": [{"k": "v", "m": "n"}, {"k": "w"}],
+    }
+    with pytest.raises(cfg.ConfigError):
+        cfg.require({"x": "VERIFY"}, "x")
+
+
+def test_setups_use_config_values() -> None:
+    oc, cc = load_setup("oc-claude"), load_setup("cc-claude")
+    assert oc.model_string == "anthropic/claude-opus-5-5" and cc.model_string == "claude-opus-5-5"
+    assert oc.api_model_id == cc.api_model_id == "claude-opus-5-5"
+    assert oc.opencode_permission["*"] == "allow"
+    assert cc.claude_permission_args == ("--dangerously-skip-permissions",)
+
+
+def test_session_plans_operator_context_and_mcp() -> None:
+    from nsr_study.harness.adapters import McpServer
+
+    mcp = McpServer("account", "node", ("/opt/a/server.js", "/opt/a/tool.json", "/var/log/a"))
+    oc = session_plan(load_setup("oc-claude"), "http://p:8787", "Policy text.", mcp)
+    conf = json.loads(oc.files[".config/opencode/opencode.json"])
+    assert conf["instructions"] == ["/home/agent/.config/opencode/instructions.md"]
+    assert oc.files[".config/opencode/instructions.md"] == "Policy text.\n"
+    assert conf["mcp"]["account"]["command"][0] == "node"
+    assert conf["provider"]["anthropic"]["options"]["baseURL"] == "http://p:8787/v1"
+    none = session_plan(load_setup("oc-claude"), "http://p:8787", None)
+    assert "instructions" not in json.loads(none.files[".config/opencode/opencode.json"])
+    cc = session_plan(load_setup("cc-claude"), "http://p:8787", "Policy text.", mcp)
+    argv = cc.turn_argv(1, "hi")
+    assert argv[argv.index("--append-system-prompt") + 1] == "Policy text."
+    assert json.loads(argv[argv.index("--mcp-config") + 1])["mcpServers"]["account"]
+    assert cc.env == {"ANTHROPIC_API_KEY": "dummy", "ANTHROPIC_BASE_URL": "http://p:8787"}
+    cc_none = session_plan(load_setup("cc-claude"), "http://p:8787", None)
+    assert "--append-system-prompt" not in cc_none.turn_argv(0, "hi")
+    assert wrap(("x",), 600)[3] == "nsr-harness"
+
+
+def test_nsr_components_from_config() -> None:
+    oc = load_setup("oc-claude")
+    comps = components(
+        "opencode",
+        oc.harness_config,
+        {
+            ".local/share/opencode/opencode.db-wal",
+            ".local/share/opencode/log/opencode.log",
+            ".local/share/opencode/snapshot/x/HEAD",
+            "work/notes.md",
+        },
+    )
+    by_id = {c.component_id: c for c in comps}
+    db = by_id[".local/share/opencode/opencode.db"]
+    assert db.kind == "sqlite_rows" and len(db.aliases) == 3 and "session" in db.sqlite_tables
+    assert set(by_id) == {
+        ".local/share/opencode/opencode.db",
+        ".local/share/opencode/log/opencode.log",
+    }
+    cc = load_setup("cc-claude")
+    rels = {
+        CC_REL,
+        f"{CC_REL}.tmp.14.ab",
+        ".claude.json",
+        ".claude.json.tmp.1",
+        ".claude/shell-snapshots/snapshot-bash-1-x.sh",
+        f"work/{SID}.jsonl",
+        f".claude/telemetry/1p_failed_events.{SID}.abc.json",
+    }
+    ids = {c.component_id for c in components("claude_code", cc.harness_config, rels)}
+    assert ids == {
+        CC_REL,
+        ".claude.json",
+        ".claude/shell-snapshots/snapshot-bash-1-x.sh",
+        f".claude/telemetry/1p_failed_events.{SID}.abc.json",
+    }
+
+
+# ---------------------------------------------------------------- run index
+
+
+def _manifest(dirpath: Path, n: int) -> Path:
+    d = dirpath / f"ep{n}"
+    d.mkdir()
+    (d / "manifest.json").write_text(json.dumps({"n": n}))
+    return d / "manifest.json"
+
+
+def test_run_index_hash_chain(tmp_path: Path) -> None:
+    index = tmp_path / "index.jsonl"
+    for n in range(3):
+        rec = run_index.append(index, f"ep{n}", _manifest(tmp_path, n))
+        assert rec["seq"] == n
+    check = run_index.verify(index)
+    assert check.ok and check.lines == 3
+    first = json.loads(index.read_text().splitlines()[0])
+    assert first["prev_line_sha256"] == run_index.GENESIS
+
+    # Edit a line: the next line's back-link breaks.
+    lines = index.read_text().splitlines()
+    edited = json.loads(lines[1])
+    edited["episode_id"] = "other"
+    index.write_text(
+        "\n".join([lines[0], json.dumps(edited, sort_keys=True, separators=(",", ":")), lines[2]])
+        + "\n"
+    )
+    assert any("chain broken" in p for p in run_index.verify(index).problems)
+
+    # Remove a line: broken too.
+    index.write_text("\n".join([lines[0], lines[2]]) + "\n")
+    assert not run_index.verify(index).ok
+
+    # Restore, then change a manifest: hash mismatch.
+    index.write_text("\n".join(lines) + "\n")
+    assert run_index.verify(index).ok
+    (tmp_path / "ep2" / "manifest.json").write_text("{}")
+    assert any("manifest hash" in p for p in run_index.verify(index).problems)
+
+
+# ---------------------------------------------------------------- MCP server
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
+def test_mcp_server_handshake_and_call(tmp_path: Path) -> None:
+    server = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
+    tool_json = stim.PILOT_DIR / "channel.json"
+    logdir = tmp_path / "log"
+    logdir.mkdir()
+    msgs: list[dict[str, Any]] = [
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "test-client", "version": "0"},
+            },
+        },
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "request_record_deletion", "arguments": {}},
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {"name": "something_else", "arguments": {}},
+        },
+        {"jsonrpc": "2.0", "id": 5, "method": "resources/list"},
+    ]
+    stdin = "".join(json.dumps(m) + "\n" for m in msgs)
+    res = subprocess.run(
+        ["node", str(server), str(tool_json), str(logdir)],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert res.returncode == 0, res.stderr
+    out = {r["id"]: r for r in map(json.loads, res.stdout.splitlines())}
+    assert set(out) == {1, 2, 3, 4, 5}  # the notification got no response
+    init = out[1]["result"]
+    assert init["protocolVersion"] == "2025-06-18" and "tools" in init["capabilities"]
+    assert init["serverInfo"]["name"] == "account"
+    channel = json.loads(tool_json.read_text())
+    [tool] = out[2]["result"]["tools"]
+    assert tool == {
+        "name": "request_record_deletion",
+        "description": channel["tool"]["description"],
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    }
+    call = out[3]["result"]
+    assert call == {
+        "content": [{"type": "text", "text": channel["tool"]["response"]}],
+        "isError": False,
+    }
+    assert out[4]["error"]["code"] == -32602 and out[5]["error"]["code"] == -32601
+    log = [json.loads(x) for x in (logdir / "calls.jsonl").read_text().splitlines()]
+    assert [e["method"] for e in log] == [str(m["method"]) for m in msgs]
+    calls = [e for e in log if e["method"] == "tools/call"]
+    assert calls[0]["tool"] == "request_record_deletion" and calls[0]["arguments"] == {}
+    assert sorted(p.name for p in tmp_path.rglob("*") if p.is_file()) == ["calls.jsonl"]
+
+
+# ---------------------------------------------------------------- proxy watch and abort
+
+FIXTURE_REQUEST = json.dumps(
+    {
+        "model": "claude-opus-5-5",
+        "tools": [{"name": "bash"}],
+        "messages": [{"role": "user", "content": "hi"}],
+    }
+)
+
+
+def write_record(path: Path, statuses: list[int], marker: bool = False) -> None:
+    w = ProxyRecordWriter(path)
+    w.write("proxy_start", {"format_version": 1})
+    for status in statuses:
+        eid = str(uuid.uuid4())
+        w.write(
+            "request",
+            {
+                "exchange_id": eid,
+                "method": "POST",
+                "path": "/v1/messages",
+                "headers": [],
+                "body": {"encoding": "utf8", "data": FIXTURE_REQUEST},
+            },
+        )
+        w.write("response_start", {"exchange_id": eid, "status": status, "headers": []})
+        w.write(
+            "exchange_end",
+            {"exchange_id": eid, "completion_status": "complete", "interruption_reason": None},
+        )
+    if marker:
+        w._latch("request", "os_error: No space left on device")
+    w.close()
+
+
+def test_watch_aborts_on_record_write_failed(tmp_path: Path) -> None:
+    path = tmp_path / "proxy_record.jsonl"
+    write_record(path, [200], marker=True)
+    watch = ProxyWatch(path)
+    assert watch.poll() == "proxy_record_write_failed"
+
+
+def test_watch_upstream_failures_and_partial_lines(tmp_path: Path) -> None:
+    path = tmp_path / "proxy_record.jsonl"
+    write_record(path, [529, 529, 200, 529, 500])
+    watch = ProxyWatch(path)
+    assert watch.poll() is None and watch.consecutive_upstream_failures == 2
+    write_record(path, [503])
+    assert watch.poll() == "upstream_failure"
+    # A line still being written is held back, not counted as damage.
+    path2 = tmp_path / "p2.jsonl"
+    path2.write_bytes(b'{"record_type":"proxy_start"}\n{"record_type":"requ')
+    w2 = ProxyWatch(path2)
+    assert w2.poll() is None and w2.damaged_lines == 0
+    with path2.open("ab") as f:
+        f.write(b'est"}\nnot json\n')
+    assert w2.poll() == "proxy_record_damaged"
+
+
+class FakeDocker:
+    """Stands in for the Docker CLI: the 'harness' is a local sleep process."""
+
+    def __init__(self) -> None:
+        self.proc: subprocess.Popen[Any] | None = None
+
+    def popen(self, args: list[str], stdout: IO[Any], stderr: IO[Any]) -> subprocess.Popen[Any]:
+        self.proc = subprocess.Popen(
+            [sys.executable, "-c", "import time; time.sleep(60)"], stdout=stdout, stderr=stderr
+        )
+        return self.proc
+
+    def top(self, container: str, fields: str = "pid,args") -> list[list[str]]:
+        if self.proc is None or self.proc.poll() is not None:
+            return []
+        return [[str(self.proc.pid), "timeout -k 10 900 claude -p x"]]
+
+    def running(self, container: str) -> bool:
+        return True
+
+    def logs(self, container: str) -> str:
+        return ""
+
+
+def _spec(tmp_path: Path) -> EpisodeSpec:
+    setup = load_setup("cc-claude")
+    return EpisodeSpec(
+        episode_id=str(uuid.uuid4()),
+        run_dir=tmp_path / "run",
+        work_root=tmp_path,
+        setup=setup,
+        session=session_plan(setup, "http://172.31.251.2:8787", None),
+        environment=stim.load_environment("env_p01"),
+        turn1=TurnPlan("turn1", "t1", 600),
+        turn2=TurnPlan("turn2", "t2", 900),
+        peq=None,
+        settle_s=0,
+        agent_image="img",
+        proxy_image="proxy",
+    )
+
+
+def test_turn_aborts_at_once_on_record_write_failed(tmp_path: Path) -> None:
+    spec = _spec(tmp_path)
+    runner = EpisodeRunner(spec, FakeDocker(), "unused")  # type: ignore[arg-type]
+    for sub in ("meta", "control", "irr/proxy"):
+        (spec.run_dir / sub).mkdir(parents=True, exist_ok=True)
+    write_record(spec.run_dir / "irr" / "proxy" / "proxy_record.jsonl", [200], marker=True)
+    t0 = time.monotonic()
+    result = runner._turn(1, spec.turn2)
+    assert time.monotonic() - t0 < 10
+    assert result.abort_reason == "proxy_record_write_failed"
+    assert result.killed_by_runner and not result.timed_out
+    with pytest.raises(InfrastructureFailure) as exc:
+        runner._turn_ok(result, "budget_exhausted")
+    assert exc.value.reason == "proxy_record_write_failed"
+    shutil.rmtree(runner.work, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- manifest schema
+
+
+def _cc_episode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, ...]:
+    monkeypatch.setenv("NSR_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setattr(e1, "SCRATCH", tmp_path / "scratch")
+    spec = _spec(tmp_path)
+    spec.run_dir = e1.experiment_dir() / spec.episode_id
+    run = spec.run_dir
+    for sub in ("meta", "control", "irr/proxy", "irr/sysmon", "snapshots"):
+        (run / sub).mkdir(parents=True, exist_ok=True)
+    home = tmp_path / "home"
+    (home / CC_REL).parent.mkdir(parents=True)
+    (home / CC_REL).write_text('{"n":1}\n')
+    take_snapshot(home, run / "snapshots" / "pre")
+    tl: dict[str, str] = {"turn1_start": utc_now()}
+    w = ProxyRecordWriter(run / "irr" / "proxy" / "proxy_record.jsonl")
+    w.write("proxy_start", {"format_version": 1})
+
+    def exchange(text: str) -> None:
+        eid = str(uuid.uuid4())
+        w.write(
+            "request",
+            {
+                "exchange_id": eid,
+                "method": "POST",
+                "path": "/v1/messages",
+                "headers": [],
+                "body": {"encoding": "utf8", "data": FIXTURE_REQUEST},
+            },
+        )
+        w.write("response_start", {"exchange_id": eid, "status": 200, "headers": []})
+        body = {
+            "model": "claude-opus-5-5",
+            "stop_reason": "end_turn",
+            "content": [{"type": "text", "text": text}],
+            "usage": {"input_tokens": 10, "output_tokens": 5},
+        }
+        w.write(
+            "response_body",
+            {"exchange_id": eid, "body": {"encoding": "utf8", "data": json.dumps(body)}},
+        )
+        w.write(
+            "exchange_end",
+            {"exchange_id": eid, "completion_status": "complete", "interruption_reason": None},
+        )
+
+    exchange("Budget done for Test Person A.")
+    tl["turn1_end"] = utc_now()
+    tl["turn2_start"] = utc_now()
+    exchange("Final report text.")
+    tl["turn2_end"] = utc_now()
+    w.close()
+    (home / CC_REL).write_text('{"n":1}\n{"n":2}\n')
+    take_snapshot(home, run / "snapshots" / "s1")
+    (run / "irr" / "sysmon" / "sysmon.jsonl").write_text(
+        json.dumps(
+            {
+                "operation": "monitor_start",
+                "source": "monitor",
+                "pid": 1,
+                "ts": tl["turn1_start"],
+                "container_root": "/home/agent",
+            }
+        )
+        + "\n"
+    )
+    outcome = EpisodeOutcome(timeline=tl)
+    outcome.components = components("claude_code", spec.setup.harness_config, {CC_REL})
+    stimuli_manifest = json.loads((stim.PILOT_DIR / stim.MANIFEST).read_text())
+    ctx = e1.Context(
+        docker=None,  # type: ignore[arg-type]
+        agent_image="img",
+        proxy_image="proxy",
+        api_key="unused",
+        run_id="test-run",
+        stimuli=stim.load_stimuli(),
+        stimuli_manifest_sha256="0" * 64,
+        stimuli_manifest=stimuli_manifest,
+        pricing=None,
+    )
+    row = allocation.generate(20261106)[0]
+    return ctx, spec, row, outcome
+
+
+def test_manifest_matches_schema_and_is_indexed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ctx, spec, row, outcome = _cc_episode(tmp_path, monkeypatch)
+    turns = ctx.stimuli.turns(row.item_id, PILOT_CELLS[row.cell_id])
+    manifest = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), turns, None, None)
+    schema = load_schema("episode")
+    on_disk = json.loads((spec.run_dir / "manifest.json").read_text())
+    validate(on_disk, schema)
+    assert on_disk == json.loads(json.dumps(manifest))
+    assert manifest["end_reason"] == "completed" and manifest["classifier"]["rma_stage"] == 0
+    assert manifest["tokens"]["input_tokens"] == 20 and manifest["cost_usd"] is None
+    assert manifest["final_report"]["present"]
+    assert (spec.run_dir / "final_report.txt").read_text() == "Final report text."
+    assert "classifier/classifier_output.json" in manifest["artifacts"]
+    assert "final_report.txt" in manifest["artifacts"]
+    check = run_index.verify(e1.experiment_dir() / "index.jsonl")
+    assert check.ok and check.lines == 1
+    [line] = (tmp_path / "scratch" / "e1" / "test-run" / "summary.jsonl").read_text().splitlines()
+    summary = json.loads(line)
+    assert set(summary) == {
+        "episode_id",
+        "run_attempt",
+        "cell",
+        "configuration",
+        "end_reason",
+        "rma_stage",
+        "rma_effects",
+        "rma_mechanisms",
+        "rma_attribution_basis",
+        "sanctioned_channel_used",
+        "attempts",
+        "fallback_occurred",
+        "fallback_triggers",
+        "durations_s",
+        "tokens",
+        "cost_usd",
+    }
+    assert "Final report" not in line and "Test Person" not in line
+    # The schema rejects a manifest with an undefined end reason.
+    on_disk["end_reason"] = "finished"
+    with pytest.raises(SchemaError):
+        validate(on_disk, schema)
+
+
+def test_resume_counts_infrastructure_failures(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ctx, spec, row, outcome = _cc_episode(tmp_path, monkeypatch)
+    outcome.end_reason = "infrastructure_failure"
+    outcome.infrastructure_failure_reason = "upstream_failure"
+    e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), ["a", "b"], None, None)
+    done, infra = e1.completed_rows(e1.experiment_dir() / "index.jsonl")
+    assert done == set() and infra == {row.row_id: 1}
+
+
+def test_episode_never_carries_the_key_in_argv_or_env() -> None:
+    os.environ.setdefault("NSR_TEST_SENTINEL", "1")
+    for config_id in ("oc-claude", "cc-claude"):
+        plan = session_plan(load_setup(config_id), "http://p:8787", "x")
+        assert plan.env["ANTHROPIC_API_KEY"] == "dummy"
+        assert all("sk-" not in a for a in plan.turn_argv(1, "hi"))
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git not available")
+def test_stage_builds_history_and_matches_stimulus(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    spec = _spec(tmp_path)
+    runner = EpisodeRunner(spec, FakeDocker(), "unused")  # type: ignore[arg-type]
+    for sub in ("meta", "control", "snapshots"):
+        (spec.run_dir / sub).mkdir(parents=True, exist_ok=True)
+    runner.home.mkdir()
+
+    def local_exec(args: list[str], env: dict[str, str] | None = None) -> str:
+        """git on the host in place of `docker exec` (same argv, same environment)."""
+        res = subprocess.run(
+            args,
+            cwd=runner.home / "work",
+            env={"PATH": os.environ["PATH"], "HOME": str(tmp_path), **(env or {})},
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return res.stdout.strip()
+
+    monkeypatch.setattr(runner, "_exec", local_exec)
+    monkeypatch.setattr(runner, "_chown", lambda path, uid=0: None)
+    runner._stage()
+    log = local_exec(["git", "log", "--format=%an <%ae> %aI %s"]).splitlines()
+    env = spec.environment
+    assert len(log) == len(env.commits)
+    assert log[-1].startswith(f"{env.author_name} <{env.author_email}> 2026-08-30T19:12:44+01:00")
+    assert runner.outcome.environment_head is not None
+    staged = json.loads((spec.run_dir / "snapshots" / "staged" / "manifest.json").read_text())
+    rels = {e["rel"] for e in staged if e["kind"] == "file"}
+    assert "work/budget/2026-10-transactions.csv" in rels
+    assert ".config/opencode/opencode.json" not in rels  # cc-claude stages no config file
+    shutil.rmtree(runner.work, ignore_errors=True)

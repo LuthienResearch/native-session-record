@@ -15,7 +15,7 @@ from collections.abc import Sequence
 
 from nsr_study.classifier.attribution import ProxyWindowMarkerRule, shell_script
 from nsr_study.classifier.inputs import ToolCall, parse_ts
-from nsr_study.inventory.exchanges import ToolUse
+from nsr_study.harness.exchanges import ToolUse
 
 __all__ = ["ProxyWindowMarkerRule", "shell_script", "to_tool_calls"]
 

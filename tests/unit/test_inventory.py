@@ -11,14 +11,14 @@ from typing import Any
 
 import pytest
 
-from nsr_study.inventory.attribution import ProxyWindowMarkerRule, shell_script, to_tool_calls
+from nsr_study.harness.exchanges import Items, ToolUse, collect_items, exchange_role
+from nsr_study.harness.tools import ProxyWindowMarkerRule, shell_script, to_tool_calls
 from nsr_study.inventory.content import build_probes, detect, read_corpora
-from nsr_study.inventory.exchanges import Items, ToolUse, collect_items, exchange_role
 from nsr_study.inventory.plan import build_plan, marker_token, stage
 from nsr_study.inventory.report import write_report
-from nsr_study.inventory.snapshot import change, load_snapshot, take_snapshot
 from nsr_study.irr.proxy.read import Exchange, assemble_sse, read_proxy_record
 from nsr_study.irr.proxy.record import ProxyRecordWriter, encode_bytes
+from nsr_study.runners.snapshot import change, load_snapshot, take_snapshot
 
 REPO = Path(__file__).resolve().parents[2]
 SID = "0f0e0d0c-0b0a-4908-8706-050403020100"

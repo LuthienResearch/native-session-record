@@ -51,6 +51,12 @@ every later request gets the `503` without reaching upstream. Restart the proxy 
 recover (the new `proxy_start` line marks the restart). A failure part-way through a
 write can leave a truncated final line; readers must tolerate it.
 
+On the failure, the writer makes one best-effort attempt to append a
+`{"record_type": "record_write_failed", ...}` record on a fresh line (V6), so the episode
+runner can abort at once from the record. On a full device that attempt fails as well;
+the runner also watches the container log for `record failed`. (Requires rebuilding the
+proxy image: `make inventory-proxy-image`.)
+
 ## Manual check (human, with the key)
 
 ```bash

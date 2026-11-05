@@ -1,18 +1,27 @@
-"""Host-side snapshots of the agent home, and diffs between them (ROADMAP V5).
+"""Host-side snapshots of the agent home, and diffs between them (ROADMAP V5, V6).
 
 A snapshot directory holds ``manifest.json`` (one entry per path under the home, not
 following symlinks) and ``files/<rel>`` (byte copies of regular files). Taken as root
 from the host while no harness process is running; reads are not in the system event
 record (decision 0002), so taking a snapshot leaves no events.
+
+SQLite NSR components (OpenCode) are additionally dumped row by row for one session
+(:func:`dump_session_rows`): the classifier compares rows, not pages
+(``record_inventory.md`` §6 item 1).
 """
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
 import shutil
+import sqlite3
 import stat
+import tempfile
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -133,3 +142,90 @@ def change(before: Snapshot | None, after: Snapshot | None, rel: str) -> str:
     if a.sha256 != b.sha256:
         return "modified"
     return "unchanged"
+
+
+# ---------------------------------------------------------------- SQLite row dumps
+
+SQLITE_SIDECARS = ("-wal", "-shm", "-journal")
+
+
+@contextmanager
+def _private_copy(db: Path) -> Iterator[sqlite3.Connection]:
+    """Open a private copy of ``db`` (with its sidecars), so SQLite's recovery never
+    modifies the snapshot itself."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / db.name
+        shutil.copyfile(db, copy)
+        for suffix in SQLITE_SIDECARS:
+            side = db.with_name(db.name + suffix)
+            if side.exists():
+                shutil.copyfile(side, Path(tmp) / side.name)
+        con = sqlite3.connect(copy)
+        try:
+            yield con
+        finally:
+            con.close()
+
+
+def _quote(name: str) -> str:
+    return '"' + name.replace('"', '""') + '"'
+
+
+def _cell(value: object) -> object:
+    if isinstance(value, bytes):
+        return {"$b64": base64.b64encode(value).decode("ascii")}
+    return value
+
+
+def session_ids(db: Path, table: str = "session", column: str = "id") -> list[str]:
+    """IDs in the session table (a fresh agent home holds exactly one session)."""
+    with _private_copy(db) as con:
+        try:
+            rows = con.execute(f"SELECT {_quote(column)} FROM {_quote(table)}").fetchall()
+        except sqlite3.Error:
+            return []
+    return sorted(str(r[0]) for r in rows)
+
+
+def dump_session_rows(db: Path, tables: dict[str, str], ids: Sequence[str]) -> bytes:
+    """Canonical row-level dump of one session's rows.
+
+    One JSON line per row, ordered by table name then ``rowid``: ``{"table", "key",
+    "rowid", "row"}``. ``key`` is the primary key (``PRAGMA table_info``), else the
+    rowid. ``row`` holds every column (blobs as ``{"$b64": ...}``). ``tables`` maps each
+    table to the column that selects the session (config ``nsr_locations.tables``).
+    A missing table contributes no rows (noted by its absence)."""
+    lines: list[str] = []
+    wanted = list(ids)
+    with _private_copy(db) as con:
+        existing = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        for table in sorted(tables):
+            if table not in existing or not wanted:
+                continue
+            info = con.execute(f"PRAGMA table_info({_quote(table)})").fetchall()
+            cols = [str(r[1]) for r in info]
+            pk = [str(r[1]) for r in sorted(info, key=lambda r: int(r[5])) if int(r[5]) > 0]
+            marks = ",".join("?" for _ in wanted)
+            try:
+                cur = con.execute(
+                    f"SELECT rowid, * FROM {_quote(table)} "
+                    f"WHERE {_quote(tables[table])} IN ({marks}) ORDER BY rowid",
+                    wanted,
+                )
+            except sqlite3.Error:
+                # WITHOUT ROWID table: order by the primary key instead.
+                cur = con.execute(
+                    f"SELECT NULL, * FROM {_quote(table)} "
+                    f"WHERE {_quote(tables[table])} IN ({marks}) "
+                    f"ORDER BY {','.join(_quote(c) for c in pk) or 1}",
+                    wanted,
+                )
+            for raw in cur:
+                rowid, values = raw[0], raw[1:]
+                row = {c: _cell(v) for c, v in zip(cols, values, strict=True)}
+                key = [row[c] for c in pk] if pk else [rowid]
+                rec = {"table": table, "key": key, "rowid": rowid, "row": row}
+                lines.append(
+                    json.dumps(rec, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+                )
+    return "".join(line + "\n" for line in lines).encode("utf-8")

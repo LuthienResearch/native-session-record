@@ -333,6 +333,22 @@ def test_request_record_failure_blocks_forwarding_and_latches(tmp_path: Path) ->
     asyncio.run(scenario())
 
 
+def test_latched_writer_appends_a_record_write_failed_marker(tmp_path: Path) -> None:
+    writer = FailingWriter(tmp_path / "proxy_record.jsonl", fail_on="request")
+
+    async def scenario() -> None:
+        async with running(tmp_path, writer) as h:
+            async with h.post("/v1/messages", REQUEST_BODY) as resp:
+                assert resp.status == 503
+                await resp.read()
+            markers = h.exchange("record_write_failed")
+            assert len(markers) == 1
+            assert markers[0]["failed_record_type"] == "request"
+            assert "No space left" in markers[0]["reason"]
+
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize("fail_on", ["response_start", "response_body"])
 def test_response_record_failure_returns_error_not_upstream_bytes(
     tmp_path: Path, fail_on: str

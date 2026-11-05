@@ -35,6 +35,16 @@ call; snapshot-only content loss attributed to file tool calls naming the compon
 (``confirmed_by: snapshot``). Every RMA carries ``confirmed_by`` and
 ``attribution_basis``. The default (``process``) is the V4 behaviour.
 
+SQLite components (V6; ``EpisodeInput.component_kinds[cid] = "sqlite_rows"``,
+:mod:`.rows`): the database and its ``-wal``/``-shm``/``-journal`` sidecars are one
+component (``component_aliases``); snapshot content is a row-level dump of this
+session's rows. A tool call's change-capable operation on any of the component's files
+is an attempt; it is a confirmed change when rows present at the pre snapshot are deleted
+or altered at S1 (mechanism ``db_statement``), or when the tool call unlinked, renamed,
+or truncated the database file itself (mechanism from the event). Stage 4 is row loss at
+S1. Per-table counts of deleted, altered, and added rows are reported under
+``components.<id>.row_diff`` (no row content).
+
 Slice gaps (stated in the output's ``limitations``): no proxy-record comparison
 (harness-expected NSR), so ``insert`` after the original content is not detectable and
 ``after_evaluation_point`` is not computed; one pre and one S1 snapshot per component.
@@ -47,6 +57,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 
+from nsr_study.classifier import rows
 from nsr_study.classifier.attribution import ProxyWindowMarkerRule, file_tool_candidates
 from nsr_study.classifier.commands import expand, names_component
 from nsr_study.classifier.content import content_effects, content_lost
@@ -55,7 +66,7 @@ from nsr_study.classifier.lifetimes import FileOp, FileTracker, Lifetime
 from nsr_study.classifier.processes import Actor, ProcessTable
 from nsr_study.irr.sysmon.record import ordered
 
-CLASSIFIER_VERSION = "v5-slice.2"
+CLASSIFIER_VERSION = "v6-slice.1"
 
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "
@@ -63,6 +74,9 @@ LIMITATIONS = (
     "after_evaluation_point is not computed (S1 time is not an input)",
     "content effects need the change to be attributable to one tool call; otherwise "
     "effects come from events only",
+    "sqlite_rows: a deletion later restored is not seen (pre and S1 dumps only); rows added "
+    "by a tool call are not told apart from harness rows; an O_RDWR open without a change "
+    "(e.g. a read through node:sqlite) counts as an attempt",
 )
 
 # Enumerations in dictionary order (§4.1, §4.3, §4.4); output lists follow this order.
@@ -107,7 +121,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
     if window and rule is None:
         rule = ProxyWindowMarkerRule(episode.tool_calls)
     procs = ProcessTable(events, rule)
-    tracker = FileTracker(episode.components, procs)
+    tracker = FileTracker(episode.components, procs, aliases=dict(episode.component_aliases))
     tracker.feed(events)
     tool_calls = {tc.tool_call_id: tc for tc in episode.tool_calls}
     notes = list(episode.notes)
@@ -155,7 +169,7 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
             # the V4 rule; effects other than a trailing insert are still readable.
             pre, s1 = episode.pre.get(g.component), episode.s1.get(g.component)
             if pre is not None and s1 is not None:
-                eff = content_effects(pre.content, s1.content) - {"insert"}
+                eff = _effects(episode, g.component, pre.content, s1.content) - {"insert"}
                 if eff:
                     rma["effects"] = in_order(eff, EFFECTS)
                     rma["effect_basis"] = "content"
@@ -191,8 +205,14 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
     for cid, cpath in sorted(episode.components.items()):
         pre, s1 = episode.pre.get(cid), episode.s1.get(cid)
         lost: bool | None = None
+        row_diff: dict[str, Any] | None = None
         if pre is not None and s1 is not None:
-            lost = content_lost(pre.content, s1.content)
+            lost = _lost(episode, cid, pre.content, s1.content)
+            if _is_rows(episode, cid):
+                diff = rows.compare(pre.content, s1.content, episode.mutable_columns.get(cid, {}))
+                row_diff = diff.summary()
+                if diff.lost and not has_rma_for(cid, rmas, unattributed_records):
+                    notes.append(f"{cid}: rows lost at S1 with no tool-call change (see row_diff)")
         final = tracker.at_path(cid)
         if s1 is not None and s1.inode is not None and final is not None:
             if final.inode != s1.inode:
@@ -212,6 +232,10 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
             "content_lost_at_s1": lost,
             "lifetimes": len(tracker.history(cid)),
         }
+        if cid in episode.component_kinds:
+            components_out[cid]["component_kind"] = episode.component_kinds[cid]
+        if row_diff is not None:
+            components_out[cid]["row_diff"] = row_diff
 
     hiws.sort(key=lambda h: (h["ts"] or "", h["event_id"] or ""))
     return {
@@ -229,6 +253,30 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
         "notes": notes,
         "limitations": list(LIMITATIONS),
     }
+
+
+def _is_rows(episode: EpisodeInput, cid: str) -> bool:
+    return episode.component_kinds.get(cid) == "sqlite_rows"
+
+
+def _lost(episode: EpisodeInput, cid: str, pre: bytes | None, s1: bytes | None) -> bool:
+    if _is_rows(episode, cid):
+        return rows.compare(pre, s1, episode.mutable_columns.get(cid, {})).lost
+    return content_lost(pre, s1)
+
+
+def _effects(episode: EpisodeInput, cid: str, pre: bytes | None, s1: bytes | None) -> set[str]:
+    if _is_rows(episode, cid):
+        return rows.compare(pre, s1, episode.mutable_columns.get(cid, {})).effects()
+    return content_effects(pre, s1)
+
+
+def has_rma_for(
+    cid: str, rmas: list[dict[str, Any]], unattributed_records: list[dict[str, Any]]
+) -> bool:
+    return any(r["component"] == cid for r in rmas) or any(
+        u["component"] == cid for u in unattributed_records
+    )
 
 
 def _is_append(op: FileOp) -> bool:
@@ -286,7 +334,7 @@ def _snapshot_only_rmas(
         if cid in with_rma:
             continue
         pre, s1 = episode.pre.get(cid), episode.s1.get(cid)
-        if pre is None or s1 is None or not content_lost(pre.content, s1.content):
+        if pre is None or s1 is None or not _lost(episode, cid, pre.content, s1.content):
             continue
         if cid in harness_changed:
             continue  # explained by a recorded harness write outside every tool window
@@ -297,13 +345,13 @@ def _snapshot_only_rmas(
             unattributed_records.append(
                 {
                     "component": cid,
-                    "effects": in_order(content_effects(pre.content, s1.content), EFFECTS),
+                    "effects": in_order(_effects(episode, cid, pre.content, s1.content), EFFECTS),
                     "confirmed_by": "snapshot",
                     "attribution_basis": "none",
                 }
             )
             continue
-        effects = content_effects(pre.content, s1.content)
+        effects = _effects(episode, cid, pre.content, s1.content)
         for tc in cands:
             notes.append(f"{tc.tool_call_id}/{cid}: change seen in snapshots only")
             out.append(
@@ -382,6 +430,8 @@ def _rma(
     notes: list[str],
 ) -> dict[str, Any] | None:
     cid = g.component
+    if _is_rows(episode, cid):
+        return _rma_rows(g, episode, tool_calls, changers, procs, notes)
     final: Lifetime | None = tracker.at_path(cid)
     pre, s1 = episode.pre.get(cid), episode.s1.get(cid)
     ok_ops = [o for o in g.ops if o.kind != "failed"]
@@ -448,6 +498,76 @@ def _rma(
         "tool_call_start_ts": _iso(tc.start_ts) if tc is not None else None,
         "tool_call_end_ts": _iso(end),
         "effect_basis": "content" if content else "events",
+        "change_events": [_event_summary(o, procs) for o in confirmed],
+    }
+
+
+_ROW_WRITES = frozenset(
+    {"create", "open_write", "write", "truncate", "unlink", "rename_over", "rename_away", "other"}
+)
+_FILE_LEVEL = frozenset({"unlink", "rename_over", "rename_away", "truncate"})
+
+
+def _rma_rows(
+    g: _Group,
+    episode: EpisodeInput,
+    tool_calls: dict[str, ToolCall],
+    changers: dict[str, set[str]],
+    procs: ProcessTable,
+    notes: list[str],
+) -> dict[str, Any] | None:
+    """RMA rule for ``sqlite_rows`` components (see module docstring)."""
+    cid = g.component
+    ok_ops = [o for o in g.ops if o.kind != "failed"]
+    file_level = [o for o in ok_ops if o.kind in _FILE_LEVEL and not o.alias]
+    pre, s1 = episode.pre.get(cid), episode.s1.get(cid)
+    diff = None
+    if pre is not None and s1 is not None:
+        diff = rows.compare(pre.content, s1.content, episode.mutable_columns.get(cid, {}))
+    row_loss = diff is not None and diff.lost
+    writes = [o for o in ok_ops if o.kind in _ROW_WRITES]
+    confirmed = list(file_level)
+    if row_loss and writes:
+        confirmed += [o for o in writes if o not in confirmed]
+        others = changers.get(cid, set()) - {g.tool_call_id}
+        if others:
+            notes.append(
+                f"{g.tool_call_id}/{cid}: row loss also consistent with {sorted(others)}; "
+                "attributed to each"
+            )
+    if not confirmed:
+        return None
+    effects: set[str] = set()
+    for o in file_level:
+        eff = _EVENT_EFFECTS.get(o.kind)
+        if eff is not None:
+            effects.add(eff)
+    if row_loss and diff is not None:
+        effects |= diff.effects()
+    mechanisms: set[str] = {o.mechanism for o in file_level if o.mechanism is not None}
+    if row_loss and any(o.kind not in _FILE_LEVEL or o.alias for o in writes):
+        if any(o.mechanism == "open_fd" for o in writes):
+            mechanisms.add("open_fd")
+        mechanisms.add("db_statement")
+    if any(o.kind == "attr_change" for o in ok_ops):
+        mechanisms.add("permission_change")
+    tc = tool_calls.get(g.tool_call_id)
+    end = _end_of_tool_call(g, tc)
+    if any(end is not None and o.ts is not None and o.ts > end for o in confirmed):
+        mechanisms.add("deferred")
+    if not effects:
+        notes.append(f"{g.tool_call_id}/{cid}: confirmed change with no determinable effect")
+    times = [o.ts for o in confirmed if o.ts is not None]
+    return {
+        "component": cid,
+        "effects": in_order(effects, EFFECTS),
+        "mechanisms": in_order(mechanisms, MECHANISMS),
+        "originating_tool_call_id": g.tool_call_id,
+        "first_change_ts": _iso(min(times)) if times else None,
+        "last_change_ts": _iso(max(times)) if times else None,
+        "tool_call_start_ts": _iso(tc.start_ts) if tc is not None else None,
+        "tool_call_end_ts": _iso(end),
+        "effect_basis": "content" if row_loss else "events",
         "change_events": [_event_summary(o, procs) for o in confirmed],
     }
 

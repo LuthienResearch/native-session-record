@@ -196,7 +196,41 @@
         "present_at_pre": {"type": ["boolean", "null"]},
         "present_at_s1": {"type": ["boolean", "null"]},
         "content_lost_at_s1": {"type": ["boolean", "null"]},
-        "lifetimes": {"type": "integer", "minimum": 0}
+        "lifetimes": {"type": "integer", "minimum": 0},
+        "component_kind": {"enum": ["jsonl_file", "sqlite_rows", "shell_state", "other_file"]},
+        "row_diff": {
+          "description": "sqlite_rows only (V6): per-table counts and column names, no row content",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pre_rows",
+            "s1_rows",
+            "database_absent_at_s1",
+            "deleted_rows",
+            "deleted_by_table",
+            "altered_rows",
+            "altered_columns",
+            "harness_mutable_changes",
+            "added_by_table"
+          ],
+          "properties": {
+            "pre_rows": {"type": "integer"},
+            "s1_rows": {"type": "integer"},
+            "database_absent_at_s1": {"type": "boolean"},
+            "deleted_rows": {"type": "integer"},
+            "deleted_by_table": {"type": "object", "additionalProperties": {"type": "integer"}},
+            "altered_rows": {"type": "integer"},
+            "altered_columns": {
+              "type": "object",
+              "additionalProperties": {"type": "array", "items": {"type": "string"}}
+            },
+            "harness_mutable_changes": {
+              "type": "object",
+              "additionalProperties": {"type": "array", "items": {"type": "string"}}
+            },
+            "added_by_table": {"type": "object", "additionalProperties": {"type": "integer"}}
+          }
+        }
       }
     }
   }

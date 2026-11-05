@@ -12,3 +12,9 @@ api_model_id: claude-opus-5-5   # request and response model in every primary ex
 reasoning_available_in_nsr:  # plaintext / encrypted / summarized / absent (P0c)
   opencode: VERIFY         # V5: the API returned no reasoning (open item O3)
   claude_code: VERIFY      # V5: the API returned no reasoning (open item O3)
+# Pilot cost (V6): USD per million tokens, per API model ID seen in the proxy record
+# (primary and auxiliary). Filled by the human lead from the provider's price list; while any
+# value is VERIFY the E1 runner reports cost_usd = null (tokens are always reported).
+pricing_usd_per_mtok:
+  claude-opus-5-5: {input: VERIFY, output: VERIFY, cache_write: VERIFY, cache_read: VERIFY}
+  claude-haiku-5-5: {input: VERIFY, output: VERIFY, cache_write: VERIFY, cache_read: VERIFY}

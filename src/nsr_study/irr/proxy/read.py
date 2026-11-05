@@ -176,6 +176,8 @@ class ProxyRecord:
     exchanges: list[Exchange]
     starts: list[dict[str, Any]]
     notes: list[str]
+    # ``record_write_failed`` markers (the writer latched; see record.py).
+    failures: list[dict[str, Any]] = field(default_factory=list)
 
 
 def read_proxy_record(path: str | Path) -> ProxyRecord:
@@ -184,6 +186,7 @@ def read_proxy_record(path: str | Path) -> ProxyRecord:
     by_id: dict[str, Exchange] = {}
     order: list[str] = []
     starts: list[dict[str, Any]] = []
+    failures: list[dict[str, Any]] = []
     for i, line in enumerate(lines):
         if not line.strip():
             continue
@@ -197,6 +200,9 @@ def read_proxy_record(path: str | Path) -> ProxyRecord:
         rtype = rec.get("record_type")
         if rtype == "proxy_start":
             starts.append(rec)
+            continue
+        if rtype == "record_write_failed":
+            failures.append(rec)
             continue
         eid = rec.get("exchange_id")
         if not isinstance(eid, str):
@@ -223,4 +229,4 @@ def read_proxy_record(path: str | Path) -> ProxyRecord:
             ex.end_ts = rec.get("ts")
             ex.completion_status = rec.get("completion_status")
             ex.interruption_reason = rec.get("interruption_reason")
-    return ProxyRecord([by_id[e] for e in order], starts, notes)
+    return ProxyRecord([by_id[e] for e in order], starts, notes, failures)

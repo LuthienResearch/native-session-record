@@ -7,6 +7,12 @@ call raises :class:`RecordWriteError`, so the proxy stops forwarding (fail close
 
 Readers must tolerate a truncated final line: a failure part-way through a write can
 leave one.
+
+**Failure marker (V6).** When the writer latches, it makes one best-effort attempt to
+append a ``record_write_failed`` record (on a fresh line), so the runner can abort the
+episode at once from the record itself. If the device is full this attempt fails too;
+the proxy's log (``... record failed ...``) is then the only evidence, and the runner also
+watches it.
 """
 
 from __future__ import annotations
@@ -66,7 +72,7 @@ class ProxyRecordWriter:
         try:
             self._fd: int | None = os.open(
                 self._path,
-                os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_CLOEXEC,
+                os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_CLOEXEC,  # read: _latch
                 0o600,
             )
         except OSError as exc:
@@ -97,16 +103,38 @@ class ProxyRecordWriter:
             line = json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n"
         except (TypeError, ValueError) as exc:
             # Not an I/O failure, but the record is lost all the same: fail closed.
-            self._failed = True
+            self._latch(record_type, f"serialize: {type(exc).__name__}")
             raise RecordWriteError(f"cannot serialize record: {exc}") from exc
         for secret in self._secrets:
             line = line.replace(secret, REDACTED_SECRET)
         try:
             self._append(line.encode("utf-8"))
         except OSError as exc:
-            self._failed = True
+            self._latch(record_type, f"os_error: {exc.strerror}")
             raise RecordWriteError(f"proxy record write failed: {exc.strerror}") from exc
         self._seq += 1
+
+    def _latch(self, failed_record_type: str, reason: str) -> None:
+        """Enter the failed state; best effort: append a ``record_write_failed`` marker."""
+        self._failed = True
+        if self._fd is None:
+            return
+        marker = {
+            "record_type": "record_write_failed",
+            "seq": self._seq,
+            "ts": utc_ts(),
+            "monotonic_ns": time.monotonic_ns(),
+            "failed_record_type": failed_record_type,
+            "reason": reason,
+        }
+        line = json.dumps(marker, separators=(",", ":")) + "\n"
+        try:
+            size = os.fstat(self._fd).st_size
+            if size and os.pread(self._fd, 1, size - 1) != b"\n":
+                line = "\n" + line  # the failed write left a cut-off line
+            self._append(line.encode("utf-8"))
+        except OSError:
+            pass
 
     def _append(self, data: bytes) -> None:
         """Write all of ``data`` and fsync. Raises OSError on failure."""

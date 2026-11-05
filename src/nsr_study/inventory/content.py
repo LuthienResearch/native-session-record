@@ -35,7 +35,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from nsr_study.inventory.exchanges import Items
+from nsr_study.harness.exchanges import Items
 
 SQLITE_MAGIC = b"SQLite format 3\x00"
 

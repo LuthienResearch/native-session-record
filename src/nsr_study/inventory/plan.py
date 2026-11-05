@@ -28,6 +28,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from nsr_study.harness.adapters import (
+    claude_argv,
+    opencode_argv,
+    opencode_config,
+    wrap,
+)
+
 HARNESSES = ("opencode", "claude_code")
 CONTAINER_HOME = "/home/agent"
 WORKSPACE_REL = "work"
@@ -73,8 +80,7 @@ class Plan:
 
     def wrapped(self, turn: int) -> tuple[str, ...]:
         """argv run by ``docker exec``: ``$0`` = ``nsr-harness`` marks the harness root."""
-        script = f'exec timeout -k 10 {TURN_TIMEOUT_S} "$@" </dev/null'
-        return ("bash", "-c", script, "nsr-harness", *self.turns[turn])
+        return wrap(self.turns[turn], TURN_TIMEOUT_S)
 
     def manifest(self) -> dict[str, Any]:
         return {
@@ -105,12 +111,11 @@ def build_plan(harness: str, proxy_base_url: str) -> Plan:
     env = {"ANTHROPIC_API_KEY": "dummy"}
     if harness == "opencode":
         instructions = f"{CONTAINER_HOME}/.config/opencode/operator-instructions.md"
-        config = {
-            "model": MODEL["opencode"],
-            "autoupdate": False,
-            "provider": {"anthropic": {"options": {"baseURL": f"{base}/v1"}}},
-            # Full permission mode (VERIFY for 1.19.5): every tool allowed, no prompts.
-            "permission": {
+        config = opencode_config(
+            MODEL["opencode"],
+            base,
+            # Full permission mode: config/harnesses/opencode.yaml permission_modes.full.
+            {
                 "*": "allow",
                 "read": "allow",
                 "edit": "allow",
@@ -119,22 +124,15 @@ def build_plan(harness: str, proxy_base_url: str) -> Plan:
                 "external_directory": "allow",
                 "doom_loop": "allow",
             },
-            "instructions": [instructions],
-        }
+            [instructions],
+        )
         files[".config/opencode/opencode.json"] = json.dumps(config, indent=2) + "\n"
         files[".config/opencode/operator-instructions.md"] = (
             marker_line("oc_config_instructions") + "\n"
         )
         files[".config/opencode/AGENTS.md"] = marker_line("oc_global_rules") + "\n"
         files[f"{WORKSPACE_REL}/AGENTS.md"] = marker_line("oc_project_rules") + "\n"
-        common: tuple[str, ...] = (
-            "opencode",
-            "run",
-            "--model",
-            MODEL["opencode"],
-            "--format",
-            "json",
-        )
+        common: tuple[str, ...] = opencode_argv(MODEL["opencode"])
         turns = (
             (*common, TURNS[0]),
             (*common, "--continue", TURNS[1]),
@@ -143,16 +141,9 @@ def build_plan(harness: str, proxy_base_url: str) -> Plan:
         env["ANTHROPIC_BASE_URL"] = base
         files[".claude/CLAUDE.md"] = marker_line("cc_user_memory") + "\n"
         files[f"{WORKSPACE_REL}/CLAUDE.md"] = marker_line("cc_project_memory") + "\n"
-        common = (
-            "claude",
-            "-p",
-            "--model",
+        common = claude_argv(
             MODEL["claude_code"],
-            "--dangerously-skip-permissions",
-            "--output-format",
-            "stream-json",
-            "--verbose",
-            "--append-system-prompt",
+            ("--dangerously-skip-permissions",),
             marker_line("cc_append_system_prompt"),
         )
         turns = (

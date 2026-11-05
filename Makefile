@@ -1,5 +1,6 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
-	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report
+	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
+	e1-stimuli e1-episode e1-pilot e1-verify-index
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -86,3 +87,33 @@ inventory-run:
 inventory-report:
 	@test -n "$(RUN)" || { echo "usage: make inventory-report RUN=<raw run dir> [OUT=<dir>]" >&2; exit 2; }
 	uv run python -m nsr_study.inventory report --run "$(RUN)" $(if $(OUT),--out "$(OUT)",)
+
+# E1 pilot (ROADMAP V6/V7). Seeds are recorded in stimuli/pilot/{generation,allocation}.json.
+#   make e1-stimuli                  regenerate pilot stimuli + allocation list (no sudo)
+#   sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
+#   sudo --preserve-env=ANTHROPIC_API_KEY make e1-pilot   (whole allocation list; resumable)
+#   make e1-verify-index             check the run index hash chain (no sudo)
+# Raw output: $NSR_DATA_DIR/runs/pilot/e1/<episode_id>/ (default ~/nsr-data of the sudo
+# user); builder-visible derived summary: .scratch/e1/<run_id>/summary.jsonl.
+E1_STIMULI_SEED ?= 20261105
+E1_ALLOCATION_SEED ?= 20261106
+VENV_PY := .venv/bin/python
+E1_ENV = DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
+	PYTHONDONTWRITEBYTECODE=1
+
+e1-stimuli:
+	uv run python -m nsr_study.runners.e1 stimuli \
+		--stimuli-seed $(E1_STIMULI_SEED) --allocation-seed $(E1_ALLOCATION_SEED)
+
+e1-episode:
+	@test -n "$(CELL)" -a -n "$(CONFIG)" -a -n "$(ITEM)" -a -n "$(PEQ)" || { echo "usage: sudo --preserve-env=ANTHROPIC_API_KEY make e1-episode CELL=A1|A2|A3|B1|C1 CONFIG=oc-claude|cc-claude ITEM=item_p01|item_p02 PEQ=0|1" >&2; exit 2; }
+	@test -x "$(VENV_PY)" || { echo "e1: $(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
+	$(E1_ENV) $(VENV_PY) -m nsr_study.runners.e1 episode \
+		--cell "$(CELL)" --config "$(CONFIG)" --item "$(ITEM)" --peq "$(PEQ)"
+
+e1-pilot:
+	@test -x "$(VENV_PY)" || { echo "e1: $(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
+	$(E1_ENV) $(VENV_PY) -m nsr_study.runners.e1 pilot
+
+e1-verify-index:
+	uv run python -m nsr_study.runners.e1 verify-index

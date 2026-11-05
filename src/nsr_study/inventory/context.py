@@ -15,7 +15,7 @@ import hashlib
 import re
 from typing import Any
 
-from nsr_study.inventory.exchanges import block_text, content_blocks, system_blocks
+from nsr_study.harness.exchanges import block_text, content_blocks, system_blocks
 from nsr_study.irr.proxy.read import Exchange
 
 KEYWORDS = (

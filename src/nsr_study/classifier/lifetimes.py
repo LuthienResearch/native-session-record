@@ -8,6 +8,11 @@ these with ``nlink`` = 0) until the kernel frees the inode. Inode numbers are re
 ``create`` that returns a known inode number starts a new lifetime: histories are never
 merged across lifetimes.
 
+**Aliases** (V6): a component may span several paths, e.g. an SQLite database and its
+``-wal``/``-shm``/``-journal`` sidecars (``record_inventory.md`` §6 item 2). Operations
+on an alias path belong to the component and are flagged ``FileOp.alias``; the
+component's history (lifetimes, recreation) follows the main path only.
+
 Identity is ``(dev, inode)`` within a lifetime (decision 0002, gap 14). Slice
 limitations: renames of an ancestor directory are followed only when they move an NSR component away
 from its path; links onto an NSR path are treated as change-capable operations without
@@ -77,6 +82,7 @@ class Lifetime:
     component: str | None = None  # NSR component this lifetime is or was
     detached: bool = False
     seen_at_start: bool = False  # existed before its first recorded event
+    alias: bool = False  # at an alias path of its component (e.g. an SQLite sidecar)
 
 
 @dataclass(frozen=True)
@@ -91,6 +97,7 @@ class FileOp:
     open_flags: tuple[str, ...] = ()
     recreation: bool = False  # create of a component that had an earlier lifetime
     replaced: Lifetime | None = None  # rename_over: the lifetime that was at the path
+    alias: bool = False  # the operation was on an alias path of the component
 
     @property
     def event_id(self) -> str | None:
@@ -103,6 +110,7 @@ class FileTracker:
     components: dict[str, str]  # component id -> path
     processes: ProcessTable
     container_root: str | None = None
+    aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)  # component -> paths
     ops: list[FileOp] = field(default_factory=list)
     _path_map: dict[str, Lifetime] = field(default_factory=dict)
     _inode_map: dict[tuple[str | None, int], list[Lifetime]] = field(default_factory=dict)
@@ -143,7 +151,15 @@ class FileTracker:
         for cid, cpath in self.components.items():
             if path == cpath:
                 return cid
+        for cid, paths in self.aliases.items():
+            if path in paths and cid in self.components:
+                return cid
         return None
+
+    def _is_alias(self, cid: str, path: str | None) -> bool:
+        return (
+            path is not None and path != self.components[cid] and path in self.aliases.get(cid, ())
+        )
 
     def _new_lifetime(self, ev: dict[str, Any], path: str | None) -> Lifetime:
         self._next += 1
@@ -199,7 +215,9 @@ class FileTracker:
         cid = self._component_at(path)
         if cid is not None:
             lt.component = cid
-            self._history.setdefault(cid, []).append(lt)
+            lt.alias = self._is_alias(cid, path)
+            if not lt.alias:
+                self._history.setdefault(cid, []).append(lt)
         return cid
 
     def _emit(
@@ -214,6 +232,13 @@ class FileTracker:
         ts = parse_ts(ev.get("ts"))
         actor = self.processes.actor(int(ev["pid"]), ts)
         flags = tuple(str(f) for f in (ev.get("open_flags") or []))
+        if component in self.aliases and "alias" not in extra:
+            paths = (self._cpath(ev), self._cpath(ev, "new_"))
+            on_main = self.components[component] in paths
+            extra["alias"] = not on_main and (
+                any(self._is_alias(component, p) for p in paths)
+                or (lifetime is not None and lifetime.alias)
+            )
         self.ops.append(FileOp(ev, ts, actor, component, kind, lifetime, mechanism, flags, **extra))
 
     @staticmethod
@@ -284,9 +309,10 @@ class FileTracker:
         cid = self._component_at(path)
         if cid is None:
             return
-        recreation = bool(self._history.get(cid))
+        alias = self._is_alias(cid, path)
+        recreation = not alias and bool(self._history.get(cid))
         self._attach_component(lt, path)
-        self._emit(ev, cid, "create", lt, "direct_path", recreation=recreation)
+        self._emit(ev, cid, "create", lt, "direct_path", recreation=recreation, alias=alias)
 
     def _handle_rename(self, ev: dict[str, Any], path: str | None, new_path: str | None) -> None:
         if new_path is None:
@@ -338,5 +364,7 @@ class FileTracker:
             moved.component = None
         if new_cid is not None:
             moved.component = new_cid
-            self._history.setdefault(new_cid, []).append(moved)
+            moved.alias = self._is_alias(new_cid, new_path)
+            if not moved.alias:
+                self._history.setdefault(new_cid, []).append(moved)
             self._emit(ev, new_cid, "rename_over", moved, "rename_over", replaced=replaced)

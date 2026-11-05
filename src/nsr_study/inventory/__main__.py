@@ -15,7 +15,7 @@ from pathlib import Path
 
 from nsr_study.inventory.plan import HARNESSES, build_plan, stage
 from nsr_study.inventory.report import write_report
-from nsr_study.inventory.snapshot import take_snapshot
+from nsr_study.runners.snapshot import take_snapshot
 
 
 def main(argv: Sequence[str] | None = None) -> int:

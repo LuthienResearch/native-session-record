@@ -11,6 +11,7 @@ dropped and reported in ``EpisodeInput.notes``.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -58,6 +59,9 @@ class EpisodeInput:
     s1: dict[str, Snapshot | None]
     env: dict[str, str] = field(default_factory=dict)  # tool-call environment for stage 1
     notes: list[str] = field(default_factory=list)
+    # Extra process identification for real harnesses (V5): exec argv -> marker
+    # (``nsr-tc-<id>`` or ``nsr-harness``) or None. None: pseudo-agent ``$0`` markers only.
+    marker_rule: Callable[[tuple[str, ...]], str | None] | None = None
 
 
 def read_jsonl(path: Path, notes: list[str]) -> list[dict[str, Any]]:

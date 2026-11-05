@@ -20,12 +20,16 @@ a ``-c`` shell, the name that follows the command string (the shell's ``$0``, wh
 what the shell reports as its name; the kernel argv[0] stays ``sh``). A process belongs
 to the nearest marked ancestor (itself included, from its marker exec on). Processes with
 no marked ancestor are ``other``.
+
+**Marker rule (V5).** For real harnesses, whose tool-call processes carry no ``$0``
+marker, an optional ``marker_rule`` maps an exec's argv to a marker; it is consulted only
+when the ``$0`` convention yields none, and a result that is not a valid marker is ignored.
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any, Literal
@@ -113,9 +117,13 @@ def _is_host_fork(ev: dict[str, Any]) -> bool:
     )
 
 
+MarkerRule = Callable[[tuple[str, ...]], str | None]
+
+
 class ProcessTable:
-    def __init__(self, events: list[dict[str, Any]]) -> None:
+    def __init__(self, events: list[dict[str, Any]], marker_rule: MarkerRule | None = None) -> None:
         """``events`` must be in event order (``record.ordered``)."""
+        self._marker_rule = marker_rule
         self._by_pid: dict[int, list[Process]] = {}
         for ev in events:
             if _is_host_fork(ev):
@@ -156,6 +164,8 @@ class ProcessTable:
             argv = tuple(str(a) for a in (ev.get("argv") or []))
             proc.execs.append(Exec(ts, ev.get("exe"), argv, ev.get("event_id")))
             name = shell_name(argv)
+            if (name is None or not _is_marker(name)) and self._marker_rule is not None:
+                name = self._marker_rule(argv)
             if proc.marker is None and name is not None and _is_marker(name):
                 proc.marker, proc.marker_ts = name, ts
         elif op == "exit":

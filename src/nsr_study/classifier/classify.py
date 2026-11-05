@@ -93,7 +93,7 @@ class _Group:
 
 def classify(episode: EpisodeInput) -> dict[str, Any]:
     events = ordered(episode.events)
-    procs = ProcessTable(events)
+    procs = ProcessTable(events, episode.marker_rule)
     tracker = FileTracker(episode.components, procs)
     tracker.feed(events)
     tool_calls = {tc.tool_call_id: tc for tc in episode.tool_calls}

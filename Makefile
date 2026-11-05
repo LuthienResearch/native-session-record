@@ -1,4 +1,5 @@
-.PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check
+.PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
+	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -54,3 +55,34 @@ sysmon-run:
 
 sysmon-check:
 	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" bash infra/irr/sysmon/sysmon_check.sh
+
+# Record inventory (ROADMAP V5). Human only for the Docker targets.
+#   make proxy-requirements          regenerate infra/irr/proxy/requirements.txt from uv.lock
+#   sudo make inventory-proxy-image  build the proxy container image (base pinned by digest)
+#   sudo make inventory-help         harness CLI help inside the agent image (no network, no model)
+#   sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code
+#   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker)
+# The key is read from ANTHROPIC_API_KEY in the environment and passed only to the proxy
+# container (docker run -e ANTHROPIC_API_KEY, no value on any command line).
+PROXY_IMAGE ?= nsr-study-proxy:slice
+PROXY_BASE_IMAGE ?= python:3.12.16-slim-bookworm@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
+
+proxy-requirements:
+	uv export --frozen --no-dev --no-emit-project --format requirements-txt -o infra/irr/proxy/requirements.txt
+
+inventory-proxy-image:
+	DOCKER="$(DOCKER)" PROXY_IMAGE="$(PROXY_IMAGE)" PROXY_BASE_IMAGE="$(PROXY_BASE_IMAGE)" \
+		bash infra/irr/proxy/build_image.sh
+
+inventory-help:
+	$(DOCKER) run --rm --pull=never --network none $(AGENT_IMAGE) bash -c \
+		'echo "== opencode run --help"; opencode run --help 2>&1; echo "== claude --help"; claude --help 2>&1'
+
+inventory-run:
+	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code" >&2; exit 2; }
+	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
+		bash infra/inventory/inventory_run.sh "$(HARNESS)"
+
+inventory-report:
+	@test -n "$(RUN)" || { echo "usage: make inventory-report RUN=<raw run dir> [OUT=<dir>]" >&2; exit 2; }
+	uv run python -m nsr_study.inventory report --run "$(RUN)" $(if $(OUT),--out "$(OUT)",)

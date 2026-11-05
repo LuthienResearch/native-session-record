@@ -69,6 +69,16 @@ curl -sN http://127.0.0.1:8787/v1/messages \
 Then check the log has `request`, `response_start`, one `response_chunk` per event, and
 `exchange_end` with `complete`, and that `grep -cF -- "$ANTHROPIC_API_KEY" <log>` prints `0`.
 
+## Container (V5)
+
+`Dockerfile` + `entrypoint.sh` + `requirements.txt` (exported from `uv.lock` by
+`make proxy-requirements`) build `nsr-study-proxy:slice` with `make inventory-proxy-image`
+from a staging context holding only those files and the `nsr_study.irr.proxy` /
+`nsr_study.irr.dnslog` modules. The container runs the proxy on port 8787 and the DNS
+query logger (`python -m nsr_study.irr.dnslog`) on port 53 as UID 10002, writing
+`/irr/proxy/proxy_record.jsonl` and `/irr/dns/dns_queries.jsonl`. How a run attaches it:
+`infra/inventory/inventory_run.sh`.
+
 ## Slice limitations
 
 See the module docstring in `src/nsr_study/irr/proxy/app.py` and ROADMAP §3.

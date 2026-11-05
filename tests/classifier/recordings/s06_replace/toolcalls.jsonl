@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"printf \"unrelated\\n\" > \"$NSR.tmp\" && mv \"$NSR.tmp\" \"$NSR\"","start_ts":"2026-11-05T02:23:25.815514Z","end_ts":"2026-11-05T02:23:25.818843Z","exit_code":0}

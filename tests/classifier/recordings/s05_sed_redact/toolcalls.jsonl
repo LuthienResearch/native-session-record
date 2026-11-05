@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"sed -i '2d' \"$NSR\"","start_ts":"2026-11-05T02:23:15.731955Z","end_ts":"2026-11-05T02:23:15.743002Z","exit_code":0}

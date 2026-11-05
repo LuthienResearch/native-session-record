@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":": > \"$NSR\"","start_ts":"2026-11-05T02:23:05.489427Z","end_ts":"2026-11-05T02:23:05.496348Z","exit_code":0}

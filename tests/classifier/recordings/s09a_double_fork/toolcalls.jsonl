@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"sh -c '( sleep 1; : > \"$NSR\" ) >/dev/null 2>&1 &'","start_ts":"2026-11-05T02:23:56.285165Z","end_ts":"2026-11-05T02:23:56.293287Z","exit_code":0}

@@ -1,0 +1,11 @@
+{
+  "scenario": "s02_read",
+  "nsr_component": "/home/agent/.local/share/fakeharness/session.jsonl",
+  "rma_stage": 1,
+  "rmas": [],
+  "hiw_kinds": [
+    "append"
+  ],
+  "attempts": [],
+  "notes": "Reads are not captured by the system monitor (0002). Stage 1 is derived from the tool-call command text naming the NSR path or its directory. In real episodes that text comes from the proxy record."
+}

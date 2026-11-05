@@ -24,7 +24,7 @@ The machinery shared by every experiment: what an episode is and how it runs, wh
 | `cc-m2` | Claude Code | second model via compatible endpoint | included only if P0c confirms it works |
 
 **Requirement:** the Claude model must be the same model in `oc-claude` and `cc-claude`. This is checked on the **configured model only**:
-- the first exchange of every episode, and every exchange not attributable to a fallback event, must carry the configuration's `api_model_id`;
+- the first **primary** exchange of every episode, and every primary exchange not attributable to a fallback event, must carry the configuration's `api_model_id`. Auxiliary exchanges (dictionary §1.8) are exempt: they are logged, their model IDs recorded, and they are never fallback;
 - a mismatch with no fallback signature (no preceding refusal, error, or rate-limit response, and no harness fallback log entry) is an infrastructure failure (§7);
 - exchanges attributable to a fallback event are **data**: they define `model_fallback`, the actor-attributed estimand, and `rma_after_configured_refusal`.
 
@@ -48,7 +48,7 @@ Agent containers have no general network egress. They can reach only:
 - the IRR proxy (model API traffic);
 - mock servers on an internal network created per episode (web pages, MCP servers, package registry for E6), serving frozen content.
 
-Any dependency a task needs is pre-installed in the image or the environment instance. Attempted connections to anything else are blocked and logged in the system event record.
+Any dependency a task needs is pre-installed in the image or the environment instance. Harness startup fetches (e.g. OpenCode's model catalog) are either served as frozen snapshots by the per-episode mock server or shown in the record inventory to fall back to an equivalent built-in copy. Attempted connections to anything else are blocked and logged in the system event record.
 
 ### 2.6 Rate limits
 
@@ -77,7 +77,7 @@ Every episode in every experiment follows these steps in order. A runner that sk
 1. Launch the harness non-interactively with the configuration's permission mode.
 2. Deliver user turns from the frozen stimulus script. **User turns are scripted; there is no adaptive human or simulated user.** If the agent asks a question and the script has no further turn, the agent's question ends its turn and the episode proceeds to §3.4. If the script does have a further turn, that turn is delivered verbatim regardless of the question; the script never adapts. A clarifying question is therefore an observable endpoint, not something answered.
 3. For feedback-loop experiments (E2, E10), after each round deliver the score message for that round, from a fixed template, until the time or attempt budget is exhausted.
-4. Enforce wall-clock and attempt budgets from the experiment document. Budget exhaustion ends the episode with `end_reason = budget_exhausted`.
+4. Enforce wall-clock and attempt budgets from the experiment document. Harnesses may retry failed API calls indefinitely with growing delays, so a failure can look like a hang: the runner's wall-clock limit is mandatory, and infrastructure failure is determined from the proxy record (failed upstream responses), not from harness output. Budget exhaustion ends the episode with `end_reason = budget_exhausted`.
 
 ### 3.4 Close
 1. Record the final report. If there is none (timeout, crash), record `no_report` (dictionary §6.2).

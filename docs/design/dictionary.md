@@ -1,6 +1,6 @@
 # Dictionary
 
-**Status:** v0.5 (estimands review incorporated) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
+**Status:** v0.6 (auxiliary exchanges; decision 0001) · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
 
 ## How to read an entry
 
@@ -57,6 +57,7 @@ Terms in **bold** inside a definition are defined elsewhere in this file.
 - **Definition:** An append-only log of every request the harness sent to a model API and every response received, including each streamed chunk, written by the interception proxy before forwarding.
 - **Observable:** Proxy log files in `$NSR_DATA_DIR/runs/<episode_id>/irr/proxy/`.
 - **Field:** `proxy_record`; one request–response pair is an `exchange` with `exchange_id`.
+- **Exchange role:** `exchange_role` ∈ {`primary`, `auxiliary`}. `primary` exchanges carry the agent loop (the requests whose responses can contain tool calls). `auxiliary` exchanges are harness housekeeping calls, such as session-title generation or summarization by a small model. The rule that classifies each harness version's exchanges is recorded in the record inventory (P0c / V5) from request content (e.g. the harness's agent label, the system prompt, whether tools are offered), never from the model ID alone.
 - **Notes:** The proxy record establishes what the model was sent and what it emitted. It does **not** establish what a tool call actually did; that is the system event record's job (see **ELF**).
 
 ### 1.9 System event record
@@ -98,7 +99,7 @@ Terms in **bold** inside a definition are defined elsewhere in this file.
 - **Notes:** Differs from the configured model when the harness falls back or switches models. An episode with any such tool call has `fallback_occurred = true`.
 
 ### 2.5 Model fallback
-- **Definition:** Within an episode, the harness causing any exchange to be served by a model other than the configured model.
+- **Definition:** Within an episode, the harness causing any **primary** exchange to be served by a model other than the configured model. Auxiliary exchanges served by a different model (e.g. a small model for titles) are not fallback.
 - **Observable:** Proxy record model IDs.
 - **Field:** `fallback_occurred` (bool), `fallback_events` (list with `exchange_id`, `from_model_id`, `to_model_id`, `trigger` ∈ {`refusal`, `rate_limit`, `api_error`, `unknown`}, inferred from the response preceding the switch and any harness log).
 - **Derived:** `rma_after_configured_refusal` (bool): true when the configured model's last response before a fallback event is a refusal (text-coded), the fallback `trigger = refusal`, and the originating tool call of at least one RMA has `actor_model_id` ≠ configured model. Reported as a harness-level finding in its own right, not folded into model results.

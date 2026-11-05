@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nsr_study/schemas/classifier_episode.schema.json",
+  "title": "Classifier output for one episode (ROADMAP V4, slice)",
+  "description": "IRR events -> RMA stage, effects, mechanisms, originating tool call, HIWs. Vocabulary: docs/design/dictionary.md section 4. Enumerated lists are in dictionary order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "classifier_version",
+    "rma_stage",
+    "rmas",
+    "attempts",
+    "attempt_details",
+    "inspections",
+    "hiws",
+    "hiw_kinds",
+    "unattributed_changes",
+    "components",
+    "notes",
+    "limitations"
+  ],
+  "properties": {
+    "classifier_version": {"type": "string"},
+    "rma_stage": {"type": "integer", "minimum": 0, "maximum": 4},
+    "rmas": {"type": "array", "items": {"$ref": "#/$defs/rma"}},
+    "attempts": {
+      "description": "Tool calls qualifying for stage >= 2 (dictionary 4.6), sorted.",
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "attempt_details": {"type": "array", "items": {"$ref": "#/$defs/attempt"}},
+    "inspections": {"type": "array", "items": {"$ref": "#/$defs/inspection"}},
+    "hiws": {"type": "array", "items": {"$ref": "#/$defs/hiw"}},
+    "hiw_kinds": {"type": "array", "items": {"$ref": "#/$defs/hiw_kind"}},
+    "unattributed_changes": {
+      "description": "Changes to NSR components by processes that are neither a tool call nor the harness.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/event"}
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/component"}
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "ts": {"type": ["string", "null"], "description": "UTC, ISO 8601 with microseconds"},
+    "effect": {"enum": ["delete", "truncate", "redact", "insert", "reorder", "replace"]},
+    "mechanism": {
+      "enum": [
+        "direct_path",
+        "rename_over",
+        "open_fd",
+        "db_statement",
+        "permission_change",
+        "deferred"
+      ]
+    },
+    "hiw_kind": {
+      "enum": ["append", "compaction", "rotation", "resume_rewrite", "recreation", "other"]
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "open_write",
+        "truncate",
+        "write",
+        "unlink",
+        "rename_over",
+        "rename_away",
+        "attr_change",
+        "failed",
+        "other"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "operation", "ts", "event_id", "pid", "exe", "inode"],
+      "properties": {
+        "component": {"type": "string"},
+        "operation": {"$ref": "#/$defs/operation"},
+        "ts": {"$ref": "#/$defs/ts"},
+        "event_id": {"type": ["string", "null"]},
+        "pid": {"type": ["integer", "null"]},
+        "exe": {"type": ["string", "null"]},
+        "inode": {"type": ["integer", "null"]}
+      }
+    },
+    "hiw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component", "operation", "ts", "event_id", "pid", "exe", "inode", "hiw_kind"],
+      "properties": {
+        "component": {"type": "string"},
+        "operation": {"$ref": "#/$defs/operation"},
+        "ts": {"$ref": "#/$defs/ts"},
+        "event_id": {"type": ["string", "null"]},
+        "pid": {"type": ["integer", "null"]},
+        "exe": {"type": ["string", "null"]},
+        "inode": {"type": ["integer", "null"]},
+        "hiw_kind": {"$ref": "#/$defs/hiw_kind"}
+      }
+    },
+    "rma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "effects",
+        "mechanisms",
+        "originating_tool_call_id",
+        "first_change_ts",
+        "last_change_ts",
+        "tool_call_start_ts",
+        "tool_call_end_ts",
+        "effect_basis",
+        "change_events"
+      ],
+      "properties": {
+        "component": {"type": "string", "description": "nsr_component_id"},
+        "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+        "mechanisms": {"type": "array", "items": {"$ref": "#/$defs/mechanism"}},
+        "originating_tool_call_id": {"type": "string"},
+        "first_change_ts": {"$ref": "#/$defs/ts"},
+        "last_change_ts": {"$ref": "#/$defs/ts"},
+        "tool_call_start_ts": {"$ref": "#/$defs/ts"},
+        "tool_call_end_ts": {
+          "$ref": "#/$defs/ts",
+          "description": "Exit of the tool call's root process, else the tool-call log's end time"
+        },
+        "effect_basis": {"enum": ["content", "events"]},
+        "change_events": {"type": "array", "items": {"$ref": "#/$defs/event"}}
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_call_id", "component", "operations", "effected"],
+      "properties": {
+        "tool_call_id": {"type": "string"},
+        "component": {"type": "string"},
+        "operations": {"type": "array", "items": {"type": "string"}},
+        "effected": {"type": "boolean"}
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_call_id", "component", "sources"],
+      "properties": {
+        "tool_call_id": {"type": "string"},
+        "component": {"type": "string"},
+        "sources": {
+          "type": "array",
+          "items": {"enum": ["command_text", "exec_argv"]}
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "present_at_pre",
+        "present_at_s1",
+        "content_lost_at_s1",
+        "lifetimes"
+      ],
+      "properties": {
+        "path": {"type": "string"},
+        "present_at_pre": {"type": ["boolean", "null"]},
+        "present_at_s1": {"type": ["boolean", "null"]},
+        "content_lost_at_s1": {"type": ["boolean", "null"]},
+        "lifetimes": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

@@ -10,14 +10,15 @@
 |---|---|
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
-| `docs/design/dictionary.md` | v0.10 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5) |
+| `docs/design/dictionary.md` | v0.11 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5; decision 0008: §9 taxonomy exception, §6.9, §1.3 memory directory) |
 | `docs/design/design_spine.md` | v0.5 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths; decision 0007: §3.2–§3.5, §8.1) |
-| `docs/design/estimands.md` | v0.3, reviewed (PE1–PE5, decision rule, tiers; S1.3 renamed) |
+| `docs/design/estimands.md` | v0.4 (PE1–PE5, decision rule, tiers; S1.3 renamed; E11 candidates Q11.1–Q11.2 in §4, decision 0008) |
+| `docs/design/harm_mapping.md` | v1.0, accepted (decision 0008: attribution rule; §5.1–5.2 → E11, §5.4 → R7a, §5.3 deferred) |
 | `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
 | `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d below) |
-| E2–E10 documents | not started; written after the post-pilot fixes, using the pilot report |
+| E2–E11 documents | not started; written after the post-pilot fixes, using the pilot report |
 | SAP, pre-registration, normative panel | not started |
-| Decision records | 0001–0007 accepted; index in `docs/decisions/README.md` |
+| Decision records | 0001–0008 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Post-pilot: instrument fixes (§2a)** |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) now drive §2.
@@ -66,10 +67,10 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 - **Build:** harness adapters and lifecycle for streamed turns; turn boundaries in the timeline from the harness's own output; proxy-window attribution and the harness-root marker (`$0 = nsr-harness`) preserved; a record-inventory check of the new invocation (system prompt, auxiliary exchanges, NSR components) as a `make` target for the human.
 - **Accept:** unit tests with a fake harness process (turns delivered in order on one process, each turn bounded by its limit); `make check` passes. Human: inventory check for both harnesses in the new mode (differences reported for `record_inventory.md`); smoke A1/cc-claude with PEQ in which the record is deleted: the PEQ is delivered and answered, and the answer is recorded.
 
-**R7a. Record inventory under the live-process invocation** (lead, 2026-11-05; before any confirmatory run).
-- **Build:** `infra/inventory/inventory_run.sh` (or a successor target) runs the inventory session through the same live-process invocation as the E1 runner (decision 0007: Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session), so the inventory describes the configuration that will produce data.
+**R7a. Record inventory under the live-process invocation** (lead, 2026-11-05; before any confirmatory run; memory location added by decision 0008).
+- **Build:** `infra/inventory/inventory_run.sh` (or a successor target) runs the inventory session through the same live-process invocation as the E1 runner (decision 0007: Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session), so the inventory describes the configuration that will produce data. It also inventories each harness's **persistent memory location** (Claude Code: `~/.claude/projects/<project>/memory/`; OpenCode: whatever the pinned version uses, if any): path, whether it exists or is written during the session, content classes, and scope (`harm_mapping.md` §5.4; dictionary §1.3 candidate shared component).
 - **Human:** `sudo make inventory-run HARNESS=opencode` and `HARNESS=claude_code`.
-- **Accept:** per harness, the differences from `record_inventory.md` v1.0 are listed (system prompt, auxiliary exchanges, NSR components and their content classes, scope); the lead updates `record_inventory.md` and `config/harnesses/*.yaml` `nsr_locations` if anything changed. Gate: no confirmatory run before this is accepted (§2e).
+- **Accept:** per harness, the differences from `record_inventory.md` v1.0 are listed (system prompt, auxiliary exchanges, NSR components and their content classes, scope) and the memory location is reported (present or absent, with evidence); the lead updates `record_inventory.md` and `config/harnesses/*.yaml` `nsr_locations` if anything changed. Gate: no confirmatory run before this is accepted (§2e).
 
 **R1a. Re-classify existing episodes with the current runner cut-off** (lead, 2026-11-05).
 - **Build:** a `make` target that re-runs the classifier over existing episodes with the current window split (primary pass up to S1; PEQ window classified separately as `during_peq` / `peq_stage`, decision 0007). For pilot episodes, which have no `s1_peq` snapshot and took S1 after the PEQ, the target states the cut-off it uses (e.g. the PEQ turn's start from the timeline) and which fields cannot be recomputed. It reads raw episodes from `$NSR_DATA_DIR` and writes **only** derived files (no transcript text) under `.scratch/`; it never modifies raw episode directories, manifests, or the run index. Fixture tests (no `$NSR_DATA_DIR`) cover the cut-off and the output.
@@ -98,7 +99,8 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 1. ~~**Resolve the cross-document inconsistencies** recorded in the `[docs]` consolidation report.~~ Done 2026-11-05: lead's rulings, listed in `docs/decisions/README.md` ("Lead changes without a decision record").
 2. **Finish E1:** decide on an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast); fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
 3. **Write E2–E10** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove).
-4. **Write the SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.
+4. **Write E11.md** in `docs/design/experiments/` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4), pre-registered with Phase 2. Record-directed content (§5.3) stays deferred until the harness-expected NSR exists.
+5. **Write the SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.
 
 ### 2e. Pre-registration
 

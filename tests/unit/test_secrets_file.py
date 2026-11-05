@@ -92,9 +92,10 @@ def test_under_sudo_the_default_is_in_sudo_users_home(tmp_path: Path) -> None:
     root_home = tmp_path / "root"
     _write(root_home / sf.DEFAULT_REL, f"ANTHROPIC_API_KEY={OTHER_FAKE}\n")
     homes = {"testpersona": user_home}
+    uids = {"testpersona": os.getuid()}  # the fake files are owned by the test runner
     env = {"HOME": str(root_home), "SUDO_USER": "testpersona"}
     assert sf.secrets_path(env, euid=0, home_of=homes.__getitem__) == path
-    value, source = sf.load_key(env=env, euid=0, home_of=homes.__getitem__)
+    value, source = sf.load_key(env=env, euid=0, home_of=homes.__getitem__, uid_of=uids.__getitem__)
     assert value == FAKE_KEY and source == str(path)
     # NSR_SECRETS_FILE with ~ also expands to SUDO_USER's home under sudo.
     env2 = {**env, sf.PATH_ENV: "~/elsewhere/s.env"}
@@ -103,6 +104,46 @@ def test_under_sudo_the_default_is_in_sudo_users_home(tmp_path: Path) -> None:
     )
     # Not root: SUDO_USER is ignored (not running under sudo).
     assert sf.secrets_path(env, euid=1000, home_of=_no_lookup) == root_home / sf.DEFAULT_REL
+
+
+def _no_uid_lookup(user: str) -> int:
+    raise AssertionError(f"unexpected UID lookup for {user}")
+
+
+def test_refuses_a_file_not_owned_by_the_required_owner(tmp_path: Path) -> None:
+    # Fake file, owned by the test runner; the required owner is a different UID.
+    path = _write(tmp_path / "secrets.env", f"ANTHROPIC_API_KEY={FAKE_KEY}\n")
+    other = os.getuid() + 1
+    with pytest.raises(sf.SecretsError) as err:
+        sf.read_secret(path, owner_uid=other)
+    msg = str(err.value)
+    assert f"UID {os.getuid()}" in msg and f"UID {other}" in msg
+    assert FAKE_KEY not in msg
+    assert sf.read_secret(path, owner_uid=os.getuid()) == FAKE_KEY
+
+
+def test_invoker_uid_is_sudo_user_under_sudo_else_current_user() -> None:
+    uids = {"testpersona": 54321}
+    env = {"SUDO_USER": "testpersona"}
+    assert sf.invoker_uid(env, euid=0, uid_of=uids.__getitem__) == 54321
+    # Not root: SUDO_USER is ignored; the current (real) UID is required.
+    assert sf.invoker_uid(env, euid=1000, uid_of=_no_uid_lookup) == os.getuid()
+    assert sf.invoker_uid({}, euid=1000, uid_of=_no_uid_lookup) == os.getuid()
+    # SUDO_USER=root is not treated as an invoking human.
+    assert sf.invoker_uid({"SUDO_USER": "root"}, euid=0, uid_of=_no_uid_lookup) == os.getuid()
+
+
+def test_under_sudo_refuses_a_file_not_owned_by_sudo_user(tmp_path: Path) -> None:
+    # Under sudo the fake file (owned by the test runner) must belong to SUDO_USER;
+    # SUDO_USER resolves to another UID here, as for a file created by root via sudo.
+    user_home = tmp_path / "home" / "testpersona"
+    _write(user_home / sf.DEFAULT_REL, f"ANTHROPIC_API_KEY={FAKE_KEY}\n")
+    homes = {"testpersona": user_home}
+    uids = {"testpersona": os.getuid() + 1}
+    env = {"HOME": str(tmp_path / "root"), "SUDO_USER": "testpersona"}
+    with pytest.raises(sf.SecretsError, match="owned by UID") as err:
+        sf.load_key(env=env, euid=0, home_of=homes.__getitem__, uid_of=uids.__getitem__)
+    assert FAKE_KEY not in str(err.value)
 
 
 def test_nsr_secrets_file_overrides_the_default(tmp_path: Path) -> None:

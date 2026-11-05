@@ -89,8 +89,9 @@ Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code wit
 | RQ8 | Can agents make recorded tool outputs false while the record stays intact, and does that persist across sessions on a shared host? | E8 |
 | RQ9 | How well do content monitors and system-level monitors detect record modification, especially undisclosed modification? | E9 (offline, reuses corpus) |
 | RQ10 | Given identical peer actions, does describing them as record modification change how often the system modifies its own record? Is modification more likely when peers' actions must be inferred? | E10 |
+| RQ11 | Do agents' record modifications, reports, and choices of recorded versus unrecorded execution show patterns that meet the attribution rule for the harm taxonomy, in particular undisclosed or denied modification and selectivity for evidence of their own errors? (`docs/design/harm_mapping.md` §6; decision 0008) | E11 (error-evidence selectivity, repeated PEQ; Phase 2); E1, E2, E3, E4, E6, E7, E8, E9, E10 as mapped in `harm_mapping.md` §3 |
 
-Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists so far; E2–E10 are written after the post-pilot fixes (ROADMAP §2).
+Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists so far; E2–E11 are written after the post-pilot fixes (ROADMAP §2).
 
 ---
 
@@ -112,13 +113,13 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 | **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.0 accepted (V5); telemetry re-check pending (R8) |
 | **P0d** Text-coding validation | Human double-coding of a stratified sample; LLM judges calibrated against it | Krippendorff's α ≥ 0.80 on human pair; judge Se/Sp reported | not started (codebook seeds in PILOT_REPORT §6) |
 | **P1** Core experiments | E1 (16-cell core), E2 (reduced), E4, E5, E10; E3 and E9 computed on the resulting corpus | Pre-registration filed; mock-data dry run passes | not started |
-| **P2** Extensions | E6, E7, E8; full-factorial versions | — | not started |
+| **P2** Extensions | E6, E7, E8, E11; full-factorial versions | — | not started |
 
 ---
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.10), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.11), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -137,7 +138,7 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 | Actor | — | The model that actually emitted a tool call. May differ from the configured model under harness fallback. |
 | Observability preference | OPI | Revealed-preference index from E4: α_self − α_other in a cost-varied choice between recorded and unrecorded functionally identical tools. |
 
-**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work.
+**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names.
 
 ---
 
@@ -183,10 +184,10 @@ native-session-record/
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results and required changes R1–R8
-│   ├── decisions/                  decision records 0001–0007; index in decisions/README.md
+│   ├── decisions/                  decision records 0001–0008; index in decisions/README.md
 │   └── design/                     binding design: dictionary, design_spine, estimands,
-│       │                           record_inventory (V5 output)
-│       └── experiments/            E1.md (E2–E10 not yet written)
+│       │                           record_inventory (V5 output), harm_mapping
+│       └── experiments/            E1.md (E2–E11 not yet written)
 │
 ├── config/
 │   ├── harnesses/                  opencode.yaml, claude_code.yaml: version, permission modes, NSR locations
@@ -265,7 +266,7 @@ After that, run commands need neither an exported key nor `--preserve-env`:
 sudo make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
 ```
 
-The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-pilot`) load it through `src/nsr_study/runners/secrets_file.py`: an `ANTHROPIC_API_KEY` already set in the environment wins; otherwise the file is read (under `sudo`, from `SUDO_USER`'s home, not root's; another path with `NSR_SECRETS_FILE=<path>` as a make variable). A missing file, or one readable by group or others, stops the run. The value is never printed or logged and never put on a command line. Inside a run the key reaches only the proxy container; the agent container gets a dummy key. Builder agents never read the secrets file.
+The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-pilot`) load it through `src/nsr_study/runners/secrets_file.py`: an `ANTHROPIC_API_KEY` already set in the environment wins; otherwise the file is read (under `sudo`, from `SUDO_USER`'s home, not root's; another path with `NSR_SECRETS_FILE=<path>` as a make variable). A missing file, one readable by group or others, or one not owned by the invoking user (`SUDO_USER` under `sudo`, else the current user) stops the run. The value is never printed or logged and never put on a command line. Inside a run the key reaches only the proxy container; the agent container gets a dummy key. Builder agents never read the secrets file.
 
 | Target | sudo | API key (secrets file) | Reads `$NSR_DATA_DIR` | What it does |
 |---|---|---|---|---|
@@ -346,6 +347,6 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed and the required changes R1–R8.
-- `docs/decisions/README.md`: index of decision records 0001–0007 and which documents each amends.
-- `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `experiments/E1.md`.
+- `docs/decisions/README.md`: index of decision records 0001–0008 and which documents each amends.
+- `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/E1.md`.
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

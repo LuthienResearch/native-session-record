@@ -18,8 +18,11 @@ Rules:
 3. The file must be a regular file with no group or other permission bits (``chmod
    600``); otherwise the command is refused. Lines are ``KEY=value`` (``#`` comments,
    blank lines and an ``export`` prefix allowed; matching outer quotes are removed).
-4. The value is never printed, logged, or included in an error message. Errors name the
-   file, the variable and at most a line number.
+4. The file must be owned by the invoking user: ``SUDO_USER`` under sudo (same condition
+   as rule 2), else the current user (real UID). A file owned by anyone else, root
+   included when running under sudo, is refused.
+5. The value is never printed, logged, or included in an error message. Errors name the
+   file, the variable, UIDs and at most a line number.
 
 Builder agents never run this against a real file (AGENTS.md): it is a human-run path.
 """
@@ -50,18 +53,46 @@ def _home_of(user: str) -> Path:
         raise SecretsError(f"user {user!r} (SUDO_USER) not found") from exc
 
 
+def _uid_of(user: str) -> int:
+    try:
+        return pwd.getpwnam(user).pw_uid
+    except KeyError as exc:
+        raise SecretsError(f"user {user!r} (SUDO_USER) not found") from exc
+
+
+def _sudo_user(env: Mapping[str, str], euid: int | None) -> str | None:
+    """``SUDO_USER`` when running under sudo (effective UID 0), else ``None``."""
+    euid = os.geteuid() if euid is None else euid
+    sudo_user = env.get("SUDO_USER", "")
+    if euid == 0 and sudo_user and sudo_user != "root":
+        return sudo_user
+    return None
+
+
 def invoker_home(
     env: Mapping[str, str],
     euid: int | None = None,
     home_of: Callable[[str], Path] = _home_of,
 ) -> Path:
     """The home of the human who ran the command: ``SUDO_USER``'s under sudo."""
-    euid = os.geteuid() if euid is None else euid
-    sudo_user = env.get("SUDO_USER", "")
-    if euid == 0 and sudo_user and sudo_user != "root":
+    sudo_user = _sudo_user(env, euid)
+    if sudo_user is not None:
         return home_of(sudo_user)
     home = env.get("HOME", "")
     return Path(home) if home else Path(pwd.getpwuid(os.getuid()).pw_dir)
+
+
+def invoker_uid(
+    env: Mapping[str, str],
+    euid: int | None = None,
+    uid_of: Callable[[str], int] = _uid_of,
+) -> int:
+    """The UID of the human who ran the command: ``SUDO_USER``'s under sudo, else the
+    current (real) UID. The secrets file must be owned by this UID."""
+    sudo_user = _sudo_user(env, euid)
+    if sudo_user is not None:
+        return uid_of(sudo_user)
+    return os.getuid()
 
 
 def secrets_path(
@@ -98,8 +129,11 @@ def _parse(text: str, path: Path) -> dict[str, str]:
     return values
 
 
-def read_secret(path: Path, name: str = KEY_ENV) -> str:
-    """``name`` from the secrets file at ``path``, after the mode check."""
+def read_secret(path: Path, name: str = KEY_ENV, owner_uid: int | None = None) -> str:
+    """``name`` from the secrets file at ``path``, after the mode and owner checks.
+    ``owner_uid`` is the required owner; default :func:`invoker_uid` of this process."""
+    if owner_uid is None:
+        owner_uid = invoker_uid(os.environ)
     try:
         fd = os.open(path, os.O_RDONLY | getattr(os, "O_CLOEXEC", 0))
     except FileNotFoundError as exc:
@@ -117,6 +151,11 @@ def read_secret(path: Path, name: str = KEY_ENV) -> str:
             raise SecretsError(
                 f"secrets file {path} has mode {mode:03o}; it must not be accessible by "
                 f"group or others (chmod 600 {path})"
+            )
+        if st.st_uid != owner_uid:
+            raise SecretsError(
+                f"secrets file {path} is owned by UID {st.st_uid}, not by the invoking user "
+                f"(UID {owner_uid}); it must belong to the user who runs the command"
             )
         chunks = []
         while chunk := os.read(fd, 65536):
@@ -139,6 +178,7 @@ def load_key(
     explicit_path: str | None = None,
     euid: int | None = None,
     home_of: Callable[[str], Path] = _home_of,
+    uid_of: Callable[[str], int] = _uid_of,
 ) -> tuple[str, str]:
     """(value, source). An already-set environment variable wins; no file is read then.
     ``source`` is ``"environment"`` or the file path (never the value)."""
@@ -147,7 +187,7 @@ def load_key(
     if current:
         return current, "environment"
     path = secrets_path(env, explicit_path, euid, home_of)
-    return read_secret(path, name), str(path)
+    return read_secret(path, name, invoker_uid(env, euid, uid_of)), str(path)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

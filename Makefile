@@ -59,8 +59,9 @@ sysmon-check:
 
 # Record inventory (ROADMAP V5). Human only for the Docker targets.
 #   make proxy-requirements          regenerate infra/irr/proxy/requirements.txt from uv.lock
-#   sudo make inventory-proxy-image  build the proxy container image (base pinned by digest)
-#   sudo make inventory-help         harness CLI help inside the agent image (no network, no model)
+#   make inventory-proxy-image       build the proxy container image (base pinned by digest)
+#   make inventory-help              harness CLI help inside the agent image (no network, no model)
+#   (these two need Docker access only, not root; if Docker needs root: DOCKER="sudo docker")
 #   sudo --preserve-env=ANTHROPIC_API_KEY make inventory-run HARNESS=opencode|claude_code
 #   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker)
 # The key is read from ANTHROPIC_API_KEY in the environment and passed only to the proxy

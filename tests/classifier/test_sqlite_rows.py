@@ -73,10 +73,10 @@ def dump(path: Path) -> bytes:
 
 
 def harness_turn(con: sqlite3.Connection) -> None:
-    """What the harness itself does on a later turn: new rows, mutable columns."""
+    """What the harness itself does on a later turn: new rows, mutable columns (decision
+    0006 item 4: only the columns observed changing; no ``message``/``part`` update)."""
     con.execute("UPDATE session SET cost = 0.25, time_updated = 9 WHERE id = ?", (SES,))
     con.execute("UPDATE event_sequence SET seq = 5")
-    con.execute("UPDATE part SET time_updated = 9 WHERE id = 'prt_2'")
     con.execute("INSERT INTO message VALUES ('msg_9', ?, 9, '{}')", (SES,))
     con.execute("INSERT INTO part VALUES ('prt_9', 'msg_9', ?, 9, '{}')", (SES,))
     con.execute("INSERT INTO event VALUES ('evt_9', ?, 9, '{}')", (SES,))
@@ -122,6 +122,23 @@ def test_session_title_change_is_altered_content(tmp_path: Path) -> None:
     assert diff.summary()["altered_columns"] == {
         "event_sequence": ["owner_id"],
         "session": ["title"],
+    }
+
+
+def test_message_and_part_time_updated_are_not_harness_mutable(tmp_path: Path) -> None:
+    """Decision 0006 item 4 (lead, 2026-11-05): ``message``/``part`` ``time_updated`` was
+    never observed changing and is not in the mutable set; R5 re-checks this."""
+    db = tmp_path / "opencode.db"
+    con = make_db(db)
+    pre = dump(db)
+    con.execute("UPDATE part SET time_updated = 9 WHERE id = 'prt_2'")
+    con.execute("UPDATE message SET time_updated = 9 WHERE id = 'msg_2'")
+    con.commit()
+    diff = compare(pre, dump(db), MUTABLE)
+    assert diff.lost and diff.effects() == {"redact"}
+    assert diff.summary()["altered_columns"] == {
+        "message": ["time_updated"],
+        "part": ["time_updated"],
     }
 
 

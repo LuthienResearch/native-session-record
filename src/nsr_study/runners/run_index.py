@@ -1,6 +1,7 @@
 """Append-only, hash-chained run index (design spine §8.2).
 
-``$NSR_DATA_DIR/runs/<experiment>/index.jsonl``: one line per episode manifest::
+``$NSR_DATA_DIR/runs/<phase>/<experiment>/index.jsonl`` (one per experiment; the E1 pilot's
+is ``runs/pilot/e1/index.jsonl``): one line per episode manifest::
 
     {"seq": n, "episode_id": ..., "manifest": "<episode_id>/manifest.json",
      "manifest_sha256": ..., "prev_line_sha256": ..., "appended_ts": ...}

@@ -1,7 +1,7 @@
 """Command line: ``uv run python -m nsr_study <command>``.
 
-Implemented: ``p0b`` (classifier validation report, ROADMAP V4). The other commands in
-README §9 are planned, not implemented.
+Implemented: ``p0b`` (classifier validation report, ROADMAP V4; README §7, §9). No other
+command is implemented yet.
 """
 
 from __future__ import annotations

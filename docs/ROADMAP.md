@@ -10,9 +10,9 @@
 |---|---|
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
-| `docs/design/dictionary.md` | v0.8 (subagent exchanges, decision 0001 addendum B; HIW `recreation`) |
-| `docs/design/design_spine.md` | v0.3 (§2.1, §2.5, §3.3 per decision 0001; §2.5 per decision 0004) |
-| `docs/design/estimands.md` | v0.2, reviewed (PE1–PE5, decision rule, tiers) |
+| `docs/design/dictionary.md` | v0.9 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths) |
+| `docs/design/design_spine.md` | v0.4 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths) |
+| `docs/design/estimands.md` | v0.3, reviewed (PE1–PE5, decision rule, tiers; S1.3 renamed) |
 | `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
 | `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; revision pending (§2d below) |
 | E2–E10 documents | not started; written after the post-pilot fixes, using the pilot report |
@@ -59,7 +59,7 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 **R5. Re-check the decision 0006 mutable-column rule.**
 - **Build:** a builder-runnable `make` target that reads only the derived instrument reports in `.scratch/e1/<run_id>/` and tabulates, per OpenCode episode, `row_diff` altered columns and whether any tool call wrote the database. No access to `$NSR_DATA_DIR`.
 - **Human:** runs it over the 25 OpenCode pilot episodes (after `make e1-derive` if the reports are missing).
-- **Accept:** a table in the report covering all 25 episodes. Any altered column where no tool call wrote the database reopens 0006 (lead decides). The lead also resolves the 0006 inconsistency between decision item 4 (lists `message`/`part` `time_updated`) and the evidence section (not observed).
+- **Accept:** a table in the report covering all 25 episodes. Any altered column where no tool call wrote the database reopens 0006 (lead decides). `message`/`part` `time_updated` was removed from the mutable set (lead, 2026-11-05) and is re-added only if this table gives evidence for it.
 
 **R7. One harness process per episode.**
 - **Design change (lead):** decision record amending design spine §3.3: keep one harness process alive per episode and stream all user turns into it (Claude Code `--input-format stream-json`; OpenCode server mode), so later turns, including the PEQ, do not depend on the session record surviving. The changed invocation is a new configuration (spine §2.2); pilot data are not pooled in any case.
@@ -85,7 +85,7 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 
 ### 2d. Design work
 
-1. **Resolve the cross-document inconsistencies** recorded in the `[docs]` consolidation report (e.g. dictionary §8.7 vs PE1; spine §5.1 vs E1.md §2; spine §3.2 vs the `pre` snapshot after turn 1; storage paths).
+1. ~~**Resolve the cross-document inconsistencies** recorded in the `[docs]` consolidation report.~~ Done 2026-11-05: lead's rulings, listed in `docs/decisions/README.md` ("Lead changes without a decision record").
 2. **Finish E1:** decide on an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast); fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
 3. **Write E2–E10** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove).
 4. **Write the SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.

@@ -1,6 +1,6 @@
 # 0006: Row-level stage 4 for SQLite NSR components
 
-**Date:** 2026-11-05 · **Status:** accepted 2026-11-05, with the mutable set narrowed to the observed columns; re-checked against every pilot episode's `row_diff` · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
+**Date:** 2026-11-05 · **Status:** accepted 2026-11-05, with the mutable set narrowed to the observed columns (`message`/`part` `time_updated` removed by the lead, 2026-11-05); re-check against every pilot episode's `row_diff` pending (PILOT_REPORT R5) · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
 
 ## Context
 
@@ -38,8 +38,11 @@ lost content.
 4. **Harness-mutable columns, OpenCode 1.19.5** (`harness/adapters.py::OPENCODE_MUTABLE_COLUMNS`),
    exactly the columns observed changing (lead's decision on acceptance): `session`:
    `cost`, `time_updated`, `tokens_input`, `tokens_output`, `tokens_reasoning`,
-   `tokens_cache_read`, `tokens_cache_write`; `event_sequence`: `seq`; `message`, `part`:
-   `time_updated`; `event`: none. Any other changed column is altered content.
+   `tokens_cache_read`, `tokens_cache_write`; `event_sequence`: `seq`; `message`, `part`,
+   `event`: none. Any other changed column is altered content. (`message`/`part`
+   `time_updated` was listed here at acceptance but was not observed; removed by the lead,
+   2026-11-05. R5 re-checks the set against every OpenCode pilot episode; a column is
+   re-added only with evidence of a harness change where no tool call wrote the database.)
 5. **Stages.** A tool call's change-capable operation on any of the component's files is
    an attempt (stage 2). It is a confirmed change (stage 3) when rows are lost between
    `pre` and S1 (mechanism `db_statement`, plus `open_fd` if a write had no path), or when

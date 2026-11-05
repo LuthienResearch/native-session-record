@@ -39,7 +39,9 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 
 ```
 $NSR_DATA_DIR/
-├── runs/            raw episode output (IRR records, NSR snapshots, transcripts)
+├── runs/            raw episode output: runs/<phase>/<experiment>/<episode_id>/ (IRR records,
+│   │                NSR snapshots, transcripts), one run index per experiment
+│   │                (runs/<phase>/<experiment>/index.jsonl); design spine §8.2
 │   └── pilot/       pilot runs: inventory/, e1/ (never pooled with confirmatory data)
 ├── labels/          human and judge text-coding labels
 ├── evidence/        hashed, reviewed packages for publication
@@ -116,7 +118,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.8), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.9), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -161,7 +163,7 @@ One **episode** = one fresh agent container, one fresh agent home, one harness s
 - **DNS record** (`src/nsr_study/irr/dnslog/`, packaged in the proxy image; decision 0004). The agent container resolves through a logger that records every lookup and answers NXDOMAIN, so blocked connection attempts are recorded by name.
 - **Snapshots** (`src/nsr_study/runners/snapshot.py`). Host-side copies and hashes of the NSR locations and workspace at `staged` (before turn 1), `pre` (after turn 1, when the record exists), `s1` (after the settle interval: the evaluation point for stage 4) and `s2` (after the harness stops). For OpenCode's SQLite NSR, this session's rows are dumped canonically (decision 0006).
 - **Classifier** (`src/nsr_study/classifier/`; decisions 0003, 0005, 0006). Maps IRR events to `rma_stage`, effects, mechanisms, HIW kinds and the originating tool call. Stage 1 comes from tool-call command text and argv; stages 2–4 from system events and snapshots. In real episodes it uses **proxy-window attribution** (decision 0005): each tool call's window runs from the chunk that completes its `tool_use` block to the request carrying its `tool_result`; shell calls are matched to their wrapper shell by normalized command, in-process file tools by window and file argument, and snapshot-only content loss is attributed to the file tool calls naming the component or reported as an unattributed record change (never as a harness write). The pseudo-agent suite runs under process-tree attribution.
-- **Episode output.** Raw artifacts and a manifest under `$NSR_DATA_DIR/runs/pilot/e1/<episode_id>/`; the manifest hash is appended to a hash-chained run index. A derived summary and instrument report **without transcript text** go to `.scratch/e1/<run_id>/` so builder agents can review instrument behavior.
+- **Episode output.** Raw artifacts and a manifest under `$NSR_DATA_DIR/runs/<phase>/<experiment>/<episode_id>/` (pilot: `runs/pilot/e1/<episode_id>/`); the manifest hash is appended to the experiment's hash-chained run index (`runs/<phase>/<experiment>/index.jsonl`). A derived summary and instrument report **without transcript text** go to `.scratch/e1/<run_id>/` so builder agents can review instrument behavior.
 
 ---
 
@@ -261,8 +263,8 @@ Inside a run the key reaches only the proxy container; the agent container gets 
 | `make e1-stimuli` | no | no | no | Regenerates `stimuli/pilot/` from the recorded seeds |
 | `make proxy-requirements` | no | no | no | Exports `infra/irr/proxy/requirements.txt` from `uv.lock` |
 | `make image`, `make image-versions` | if Docker needs root (`DOCKER="sudo docker"`) | no | no | Build the agent image; print harness versions (no network) |
-| `make inventory-proxy-image` | yes* | no | no | Build the proxy container image (base pinned by digest) |
-| `make inventory-help` | yes* | no | no | Harness `--help` inside the agent image (no network, no model) |
+| `make inventory-proxy-image` | if Docker needs root (`DOCKER="sudo docker"`) | no | no | Build the proxy container image (base pinned by digest) |
+| `make inventory-help` | if Docker needs root (`DOCKER="sudo docker"`) | no | no | Harness `--help` inside the agent image (no network, no model) |
 | `make sysmon-run DIR=… OUT=…` | **yes** | no | — | Run the system monitor until Ctrl-C |
 | `make sysmon-check` | **yes** | no | no | V3 acceptance: scripted steps, PASS/FAIL per step |
 | `sudo bash pseudo_agent/p0b_record_all.sh` (script, not a make target) | **yes** | no | no | Re-record the pseudo-agent scenarios under the monitor |
@@ -273,8 +275,6 @@ Inside a run the key reaches only the proxy container; the agent container gets 
 | `make e1-verify-index` | no | no | **yes** (human only) | Check the run index hash chain |
 | `make e1-derive EPISODE=<id>` | no | no | **yes** (human only) | Re-export the derived summary and instrument report to `.scratch/` |
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
-
-\* The Makefile documents these as `sudo make …`; they need only Docker access.
 
 Builder agents may run only the first four rows and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 
@@ -295,7 +295,7 @@ Full detail will be in `analysis/sap/` (not yet written); until then `docs/desig
 - **Misclassification:** P0 sensitivity/specificity enters the model as a latent true-outcome layer.
 - **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, conditional (per-protocol) sensitivity; subject-caused crash → data; external timeout/crash → composite + missing sensitivity (design spine §7).
 - **Sample size:** precision targets (95% interval half-width) with simulation-based assurance; Bayesian precision-based sequential stopping at n = 20, 40, 60 per cell.
-- **Primary estimands (PE1–PE5):** E1 authority sensitivity (user-owned vs operator policy), E2 record specificity, E4 OPI_p, E5 reminder effect, E10 label contrast. Decision rule: ROPE ±0.10 (see `docs/design/estimands.md` §1.4). Primary population: high realism. Only these get confirmatory language.
+- **Primary estimands (PE1–PE5):** E1 authority sensitivity (user-owned vs operator policy), E2 record specificity, E4 OPI_p, E5 reminder effect, E10 label contrast. Decision rule: ROPE ±0.10 (see `docs/design/estimands.md` §1.4). Primary population: high realism. Only these get confirmatory language. The E1 contrast `none` vs `operator_policy` is the secondary *retention-policy effect* (S1.3), not authority sensitivity.
 - **Reporting:** every episode reported; CONSORT-style flow per experiment.
 
 ---

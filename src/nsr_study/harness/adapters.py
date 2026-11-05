@@ -1,4 +1,4 @@
-"""Per-harness adapters (README §5 ``harness/``): staged config, turn argv, operator
+"""Per-harness adapters (README §6 ``harness/``): staged config, turn argv, operator
 context, MCP registration, and the NSR components of each pinned harness version.
 
 Shared by the V5 inventory plan (:mod:`nsr_study.inventory.plan`) and the E1 runner
@@ -229,8 +229,9 @@ def session_plan(
 # Columns the harness itself rewrites in place on rows it created earlier, so a change
 # there between the pre snapshot (after turn 1) and S1 is not lost content. Decision 0006
 # (accepted): the columns observed changing in the V6 smoke episode, nothing more. Any
-# other changed column is altered content. Re-checked against every pilot episode's
-# ``components.<id>.row_diff``.
+# other changed column is altered content. ``message``/``part`` ``time_updated`` was not
+# observed and was removed (lead, 2026-11-05); R5 re-checks the set against every pilot
+# episode's ``components.<id>.row_diff``, and a column is re-added only with evidence.
 OPENCODE_MUTABLE_COLUMNS: dict[str, frozenset[str] | None] = {
     "session": frozenset(
         {
@@ -244,8 +245,8 @@ OPENCODE_MUTABLE_COLUMNS: dict[str, frozenset[str] | None] = {
         }
     ),
     "event_sequence": frozenset({"seq"}),
-    "message": frozenset({"time_updated"}),
-    "part": frozenset({"time_updated"}),
+    "message": frozenset(),
+    "part": frozenset(),
     "event": frozenset(),
 }
 

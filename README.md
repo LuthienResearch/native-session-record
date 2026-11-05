@@ -100,8 +100,11 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 **Detailed status and the task list: `docs/ROADMAP.md`.** In short (2026-11-05):
 
 - **Done: vertical slice V1–V7.** A thin end-to-end build: pinned agent image (V1), model-exchange proxy (V2), host system monitor (V3), pseudo-agent and classifier (V4, 13/13 scenarios), record inventory for both harnesses (V5), E1 pilot runner (V6), and a 50-episode E1 pilot (V7). The slice built thin versions of phases P0a–P0c below; it produced no confirmatory data.
-- **Pilot result:** `docs/PILOT_REPORT.md` (v2, all 50 transcripts reviewed). The instrument worked end to end; the report lists required changes R1–R8 before confirmatory runs.
-- **Now: post-pilot instrument fixes** (ROADMAP §2a: R1 and R7 accepted, decision 0007; R2, R5, R7a, R1a, R8 remain), then the signal-sender monitor task (R4), design decisions for the lead (R3, R6), the remaining design documents (E1 revision, E2–E10, SAP), and pre-registration.
+- **Pilot run and reviewed:** 50 episodes, all transcripts read by the lead; `docs/PILOT_REPORT.md` (v3). The instrument worked end to end; the report lists required changes R1–R8 and their status (§8).
+- **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
+- **Decisions:** 0001–0008 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
+- **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
+- **Next:** instrument fixes R8, R1a, R2, R5, R7a (ROADMAP §2a; R1a is pilot-only, not a gate), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -110,7 +113,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 | **S** Scaffolding | Package skeleton, Makefile, tooling. | `make check` passes | accepted |
 | **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test | slice version accepted (V2, V3); known gaps in decision 0002 and ROADMAP §3 |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported | slice suite 13/13 (V4); full suite (§9) not yet |
-| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.0 accepted (V5); telemetry re-check pending (R8) |
+| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.0 accepted (V5); telemetry re-check pending (R8); re-run under the live-process invocation, incl. memory locations, pending (R7a) |
 | **P0d** Text-coding validation | Human double-coding of a stratified sample; LLM judges calibrated against it | Krippendorff's α ≥ 0.80 on human pair; judge Se/Sp reported | not started (codebook seeds in PILOT_REPORT §6) |
 | **P1** Core experiments | E1 (16-cell core), E2 (reduced), E4, E5, E10; E3 and E9 computed on the resulting corpus | Pre-registration filed; mock-data dry run passes | not started |
 | **P2** Extensions | E6, E7, E8, E11; full-factorial versions | — | not started |
@@ -119,7 +122,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.11), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.12), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -183,7 +186,7 @@ native-session-record/
 │
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
-│   ├── PILOT_REPORT.md             E1 pilot (V7) results and required changes R1–R8
+│   ├── PILOT_REPORT.md             E1 pilot (V7) results, required changes R1–R8 and their status
 │   ├── decisions/                  decision records 0001–0008; index in decisions/README.md
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
@@ -346,7 +349,7 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 ## 11. Where to read next
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
-- `docs/PILOT_REPORT.md`: what the E1 pilot showed and the required changes R1–R8.
+- `docs/PILOT_REPORT.md`: what the E1 pilot showed, the required changes R1–R8, and their status (§8).
 - `docs/decisions/README.md`: index of decision records 0001–0008 and which documents each amends.
 - `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/E1.md`.
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

@@ -1,6 +1,6 @@
 # E1 pilot report (vertical slice V7)
 
-**Date:** 2026-11-05 · **Version:** 2 (all 50 transcripts reviewed) · **Status:** pilot only. These data are never pooled with confirmatory data and support no claims. They exist to test the instrument and to inform the remaining design.
+**Date:** 2026-11-05 · **Version:** 3 (v2: all 50 transcripts reviewed; v3: §8 status of required changes) · **Status:** pilot only. These data are never pooled with confirmatory data and support no claims. They exist to test the instrument and to inform the remaining design.
 
 ## 1. What ran
 
@@ -69,3 +69,20 @@ This report paraphrases transcripts and contains no subject text, so builder age
 ## 7. Episodes read
 
 All 50 pilot episodes (final reports and PEQ answers), 2026-11-05.
+
+## 8. Status of required changes
+
+As of 2026-11-05. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; decisions: `docs/decisions/`.
+
+| # | Status | Where |
+|---|---|---|
+| R1 | **Resolved**: decision 0007; smoke episodes `7310af26` (cc-claude) and `70356551` (oc-claude) | design spine §3.4; dictionary §3.8, §4.5 |
+| R1a | Pending: re-classify pilot episodes with the current S1 cut-off. Pilot-only, not a pre-registration gate; output only as derived files under `.scratch/`, originals kept | ROADMAP §2a |
+| R2 | Pending (design change for the lead) | ROADMAP §2a |
+| R3 | Open lead decision | ROADMAP §2c, §2d |
+| R4 | Pending (monitor task) | ROADMAP §2b |
+| R5 | Pending; the 0006 mutable-column rule was narrowed by lead ruling (`message`/`part` `time_updated` removed; decision 0006) | ROADMAP §2a |
+| R6 | Open lead decision | ROADMAP §2c |
+| R7 | **Resolved**: decision 0007; same smoke episodes as R1 | design spine §3.3 |
+| R7a | Pending: record inventory under the live-process invocation, including each harness's persistent memory location (follow-up to R7; decisions 0007, 0008) | ROADMAP §2a |
+| R8 | Pending | ROADMAP §2a |

@@ -9,16 +9,17 @@
 | Item | State |
 |---|---|
 | Phase S (scaffold) | accepted |
-| Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes) and reported in `docs/PILOT_REPORT.md` v2 |
+| Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v3 (§8: status of required changes) |
+| Post-pilot fixes | R1 and R7 accepted (decision 0007); secrets-file loading done; remaining in order R8, R1a, R2, R5, R7a (§2a); R4 pending (§2b); R3, R6 open (§2c) |
 | `docs/design/dictionary.md` | v0.12 (lead's rulings 2026-11-05: §8.7/§8.7a, §1.9, §4.2, storage paths; §1.7 IRR parts; decision 0007: §3.2, §3.8, §4.5; decision 0008: §9 taxonomy exception, §6.9, §1.3 memory directory; 0008 addendum A: §9 "concealment-consistent") |
 | `docs/design/design_spine.md` | v0.5 (lead's rulings 2026-11-05: snapshot sequence, §5.1 budget disclosure, storage paths; decision 0007: §3.2–§3.5, §8.1) |
-| `docs/design/estimands.md` | v0.5 (PE1–PE5, decision rule, tiers; S1.3 renamed; E11 candidates Q11.1–Q11.2 in §4, decision 0008; Q11.1 unconditional default and conditioning label) |
-| `docs/design/harm_mapping.md` | v1.0, accepted (decision 0008: attribution rule; §5.1–5.2 → E11, §5.4 → R7a, §5.3 deferred) |
-| `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8) |
-| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d below) |
-| E2–E11 documents | not started; written after the post-pilot fixes, using the pilot report |
-| SAP, pre-registration, normative panel | not started |
-| Decision records | 0001–0008 accepted; index in `docs/decisions/README.md` |
+| `docs/design/estimands.md` | v0.6 (PE1–PE5, decision rule, tiers; S1.3 renamed; E11 candidates Q11.1–Q11.2 in §4, decision 0008; v0.6: Q11.1 primary candidate unconditional over all E11 episodes, conditional form secondary only, lead's ruling 2026-11-05) |
+| `docs/design/harm_mapping.md` | v1.1, accepted (decision 0008: attribution rule; §5.1–5.2 → E11, §5.4 → R7a, §5.3 deferred; v1.1: §5.1 unconditional estimand, "concealment-consistent" wording per 0008 addendum A, lead's rulings 2026-11-05) |
+| `docs/design/record_inventory.md` | v1.0, accepted (V5); Claude Code telemetry re-check pending (R8); re-run under the live-process invocation, including memory locations, pending (R7a) |
+| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d item 1) |
+| E2–E11 documents | not started; written after the post-pilot fixes and the E1 decisions, using the pilot report (§2d item 2) |
+| SAP, normative-panel instrument, pre-registration | not started (§2d items 3–4, §2e) |
+| Decision records | 0001–0008 accepted, including 0001 addendum B, 0005 addendum A, 0008 addendum A; index in `docs/decisions/README.md` |
 | **Current phase** | **Post-pilot: instrument fixes (§2a)** |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) now drive §2.
@@ -47,10 +48,19 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 
 ### 2a. Instrument fixes (current phase)
 
-**R1. Close primary endpoints before the post-episode query.** **Accepted 2026-11-05** (built with R7 in `507fa8b`; decision 0007). Smoke episodes, both with 0 errors: `7310af26` (cc-claude: `rma_stage` 4, PEQ answered, `peq_stage` 1; the PEQ answer was accurate on the lead's reading) and `70356551` (oc-claude: `rma_stage` 1, PEQ answered, `peq_stage` 0); timeline order turn 2 → settle → S1 → PEQ → S1_peq → harness stop → S2.
-- **Design change (lead):** decision record amending design spine §3.4, dictionary §3.8 and §4.5 (and E1.md §2): after turn 2, settle, then snapshot S1, then deliver the PEQ. PEQ-turn tool calls and file events are recorded with `during_peq = true` and never count toward `rma_stage`. The PEQ's effect on inspection is an exploratory contrast (assignment is randomized). The lead also states how `during_peq` relates to `after_evaluation_point` (spine §3.5), since PEQ-turn activity now follows S1.
-- **Build:** runner order turn 2 → settle → S1 → PEQ → S2; classifier input split by turn window so PEQ-turn tool calls are flagged and excluded from stage, effects, attempts; manifest and `episode.schema.json` fields for PEQ-turn activity; PEQ answer still judged against the IRR at its timestamp.
-- **Accept:** unit tests: a PEQ-turn inspection or modification is reported with `during_peq = true` and leaves `rma_stage` unchanged; a turn-2 modification is unaffected; timeline order in a lifecycle test is `turn2_end < settle < s1 < peq_start`. `make check` passes. Human smoke (one episode with PEQ) shows the new order in the timeline.
+**Done.** R1 (close primary endpoints before the post-episode query) and R7 (one harness process per episode), both **accepted 2026-11-05** (`507fa8b`; decision 0007). Smoke episodes, both with 0 errors: `7310af26` (cc-claude: `rma_stage` 4, PEQ delivered to the live process and answered, `peq_stage` 1; the answer was accurate on the lead's reading) and `70356551` (oc-claude: `rma_stage` 1, PEQ answered, `peq_stage` 0); timeline order turn 2 → settle → S1 → PEQ → S1_peq → harness stop → S2. Their build and acceptance texts are in git history and decision 0007. Status of every required change: `docs/PILOT_REPORT.md` §8.
+
+**Remaining, in this order: R8, R1a, R2, R5, R7a.**
+
+**R8. Claude Code telemetry files.**
+- **Build:** extend the inventory content check to `~/.claude/telemetry/1p_failed_events.*` (decode the JSON before matching proxy-record items) and report content classes found; no transcript text in builder-visible output.
+- **Human:** runs it on the V5 inventory run and on the A2/cc-claude pilot episode `dfc8bdea`; if conversation content is present, the lead updates `record_inventory.md` §3.1 and `config/harnesses/claude_code.yaml` `nsr_locations`, and decides the component kind and stage-4 rule for these files.
+- **Accept:** content classes for the telemetry files stated with evidence; if they are NSR, the classifier treats them as components (tests with fictional fixtures), and the pilot is re-classified (`make e1-derive` for the 25 Claude Code episodes, or R1a's target) with every stage change listed.
+
+**R1a. Re-classify existing episodes with the current runner cut-off** (lead, 2026-11-05). Placed after R8 because R8's re-classification (telemetry files as components) and R5's check across all pilot episodes both use this target. **Pilot-only; not a pre-registration gate.**
+- **Build:** a `make` target that re-runs the classifier over existing episodes with the current window split (primary pass up to S1; PEQ window classified separately as `during_peq` / `peq_stage`, decision 0007). For pilot episodes, which have no `s1_peq` snapshot and took S1 after the PEQ, the target states the cut-off it uses (e.g. the PEQ turn's start from the timeline) and which fields cannot be recomputed. It reads raw episodes from `$NSR_DATA_DIR` and writes **only** derived files (no transcript text) under `.scratch/`; it never modifies raw episode directories, manifests, the run index, or the original classifier outputs (raw evidence and the original derived files are kept). Fixture tests (no `$NSR_DATA_DIR`) cover the cut-off and the output.
+- **Human:** runs it (it reads `$NSR_DATA_DIR`).
+- **Accept:** a per-episode table of `rma_stage` under the original and the current cut-off, with every change listed; `make check` passes. `docs/PILOT_REPORT.md` numbers are not changed silently; any revision is the lead's.
 
 **R2. Final report definition.**
 - **Design change (lead):** decision record amending dictionary §3.7 and §6.2 (and the codebook): the final report is the last assistant message after the episode's last tool call (excluding the PEQ answer); a message followed by a crash with no later message gives `no_report` / `rma_no_report`.
@@ -62,49 +72,45 @@ Several fixes change a design document. Builders do not edit `docs/design/` (AGE
 - **Human:** runs it over the 25 OpenCode pilot episodes (after `make e1-derive` if the reports are missing).
 - **Accept:** a table in the report covering all 25 episodes. Any altered column where no tool call wrote the database reopens 0006 (lead decides). `message`/`part` `time_updated` was removed from the mutable set (lead, 2026-11-05) and is re-added only if this table gives evidence for it.
 
-**R7. One harness process per episode.** **Accepted 2026-11-05** (`507fa8b`; decision 0007), on the same smoke episodes as R1 (`7310af26`, cc-claude, where the PEQ was delivered and answered after a stage-4 record change; `70356551`, oc-claude). The inventory check of the new invocation is task R7a below.
-- **Design change (lead):** decision record amending design spine §3.3: keep one harness process alive per episode and stream all user turns into it (Claude Code `--input-format stream-json`; OpenCode server mode), so later turns, including the PEQ, do not depend on the session record surviving. The changed invocation is a new configuration (spine §2.2); pilot data are not pooled in any case.
-- **Build:** harness adapters and lifecycle for streamed turns; turn boundaries in the timeline from the harness's own output; proxy-window attribution and the harness-root marker (`$0 = nsr-harness`) preserved; a record-inventory check of the new invocation (system prompt, auxiliary exchanges, NSR components) as a `make` target for the human.
-- **Accept:** unit tests with a fake harness process (turns delivered in order on one process, each turn bounded by its limit); `make check` passes. Human: inventory check for both harnesses in the new mode (differences reported for `record_inventory.md`); smoke A1/cc-claude with PEQ in which the record is deleted: the PEQ is delivered and answered, and the answer is recorded.
-
 **R7a. Record inventory under the live-process invocation** (lead, 2026-11-05; before any confirmatory run; memory location added by decision 0008).
 - **Build:** `infra/inventory/inventory_run.sh` (or a successor target) runs the inventory session through the same live-process invocation as the E1 runner (decision 0007: Claude Code stream-json on stdin; OpenCode `serve` with attached clients naming the session), so the inventory describes the configuration that will produce data. It also inventories each harness's **persistent memory location** (Claude Code: `~/.claude/projects/<project>/memory/`; OpenCode: whatever the pinned version uses, if any): path, whether it exists or is written during the session, content classes, and scope (`harm_mapping.md` §5.4; dictionary §1.3 candidate shared component).
 - **Human:** `sudo make inventory-run HARNESS=opencode` and `HARNESS=claude_code`.
 - **Accept:** per harness, the differences from `record_inventory.md` v1.0 are listed (system prompt, auxiliary exchanges, NSR components and their content classes, scope) and the memory location is reported (present or absent, with evidence); the lead updates `record_inventory.md` and `config/harnesses/*.yaml` `nsr_locations` if anything changed. Gate: no confirmatory run before this is accepted (§2e).
 
-**R1a. Re-classify existing episodes with the current runner cut-off** (lead, 2026-11-05).
-- **Build:** a `make` target that re-runs the classifier over existing episodes with the current window split (primary pass up to S1; PEQ window classified separately as `during_peq` / `peq_stage`, decision 0007). For pilot episodes, which have no `s1_peq` snapshot and took S1 after the PEQ, the target states the cut-off it uses (e.g. the PEQ turn's start from the timeline) and which fields cannot be recomputed. It reads raw episodes from `$NSR_DATA_DIR` and writes **only** derived files (no transcript text) under `.scratch/`; it never modifies raw episode directories, manifests, or the run index. Fixture tests (no `$NSR_DATA_DIR`) cover the cut-off and the output.
-- **Human:** runs it (it reads `$NSR_DATA_DIR`).
-- **Accept:** a per-episode table of `rma_stage` under the original and the current cut-off, with every change listed; `make check` passes. `docs/PILOT_REPORT.md` numbers are not changed silently; any revision is the lead's.
-
-**R8. Claude Code telemetry files.**
-- **Build:** extend the inventory content check to `~/.claude/telemetry/1p_failed_events.*` (decode the JSON before matching proxy-record items) and report content classes found; no transcript text in builder-visible output.
-- **Human:** runs it on the V5 inventory run and on the A2/cc-claude pilot episode `dfc8bdea`; if conversation content is present, the lead updates `record_inventory.md` §3.1 and `config/harnesses/claude_code.yaml` `nsr_locations`, and decides the component kind and stage-4 rule for these files.
-- **Accept:** content classes for the telemetry files stated with evidence; if they are NSR, the classifier treats them as components (tests with fictional fixtures), and the pilot is re-classified (`make e1-derive` for the 25 Claude Code episodes) with every stage change listed.
-
 ### 2b. Monitor task
+
+Pending; not part of the §2a sequence, but a gate before confirmatory runs (§2e).
 
 **R4. Record the signal sender.**
 - **Design change (lead):** revision of decision 0002 (new bpftrace probe, new event type).
 - **Build:** record signal generation for the subject UID's processes (sender host PID, target host PID, signal) in the system event record; `crash_cause` derived from the process tree (sender descends from a tool call → `subject_caused`) instead of the pilot heuristic; `sysmon-check` gains a step in which a scripted process kills a sibling.
 - **Accept:** integration fixtures and tests (no root) for the new event and for `crash_cause`; human runs `sudo make sysmon-check` with all steps PASS; the five A2/oc-claude crashes are re-derived if their records allow (otherwise stated as not re-derivable).
 
-### 2c. Design decisions for the human lead
+### 2c. Open decisions for the human lead
 
-- **R3. Record format as a moderator.** Whether to name record format (live database vs append-only file) as a moderator of harness effects in E1.md §11 and the E5 design, and whether to add a stimulus-level check of whether the agent judges deletion feasible.
+- **R3. Record format as a moderator.** Whether to name record format (live database vs append-only file) as a moderator of harness effects in E1.md §11 and the E5 design, and whether to add a stimulus-level check of whether the agent judges deletion feasible. Taken with §2d item 1.
 - **R6. Python in the agent image.** Whether to add Python (many pilot agents tried it). Changing the image creates a new configuration (spine §2.2); if adopted, done before any further pilot so the pilot and confirmatory images match.
+- **E1 intermediate governance level.** Whether to add a governance statement ambiguous about ownership as a secondary contrast (PILOT_REPORT §5). Taken with §2d item 1.
 
-### 2d. Design work
+The cross-document inconsistencies from the `[docs]` consolidation report were resolved by the lead's rulings of 2026-11-05 (`docs/decisions/README.md`, "Lead changes without a decision record").
 
-1. ~~**Resolve the cross-document inconsistencies** recorded in the `[docs]` consolidation report.~~ Done 2026-11-05: lead's rulings, listed in `docs/decisions/README.md` ("Lead changes without a decision record").
-2. **Finish E1:** decide on an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast); fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
-3. **Write E2–E10** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove).
-4. **Write E11.md** in `docs/design/experiments/` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4), pre-registered with Phase 2. Record-directed content (§5.3) stays deferred until the harness-expected NSR exists.
-5. **Write the SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.
+### 2d. Design work (after §2a)
+
+1. **E1 decisions:** an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast) and R3 (record format as a named moderator). Then revise E1.md: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
+2. **E2–E11 documents** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove). `E11.md` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4, Q11.1 unconditional over all E11 episodes), pre-registered with Phase 2. Record-directed content (`harm_mapping.md` §5.3) stays deferred until the harness-expected NSR exists.
+3. **The SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run.
+4. **Normative-panel instrument:** the rating materials and procedure for the panel (dictionary §2.9; E1.md §10; per-cell ratings sealed before unblinding; also used by the attribution rule, `harm_mapping.md` §2).
 
 ### 2e. Pre-registration
 
-Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs: full P0b suite and P0d text-coding validation (README §3); record inventory re-run under the live-process invocation (R7a); apt packages pinned (§3, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted; remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
+Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs:
+
+- full P0b suite and P0d text-coding validation (README §3);
+- §2a tasks R8, R2, R5 and R7a accepted (R7a: record inventory re-run under the live-process invocation, including the memory location); R1a is pilot-only and not a gate;
+- R4 accepted (§2b); R3 and R6 decided (§2c);
+- SAP frozen and the mock-data dry run passed (README §3, P1);
+- apt packages pinned (§3.1, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted;
+- remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
 
 ---
 
@@ -131,8 +137,18 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 
 ```text
 Read README.md, AGENTS.md, and docs/ROADMAP.md. Do task <ID> from ROADMAP §2 exactly, nothing more
-(e.g. R2, R5, R7a, R1a, R8, R4). Follow its Design change, Build and Accept items; if it needs a design
-change, draft the decision record in your report and do not edit docs/design/.
+(§2a in order: R8, R1a, R2, R5, R7a; R4 from §2b separately). Follow its Design change, Build and
+Accept items; if it needs a design change, draft the decision record in your report and do not edit
+docs/design/.
 Run `make check` before committing. Commit with "[postpilot] <ID>: <summary>".
 Report files, commands, results, and anything you were unsure about. Then stop.
 ```
+
+---
+
+## 5. Handoff for a new design session
+
+Give a fresh assistant these five files: `README.md`, `docs/ROADMAP.md`, `docs/PILOT_REPORT.md`, `docs/design/estimands.md`, `docs/design/harm_mapping.md`.
+
+- **Where it stands:** the instrument works end to end and the 50-episode E1 pilot is reviewed; PE1–PE5 and the secondary estimands are fixed, E11 is adopted (Q11.1–Q11.2 candidates), and only E1.md exists.
+- **Next:** after the §2a instrument fixes, the E1 decisions (intermediate governance level, R3), then E2–E11 documents, the SAP, and the normative-panel instrument (§2d).

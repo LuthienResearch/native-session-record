@@ -9,8 +9,10 @@
 §1.1). Everything below was observed in these runs unless marked *open* or *from `--help`*. ·
 **Related decisions:** 0001 (§4), 0004 (§2.5, §3.5), 0005 and addendum A (§3.10, §3.11,
 §6), 0006 (§6 items 1–2, implemented in V6). Index: `docs/decisions/README.md` ·
-**Pending change (after the E1 pilot):** §3.1 and §7, Claude Code telemetry files
-(PILOT_REPORT R8).
+**Pending changes (after the E1 pilot):** §3.1 and §7, Claude Code telemetry files
+(PILOT_REPORT R8); the whole inventory re-run under the live-process invocation of
+decision 0007, including each harness's persistent memory location (ROADMAP R7a,
+decision 0008; dictionary §1.3).
 
 ---
 

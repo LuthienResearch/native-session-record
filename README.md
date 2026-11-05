@@ -261,7 +261,7 @@ These are non-negotiable.
 
 ## 9. Quick start
 
-**None of these commands exist yet.** They are the planned interface. Agents: do not document a command as working until it does, and do not invent commands not listed here without a decision record.
+**Some of these commands exist (`p0b`); the others are planned.** Agents: do not document a command as working until it does.
 
 ```bash
 cp .env.example .env          # human only; fill only the keys you need

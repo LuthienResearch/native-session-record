@@ -68,6 +68,7 @@ The slice is deliberately thin: just enough to run the pilot honestly. Anything 
 - **Pilot data only.** Nothing in V1–V7 produces confirmatory data. All runs go to `$NSR_DATA_DIR/runs/pilot/`.
 - **Thin, then right.** Where the slice cuts a corner (e.g. no full fidelity reconstruction), it says so in code comments and in this file, so the gap is closed before confirmatory runs.
 - **Known gap (V1): apt packages unpinned.** The agent image installs `git` and `ripgrep` (and `curl`, in a throwaway build stage) from apt without exact versions; for the slice the authoritative pin is the built image's digest, recorded after `make image`, and the image is never rebuilt mid-experiment. Before confirmatory runs, apt packages move to exact pins from snapshot.debian.org so the image can be rebuilt reproducibly.
+- **Known gaps (V2): proxy.** (a) One fsync per record on the event loop serializes concurrent exchanges on disk I/O; acceptable for the pilot, to be measured. (b) No per-episode credential check or rate-limit quota (design spine §2.6, §3.1): any request reaching the proxy is forwarded with the real key. (c) No container packaging yet: how the proxy joins each episode's internal network is decided in V6. (d) A harness disconnect mid-stream stops reading upstream, so model output after that point is not recorded (`interruption_reason = client_disconnected`).
 
 ---
 

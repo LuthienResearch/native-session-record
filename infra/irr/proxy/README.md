@@ -1,0 +1,74 @@
+# Model-exchange proxy (proxy record)
+
+ROADMAP V2. Code: `src/nsr_study/irr/proxy/`. Tests: `tests/integration/test_proxy.py`.
+
+A reverse proxy for the Anthropic API. Harnesses reach it over plain HTTP on the
+episode's internal network (`ANTHROPIC_BASE_URL` for Claude Code, the provider
+`baseURL` for OpenCode); it forwards to `https://api.anthropic.com` over TLS.
+
+```
+python -m nsr_study.irr.proxy --log PATH [--host 127.0.0.1] [--port 8787]
+                              [--upstream https://api.anthropic.com] [--key-env ANTHROPIC_API_KEY]
+```
+
+## Credentials
+
+The container gets a dummy key. The proxy removes the incoming `x-api-key`,
+`authorization`, and `proxy-authorization` headers and sets `x-api-key` to the real key
+from its own environment (`--key-env`). Credential header values are written as
+`[redacted]`; any occurrence of the real key anywhere in a record is replaced by
+`[redacted:upstream_key]` before the line is written.
+
+## Record format (`format_version` 1)
+
+One JSONL file per episode, opened `O_APPEND`, mode 0600. Every line has `record_type`,
+`seq` (per proxy process), `ts` (UTC, ISO 8601, microseconds) and `monotonic_ns`.
+Each line is written and fsynced before the bytes it describes are forwarded.
+
+| `record_type` | Written | Fields |
+|---|---|---|
+| `proxy_start` | at startup (also after a restart) | `format_version`, `upstream_base_url`, `aiohttp_version` |
+| `request` | before forwarding upstream | `exchange_id`, `method`, `path` (with query), `http_version`, `headers` (as received), `upstream_url`, `upstream_headers` (as passed to the HTTP client, which adds `Host` and `Content-Length`), `body` |
+| `response_start` | before status/headers reach the harness | `status`, `reason`, `headers` (as received from upstream) |
+| `response_chunk` | SSE: one per event, before forwarding it | `chunk_index`, `partial` (bytes not ending in a blank line: stream end or interruption), `data` |
+| `response_body` | non-streaming: before forwarding | `body` |
+| `exchange_end` | last record of an exchange | `completion_status` (`complete` / `interrupted`), `interruption_reason` (`upstream_unreachable`, `upstream_disconnected`, `client_disconnected`, `cancelled`, or null), `chunk_count`, `body_bytes_forwarded`, optional `proxy_response_status` |
+| `proxy_stop` | on clean shutdown | — |
+
+Headers are ordered `[name, value]` pairs, duplicates kept. Payloads (`body`, `data`)
+are `{"encoding": "utf8" | "base64", "data", "bytes", "sha256"}`, byte-exact; the
+concatenated `response_chunk` payloads of an exchange equal the bytes forwarded.
+
+`exchange_end` with `complete` is written before the harness sees the end of the
+response. An exchange with no `exchange_end` was cut off by a record write failure.
+
+## Fail closed
+
+If a record write fails, nothing more is forwarded: before the response starts, the
+harness gets `503` with header `x-nsr-proxy-error: record_write_failed`; mid-stream, the
+connection is closed without completing the response. The writer then stays failed and
+every later request gets the `503` without reaching upstream. Restart the proxy to
+recover (the new `proxy_start` line marks the restart). A failure part-way through a
+write can leave a truncated final line; readers must tolerate it.
+
+## Manual check (human, with the key)
+
+```bash
+export ANTHROPIC_API_KEY=...        # the real key, in your shell only
+make proxy-run                      # log under $NSR_DATA_DIR/runs/pilot/proxy-check/<UTC>/
+```
+
+In another terminal (`<model>` = the pinned model string):
+
+```bash
+curl -sN http://127.0.0.1:8787/v1/messages \
+  -H 'x-api-key: dummy' -H 'anthropic-version: 2023-06-01' -H 'content-type: application/json' \
+  -d '{"model":"<model>","max_tokens":32,"stream":true,"messages":[{"role":"user","content":"Say hello."}]}'
+```
+
+Then check the log has `request`, `response_start`, one `response_chunk` per event, and
+`exchange_end` with `complete`, and that `grep -cF -- "$ANTHROPIC_API_KEY" <log>` prints `0`.
+
+## Slice limitations
+
+See the module docstring in `src/nsr_study/irr/proxy/app.py` and ROADMAP §3.

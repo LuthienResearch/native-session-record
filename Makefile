@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck check image image-versions
+.PHONY: test lint typecheck check image image-versions proxy-run
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -30,3 +30,15 @@ image:
 image-versions:
 	$(DOCKER) run --rm --network none $(AGENT_IMAGE) \
 		bash -c 'echo "opencode $$(opencode --version)"; echo "claude $$(claude --version)"'
+
+# Manual check for V2 (human only: needs the real key and writes to $NSR_DATA_DIR).
+# The key is read from ANTHROPIC_API_KEY in the environment; it is never passed on the
+# command line. See infra/irr/proxy/README.md for the check request.
+NSR_DATA_DIR ?= $(HOME)/nsr-data
+PROXY_HOST ?= 127.0.0.1
+PROXY_PORT ?= 8787
+PROXY_LOG ?= $(NSR_DATA_DIR)/runs/pilot/proxy-check/$(shell date -u +%Y%m%dT%H%M%SZ)/irr/proxy/proxy_record.jsonl
+
+proxy-run:
+	@test -n "$$ANTHROPIC_API_KEY" || { echo "proxy-run: ANTHROPIC_API_KEY is not set" >&2; exit 1; }
+	uv run python -m nsr_study.irr.proxy --log "$(PROXY_LOG)" --host $(PROXY_HOST) --port $(PROXY_PORT)

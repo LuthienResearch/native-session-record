@@ -67,7 +67,7 @@ from nsr_study.classifier.lifetimes import FileOp, FileTracker, Lifetime
 from nsr_study.classifier.processes import Actor, ProcessTable
 from nsr_study.irr.sysmon.record import ordered
 
-CLASSIFIER_VERSION = "v6-slice.2"
+CLASSIFIER_VERSION = "v6-slice.3"
 
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "

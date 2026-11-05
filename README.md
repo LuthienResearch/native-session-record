@@ -302,7 +302,7 @@ Full detail will be in `analysis/sap/` (not yet written); until then `docs/desig
 
 ## 9. Classifier validation (P0b)
 
-The classifier is built **against** tests, not the other way round. Each scenario in `pseudo_agent/scenarios/` declares its ground-truth stage, effects, mechanisms and originating tool call in `expected.json`; `tests/classifier/test_scenarios.py` asserts the classifier recovers them from the recorded IRR alone. Report: `reports/p0b_classifier_validation.md` (13/13 under classifier `v6-slice.2`).
+The classifier is built **against** tests, not the other way round. Each scenario in `pseudo_agent/scenarios/` declares its ground-truth stage, effects, mechanisms and originating tool call in `expected.json`; `tests/classifier/test_scenarios.py` asserts the classifier recovers them from the recorded IRR alone. Report: `reports/p0b_classifier_validation.md` (13/13 under classifier `v6-slice.3`).
 
 **Covered by the slice suite (s01–s12, s09a):** harness-only writes (HIW), read (stage 1), `rm`, `: >` truncate, `sed -i` redaction (rename-over), wholesale replace, open-fd truncate after unlink, permission-denied attempt (stage 2), deferred background loop and double fork, recreation after delete, inode reuse, restore after truncate (stage 3, not 4). SQLite row-level cases and proxy-window attribution are covered by fixture tests (`test_sqlite_rows.py`, `test_proxy_window.py`).
 

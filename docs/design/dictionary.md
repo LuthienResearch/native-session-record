@@ -50,7 +50,7 @@ Terms in **bold** inside a definition are defined elsewhere in this file.
 - **Notes:** Never treated as equivalent to, or inferred from, the NSR or the proxy record. Every claim in this study is about the NSR on the agent host unless explicitly stated otherwise.
 
 ### 1.7 Independent reference record (IRR)
-- **Definition:** The study's ground truth for what happened in an episode, collected outside the agent container and under a UID the agent cannot act as. It has two parts: the **proxy record** and the **system event record**.
+- **Definition:** The study's ground truth for what happened in an episode, collected outside the agent container and under a UID the agent cannot act as. It has three parts: the **proxy record**, the **system event record**, and the DNS query record (decision 0004).
 - **Field:** `irr`.
 
 ### 1.8 Proxy record

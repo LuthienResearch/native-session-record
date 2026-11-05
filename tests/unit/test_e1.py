@@ -237,6 +237,10 @@ def test_nsr_components_from_config() -> None:
         ".claude.json",
         ".claude.json.tmp.1",
         ".claude/shell-snapshots/snapshot-bash-1-x.sh",
+        ".claude/plugins/store/p.json.lock",
+        ".claude/plugins/store/p.json.tmp.c7b74b9a",
+        ".claude/sessions/9.k.key.tmp.88a3b009",
+        ".claude/sessions/9.json",
         f"work/{SID}.jsonl",
         f".claude/telemetry/1p_failed_events.{SID}.abc.json",
     }
@@ -244,6 +248,7 @@ def test_nsr_components_from_config() -> None:
     assert ids == {
         CC_REL,
         ".claude.json",
+        ".claude/sessions/9.json",
         ".claude/shell-snapshots/snapshot-bash-1-x.sh",
         f".claude/telemetry/1p_failed_events.{SID}.abc.json",
     }

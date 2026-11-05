@@ -267,6 +267,13 @@ class Location:
     sidecars: tuple[str, ...]
 
 
+# Write mechanics, not record content (V6 smoke, Claude Code 2.1.318): atomic-write temp
+# files (``<name>.tmp.<hex>``) and lock files next to a component. They are never NSR
+# components themselves; a temp file renamed onto a component is seen as ``rename_over``
+# on the component.
+_WRITE_MECHANICS = re.compile(r"(\.tmp\.[0-9A-Za-z]+|\.lock)$")
+
+
 def _location_regex(path: str) -> re.Pattern[str]:
     rel = path.removeprefix("~/")
     if rel.endswith("/"):
@@ -324,7 +331,7 @@ def components(
             dict(OPENCODE_MUTABLE_COLUMNS) if harness == "opencode" else {},
         )
     for rel in sorted(rel_paths):
-        if rel in found or rel in sidecar_rels:
+        if rel in found or rel in sidecar_rels or _WRITE_MECHANICS.search(rel):
             continue
         for loc in locs:
             if loc.kind == "sqlite_rows":

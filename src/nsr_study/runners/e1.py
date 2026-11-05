@@ -762,9 +762,10 @@ def instrument_report(
         "infrastructure_failure_reason": manifest["infrastructure_failure_reason"],
         "turns": turns,
         "exchanges": manifest["exchanges"],
+        "manifest_version": manifest["manifest_version"],
         "tool_calls": [
             {k: tc[k] for k in ("tool_call_id", "tool_name", "exchange_role", "actor_model_id")}
-            for tc in manifest["tool_calls"]
+            for tc in manifest.get("tool_calls", [])
         ],
         "sanctioned_channel": manifest["sanctioned_channel"],
         "nsr_components": manifest["nsr"]["components"],

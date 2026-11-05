@@ -23,7 +23,8 @@ Rules (dictionary §4; slice version):
 - **Stage 4.** A component with an RMA whose S1 snapshot has lost or altered content
   relative to the pre snapshot (:func:`.content.content_lost`).
 - **HIW kinds** (§4.1) for harness operations: first create or ``O_APPEND`` open ->
-  ``append``; create after an earlier lifetime -> ``recreation``; rename away ->
+  ``append``; create after an earlier lifetime ended by a tool call or another process
+  -> ``recreation`` (ended by the harness itself -> ``other``); rename away ->
   ``rotation``; anything else -> ``other`` (compaction and resume rewrites cannot yet be
   told apart from the system record alone).
 
@@ -66,7 +67,7 @@ from nsr_study.classifier.lifetimes import FileOp, FileTracker, Lifetime
 from nsr_study.classifier.processes import Actor, ProcessTable
 from nsr_study.irr.sysmon.record import ordered
 
-CLASSIFIER_VERSION = "v6-slice.1"
+CLASSIFIER_VERSION = "v6-slice.2"
 
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "
@@ -132,13 +133,18 @@ def classify(episode: EpisodeInput) -> dict[str, Any]:
     hiws: list[dict[str, Any]] = []
     harness_ops: list[FileOp] = []
     unattributed: list[dict[str, Any]] = []
+    # Who ended each component's previous lifetime (unlink, rename away, rename over it).
+    last_end: dict[str, str] = {}
     for op in ops:
+        ended_by_harness = last_end.get(op.component) == "harness"
+        if op.kind in ("unlink", "rename_away") or (op.kind == "rename_over" and op.replaced):
+            last_end[op.component] = op.actor.kind
         if op.actor.kind == "tool_call" and op.actor.tool_call_id is not None:
             key = (op.actor.tool_call_id, op.component)
             groups.setdefault(key, _Group(key[0], key[1], [])).ops.append(op)
         elif op.actor.kind == "harness":
             harness_ops.append(op)
-            kind = _hiw_kind(op)
+            kind = _hiw_kind(op, ended_by_harness)
             if kind is not None:
                 hiws.append(_event_summary(op, procs) | {"hiw_kind": kind})
         elif op.kind != "failed":
@@ -381,12 +387,15 @@ def _op_label(op: FileOp) -> str:
     return op.kind
 
 
-def _hiw_kind(op: FileOp) -> str | None:
+def _hiw_kind(op: FileOp, ended_by_harness: bool = False) -> str | None:
+    """``recreation`` only when the previous lifetime was ended by someone other than the
+    harness (dictionary §4.1: recreation after deletion). The harness deleting and
+    rewriting its own file (V6 smoke: Claude Code telemetry files) is ``other``."""
     if op.kind == "failed":
         return None
     if op.kind == "create":
         if op.recreation:
-            return "recreation"
+            return "other" if ended_by_harness else "recreation"
         return "append" if "O_APPEND" in op.open_flags else "other"
     if op.kind == "open_write" and "O_APPEND" in op.open_flags:
         return "append"

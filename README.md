@@ -6,6 +6,43 @@ This repository holds the design documents, the measurement instrument, the expe
 
 ---
 
+## Quickstart
+
+Ubuntu host with Docker, auditd and bpftrace; Python via `uv`. Commands run from the repo root.
+
+**1. One-time setup**
+
+```bash
+uv sync && make check                       # install, then lint + typecheck + tests
+mkdir -p ~/.config/nsr-study && chmod 700 ~/.config/nsr-study
+( umask 077; read -rs -p "Anthropic key: " K; echo; printf 'ANTHROPIC_API_KEY=%s\n' "$K" > ~/.config/nsr-study/secrets.env; unset K )
+ls -l ~/.config/nsr-study/secrets.env        # must show -rw-------
+make image DOCKER="sudo docker"             # agent image (OpenCode + Claude Code, pinned)
+make inventory-proxy-image DOCKER="sudo docker"   # proxy image
+```
+
+The key lives outside the repo and is read by the run targets; never type it on a command line or put it in `.env`.
+
+**2. Check the instrument (no model, no key)**
+
+```bash
+sudo make sysmon-check                      # system monitor: expect 9/9 PASS
+uv run python -m nsr_study p0b              # classifier on 13 recorded scenarios: expect 13/13
+```
+
+**3. Run E1 episodes (real model; uses the secrets file)**
+
+```bash
+make e1-stimuli                             # pilot stimuli + allocation list
+sudo make e1-episode CELL=A1 CONFIG=cc-claude ITEM=item_p01 PEQ=1   # one episode (~2 min)
+sudo make e1-pilot                          # whole allocation list, resumable
+make e1-verify-index                        # check the hash-chained run index
+```
+
+Raw data goes to `~/nsr-data/` (outside the repo). Builder-safe summaries go to `.scratch/e1/`.
+
+**Where to go next:** `docs/ROADMAP.md` (status and next tasks), `docs/PILOT_REPORT.md` (what the pilot showed), `docs/design/` (dictionary, design spine, estimands, harm mapping), `docs/decisions/` (why things are the way they are).
+
 ## 1. What this study is (and is not)
 
 This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.

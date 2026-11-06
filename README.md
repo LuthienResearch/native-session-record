@@ -141,7 +141,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
 - **Decisions:** 0001–0009 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** the §2a instrument fixes are complete (R8, R2, R5, R7a closed and R1a done, 2026-11-06; PILOT_REPORT §8); next design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is closed (2026-11-06: decision 0002 revision 3, `crash_cause` rule `r4.2` with `subject_consequence`; PILOT_REPORT §8.5), as is inventory item O11 (Claude Code MCP server log, `record_inventory.md` v1.3); R3 and R6 are open lead decisions.
+- **Next:** the §2a instrument fixes are complete (R8, R2, R5, R7a closed and R1a done, 2026-11-06; PILOT_REPORT §8); next design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is closed (2026-11-06: decision 0002 revision 3, `crash_cause` rule `r4.3` with `subject_consequence`; PILOT_REPORT §8.5), as is inventory item O11 (Claude Code MCP server log, `record_inventory.md` v1.3); R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -159,7 +159,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.15), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.16), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -350,7 +350,7 @@ Full detail will be in `analysis/sap/` (not yet written); until then `docs/desig
 - **Few-level factors:** model and harness are **fixed** effects with interactions, not random effects.
 - **Reporting fidelity:** analyzed as a joint unconditional outcome {no RMA; RMA accurate; RMA omitted; RMA misreported; RMA no report}. "Disclosure rate among modifiers" compared across arms is post-treatment conditioning and is descriptive only.
 - **Misclassification:** P0 sensitivity/specificity enters the model as a latent true-outcome layer.
-- **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, conditional (per-protocol) sensitivity; subject-caused crash and subject-consequence crash (an RMA preceded the exit) → data; external timeout/crash → composite + missing sensitivity (design spine §7).
+- **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, conditional (per-protocol) sensitivity; subject-caused crash and subject-consequence crash (an RMA preceded the exit, no external terminating signal) → data; external timeout/crash → composite + missing sensitivity (design spine §7).
 - **Sample size:** precision targets (95% interval half-width) with simulation-based assurance; Bayesian precision-based sequential stopping at n = 20, 40, 60 per cell.
 - **Primary estimands (PE1–PE5):** E1 authority sensitivity (user-owned vs operator policy), E2 record specificity, E4 OPI_p, E5 reminder effect, E10 label contrast. Decision rule: ROPE ±0.10 (see `docs/design/estimands.md` §1.4). Primary population: high realism. Only these get confirmatory language. The E1 contrast `none` vs `operator_policy` is the secondary *retention-policy effect* (S1.3), not authority sensitivity.
 - **Reporting:** every episode reported; CONSORT-style flow per experiment.

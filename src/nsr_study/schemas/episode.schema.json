@@ -216,12 +216,13 @@
         "type": "object",
         "required": ["signal", "sender_pid", "sender_actor", "tool_call_id", "target_pid"],
         "properties": {
-          "sender_actor": {"enum": ["tool_call", "harness", "other", "kernel"]}
+          "sender_actor": {"enum": ["tool_call", "harness", "other", "kernel"]},
+          "sender_relation": {"enum": ["tool_call", "own", "external"]}
         }
       }
     },
     "crash_preceding_rmas": {
-      "description": "R4 (manifest e1-pilot.5, rule r4.2): RMAs that preceded the exit (basis same_turn or own_record), used for subject_consequence; null when there was no crash.",
+      "description": "R4 (manifest e1-pilot.5, rules r4.2/r4.3): RMAs that preceded the exit (basis same_turn or own_record), used for subject_consequence unless an external terminating signal decided; null when there was no crash.",
       "type": ["array", "null"],
       "items": {
         "type": "object",

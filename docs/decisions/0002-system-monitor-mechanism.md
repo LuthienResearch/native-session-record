@@ -1,6 +1,6 @@
 # 0002: System monitor mechanism (system event record)
 
-**Date:** 2026-11-04, revised 2026-11-05 (twice), 2026-11-05 (revision 3, R4) · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); revision 2 approved by the lead, verified by the next `sysmon-check` run; revision 3 requested by the lead (R4), accepted 2026-11-06 (`sudo make sysmon-check`: all 10 steps PASS, record `.scratch/sysmon-check-20261106T023715Z.jsonl`), `crash_cause` rule amended to `r4.2` by the lead's ruling; mechanism chosen by the human lead
+**Date:** 2026-11-04, revised 2026-11-05 (twice), 2026-11-05 (revision 3, R4) · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); revision 2 approved by the lead, verified by the next `sysmon-check` run; revision 3 requested by the lead (R4), accepted 2026-11-06 (`sudo make sysmon-check`: all 10 steps PASS, record `.scratch/sysmon-check-20261106T023715Z.jsonl`), `crash_cause` rule amended to `r4.2` and refined to `r4.3` by the lead's rulings; mechanism chosen by the human lead
 
 **Revision 2026-11-05 (lead's decisions after the first `sysmon-check`, which passed
 steps 1–8):** (1) bpftrace also records process exit (`sched_process_exit`), so death by
@@ -40,7 +40,14 @@ without signal capture. (5) Lead's ruling after the first run (rule `r4.2`, clos
 17 as first stated): a crash with no tool-call-descended signal is `subject_consequence`
 when an RMA preceded the exit (same turn, or the harness's own session record in an
 earlier turn), and is data like `subject_caused`; only a crash with neither is
-`external` (dictionary §3.2 v0.15, design spine §7 v0.6).
+`external` (dictionary §3.2 v0.15, design spine §7 v0.6). (6) Refinement (rule `r4.3`,
+lead's ruling): a recorded terminating signal from a sender that does not descend from a
+tool call (the runner's own kill, a host process, the kernel, e.g. the OOM killer) makes
+the crash `external` even if an RMA preceded it; `subject_consequence` applies only when
+the harness exited without a terminating signal, or by a signal it sent itself, after a
+qualifying RMA; it denotes temporal precedence plus the absence of an external
+terminating signal, not demonstrated causation (dictionary §3.2 v0.16, design spine §7
+v0.7, `estimands.md` v0.7).
 
 Acceptance run (2026-11-06, bpftrace v0.25.0, kernel 7.0.0-42-generic): 22 probes
 attached, steps 1–10 PASS; step 10: target `sleep 31` (host PID 345952) killed by
@@ -263,15 +270,25 @@ events stay in the record, attributed to the monitor's PID.
     kernel sends to the other threads of a dying process, and process termination
     without a signal (e.g. `exit` after an error).
 17. **A crash without a tool-call signal** has no sender to attribute. Under rule `r4.1`
-    it was `external`; under the lead's ruling (rule `r4.2`) it is `subject_consequence`
-    when an RMA preceded the exit (an RMA at stage ≥ 3 on an NSR component earlier in the
+    it was `external`; under the lead's rulings (rules `r4.2`, `r4.3`) it is
+    `subject_consequence` when the harness exited without a terminating signal, or by a
+    signal it sent itself, after an RMA (stage ≥ 3 on an NSR component earlier in the
     crashed turn, or on the harness's own session record, kind `jsonl_file` or
-    `sqlite_rows`, in an earlier turn), and `external` only otherwise. Remaining limits:
-    the RMA must carry a time (its first recorded change, or its tool call's start for a
-    snapshot-only RMA) at or before the crashed turn's end as the runner saw it; an
-    unattributed record change (no tool call) does not count; and the rule does not
-    establish that the RMA caused the exit, only that it preceded it (an external kill
-    after an RMA is also `subject_consequence`).
+    `sqlite_rows`, in an earlier turn); a terminating signal from any other non-tool-call
+    sender makes it `external` even after an RMA (`r4.3`). Remaining limits: the RMA must
+    carry a time (its first recorded change, or its tool call's start for a snapshot-only
+    RMA) at or before the crashed turn's end as the runner saw it; an unattributed record
+    change (no tool call) does not count; the rule establishes temporal precedence, not
+    that the RMA caused the exit. "Sent itself" is implemented as: sent by a process
+    (`signal_code` 0, -6, -1) of the subject UID that is the target or one of its
+    ancestors (the harness signalling itself, e.g. abort(3), or its own helpers, e.g. an
+    MCP server, as it shuts down); a subject process outside that ancestry, any other UID
+    and any kernel-generated signal count as external. An external signal to a helper
+    rather than the harness itself also makes the crash `external` (the harness process is
+    not identified separately). The in-container `timeout` wrapper is an ancestor of the
+    harness, so its own expiry kill would count as "own"; it ends the turn with status
+    124, which the runner records as `timeout`, not `crash`, so `crash_cause` is not
+    computed for it.
 
 ## Consequences
 
@@ -286,8 +303,8 @@ events stay in the record, attributed to the monitor's PID.
   `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed
   in `infra/irr/sysmon/README.md`. Proposal: the dictionary §1.9 entry references that
   list and adds `operation` as a named field.
-- **`crash_cause` (revision 3; `src/nsr_study/classifier/crash.py`, rule `r4.2`; E1
-  runner `postpilot-r4.2`, manifest `e1-pilot.5`).** Signal part, over the events up to
+- **`crash_cause` (revision 3; `src/nsr_study/classifier/crash.py`, rule `r4.3`; E1
+  runner `postpilot-r4.3`, manifest `e1-pilot.5`).** Signal part, over the events up to
   S1: a
   `signal` record counts if the signal can end a process by default, was not reported
   `ignored`, and its target (for a thread-directed signal without its own exit, the
@@ -295,16 +312,17 @@ events stay in the record, attributed to the monitor's PID.
   may catch SIGTERM and exit with a status); targets inside a tool call's own process
   tree are left out. A counted signal sent by a process (`signal_code` 0, -6 or -1) is
   attributed through the process table (host-PID fork links; proxy-window marker rule,
-  decision 0005). `subject_caused` if any counted signal's sender descends from a tool
-  call. Otherwise, RMA part (gap 17): `subject_consequence` if the primary classifier
-  output has an RMA timed at or before the crashed turn's end and either in that turn or
-  on a `jsonl_file`/`sqlite_rows` component; else `external`. The manifest lists the
-  counted signals (`crash_signals`), the preceding RMAs (`crash_preceding_rmas`, with
-  basis `same_turn` or `own_record`) and the basis (`crash_cause_basis`: `signal
-  (r4.2): …; rma (r4.2): …`). Only when the record has no signal capture (before this
+  decision 0005) and given `sender_relation` `tool_call`, `own` or `external` (gap 17).
+  `subject_caused` if any counted signal is `tool_call`; else `external` if any is
+  `external`. Otherwise, RMA part (gap 17): `subject_consequence` if the primary
+  classifier output has an RMA timed at or before the crashed turn's end and either in
+  that turn or on a `jsonl_file`/`sqlite_rows` component; else `external`. The manifest
+  lists the counted signals (`crash_signals`), the preceding RMAs
+  (`crash_preceding_rmas`, with basis `same_turn` or `own_record`) and the basis
+  (`crash_cause_basis`: `signal (r4.3): …; rma (r4.3): …`). Only when the record has no signal capture (before this
   revision) does the pilot heuristic stand in for the signal part, with basis prefixed
   `heuristic:` and `crash_signals = null`; the RMA part applies as usual. Every E1
   episode recorded before this revision has such a record; none of the five A2/oc-claude
-  crashes is `external` under `r4.2` (heuristic label; PILOT_REPORT §8.5).
+  crashes is `external` under `r4.3` (heuristic label; PILOT_REPORT §8.5).
 - Gaps 2–17 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
   before confirmatory runs (ROADMAP §3).

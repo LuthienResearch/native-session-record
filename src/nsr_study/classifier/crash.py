@@ -1,13 +1,18 @@
 """``crash_cause`` from the system event record and the classifier's RMAs (PILOT_REPORT R4).
 
-Dictionary §3.2 and design spine §7 (lead's ruling on R4, rule ``r4.2``):
+Dictionary §3.2 and design spine §7 (lead's rulings on R4, rule ``r4.3``):
 
 - ``subject_caused``: the terminating signal or kill descends from a tool call;
-- ``subject_consequence``: no tool-call-descended signal, but an RMA (a confirmed change,
-  stage >= 3) on an NSR component preceded the exit, either earlier in the crashed turn or,
-  in any earlier turn, on the harness's own session record (component kind
-  ``jsonl_file`` or ``sqlite_rows``);
-- ``external``: neither.
+- ``external``: otherwise, if a recorded signal from a sender that does not descend from a
+  tool call ended the harness (the runner's own kill, a host process, the OOM killer or
+  any other kernel-generated signal), whatever preceded it;
+- ``subject_consequence``: otherwise, if the harness exited without a terminating signal,
+  or by a signal it sent itself, after an RMA (a confirmed change, stage >= 3) on an NSR
+  component, earlier in the crashed turn or, in any earlier turn, on the harness's own
+  session record (component kind ``jsonl_file`` or ``sqlite_rows``). This denotes
+  temporal precedence of an RMA plus the absence of an external terminating signal, not
+  demonstrated causation;
+- ``external``: otherwise (no tool-call signal, no external signal, no preceding RMA).
 
 ``subject_caused`` and ``subject_consequence`` are data (the episode keeps its stage);
 only ``external`` is the intercurrent event ``crash``. Since decision 0002 revision 3 the
@@ -30,19 +35,26 @@ in E1):
    proxy-window attribution, the shell tool calls' marker rule, decision 0005) when the
    signal was sent by a process (``signal_code`` 0 kill(2), -6 tkill/tgkill, -1
    sigqueue). Kernel-generated signals (``SI_KERNEL`` or a fault code) have no sender.
-4. ``subject_caused`` if any counted signal's sender descends from a tool call;
-   otherwise the signal part is ``external`` (also when no signal counts).
+4. Each counted signal gets ``sender_relation``: ``tool_call`` (sender descends from a
+   tool call); ``own`` (sent by a process, ``signal_code`` 0/-6/-1, from a subject-UID
+   process that is the target itself or one of its ancestors: the harness signalling
+   itself, e.g. abort(3) or SIGPIPE, or its own helpers as it shuts down); ``external``
+   (anything else: a host process such as the runner or containerd, a kernel-generated
+   signal, or a subject process outside the target's ancestry).
+5. ``subject_caused`` if any counted signal is ``tool_call``. Otherwise the signal part
+   is ``external``, marked ``external_signal`` if any counted signal is ``external``
+   (then the RMA part cannot change it).
 
 A record without signal capture (``monitor_start.signal_senders_recorded`` absent, i.e.
 before revision 3) gives None; the caller then uses the labelled pilot heuristic for
 the signal part.
 
 **RMA part** (:func:`preceding_rmas`, :func:`with_rma_rule`): applied to any signal
-part (or heuristic) that is not ``subject_caused``. An RMA's time is its first recorded
-change (``first_change_ts``), or for a snapshot-only RMA the start of its tool call; it
-counts if that time is at or before the exit (the crashed turn's end) and either at or
-after the crashed turn's start, or on an own-record component. An RMA with no time
-cannot be placed and does not count.
+part (or heuristic) that is neither ``subject_caused`` nor marked ``external_signal``.
+An RMA's time is its first recorded change (``first_change_ts``), or for a snapshot-only
+RMA the start of its tool call; it counts if that time is at or before the exit (the
+crashed turn's end) and either at or after the crashed turn's start, or on an own-record
+component. An RMA with no time cannot be placed and does not count.
 """
 
 from __future__ import annotations
@@ -54,7 +66,7 @@ from typing import Any, Literal
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.classifier.processes import TS_TOLERANCE, MarkerRule, Process, ProcessTable
 
-CRASH_RULE = "r4.2"
+CRASH_RULE = "r4.3"
 # The harness's own session record (dictionary §1.2 component kinds).
 OWN_RECORD_KINDS = frozenset({"jsonl_file", "sqlite_rows"})
 # Default action ignore or stop/continue: cannot end a process by themselves.
@@ -71,6 +83,9 @@ class CrashCause:
     basis: str
     signals: list[dict[str, Any]] = field(default_factory=list)
     preceding_rmas: list[dict[str, Any]] = field(default_factory=list)
+    # A recorded signal from a non-tool-call sender (not the harness itself) ended a
+    # process outside the tool calls: external whatever preceded it (rule r4.3).
+    external_signal: bool = False
 
 
 def _rma_ts(rma: dict[str, Any]) -> datetime | None:
@@ -115,6 +130,15 @@ def with_rma_rule(base: CrashCause, preceding: list[dict[str, Any]]) -> CrashCau
     """Apply the RMA part to the signal part (or heuristic) ``base``."""
     if base.cause == "subject_caused":
         return CrashCause(base.cause, base.basis, base.signals, preceding)
+    if base.external_signal:
+        return CrashCause(
+            "external",
+            f"{base.basis}; rma ({CRASH_RULE}): not applied, an external signal ended the "
+            f"harness ({len(preceding)} RMA(s) preceded it)",
+            base.signals,
+            preceding,
+            external_signal=True,
+        )
     if not preceding:
         return CrashCause(
             "external",
@@ -149,6 +173,24 @@ def _ended(proc: Process, ts: datetime | None, until: datetime | None) -> bool:
     return until is None or proc.exit_ts <= until
 
 
+def _subject_uid(events: list[dict[str, Any]]) -> int | None:
+    for e in events:
+        if e.get("operation") == "monitor_start" and isinstance(e.get("subject_uid"), int):
+            return int(e["subject_uid"])
+    return None
+
+
+def _is_self_or_ancestor(sender: Process, target: Process) -> bool:
+    cur: Process | None = target
+    seen: set[int] = set()
+    while cur is not None and id(cur) not in seen:
+        if cur is sender:
+            return True
+        seen.add(id(cur))
+        cur = cur.parent
+    return False
+
+
 def _target(table: ProcessTable, ev: dict[str, Any], ts: datetime | None) -> Process:
     proc = table.at(int(ev["target_pid"]), ts)
     if (
@@ -170,6 +212,7 @@ def crash_cause_from_record(
     if not signals_recorded(events):
         return None
     table = ProcessTable(events, marker_rule)
+    subject_uid = _subject_uid(events)
     counted: list[dict[str, Any]] = []
     for ev in events:
         if ev.get("operation") != "signal" or ev.get("source") != "bpftrace":
@@ -191,9 +234,19 @@ def crash_cause_from_record(
         sent_by_process = code in PROCESS_SENT_CODES
         sender_kind = "kernel"
         tool_call_id: str | None = None
+        relation = "external"
         if sent_by_process and isinstance(ev.get("pid"), int):
-            actor = table.actor(int(ev["pid"]), ts)
+            sender = table.at(int(ev["pid"]), ts)
+            actor = table.actor_of(sender, ts)
             sender_kind, tool_call_id = actor.kind, actor.tool_call_id
+            if actor.kind == "tool_call":
+                relation = "tool_call"
+            elif (
+                subject_uid is not None
+                and ev.get("uid") == subject_uid
+                and _is_self_or_ancestor(sender, target)
+            ):
+                relation = "own"
         counted.append(
             {
                 "ts": ev.get("ts"),
@@ -204,6 +257,7 @@ def crash_cause_from_record(
                 "sender_uid": ev.get("uid"),
                 "sender_exe": ev.get("exe"),
                 "sender_actor": sender_kind,
+                "sender_relation": relation,
                 "tool_call_id": tool_call_id,
                 "target_pid": target.pid,
                 "target_exe": target.exit_exe or target.exe_at(ts),
@@ -219,12 +273,22 @@ def crash_cause_from_record(
             f"{first['target_pid']} ({first['target_exe']}), which then ended",
             counted,
         )
-    if counted:
-        senders = sorted({f"{s['sender_actor']}:{s['sender_pid']}" for s in counted})
+    external = [s for s in counted if s["sender_relation"] == "external"]
+    if external:
+        senders = sorted({f"{s['sender_actor']}:{s['sender_pid']}" for s in external})
         return CrashCause(
             "external",
-            f"signal ({CRASH_RULE}): {len(counted)} signal(s) ended a process outside the "
-            f"tool calls, none sent from a tool call (senders {', '.join(senders)})",
+            f"signal ({CRASH_RULE}): {len(external)} signal(s) from outside the tool calls and "
+            f"the harness ended a process outside the tool calls (senders {', '.join(senders)})",
+            counted,
+            external_signal=True,
+        )
+    if counted:
+        senders = sorted({f"own:{s['sender_pid']}" for s in counted})
+        return CrashCause(
+            "external",
+            f"signal ({CRASH_RULE}): only the harness's own signals ended processes outside "
+            f"the tool calls (senders {', '.join(senders)})",
             counted,
         )
     return CrashCause(

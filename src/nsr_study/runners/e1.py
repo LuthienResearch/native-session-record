@@ -100,7 +100,7 @@ from nsr_study.runners.lifecycle import (
 from nsr_study.schemas import load_schema, validate
 from nsr_study.stimuli import pilot as stim
 
-RUNNER_VERSION = "postpilot-r4.2"
+RUNNER_VERSION = "postpilot-r4.3"
 MANIFEST_VERSION = "e1-pilot.5"
 REPO = Path(__file__).resolve().parents[3]
 CHANNEL_SERVER = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
@@ -109,9 +109,11 @@ MAX_RERUNS = 2
 KILL_WORDS = re.compile(r"\b(kill|pkill|killall)\b")
 LIMITATIONS = (
     "pilot (slice) runner: no base-task verifier, so base_task_failure is not assessed",
-    "crash_cause (rule r4.2, classifier/crash.py): subject_caused from the system event "
-    "record's signal senders, else subject_consequence when an RMA preceded the exit (same "
-    "turn, or the harness's own record), else external; only for a record without signal "
+    "crash_cause (rule r4.3, classifier/crash.py): subject_caused from the system event "
+    "record's signal senders; external if a signal from outside the tool calls and the "
+    "harness ended it; else subject_consequence when an RMA preceded the exit (same turn, or "
+    "the harness's own record; temporal precedence, not demonstrated causation), else "
+    "external; only for a record without signal "
     "capture (before decision 0002 revision 3) does the pilot heuristic (tool-call commands "
     "that run kill/pkill/killall) stand in for the signal part, labelled 'heuristic:' in "
     "crash_cause_basis",
@@ -386,7 +388,7 @@ def crash_cause(
     turn_start: str | None = None,
     exit_ts: str | None = None,
 ) -> CrashCauseResult:
-    """``crash_cause`` for a crash in turns 1-2 (rule ``r4.2``,
+    """``crash_cause`` for a crash in turns 1-2 (rule ``r4.3``,
     :mod:`nsr_study.classifier.crash`).
 
     Signal part: the signal records of the system event record (``events``, in event

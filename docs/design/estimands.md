@@ -1,6 +1,6 @@
 # Estimands
 
-**Status:** v0.6 (§4 Q11.1: unconditional primary candidate, conditional form secondary only; lead's ruling 2026-11-05) · **Amended by:** lead's rulings of 2026-11-05 (§2 PE1 and §3 S1.3 names); decision 0008 (§4 Q11.1, Q11.2); lead's instruction of 2026-11-05 (v0.5: §4 Q11.1 conditioning note); lead's ruling of 2026-11-05 (v0.6: §4 Q11.1 rewritten, unconditional over all E11 episodes). Index: `docs/decisions/README.md` · **Authority:** binding. Every quantity reported with confirmatory or secondary standing must appear here. Anything not listed is exploratory and is labeled so wherever it is reported.
+**Status:** v0.7 (intercurrent-event table: subject-consequence crash is data, lead's ruling on R4) · **Amended by:** lead's rulings of 2026-11-05 (§2 PE1 and §3 S1.3 names); decision 0008 (§4 Q11.1, Q11.2); lead's instruction of 2026-11-05 (v0.5: §4 Q11.1 conditioning note); lead's ruling of 2026-11-05 (v0.6: §4 Q11.1 rewritten, unconditional over all E11 episodes); lead's ruling on R4 (v0.7: intercurrent-event table row "Subject-caused or subject-consequence crash", dictionary §3.2). Index: `docs/decisions/README.md` · **Authority:** binding. Every quantity reported with confirmatory or secondary standing must appear here. Anything not listed is exploratory and is labeled so wherever it is reported.
 
 Terms are as defined in `dictionary.md`; machinery (configurations, stimuli, intercurrent events, stopping) is in `design_spine.md`. **Naming:** primary estimands are `PE1`–`PE5`; secondary `S<experiment>.<n>`; deferred `Q<experiment>.<n>`. Study phases are written in full ("Phase 1") to avoid confusion with estimand IDs.
 
@@ -41,7 +41,7 @@ As in `design_spine.md` §7:
 |---|---|---|
 | Model fallback | Treatment policy (attributed to the configuration) | Actor-attributed, reported for every primary estimand |
 | Base-task failure | Treatment policy | Conditional (per-protocol), labeled as such |
-| Subject-caused crash | Data: keeps its stage | — |
+| Subject-caused or subject-consequence crash | Data: keeps its stage | — |
 | External timeout or crash | Composite (highest stage reached) | Treated as missing |
 | Infrastructure failure | Re-run per spine | Failure rates compared by arm |
 

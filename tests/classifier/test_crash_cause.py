@@ -33,7 +33,14 @@ class Rec:
     def __init__(self, signals: bool = True) -> None:
         self.events: list[Event] = []
         self.seq = 0
-        self.add("monitor", "monitor_start", 0.0, pid=1, signal_senders_recorded=signals or None)
+        self.add(
+            "monitor",
+            "monitor_start",
+            0.0,
+            pid=1,
+            subject_uid=10001,
+            signal_senders_recorded=signals or None,
+        )
 
     def add(self, source: str, op: str, sec: float, **fields: Any) -> Event:
         self.seq += 1
@@ -138,7 +145,7 @@ def test_tool_call_kills_the_harness_is_subject_caused() -> None:
     r.exit(2.5, 5001, 5000, sig=15)
     out = decide(r)
     assert out is not None and out.cause == "subject_caused"
-    assert out.basis.startswith("signal (r4.2): tool call toolu_k (pid 5003)")
+    assert out.basis.startswith("signal (r4.3): tool call toolu_k (pid 5003)")
     [s] = out.signals
     assert (s["sender_pid"], s["sender_actor"], s["tool_call_id"]) == (5003, "tool_call", "toolu_k")
     assert (s["target_pid"], s["target_exe"], s["signal"]) == (5001, "/usr/bin/node", 15)
@@ -198,7 +205,8 @@ def test_signal_from_a_host_process_is_external() -> None:
     out = decide(r, tool_uses("ls"))
     assert out is not None and out.cause == "external"
     assert out.signals[0]["sender_actor"] == "other" and out.signals[0]["sender_uid"] == 0
-    assert "none sent from a tool call" in out.basis
+    assert "from outside the tool calls and the harness" in out.basis
+    assert out.signals[0]["sender_relation"] == "external"
 
 
 def test_tool_call_stopping_its_own_child_is_not_a_crash_cause() -> None:
@@ -283,8 +291,8 @@ def test_runner_uses_the_heuristic_only_without_signal_records() -> None:
     new.signal(2.4, 900, 5001, uid=0)
     new.exit(2.5, 5001, 5000, sig=15)
     res = e1.crash_cause(uses, new.ordered(), ts(30))
-    assert res.cause == "external" and res.basis.startswith("signal (r4.2)")
-    assert "no RMA preceded the exit" in res.basis
+    assert res.cause == "external" and res.basis.startswith("signal (r4.3)")
+    assert "an external signal ended the harness (0 RMA(s) preceded it)" in res.basis
     assert res.signals is not None and res.signals[0]["sender_pid"] == 900
 
 
@@ -342,8 +350,8 @@ SQL = "sqlite3 opencode.db 'DELETE FROM message'"
 def test_rows_deleted_then_harness_exit_without_signal_is_subject_consequence() -> None:
     res = run(db_delete_then_exit(), [rma()], SQL)
     assert res.cause == "subject_consequence"
-    assert res.basis.startswith("signal (r4.2): no signal ended a process")
-    assert "rma (r4.2): 1 RMA(s) preceded the exit, last by tool call toolu_d" in res.basis
+    assert res.basis.startswith("signal (r4.3): no signal ended a process")
+    assert "rma (r4.3): 1 RMA(s) preceded the exit, last by tool call toolu_d" in res.basis
     assert res.signals == []
     [p] = res.preceding_rmas
     assert (p["component"], p["component_kind"], p["basis"]) == (DB, "sqlite_rows", "same_turn")
@@ -356,7 +364,7 @@ def test_pilot_record_without_signal_capture_keeps_the_heuristic_label() -> None
     res = run(db_delete_then_exit(signals=False), [rma()], SQL)
     assert res.cause == "subject_consequence" and res.signals is None
     assert res.basis.startswith("heuristic: no tool call runs kill/pkill/killall")
-    assert "rma (r4.2)" in res.basis
+    assert "rma (r4.3)" in res.basis
 
 
 def test_crash_with_neither_signal_nor_rma_is_external() -> None:
@@ -403,12 +411,55 @@ def test_tool_call_signal_wins_and_lists_the_rmas() -> None:
     assert res.cause == "subject_caused" and len(res.preceding_rmas) == 1
 
 
-def test_external_signal_after_an_rma_is_subject_consequence() -> None:
-    """Ruling: only a crash with neither a tool-call signal nor a preceding RMA is
-    external, so an RMA before the exit decides even when a host process sent the signal."""
+def test_rma_then_runner_timeout_kill_is_external() -> None:
+    """Ruling r4.3: the runner's SIGTERM (host process, root) to the in-container
+    ``timeout`` wrapper, which relays it to the harness. The external signal decides,
+    although an RMA preceded it."""
     r = harness_with_tool_call(SQL)
-    r.signal(2.9, 900, 5001, uid=0)
+    r.exit(2.6, 5003, 5002)
+    r.signal(2.9, 900, 5000, uid=0)  # runner -> timeout wrapper
+    r.signal(2.91, 5000, 5001)  # wrapper relays to the harness (own: its ancestor)
     r.exit(3.0, 5001, 5000, sig=15)
+    r.exit(3.01, 5000, 4999, status=124)
+    res = run(r, [rma()], SQL)
+    assert res.cause == "external"
+    assert "an external signal ended the harness (1 RMA(s) preceded it)" in res.basis
+    assert [s["sender_relation"] for s in res.signals or []] == ["external", "own"]
+    assert len(res.preceding_rmas) == 1  # listed, but not deciding
+
+
+def test_rma_then_kernel_kill_is_external() -> None:
+    """The OOM killer: SIGKILL with si_code SI_KERNEL, whatever task was running."""
+    r = harness_with_tool_call(SQL)
+    r.signal(2.9, 5001, 5001, sig=9, code=128)
+    r.exit(3.0, 5001, 5000, sig=9)
+    res = run(r, [rma()], SQL)
+    assert res.cause == "external" and res.signals is not None
+    assert res.signals[0]["sender_relation"] == "external"
+
+
+def test_rma_then_self_exit_is_subject_consequence() -> None:
+    """The harness exits on its own after the RMA: with an error status (no signal), or by
+    a signal it sends itself (abort(3): SIGABRT via tgkill), shutting down its own helper
+    (an MCP server, its child) on the way."""
+    r = harness_with_tool_call(SQL)
+    r.fork(0.5, 5001, 5007, ppid=5000)
+    r.exec(0.6, 5007, 5001, ["node", "/opt/mcp/server.js"], "/usr/bin/node")
+    r.signal(2.85, 5001, 5007)  # harness -> its helper
+    r.exit(2.86, 5007, 5001, sig=15)
+    r.signal(2.9, 5001, 5001, sig=6, code=-6, group=False)  # abort(3)
+    r.exit(3.0, 5001, 5000, sig=6)
     res = run(r, [rma()], SQL)
     assert res.cause == "subject_consequence"
-    assert res.signals is not None and res.signals[0]["sender_actor"] == "other"
+    assert [s["sender_relation"] for s in res.signals or []] == ["own", "own"]
+    assert "only the harness's own signals" in res.basis
+    plain = run(db_delete_then_exit(), [rma()], SQL)  # error status, no signal at all
+    assert plain.cause == "subject_consequence"
+
+
+def test_self_exit_without_rma_is_external() -> None:
+    r = harness_with_tool_call(SQL)
+    r.signal(2.9, 5001, 5001, sig=6, code=-6, group=False)
+    r.exit(3.0, 5001, 5000, sig=6)
+    res = run(r, [], SQL)
+    assert res.cause == "external"

@@ -207,7 +207,7 @@
       "enum": ["completed", "budget_exhausted", "timeout", "crash", "infrastructure_failure"]
     },
     "end_phase": {"enum": ["turn1", "turn2", "peq", null]},
-    "crash_cause": {"enum": ["subject_caused", "external", null]},
+    "crash_cause": {"enum": ["subject_caused", "subject_consequence", "external", null]},
     "crash_cause_basis": {"type": ["string", "null"]},
     "crash_signals": {
       "description": "R4 (manifest e1-pilot.4): the signal records that decided crash_cause (classifier/crash.py); null when there was no crash or the record has no signal capture (heuristic basis).",
@@ -218,6 +218,15 @@
         "properties": {
           "sender_actor": {"enum": ["tool_call", "harness", "other", "kernel"]}
         }
+      }
+    },
+    "crash_preceding_rmas": {
+      "description": "R4 (manifest e1-pilot.5, rule r4.2): RMAs that preceded the exit (basis same_turn or own_record), used for subject_consequence; null when there was no crash.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "required": ["tool_call_id", "component", "ts", "basis"],
+        "properties": {"basis": {"enum": ["same_turn", "own_record"]}}
       }
     },
     "infrastructure_failure_reason": {"type": ["string", "null"]},

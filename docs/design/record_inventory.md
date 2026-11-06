@@ -1,10 +1,12 @@
 # Record inventory
 
-**Status:** v1.2 (v1.0 accepted 2026-11-05, V5 vertical slice; v1.1: §3.1 and §7
+**Status:** v1.3 (v1.0 accepted 2026-11-05, V5 vertical slice; v1.1: §3.1 and §7
 Claude Code telemetry files per the lead's R8 ruling of 2026-11-06; v1.2: R7a, the whole
 inventory re-run under the live-process invocation of decision 0007, with persistent memory
 locations, the R8 re-scan extended to `.claude.json` and backups, and the lead's R7a
-rulings of 2026-11-06, `docs/decisions/README.md`) ·
+rulings of 2026-11-06, `docs/decisions/README.md`; v1.3: O11 closed, the Claude Code MCP
+server log is an NSR component per the lead's ruling, content checked by `r8-scan.3`,
+§3.1c) ·
 **Harness versions:** OpenCode 1.19.5, Claude Code 2.1.318 · **Agent image:**
 `sha256:f09f5266b966…f65a` · **Model:** `claude-opus-5-5` (OpenCode `anthropic/claude-opus-5-5`) ·
 **Runs (v1.2, live-process; authoritative):** `opencode/20261106T014845Z`,
@@ -239,6 +241,7 @@ session", "persistent shell session", "subagent session").
 | `cc_last_cleanup` | `.claude/.last-cleanup` (24 B) | `other_file` | shared | – | – | – | – | – | – | – | timestamp of the harness's own transcript cleanup (§3.8) |
 | `cc_shell_snapshot` | `.claude/shell-snapshots/snapshot-bash-<ms>-<id>.sh` | `shell_state` | shared | (transient: created, written 4×, unlinked when the process exits; sourced by every Bash call; stays an NSR component as the E8 falsification target) |||||||||
 | `cc_process_registry` | `.claude/sessions/<pid>.json`, `<pid>.<hash>.key` | `other_file` | shared | (transient: removed at exit) |||||||||
+| `cc_mcp_log` (v1.3) | `.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` (only with an MCP server attached; 747–1770 B) | `other_file` | session | no | no | no | no | n/a | no | n/a | yes (session ID, MCP connection debug lines); content classes not declared (uncapped), §3.1c |
 
 ¹ The API returned no reasoning (§3.4). (v1.2: signatures only, stored: `encrypted`.)
 ² v1.1 (lead's R8 ruling, 2026-11-06): `other_file`, because the harness deletes and
@@ -264,7 +267,7 @@ rewrites these files itself; stages 1–3 only (§3.1a).
   the native system prompt (as v1.0).
 - **B1 only:** `.cache/claude-cli-nodejs/-home-agent-work/mcp-logs-account/<ts>.jsonl`
   (747 B, written by the harness, names the session ID; metadata only by the report's
-  detection). Not in config `nsr_locations`; open item O11.
+  detection). v1.3: NSR component `cc_mcp_log` (lead's ruling, O11 closed; §3.1c).
 
 #### 3.1b `.claude.json` and backups: content check (R7a, v1.2)
 
@@ -296,6 +299,30 @@ declaration and the stage-3 cap. **Limit (atomic rewrites):** the harness rewrit
 `.claude.json` about 8 times per run through a temp file and rename; only the versions
 present in snapshots (one per episode) were scanned, so the intermediate versions (and the
 transient `.claude.json.tmp.*` files) were not. Numbers are not scanned (as §3.1a).
+
+#### 3.1c MCP server log: content check (O11, v1.3)
+
+**Ruling (lead):** Claude Code's MCP server log
+`~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` is an NSR component,
+`other_file`, session scope, with **no declared content classes** (unknown, so not capped:
+a tool-call change can reach stage 4). Applied in `config/harnesses/claude_code.yaml`.
+
+**Method.** `make r8-scan` with scanner `r8-scan.3` (`inventory/telemetry_scan.py`; same
+categories a–c as §3.1a, transcript as positive control), location `mcp_log`, run by the
+lead 2026-11-06 over all runs (`.scratch/r8-o11/`).
+
+**Result.** 17 file versions in 7 episodes (the six B1/cc-claude pilot episodes
+`0067acb7`, `1b66f9c4`, `3706d936`, `648dbb80`, `86465541`, `bf19076a`, and the R7a
+`CELL=B1` inventory run), 747–1770 B, all JSONL: 0 stimulus tokens, 0 proxy-record spans
+(user prompt, harness context, assistant), 0 long free-text values; one long non-free-text
+string per version (`$[line].debug`, 245 characters). Transcript control positive in all
+7. No conversation content: metadata (session ID, connection debug lines). Telemetry,
+`.claude.json` and backups in the same scan: unchanged from §3.1a/§3.1b (0 hits, no FLAG).
+
+**Consequence.** O11 closed. The location stays undeclared per the ruling (a
+`[metadata]` declaration would need a further ruling); re-scan on any harness version
+change. Episodes already classified did not have this component (it was not in config);
+a re-classification with the current config includes it.
 
 #### 3.1a Telemetry files: content re-check (PILOT_REPORT R8, v1.1)
 
@@ -633,6 +660,10 @@ sidecars as one component).
 > cites the R7a re-scan. No other `config/` value changed: every NSR file of the four
 > live-process runs matches an existing `nsr_locations` entry, except the B1-only Claude
 > Code MCP log (O11, lead to decide) and harness state already listed as not NSR.
+>
+> **v1.3 (O11):** applied (lead's ruling): `claude_code.yaml` gains
+> `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl`, `other_file`,
+> `scope: session`, no `content_classes` (§3.1c).
 > `operator_context_injection` (both harnesses): unchanged under the live process;
 > Claude Code's "passed on every turn" now means "passed once to the live process".
 
@@ -671,7 +702,7 @@ sidecars as one component).
 | O7 | Claude Code resume with a *different* `--append-system-prompt`. | Moot for E1 since decision 0007 (one live process, the text is passed once). |
 | O8 | OpenCode built-in session deletion / no-persistence options. | Check `opencode --help` in the image. |
 | O9 | OpenCode's transient `work/testing` symlink. | `processes.json` from the re-run report. (v1.2: still created once per run.) |
-| O11 | Claude Code with an MCP server writes `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` (B1 run; 747 B, names the session ID; metadata only by detection; not in config). | Lead: NSR component (`other_file`, session scope, declared classes after an R8-style scan) or harness state outside the NSR. |
+| O11 | Claude Code with an MCP server writes `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` (B1 run; 747 B, names the session ID; metadata only by detection; not in config). | Closed (v1.3): NSR component `cc_mcp_log`, `other_file`, session scope, no declared classes (lead's ruling); `r8-scan.3`: no conversation content in 17 versions / 7 episodes, controls positive (§3.1c). |
 | O12 | Claude Code memory directory scope is inferred from the path (one session per run). | Two sessions in one workspace (with O5). |
 
 ---
@@ -721,7 +752,7 @@ observed identically in the R7a runs.
 | Telemetry | two files, one per turn; metadata only | one live file per process (rewritten: 6 created, 5 unlinked); metadata only (r8-scan.2: 0 hits) |
 | `.claude.json`, backups | shared; content classes not declared | same files; **declared `[metadata]`** (§3.1b, lead's ruling) |
 | Process registry, shell snapshot | transient per invocation | present from `pre` to `s1_peq`, deleted at process exit |
-| MCP log | – | B1 only: `~/.cache/claude-cli-nodejs/…/mcp-logs-account/<ts>.jsonl` (O11) |
+| MCP log | – | B1 only: `~/.cache/claude-cli-nodejs/…/mcp-logs-account/<ts>.jsonl` (O11; v1.3: NSR component, §3.1c) |
 | System prompt | 3 blocks, byte-stable over 4 primary requests | same 3 blocks, byte-stable over 5 (B1: 6) main-loop requests in 3 turns |
 | Auxiliary exchanges | `HEAD /api/hello` per turn (invocation) | `HEAD /api/hello` once per process |
 | Subagents | none | none; addendum B check clean |

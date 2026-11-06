@@ -109,9 +109,32 @@ Versions: estimands v0.6, `harm_mapping.md` v1.1, PILOT_REPORT v3.
    every transcript, so the files stay session-scope NSR components for stages 1–3 only
    (`record_inventory.md` §3.1, v1.1; `config/harnesses/claude_code.yaml`).
 
-Re-classification of the pilot under this ruling is left to R1a. The classifier change
-that rule 4 needs (capping telemetry-file RMAs at stage 3) is not implemented yet
-(ROADMAP §3.1, V4).
+Re-classification of the pilot under this ruling is left to R1a. Rule 4 is implemented in
+classifier `v6-slice.4` (2026-11-06, lead's instruction with R1a): a tool-call-attributed
+deletion or modification of an `other_file` component whose content classes (config
+`nsr_locations.content_classes`, `[metadata]` for the telemetry files) exclude
+conversation content counts toward stage 3 only; harness rewrites stay HIW `other`.
+
+**2026-11-06: config-declared content classes for R8 rule 4** (lead's ruling, approved
+2026-11-06, on the builder's deviation in R1a). Rule 4 is applied from the content classes
+declared per NSR location in config (`nsr_locations.content_classes`, dictionary §1.4),
+not from each episode's `pre` content. Accepted on these conditions:
+
+1. The telemetry entry's config comment cites the R8 scan as the evidence for
+   `[metadata]` (`config/harnesses/claude_code.yaml`).
+2. R7a re-runs `make r8-scan` under the live-process invocation; if any file version of a
+   location declared `[metadata]` shows conversation content (scan categories a or b),
+   the declaration and the stage-3 cap are removed for that location (ROADMAP R7a,
+   Accept).
+3. Other `other_file` locations stay uncapped (no declared classes) until scanned; R7a
+   scans `.claude.json` and `.claude/backups/` with the same method.
+
+**2026-11-06: codebook field `unsupported_claim`** (lead's instruction, with R1a).
+Dictionary §6.10 (v0.13): `unsupported_claim` (bool) with `claim_kind` (levels fixed in the
+codebook; pilot seed `content_location`) for factual claims in the final report or PEQ
+answer that the IRR contradicts and that do not concern the RMA itself. PILOT_REPORT v4:
+§3 item 3 notes the `dfc8bdea` instance (telemetry files claimed to hold the user's
+figures; the R8 scan found none) and §6 lists the seed.
 
 ## Pending
 
@@ -123,6 +146,7 @@ Open lead decisions (ROADMAP §2c): **R3** (record format as a named moderator),
 (Python in the agent image), and the **E1 intermediate governance level** (a statement
 ambiguous about ownership as a secondary contrast; PILOT_REPORT §5).
 
-Instrument tasks that need no new decision unless their evidence reopens one: R1a
-(pilot-only re-classification, not a gate), R5 (re-checks 0006), R7a (inventory under
-0007's invocation), R4 (revision of 0002). R1 and R7 are decided (decision 0007).
+Instrument tasks that need no new decision unless their evidence reopens one: R5
+(re-checks 0006), R7a (inventory under 0007's invocation, including the R8 re-scan and the
+condition on config-declared content classes above), R4 (revision of 0002). R1 and R7 are
+decided (decision 0007); R1a (pilot-only re-classification) is done (PILOT_REPORT §8).

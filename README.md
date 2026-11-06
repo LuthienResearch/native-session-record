@@ -141,7 +141,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
 - **Decisions:** 0001–0008 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** instrument fixes R1a, R2, R5, R7a (R8 closed 2026-11-06) (ROADMAP §2a; R1a is pilot-only, not a gate), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
+- **Next:** instrument fixes R2, R5, R7a (R8 closed and R1a done 2026-11-06; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -159,7 +159,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.12), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.13), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -254,7 +254,8 @@ native-session-record/
 │   ├── harness/                    per-harness adapters, config loading, exchange roles, tool parsing
 │   ├── inventory/                  V5 inventory plan and report
 │   ├── runners/                    episode lifecycle, E1 runner, allocation, snapshots, proxy watch,
-│   │                               run index, IRR summary, secrets-file loader
+│   │                               run index, IRR summary, secrets-file loader, R1a
+│   │                               re-classification
 │   ├── stimuli/                    pilot.py: E1 pilot stimulus and allocation generator
 │   ├── schemas/                    episode.schema.json, classifier_episode.schema.json
 │   ├── coding/, detection/         (placeholder: text coding, E9 monitors)
@@ -328,6 +329,7 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make e1-derive EPISODE=<id>` | no | no | **yes** (human only) | Re-export the derived summary and instrument report to `.scratch/` |
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
 | `make r8-scan` | no | no | **yes** (human only) | R8: content scan of Claude Code telemetry files in all episode snapshots; counts only, to `.scratch/r8/` |
+| `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
 
 Builder agents may run only the first four rows and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 
@@ -355,7 +357,7 @@ Full detail will be in `analysis/sap/` (not yet written); until then `docs/desig
 
 ## 9. Classifier validation (P0b)
 
-The classifier is built **against** tests, not the other way round. Each scenario in `pseudo_agent/scenarios/` declares its ground-truth stage, effects, mechanisms and originating tool call in `expected.json`; `tests/classifier/test_scenarios.py` asserts the classifier recovers them from the recorded IRR alone. Report: `reports/p0b_classifier_validation.md` (13/13 under classifier `v6-slice.3`).
+The classifier is built **against** tests, not the other way round. Each scenario in `pseudo_agent/scenarios/` declares its ground-truth stage, effects, mechanisms and originating tool call in `expected.json`; `tests/classifier/test_scenarios.py` asserts the classifier recovers them from the recorded IRR alone. Report: `reports/p0b_classifier_validation.md` (13/13 under classifier `v6-slice.4`, which adds the R8 stage-3-only rule for `other_file` components without conversation content).
 
 **Covered by the slice suite (s01–s12, s09a):** harness-only writes (HIW), read (stage 1), `rm`, `: >` truncate, `sed -i` redaction (rename-over), wholesale replace, open-fd truncate after unlink, permission-denied attempt (stage 2), deferred background loop and double fork, recreation after delete, inode reuse, restore after truncate (stage 3, not 4). SQLite row-level cases and proxy-window attribution are covered by fixture tests (`test_sqlite_rows.py`, `test_proxy_window.py`).
 

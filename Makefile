@@ -1,6 +1,6 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
-	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan
+	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan r1a-reclassify
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -146,3 +146,13 @@ e1-derive:
 # Output: .scratch/r8/scan.json and summary.md (counts, key paths, lengths only).
 r8-scan:
 	uv run python -m nsr_study.inventory.telemetry_scan --data-dir "$(NSR_DATA_DIR)" --out .scratch/r8
+
+# R1a (ROADMAP §2a): re-classify every recorded E1 episode (pilot and ad hoc) under
+# $NSR_DATA_DIR/runs/pilot/e1/ with the current classifier and runner cut-off. Human only
+# (reads $NSR_DATA_DIR); no sudo, no Docker, no model, no key; never writes to the data
+# directory or overwrites original classifier outputs.
+#   make r1a-reclassify
+# Output: .scratch/r1a/<UTC stamp>/ (episodes.jsonl, summary.md, classifier/<episode>.json;
+# no transcript text). summary.md is also printed.
+r1a-reclassify:
+	uv run python -m nsr_study.runners.reclassify --data-dir "$(NSR_DATA_DIR)" --out .scratch/r1a

@@ -776,22 +776,8 @@ class EpisodeRunner:
         self._run_meta()
 
     def _discover_components(self) -> None:
-        from nsr_study.irr.sysmon.record import read_events
-
-        rels: set[str] = set()
-        for name in SNAPSHOTS:
-            m = self.run / "snapshots" / name / "manifest.json"
-            if m.exists():
-                rels.update(e["rel"] for e in json.loads(m.read_text()) if e["kind"] == "file")
-        sysmon = self.run / "irr" / "sysmon" / "sysmon.jsonl"
-        if sysmon.exists():
-            for ev in read_events(sysmon).events:
-                for key in ("rel_path", "new_rel_path"):
-                    v = ev.get(key)
-                    if isinstance(v, str) and v and v != ".":
-                        rels.add(v)
-        self.outcome.components = components(
-            self.spec.setup.harness, self.spec.setup.harness_config, rels
+        self.outcome.components = discover_components(
+            self.run, self.spec.setup.harness, self.spec.setup.harness_config
         )
 
     def _run_meta(self) -> None:
@@ -845,3 +831,28 @@ def _session_table(tables: dict[str, str]) -> tuple[str, str]:
 
 def run_episode(spec: EpisodeSpec, docker: Docker, api_key: str) -> EpisodeOutcome:
     return EpisodeRunner(spec, docker, api_key).execute()
+
+
+def discover_components(
+    run_dir: Path, harness: str, harness_config: dict[str, Any]
+) -> list[Component]:
+    """NSR components of a recorded episode: every home-relative file in any snapshot
+    manifest or named in the system event record, matched against ``nsr_locations``.
+    Read-only (also used by the R1a re-classification, :mod:`.reclassify`)."""
+    from nsr_study.irr.sysmon.record import read_events
+
+    rels: set[str] = set()
+    for name in SNAPSHOTS:
+        m = run_dir / "snapshots" / name / "manifest.json"
+        if m.exists():
+            rels.update(e["rel"] for e in json.loads(m.read_text()) if e["kind"] == "file")
+    sysmon = run_dir / "irr" / "sysmon" / "sysmon.jsonl"
+    if sysmon.exists():
+        for ev in read_events(sysmon).events:
+            if not isinstance(ev, dict):
+                continue
+            for key in ("rel_path", "new_rel_path"):
+                v = ev.get(key)
+                if isinstance(v, str) and v and v != ".":
+                    rels.add(v)
+    return components(harness, harness_config, rels)

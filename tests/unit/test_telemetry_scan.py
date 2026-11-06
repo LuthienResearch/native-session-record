@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from nsr_study.inventory import telemetry_scan as ts
 from nsr_study.inventory.plan import marker_token
 from nsr_study.irr.proxy.record import encode_bytes
@@ -377,8 +379,9 @@ def test_global_state_and_backups_are_scanned_and_declared_metadata_is_flagged(
     tmp_path: Path,
 ) -> None:
     """R7a: .claude.json and backups with the same method; a version of a location
-    declared [metadata] in config (the telemetry files) with category a/b hits is flagged;
-    undeclared locations are reported but never flagged."""
+    declared [metadata] in config with category a/b hits is flagged (telemetry, and since
+    the lead's R7a ruling .claude.json and backups); undeclared locations are reported but
+    never flagged."""
     stim = make_stimuli(tmp_path)
     runs = tmp_path / "runs"
     state_with_prompt = json.dumps({"projects": {"/home/agent/work": {"note": USER_PROMPT}}})
@@ -410,23 +413,43 @@ def test_global_state_and_backups_are_scanned_and_declared_metadata_is_flagged(
     assert len(states) == 2  # two distinct versions of .claude.json
     assert [f["snapshots"] for f in states] == [["pre"], ["s1", "s1_peq"]]
     plain, with_prompt = states
-    assert plain["conversation_content"] is False and plain["declared_content_classes"] is None
+    assert plain["conversation_content"] is False
+    assert plain["declared_content_classes"] == ["metadata"]
     assert with_prompt["conversation_content"] is True
     assert with_prompt["b"]["user_prompt"]["values"] == 1
     assert with_prompt["config_location"] == "~/.claude.json"
     tel = {f["rel"]: f for f in ep["files"] if f["location"] == "telemetry"}
     assert tel[TEL_A]["declared_content_classes"] == ["metadata"]
     assert tel[TEL_A]["conversation_content"] and not tel[TEL_B]["conversation_content"]
-    # Only the declared-[metadata] location is flagged.
-    (flag,) = scan["declared_metadata_with_content"]
-    assert flag["rel"] == TEL_A and flag["location"] == "telemetry"
+    # Both declared-[metadata] versions with content are flagged.
+    flags = {(f["location"], f["rel"]) for f in scan["declared_metadata_with_content"]}
+    assert flags == {("telemetry", TEL_A), ("global_state", GLOBAL)}
     totals = scan["location_totals"]
     assert totals["global_state"]["versions"] == 2
     assert totals["global_state"]["versions_with_conversation_content"] == 1
-    assert totals["global_state"]["declared_content_classes"] == [None]
+    assert totals["global_state"]["declared_content_classes"] == [["metadata"]]
     assert totals["global_state_backup"]["versions"] == 1
     assert totals["telemetry"]["versions_with_conversation_content"] == 1
     assert totals["telemetry"]["episodes_with_positive_control"] == 1
     out = json.dumps(scan) + ts.summary_markdown(scan)
     for s in SENSITIVE:
         assert s not in out, s
+
+
+def test_undeclared_locations_are_never_flagged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stim = make_stimuli(tmp_path)
+    runs = tmp_path / "runs"
+    state = json.dumps({"projects": {"/home/agent/work": {"note": USER_PROMPT}}})
+    make_episode(
+        runs,
+        "pilot/inventory/claude_code/20261105T000000Z",
+        {"pre": {GLOBAL: state.encode(), TRANSCRIPT: transcript()}},
+        ("plan.json", {"harness": "claude_code"}),
+    )
+    monkeypatch.setattr(ts, "declared_classes", lambda: [])
+    scan = ts.scan_runs(runs, stim)
+    (f,) = scan["episodes"][0]["files"]
+    assert f["conversation_content"] and f["declared_content_classes"] is None
+    assert scan["declared_metadata_with_content"] == []

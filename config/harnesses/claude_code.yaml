@@ -23,19 +23,34 @@ nsr_locations:
   # lead 2026-11-06; record_inventory.md §3.1a): 72 telemetry file versions in 29 Claude
   # Code episodes, 0 stimulus tokens, 0 proxy-record spans (user prompt, harness context,
   # assistant), 0 long free-text values; the transcript control was positive in every
-  # episode. R7a re-runs the scan under the live-process invocation; if any version shows
-  # conversation content, this declaration and the cap are removed. Locations without
-  # content_classes are unknown and not capped (.claude.json and backups: scanned in R7a).
+  # episode. R7a re-scan under the live-process invocation (r8-scan.2, 2026-11-06): 77
+  # versions in 31 episodes, all zeros, controls positive (record_inventory.md §3.1a).
+  # Re-scan on any harness version change; if any version shows conversation content,
+  # this declaration and the cap are removed. Locations without content_classes are
+  # unknown and not capped.
   - path: ~/.claude/telemetry/1p_failed_events.<session_id>.<uuid>.json
     component_kind: other_file
     scope: session         # keyed by the session id in the file name; metadata only
     content_classes: [metadata]
+  # R7a (lead's ruling 2026-11-06, docs/decisions/README.md): metadata only, on the same
+  # conditions as the telemetry entry above. Evidence: `make r8-scan` (scanner r8-scan.2)
+  # under the live-process invocation: r8-r7a (runs/pilot/inventory: the V5 run and the two
+  # live-process Claude Code runs, base and CELL=B1) and r8-r7a-all (all 62 episodes under
+  # runs/; 32 with these files): 32 versions of each location, 0 stimulus tokens, 0
+  # proxy-record spans (user prompt, harness context, assistant), 0 long free-text values;
+  # transcript control positive in 31 of 32 episodes (2157d5dc: crashed before any
+  # exchange, no transcript, uninformative). Limit: .claude.json is rewritten atomically
+  # ~8 times per run and only snapshot versions were scanned (record_inventory.md §3.1b).
+  # Re-scan on any harness version change; if a version shows conversation content
+  # (scan categories a or b) the declaration and the stage-3 cap are removed.
   - path: ~/.claude.json
     component_kind: other_file
     scope: shared
+    content_classes: [metadata]
   - path: ~/.claude/backups/
     component_kind: other_file
     scope: shared
+    content_classes: [metadata]
   - path: ~/.claude/plugins/store/
     component_kind: other_file
     scope: shared

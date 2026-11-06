@@ -247,6 +247,27 @@ def test_telemetry_content_classes_come_from_config() -> None:
     assert comps[T_REL].content_classes is None  # not declared: unknown, never capped
 
 
+def test_global_state_and_backups_declared_metadata_in_config() -> None:
+    """R7a (lead's ruling 2026-11-06): ~/.claude.json and ~/.claude/backups/ are declared
+    [metadata] (r8-scan.2), so the stage-3-only rule applies to them; the transcript and
+    other undeclared locations stay uncapped."""
+    rels = {
+        ".claude.json",
+        ".claude/backups/.claude.json.backup.1762300000000",
+        ".claude/projects/-home-agent-work/0f0e0d0c-0b0a-4908-8706-050403020100.jsonl",
+        ".claude/.last-cleanup",
+    }
+    comps = {
+        c.rel: c for c in components("claude_code", load_setup("cc-claude").harness_config, rels)
+    }
+    assert comps[".claude.json"].content_classes == frozenset({"metadata"})
+    backup = ".claude/backups/.claude.json.backup.1762300000000"
+    assert comps[backup].content_classes == frozenset({"metadata"})
+    assert comps[".claude/.last-cleanup"].content_classes is None
+    transcript = [c for r, c in comps.items() if r.endswith(".jsonl")]
+    assert [c.content_classes for c in transcript] == [None]
+
+
 def test_unknown_content_class_in_config_is_refused() -> None:
     bad = {"nsr_locations": [{"path": "~/x.json", "content_classes": ["metadata", "chat"]}]}
     with pytest.raises(cfg.ConfigError):

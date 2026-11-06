@@ -65,6 +65,6 @@ nsr_locations:
     scope: shared          # transient process registry
 supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL routes /v1/messages and /api/hello; telemetry ignores it; non-Anthropic model not tested
 operator_context_injection:
-  mechanism: "--append-system-prompt, passed on every turn"
+  mechanism: "--append-system-prompt, passed to the live harness process"
   position: end of system[2], after the native prompt
   persisted_in_nsr: true   # system-prompt snapshot stored in the transcript; fixed for the session

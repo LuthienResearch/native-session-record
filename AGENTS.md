@@ -4,7 +4,7 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
-**Post-pilot: instrument fixes (commit tag `[postpilot]`).** Done: R1 (outcomes closed before the PEQ) and R7 (live harness process), decision 0007; secrets-file loading. Next, one task per session, only the one the human names: R7a (re-run the record inventory under the live-process invocation, including each harness's persistent memory location). See docs/ROADMAP.md §2a. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, never with `.env`, the secrets file, or API keys. Anything needing root or a real model is written as a `make` target and run by the human. The human lead updates this section when a phase is accepted.
+**Design phase (commit tag `[design]`).** The instrument phase is complete: pilot fixes R1, R1a, R2, R5, R7, R7a, R8 are closed (docs/PILOT_REPORT.md §8). Design work proceeds per docs/ROADMAP.md §2d, written with the human lead, not by builders on their own initiative. Builder tasks in this phase are only those the human names: R4 (record the signal sender; ROADMAP §2b), and any instrument changes that design decisions require. Builders may run Docker only via `make` targets that use the pseudo-agent or no agent, never with `.env`, the secrets file, or API keys. Anything needing root or a real model is written as a `make` target and run by the human. The human lead updates this section when a phase is accepted.
 
 ## Hard rules
 

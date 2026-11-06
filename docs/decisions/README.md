@@ -251,6 +251,8 @@ PILOT_REPORT v6 (§8: R3, R6 resolved); ROADMAP §1, §2c, §2c.1, §2d, §2e, �
    diagnostics; E9 on the realised corpus by stratum; PE2/PE5 extensions contingent on
    assurance and budget. E1's four-configuration totals edit accepted.
 
+**2026-11-06: S2.5 second competing event** (lead's ruling, approved 2026-11-06): `subject_ended` (a `subject_caused` crash with no earlier stage-2 event) is a competing event beside the time cap in S2.5 and E10 onset; the 2026-11-06 entry above ("the time cap is the only competing event") is superseded on this point. Amended: `estimands.md` S2.5 and §6 (v0.13), E2.md §2 and §9 (v0.4), matching dictionary §3.4a (v0.23) and SAP §5 (v0.4).
+
 ## Pending
 
 No design change from `docs/PILOT_REPORT.md` §4 is awaiting a decision record, and no

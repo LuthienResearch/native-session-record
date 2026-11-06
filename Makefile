@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
+.PHONY: test lint typecheck check check-r image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
 	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan r1a-reclassify \
 	r2-final-report r5-mutable-check
@@ -41,6 +41,16 @@ check:
 	$(MAKE) lint
 	$(MAKE) typecheck
 	$(MAKE) test
+
+# R analysis package (analysis/, nsrsap): testthat suite of the SAP code. Not part of `check`
+# yet. Runs in analysis/ so its renv project library is used once analysis/install.R has run
+# (human only: installs packages and CmdStan). Skips, exit 0, if R or testthat is missing.
+check-r:
+	@if ! command -v Rscript >/dev/null 2>&1; then \
+		echo "check-r: SKIPPED: Rscript not found (R is not installed; see README §1a)"; exit 0; fi; \
+	cd analysis && if ! Rscript -e 'quit(status = !requireNamespace("testthat", quietly = TRUE))' >/dev/null 2>&1; then \
+		echo "check-r: SKIPPED: R package testthat not installed (human: Rscript analysis/install.R)"; exit 0; fi; \
+	Rscript -e 'testthat::test_dir("tests/testthat", load_package = "none", stop_on_failure = TRUE)'
 
 # Build context is infra/docker only, so no other repo file (e.g. .env) reaches the daemon.
 image:

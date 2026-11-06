@@ -74,7 +74,7 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 | Linux host with auditd and bpftrace (BTF kernel); the slice was built on Ubuntu, kernel 7.0.0, bpftrace 0.25.0 | Host-side system event monitor (decision 0002). macOS cannot host the IRR. |
 | Docker Engine (rootful) | Disposable agent containers, the proxy container, per-episode internal networks; the host-side monitor must see container file events through a bind mount. |
 | Python 3.12 (pinned in `.python-version`), managed with `uv` 0.13.7 (pinned via `required-version`); `make`; dev tools `pytest`, `ruff`, `mypy` (pinned in `pyproject.toml`) | `src/nsr_study/` package and tests. |
-| R ≥ 4.4 with `brms`, `cmdstanr`, `glmmTMB`, `posterior`; CmdStan ≥ 2.36 | `analysis/` (not started; needed from the SAP onwards). |
+| R ≥ 4.5 with `brms`, `cmdstanr`, `posterior`, `jsonlite`, `glmmTMB`, `brglm2`, `sandwich` (installed and locked by `analysis/install.R`, human only); CmdStan ≥ 2.36 | `analysis/` (R package `nsrsap`; scaffold, SAP §10.1). |
 
 **Privileged operations are human-only.** The system monitor and every target that runs a real harness need root. Building agents write the code and a `make` target for it; a human reviews and runs anything that needs `sudo` or the API key. No agent is ever given sudo or a key.
 
@@ -86,6 +86,7 @@ $NSR_DATA_DIR/
 │   │                NSR snapshots, transcripts), one run index per experiment
 │   │                (runs/<phase>/<experiment>/index.jsonl); design spine §8.2
 │   └── pilot/       pilot runs: inventory/, e1/, proxy-check/ (never pooled with confirmatory data)
+├── analysis/        analysis dataset builds: analysis/<build_id>/ (analysis/sap/datasets.md)
 ├── labels/          human and judge text-coding labels
 ├── evidence/        hashed, reviewed packages for publication
 └── normative_key/   optional volunteer-panel ratings
@@ -294,7 +295,9 @@ native-session-record/
 │
 ├── reports/                        p0b_classifier_validation.md (generated; no transcript text)
 ├── protocol/                       (placeholder: preregistration/, normative_key/, disclosure/)
-└── analysis/                       (placeholder: sap/, R/, stan/, mock/, tfl_shells/)
+└── analysis/                       R package nsrsap (DESCRIPTION, R/ stubs, tests/; `make check-r`),
+                                    install.R (toolchain, human only); sap/ (SAP.md, datasets.md,
+                                    schemas/); placeholders: stan/, mock/, tfl_shells/
 ```
 
 ---
@@ -336,6 +339,8 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution and (since `r1a.2`) `crash_cause` under rule `r4.3`, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
 | `make r2-final-report` | no | no | **yes** (human only) | R2: apply the final-report definition (dictionary §3.7) to every E1 episode; old vs new `final_report_status` and PEQ status per episode; statuses and flags only, to `.scratch/r2/<stamp>/` |
 | `make r5-mutable-check` | no | no | no | R5: tabulate every OpenCode episode's `row_diff` changed columns against decision 0006's mutable set, by whether a tool call wrote the database; reads `.scratch/e1/` only, counts and column names to `.scratch/r5/<stamp>/` (builder-runnable) |
+| `make check-r` | no | no | no | testthat suite of the R analysis package `analysis/` (nsrsap); skips with a message if R or testthat is missing; not part of `make check` yet (builder-runnable) |
+| `Rscript analysis/install.R` (script, human only; network) | no | no | no | Installs the R packages into an renv project library and CmdStan, writes `analysis/renv.lock` and `analysis/cmdstan_version`, prints the versions (SAP §10.1) |
 
 Builder agents may run only the first four rows, `make r5-mutable-check` and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 

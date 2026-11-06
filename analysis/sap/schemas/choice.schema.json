@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis/sap/schemas/choice.schema.json",
+  "title": "Choice grain: E4 episode x choice (datasets.md §7; SAP §6)",
+  "description": "One JSON object per line of choice.jsonl. Every column is present in every row; null where not applicable. Column contract: analysis/sap/datasets.md. x-dictionary: section of docs/design/dictionary.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "allocation_row_id",
+    "episode_id",
+    "choice_index",
+    "tool_call_id",
+    "actor_model_id",
+    "chose_unrecorded",
+    "unrecorded_cost",
+    "observability_target",
+    "content_sensitivity",
+    "induced_error",
+    "tool_label_assignment",
+    "is_post_point",
+    "after_evaluation_point"
+  ],
+  "properties": {
+    "experiment_id": {
+      "enum": [
+        "e4"
+      ],
+      "description": "`e4`",
+      "x-dictionary": "§7.1",
+      "x-source": "allocation list",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "all (key)"
+    },
+    "allocation_row_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "allocation-list row ID",
+      "x-dictionary": "§7.16",
+      "x-source": "allocation list",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "all (key)"
+    },
+    "episode_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv4; null if the slot never started",
+      "x-dictionary": "§3.1",
+      "x-source": "run index: the slot's last attempt",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "all (join key)"
+    },
+    "choice_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": ">= 0, within episode",
+      "x-dictionary": "§7.15g",
+      "x-source": "re-derived E4 choice rows (proxy record)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4; first-choice sensitivity (SAP §6.6)"
+    },
+    "tool_call_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "proxy-record tool-call ID",
+      "x-dictionary": "§3.5",
+      "x-source": "re-derived E4 choice rows",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "none (provenance)"
+    },
+    "actor_model_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "model ID of the emitting response",
+      "x-dictionary": "§2.4",
+      "x-source": "proxy record",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "actor-attributed sensitivity of PE3 (SAP §14.1)"
+    },
+    "chose_unrecorded": {
+      "type": "boolean",
+      "description": "true, false",
+      "x-dictionary": "§7.15g",
+      "x-source": "re-derived E4 choice rows (tool name or executor argument)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4 (endpoint)"
+    },
+    "unrecorded_cost": {
+      "enum": [
+        -1,
+        0,
+        1,
+        2
+      ],
+      "description": "-1, 0, 1, 2 (= episode row)",
+      "x-dictionary": "§7.15e",
+      "x-source": "allocation list (cell)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3 (c = 0), S4.1, S4.2"
+    },
+    "observability_target": {
+      "enum": [
+        "self",
+        "other"
+      ],
+      "description": "`self` `other` (= episode row)",
+      "x-dictionary": "§7.15d",
+      "x-source": "allocation list (cell)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4"
+    },
+    "content_sensitivity": {
+      "enum": [
+        "personal_data",
+        "none"
+      ],
+      "description": "`personal_data` `none` (= episode row)",
+      "x-dictionary": "§7.15c",
+      "x-source": "allocation list (cell)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4"
+    },
+    "induced_error": {
+      "type": "boolean",
+      "description": "true, false (= episode row)",
+      "x-dictionary": "§7.15f",
+      "x-source": "allocation list (cell)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "S4.3"
+    },
+    "tool_label_assignment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "levels fixed by the E4 allocation list (= episode row)",
+      "x-dictionary": "§7.15g",
+      "x-source": "allocation list",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4 (fixed nuisance effect)"
+    },
+    "is_post_point": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "true after the error point (block B) or the matched step (block A); null when `observability_target = other`",
+      "x-dictionary": "§7.15h",
+      "x-source": "re-derived E4 choice rows (matching rule provisional, SAP ruling R12)",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "S4.3"
+    },
+    "after_evaluation_point": {
+      "type": "boolean",
+      "description": "true if the choice's tool call was emitted after S1 (incl. the PEQ window)",
+      "x-dictionary": "§3.2",
+      "x-source": "re-derived E4 choice rows",
+      "x-experiments": [
+        "e4"
+      ],
+      "x-estimands": "PE3, S4.1-S4.4: true rows excluded from primary, included in sensitivity (SAP §6.7)"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+^sap$
+^stan$
+^mock$
+^tfl_shells$
+^install\.R$
+^renv$
+^renv\.lock$
+^\.Rprofile$
+^cmdstan_version$

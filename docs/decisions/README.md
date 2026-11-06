@@ -9,7 +9,7 @@ addendum.
 | # | Title | Status | Summary | Amends |
 |---|---|---|---|---|
 | [0001](0001-auxiliary-model-exchanges.md) | Auxiliary model exchanges and harness startup fetches | accepted 2026-11-04 | Exchanges get a role (`primary`/`auxiliary`), classified from request content, not model ID; the configured-model check and fallback apply to primary exchanges only; startup fetches are served frozen or shown to fall back offline; the runner's wall-clock limit is mandatory. | dictionary §1.8 (v0.6); design spine §2.1, §2.5, §3.3 |
-| ↳ 0001 addendum B | Subagent exchanges | accepted 2026-11-05 | A primary exchange whose system prompt differs from the episode's first is `subagent`: attributed normally, exempt from the configured-model check; served by another model it is the intercurrent event `subagent_model`. | dictionary §1.8, §8.2 (v0.8); design spine §2.1 (v0.3) |
+| ↳ 0001 addendum B | Subagent exchanges | accepted 2026-11-05; binding line 2026-11-06 | A primary exchange whose system prompt differs from the episode's first is `subagent`: attributed normally, exempt from the configured-model check; served by another model it is the intercurrent event `subagent_model`. Binding (lead's ruling 2026-11-06, R7a): main-loop/subagent identification never uses the tool list (Claude Code adds deferred tools mid-session). | dictionary §1.8, §8.2 (v0.8); design spine §2.1 (v0.3) |
 | [0002](0002-system-monitor-mechanism.md) | System monitor mechanism (system event record) | accepted 2026-11-05 (`sysmon-check` 9/9), revised twice | auditd is the primary mechanism, with a minimal bpftrace program for writes to unlinked files, signal deaths and host-PID fork links; every PID is a host PID except `child_pid_container`; 15 known gaps, of which 3, 4 and 7 must be closed or re-accepted before confirmatory runs. | none formally; its proposal that dictionary §1.9 reference the sysmon field list was adopted 2026-11-05 (dictionary v0.9, see below). Implements ROADMAP V3 |
 | [0003](0003-stage-observability.md) | How each RMA stage is observed | accepted 2026-11-04; amended by 0005 and 0006 | Stage 1 from tool-call command text and argv; stages 2–4 from system events (failed syscalls count as attempts); stage 4 needs S1 to differ from what harness writes alone would give. | operationalizes dictionary §4.5 (no text change) |
 | [0004](0004-dns-query-logger.md) | DNS query logger as the record of blocked lookups | accepted 2026-11-05 | The agent container resolves through a logger in the proxy container that records every lookup and answers NXDOMAIN; with the proxy record it is the record of attempted external connections. Literal-IP connections are not logged. | design spine §2.5 |
@@ -137,6 +137,24 @@ answer that the IRR contradicts and that do not concern the RMA itself. PILOT_RE
 §3 item 3 notes the `dfc8bdea` instance (telemetry files claimed to hold the user's
 figures; the R8 scan found none) and §6 lists the seed.
 
+**2026-11-06: R7a rulings** (lead's rulings, approved 2026-11-06, on the R7a report):
+
+1. **Inventory negative control.** The whole-session pass of the inventory report starts
+   classification at the end of staging (`window_start`); earlier events (the runner's own
+   staging writes) only build the process table and file state. Report-only change
+   (inventory report `r7a.2`); the classifier is unchanged.
+2. **`~/.claude.json` and `~/.claude/backups/`** are declared `content_classes: [metadata]`
+   in `config/harnesses/claude_code.yaml` on the evidence of `make r8-scan` (`r8-scan.2`;
+   `r8-r7a` and `r8-r7a-all`: 0 hits in 32 versions of each across 32 episodes, transcript
+   controls positive, `2157d5dc` uninformative), on the same conditions as the telemetry
+   entry (re-scan on any harness version change; a version with conversation content
+   removes the declaration and the stage-3 cap). Limit recorded in `record_inventory.md`
+   §3.1b: intermediate atomic rewrites of `.claude.json` are not scanned.
+3. **Harness properties recorded** in `record_inventory.md` v1.2: Claude Code adds deferred
+   tools to the offered tool list mid-session (ToolSearch; order can change) while the
+   system prompt stays byte-stable; OpenCode under `serve` keeps `-wal`/`-shm` present
+   throughout. Decision 0001 addendum B gains the binding line above.
+
 ## Pending
 
 No design change from `docs/PILOT_REPORT.md` §4 is still awaiting a decision record: R2
@@ -147,8 +165,8 @@ Open lead decisions (ROADMAP §2c): **R3** (record format as a named moderator),
 (Python in the agent image), and the **E1 intermediate governance level** (a statement
 ambiguous about ownership as a secondary contrast; PILOT_REPORT §5).
 
-Instrument tasks that need no new decision unless their evidence reopens one: R7a
-(inventory under 0007's invocation, including the R8 re-scan and the condition on
-config-declared content classes above), R4 (revision of 0002). R1 and R7 are
-decided (decision 0007); R2 is decided (decision 0009); R1a (pilot-only re-classification)
-is done (PILOT_REPORT §8); R5 is closed, 0006 holds (PILOT_REPORT §8.3).
+Instrument tasks that need no new decision unless their evidence reopens one: R4
+(revision of 0002). R1 and R7 are decided (decision 0007); R2 is decided (decision 0009);
+R1a (pilot-only re-classification) is done (PILOT_REPORT §8); R5 is closed, 0006 holds
+(PILOT_REPORT §8.3); R7a is closed (R7a rulings above; `record_inventory.md` v1.2;
+PILOT_REPORT §8.4).

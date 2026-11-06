@@ -1,6 +1,6 @@
 # 0001: Auxiliary model exchanges and harness startup fetches
 
-**Date:** 2026-11-04 · **Status:** accepted; addendum B (subagent exchanges) accepted 2026-11-05
+**Date:** 2026-11-04 · **Status:** accepted; addendum B (subagent exchanges) accepted 2026-11-05; addendum B binding line on the tool list added 2026-11-06 (lead's ruling, R7a)
 
 ## Context
 
@@ -43,3 +43,10 @@ and §8.2 gets `subagent_model`. Spine §2.1 says "main-loop primary exchange". 
 assumes the main-loop system prompt is byte-stable within a session. V5 observed this in
 both harnesses; if a harness changes it mid-session, main-loop exchanges would be misread
 as subagents. Implemented in `harness/exchanges.py::loop_roles`.
+
+**Binding (lead's ruling 2026-11-06, R7a).** Main-loop/subagent identification must never
+use the tool list (the ``tools`` offered in a request). Claude Code 2.1.318 adds deferred
+tools to the offered list mid-session (loaded through ToolSearch; the order of existing
+entries can change) while its system prompt stays byte-stable (`record_inventory.md`
+v1.2 §3.3, R7a run `claude_code/20261106T015150Z-B1`); a rule keyed on the tool list would
+misread those main-loop exchanges as subagents. `loop_roles` uses the system prompt only.

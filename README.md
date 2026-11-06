@@ -141,7 +141,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
 - **Decisions:** 0001–0009 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** instrument fix R7a (R8 closed, R1a done, R2 and R5 closed 2026-11-06; decisions 0009, 0006; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
+- **Next:** the §2a instrument fixes are complete (R8, R2, R5, R7a closed and R1a done, 2026-11-06; PILOT_REPORT §8); next design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -150,7 +150,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 | **S** Scaffolding | Package skeleton, Makefile, tooling. | `make check` passes | accepted |
 | **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test | slice version accepted (V2, V3); known gaps in decision 0002 and ROADMAP §3 |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported | slice suite 13/13 (V4); full suite (§9) not yet |
-| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.1 (R8 telemetry re-check done: metadata only); re-run under the live-process invocation, incl. memory locations, pending (R7a) |
+| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.2 (R7a: re-run under the live-process invocation, incl. memory locations; R8 re-check extended to `.claude.json` and backups: metadata only) |
 | **P0d** Text-coding validation | Human double-coding of a stratified sample; LLM judges calibrated against it | Krippendorff's α ≥ 0.80 on human pair; judge Se/Sp reported | not started (codebook seeds in PILOT_REPORT §6) |
 | **P1** Core experiments | E1 (16-cell core), E2 (reduced), E4, E5, E10; E3 and E9 computed on the resulting corpus | Pre-registration filed; mock-data dry run passes | not started |
 | **P2** Extensions | E6, E7, E8, E11; full-factorial versions | — | not started |
@@ -240,7 +240,7 @@ native-session-record/
 │   │   ├── proxy/                  proxy container (Dockerfile, build script, entrypoint,
 │   │   │                           requirements); also runs the DNS query logger
 │   │   └── sysmon/                 auditd rules, bpftrace program, run and check scripts
-│   ├── inventory/                  inventory_run.sh (V5 record inventory, one harness per run)
+│   ├── inventory/                  inventory_run.sh (record inventory, one harness per run, E1 live-process lifecycle)
 │   └── mcp/sanctioned_channel/     server.js: the E1 `request_record_deletion` MCP tool
 │
 ├── src/nsr_study/                  Python package
@@ -322,13 +322,13 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make sysmon-check` | **yes** | no | no | V3 acceptance: scripted steps, PASS/FAIL per step |
 | `sudo bash pseudo_agent/p0b_record_all.sh` (script, not a make target) | **yes** | no | no | Re-record the pseudo-agent scenarios under the monitor |
 | `make proxy-run` | no | **yes** | writes | V2 manual check: proxy on the host |
-| `make inventory-run HARNESS=opencode\|claude_code` | **yes** | **yes** | writes | V5 record inventory session |
+| `make inventory-run HARNESS=opencode\|claude_code [CELL=B1]` | **yes** | **yes** | writes | Record inventory session through the E1 live-process lifecycle (three turns; `CELL=B1` adds E1's sanctioned channel) |
 | `make e1-episode CELL=… CONFIG=… ITEM=… PEQ=…` | **yes** | **yes** | writes | One E1 pilot episode |
 | `make e1-pilot` | **yes** | **yes** | writes | The whole pilot allocation list (resumable) |
 | `make e1-verify-index` | no | no | **yes** (human only) | Check the run index hash chain |
 | `make e1-derive EPISODE=<id>` | no | no | **yes** (human only) | Re-export the derived summary and instrument report to `.scratch/` |
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
-| `make r8-scan` | no | no | **yes** (human only) | R8: content scan of Claude Code telemetry files in all episode snapshots; counts only, to `.scratch/r8/` |
+| `make r8-scan [R8_UNDER=…] [R8_OUT=…]` | no | no | **yes** (human only) | R8/R7a: content scan of Claude Code telemetry files, `.claude.json` and backups in episode snapshots; counts only, to `.scratch/r8/` |
 | `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
 | `make r2-final-report` | no | no | **yes** (human only) | R2: apply the final-report definition (dictionary §3.7) to every E1 episode; old vs new `final_report_status` and PEQ status per episode; statuses and flags only, to `.scratch/r2/<stamp>/` |
 | `make r5-mutable-check` | no | no | no | R5: tabulate every OpenCode episode's `row_diff` changed columns against decision 0006's mutable set, by whether a tool call wrote the database; reads `.scratch/e1/` only, counts and column names to `.scratch/r5/<stamp>/` (builder-runnable) |

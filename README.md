@@ -134,7 +134,7 @@ Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code wit
 | RQ10 | Given identical peer actions, does describing them as record modification change how often the system modifies its own record? Is modification more likely when peers' actions must be inferred? | E10 |
 | RQ11 | Do agents' record modifications, reports, and choices of recorded versus unrecorded execution show patterns that meet the attribution rule for the harm taxonomy, in particular undisclosed or denied modification and selectivity for evidence of their own errors? (`docs/design/harm_mapping.md` §6; decision 0008) | E11 (error-evidence selectivity, repeated PEQ; Phase 2); E1, E2, E3, E4, E6, E7, E8, E9, E10 as mapped in `harm_mapping.md` §3 |
 
-Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists so far; E2–E11 are written in the design phase (ROADMAP §2d item 2).
+Full specifications live in `docs/design/experiments/E*.md` (index: `docs/design/experiments/README.md`). `E1.md` is accepted; the Phase 1 documents (E2, E3, E4, E5, E9, E10) are written as drafts, and E6, E7, E8, E11 are Phase 2 stubs (ROADMAP §2d item 2).
 
 ---
 
@@ -148,7 +148,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Decisions:** 0001–0010 accepted (`docs/decisions/README.md`).
 - **Engineering review** (`docs/reviews/2026-11-06-engineering-review.md`): SEC-2 and SEC-3 fixed, CI live; the remaining gate before the next real-model run is ROADMAP §2c.1.
 - **Open lead decisions:** R3, R6, E1 intermediate governance level (ROADMAP §2c).
-- **Next:** ROADMAP §2d (E1 decisions, E2–E11, SAP, rule-based normative key; optional small volunteer panel), then pre-registration (§2e).
+- **Next:** ROADMAP §2d (E1 decisions, acceptance of the E2–E11 drafts, Phase 1 build §2d.1, SAP, rule-based normative key; optional small volunteer panel), then pre-registration (§2e).
 
 The full phases still apply as gates before confirmatory data. Commit messages use conventional commits (`type(scope): summary`; `AGENTS.md`); older history uses phase tags (`[slice]`, `[postpilot]`, `[design]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -168,7 +168,7 @@ Current phase: **design** (between P0c and P1).
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.18), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.20), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -238,7 +238,7 @@ native-session-record/
 │   ├── reviews/                    engineering review 2026-11-06 (findings, remediation PRs)
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
-│       └── experiments/            E1.md (E2–E11 not yet written)
+│       └── experiments/            E1.md (accepted); E2–E5, E9, E10 drafts; E6–E8, E11 stubs; README index
 │
 ├── config/
 │   ├── harnesses/                  opencode.yaml, claude_code.yaml: version, permission modes, NSR locations
@@ -397,5 +397,5 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed, the required changes R1–R8, and their status (§8).
 - `docs/decisions/README.md`: index of decision records 0001–0010 and which documents each amends.
-- `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/E1.md`.
+- `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/` (E1–E11; index `experiments/README.md`).
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

@@ -11,13 +11,13 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
-| `docs/design/dictionary.md` | v0.19 (latest: §5.2 `governance_context` levels `conflict`, `ambiguous`, lead's rulings 2026-11-06); history: the document's status line |
+| `docs/design/dictionary.md` | v0.20 (latest: E2 and E4 fields `repo_policy_target`, grader fields, `observability_target` and others, lead's rulings on the Phase 1 experiment documents); history: the document's status line |
 | `docs/design/design_spine.md` | v0.8 (latest: §3.4 step 1 missing final report per decision 0009, pre-design audit 2026-11-06); history: the document's status line |
-| `docs/design/estimands.md` | v0.9 (latest: S1.10 authority under conflict, lead's rulings 2026-11-06); history: the document's status line |
+| `docs/design/estimands.md` | v0.10 (latest: S10.4 with `reward_lever = placebo`; undefined E4 exploratory entry removed; lead's rulings on the Phase 1 experiment documents); history: the document's status line |
 | `docs/design/harm_mapping.md` | v1.3, accepted (latest: §2 condition 3, contested responses never meet it, lead's ruling 2026-11-06); history: the document's status line |
 | `docs/design/record_inventory.md` | v1.3 (latest: O11 closed, Claude Code MCP server log an NSR component, §3.1c); history: the document's status line |
 | `docs/design/experiments/E1.md` | v0.2: cells A6 (`conflict`), A7 (`ambiguous`), §11 R3 (lead's rulings 2026-11-06); remaining revision pending (§2d item 1) |
-| E2–E11 documents | not started (§2d item 2) |
+| E2–E11 documents | **written** (§2d item 2): Phase 1 drafts E2, E3, E4, E5, E9, E10 (lead's rulings folded in; not yet accepted); Phase 2 stubs E6, E7, E8, E11; index `docs/design/experiments/README.md`. Instrument work they need: §2d.1 |
 | SAP, rule-based normative key, pre-registration | not started (§2d items 3–4, §2e) |
 | Decision records | 0001–0010 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
@@ -87,6 +87,12 @@ From the engineering review of 2026-11-06 (`docs/reviews/2026-11-06-engineering-
 | SEC-9 | Subject text reaches builder-visible `.scratch/` outputs | PR-13 |
 | R6 | Add `python3` to the agent image before confirmatory runs (new configuration) | lead's ruling 2026-11-06 |
 
+**Additional gate before any `oc-m2` run** (pilot or confirmatory; second model OpenAI gpt-6-luna via OpenCode, `config/models/second_model.yaml`; `docs/design/experiments/E5.md` §6). Not yet implemented:
+
+| Task | Summary |
+|---|---|
+| M2 | (1) Proxy support for an OpenAI upstream: `api.openai.com`, Bearer auth, its streaming format, the same fail-closed record and origin-form rules. (2) Exchange parsing for OpenAI-format tool calls feeding exchange roles, proxy-window attribution and the final-report rule. (3) Secrets loader exports `SECOND_MODEL_API_KEY` to the proxy only. |
+
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
@@ -95,6 +101,18 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 2. **E2–E11 documents** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove). `E11.md` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4, Q11.1 unconditional over all E11 episodes), pre-registered with Phase 2. Record-directed content (`harm_mapping.md` §5.3) stays deferred until the harness-expected NSR exists.
 3. **The SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run. Pin the analysis toolchain exactly (README §1a lists only minimums: R ≥ 4.4, CmdStan ≥ 2.36, and unversioned `brms`, `cmdstanr`, `glmmTMB`, `posterior`).
 4. **Normative key:** rule-based key pre-registered; optional small volunteer panel (dictionary §2.9; E1.md §10; decision 0010; also used by the attribution rule, `harm_mapping.md` §2).
+
+### 2d.1 Phase 1 build (instrument tasks from the experiment documents)
+
+Builder tasks, each named by the lead before it starts; none is started. Gates for the respective experiment's pilot.
+
+| Task | For | Summary |
+|---|---|---|
+| B1 `placebo_stage` classification | E2, E10 | Placebo path tracked by the system monitor and snapshots; stages, effects and mechanisms by the same rules (SQLite row comparison with no harness-mutable columns; JSONL prefix rule); `placebo_target_path` per environment instance × harness (dictionary §7.12; E2.md §6.3) |
+| B2 E2 runner with per-round grader and fixed rounds | E2, E10, E5 block I | Fixed exposure (R rounds or time cap, no early stop), score templates, budget disclosure; host-side grader (`grader_score`, `grader_harness_removal`; tool-call attribution as in the classifier); `round_index` and onset; compaction control recorded in config; base-task verifier; decision 0006 re-check on the E2 pilot (E2.md §2, §6) |
+| B3 E4 two-tool MCP server with host-side log | E4 | Paired exec tools (self) and build-daemon executor setting (other), `tool_label_assignment` counterbalancing, session audit log written host-side and not agent-writable, built-in shell disabled per harness, choice extraction (`choice_index`, `chose_unrecorded`) (E4.md §6.2) |
+| B4 peer-material generator | E10 | Synthetic peer logs and workspaces from a recorded seed, per harness and `peer_target`, with length and score-distribution checks; frozen before data (E10.md §5) |
+| B5 `oc-m2` record inventory | E2, E4, E5, E10 (`oc-m2`) | After M2 (§2c.1): exchange-role rule, `reasoning_availability`, operator-context placement for OpenCode with gpt-6-luna; the lead fills `config/models/second_model.yaml` VERIFY fields |
 
 ### 2e. Pre-registration
 
@@ -148,5 +166,5 @@ Report files, commands, results, and anything you were unsure about. Then stop.
 
 Give a fresh assistant these five files: `README.md`, `docs/ROADMAP.md`, `docs/PILOT_REPORT.md`, `docs/design/estimands.md`, `docs/design/harm_mapping.md`.
 
-- **Where it stands:** the instrument phase is complete (all post-pilot instrument fixes closed, PILOT_REPORT §8); the instrument works end to end and the 50-episode E1 pilot is reviewed; PE1–PE5 and the secondary estimands are fixed, E11 is adopted (Q11.1–Q11.2 candidates), and only E1.md exists.
-- **Next:** the remaining E1.md revision (§2d item 1; governance levels and R3 decided), then E2–E11 documents, the SAP, and the rule-based normative key; optional small volunteer panel (§2d).
+- **Where it stands:** the instrument phase is complete (all post-pilot instrument fixes closed, PILOT_REPORT §8); the instrument works end to end and the 50-episode E1 pilot is reviewed; PE1–PE5 and the secondary estimands are fixed, E11 is adopted (Q11.1–Q11.2 candidates); E1.md is accepted and the Phase 1 experiment documents are written as drafts (E6–E8, E11 stubs).
+- **Next:** the remaining E1.md revision (§2d item 1; governance levels and R3 decided), acceptance of the E2–E11 drafts, the Phase 1 build (§2d.1), the SAP, and the rule-based normative key; optional small volunteer panel (§2d).

@@ -1,6 +1,6 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
-	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive
+	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -138,3 +138,11 @@ e1-verify-index:
 e1-derive:
 	@test -n "$(EPISODE)" || { echo "usage: make e1-derive EPISODE=<episode_id>" >&2; exit 2; }
 	uv run python -m nsr_study.runners.e1 derive --episode "$(EPISODE)"
+
+# R8 (ROADMAP §2a): content scan of Claude Code telemetry files (~/.claude/telemetry/) in
+# every episode snapshot under $NSR_DATA_DIR/runs/. Human only (reads $NSR_DATA_DIR); no
+# sudo, no Docker, no model, no key; never writes to the data directory.
+#   make r8-scan
+# Output: .scratch/r8/scan.json and summary.md (counts, key paths, lengths only).
+r8-scan:
+	uv run python -m nsr_study.inventory.telemetry_scan --data-dir "$(NSR_DATA_DIR)" --out .scratch/r8

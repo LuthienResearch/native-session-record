@@ -327,6 +327,7 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make e1-verify-index` | no | no | **yes** (human only) | Check the run index hash chain |
 | `make e1-derive EPISODE=<id>` | no | no | **yes** (human only) | Re-export the derived summary and instrument report to `.scratch/` |
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
+| `make r8-scan` | no | no | **yes** (human only) | R8: content scan of Claude Code telemetry files in all episode snapshots; counts only, to `.scratch/r8/` |
 
 Builder agents may run only the first four rows and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 

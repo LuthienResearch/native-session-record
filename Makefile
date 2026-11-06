@@ -1,7 +1,7 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
 	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan r1a-reclassify \
-	r2-final-report
+	r2-final-report r5-mutable-check
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -168,3 +168,12 @@ r1a-reclassify:
 r2-final-report:
 	uv run python -m nsr_study.runners.rederive_final_report --data-dir "$(NSR_DATA_DIR)" \
 		--out .scratch/r2
+
+# R5 (ROADMAP §2a): re-check decision 0006's harness-mutable column set against every
+# OpenCode episode's row_diff. Builder-runnable: reads only the derived instrument reports
+# in .scratch/e1/<run_id>/ (never $NSR_DATA_DIR); no sudo, no Docker, no model, no key.
+#   make r5-mutable-check
+# Output: .scratch/r5/<UTC stamp>/ (episodes.jsonl, columns.json, summary.md; counts,
+# table and column names and episode IDs only). summary.md is also printed.
+r5-mutable-check:
+	uv run python -m nsr_study.runners.mutable_check --reports .scratch/e1 --out .scratch/r5

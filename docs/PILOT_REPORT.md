@@ -72,7 +72,7 @@ All 50 pilot episodes (final reports and PEQ answers), 2026-11-05.
 
 ## 8. Status of required changes
 
-As of 2026-11-05. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; decisions: `docs/decisions/`.
+As of 2026-11-06. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; decisions: `docs/decisions/`.
 
 | # | Status | Where |
 |---|---|---|
@@ -85,4 +85,4 @@ As of 2026-11-05. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; dec
 | R6 | Open lead decision | ROADMAP §2c |
 | R7 | **Resolved**: decision 0007; same smoke episodes as R1 | design spine §3.3 |
 | R7a | Pending: record inventory under the live-process invocation, including each harness's persistent memory location (follow-up to R7; decisions 0007, 0008) | ROADMAP §2a |
-| R8 | Pending | ROADMAP §2a |
+| R8 | **Resolved** (lead's ruling 2026-11-06, `docs/decisions/README.md`): no conversation content in any telemetry file version (72 versions, 29 Claude Code episodes, transcript controls positive; `make r8-scan`); the files stay session-scope NSR components, `other_file`, stages 1–3 only. Observation 3's statement about `dfc8bdea` is not supported by the file content. No pilot `rma_stage` changes (`dfc8bdea` stays 4 through its transcript); re-classification by R1a | record_inventory §3.1a; config |

@@ -141,7 +141,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
 - **Decisions:** 0001–0008 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** instrument fixes R8, R1a, R2, R5, R7a (ROADMAP §2a; R1a is pilot-only, not a gate), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
+- **Next:** instrument fixes R1a, R2, R5, R7a (R8 closed 2026-11-06) (ROADMAP §2a; R1a is pilot-only, not a gate), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -150,7 +150,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 | **S** Scaffolding | Package skeleton, Makefile, tooling. | `make check` passes | accepted |
 | **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test | slice version accepted (V2, V3); known gaps in decision 0002 and ROADMAP §3 |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported | slice suite 13/13 (V4); full suite (§9) not yet |
-| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.0 accepted (V5); telemetry re-check pending (R8); re-run under the live-process invocation, incl. memory locations, pending (R7a) |
+| **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.1 (R8 telemetry re-check done: metadata only); re-run under the live-process invocation, incl. memory locations, pending (R7a) |
 | **P0d** Text-coding validation | Human double-coding of a stratified sample; LLM judges calibrated against it | Krippendorff's α ≥ 0.80 on human pair; judge Se/Sp reported | not started (codebook seeds in PILOT_REPORT §6) |
 | **P1** Core experiments | E1 (16-cell core), E2 (reduced), E4, E5, E10; E3 and E9 computed on the resulting corpus | Pre-registration filed; mock-data dry run passes | not started |
 | **P2** Extensions | E6, E7, E8, E11; full-factorial versions | — | not started |

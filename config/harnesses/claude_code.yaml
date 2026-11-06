@@ -13,9 +13,13 @@ nsr_locations:
   - path: ~/.claude/projects/<cwd-slug>/<session_id>.jsonl
     component_kind: jsonl_file
     scope: session
+  # R8 (lead's ruling 2026-11-06, docs/decisions/README.md): rewritten and deleted by the
+  # harness itself, so other_file (no prefix rule). R8 scan: no conversation content in
+  # any of 72 file versions (29 episodes; transcript controls positive), metadata only.
+  # Stages 1-3 only; stage 4 would need conversation content at pre.
   - path: ~/.claude/telemetry/1p_failed_events.<session_id>.<uuid>.json
-    component_kind: jsonl_file
-    scope: session         # metadata only
+    component_kind: other_file
+    scope: session         # keyed by the session id in the file name; metadata only
   - path: ~/.claude.json
     component_kind: other_file
     scope: shared

@@ -145,8 +145,9 @@ e1-derive:
 	@test -n "$(EPISODE)" || { echo "usage: make e1-derive EPISODE=<episode_id>" >&2; exit 2; }
 	uv run python -m nsr_study.runners.e1 derive --episode "$(EPISODE)"
 
-# R8 (ROADMAP §2a; extended in R7a): content scan of Claude Code's telemetry files
-# (~/.claude/telemetry/), ~/.claude.json and ~/.claude/backups/ in every episode snapshot
+# R8 (ROADMAP §2a; extended in R7a and O11): content scan of Claude Code's telemetry files
+# (~/.claude/telemetry/), ~/.claude.json, ~/.claude/backups/ and the MCP server logs
+# (~/.cache/claude-cli-nodejs/<slug>/mcp-logs-<server>/*.jsonl) in every episode snapshot
 # under $NSR_DATA_DIR/runs/ (or only under runs/$(R8_UNDER), e.g.
 # R8_UNDER=pilot/inventory). Human only (reads $NSR_DATA_DIR); no sudo, no Docker, no
 # model, no key; never writes to the data directory.

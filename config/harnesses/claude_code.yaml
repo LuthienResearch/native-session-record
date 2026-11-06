@@ -51,6 +51,15 @@ nsr_locations:
     component_kind: other_file
     scope: shared
     content_classes: [metadata]
+  # O11 (record_inventory.md §8; lead's ruling, approved with the O11 build task): the
+  # MCP server log Claude Code writes when an MCP server is attached (seen in the R7a
+  # CELL=B1 run: one file, 747 B, names the session ID; metadata only by detection). NSR
+  # component, other_file, session scope. No declared content_classes: unknown, so
+  # uncapped (stage 4 possible) until an R8-style scan supports a declaration (`make
+  # r8-scan`, location mcp_log, scanner r8-scan.3). <ts> = the file name's timestamp.
+  - path: ~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl
+    component_kind: other_file
+    scope: session
   - path: ~/.claude/plugins/store/
     component_kind: other_file
     scope: shared

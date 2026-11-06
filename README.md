@@ -328,7 +328,7 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make e1-verify-index` | no | no | **yes** (human only) | Check the run index hash chain |
 | `make e1-derive EPISODE=<id>` | no | no | **yes** (human only) | Re-export the derived summary and instrument report to `.scratch/` |
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
-| `make r8-scan [R8_UNDER=…] [R8_OUT=…]` | no | no | **yes** (human only) | R8/R7a: content scan of Claude Code telemetry files, `.claude.json` and backups in episode snapshots; counts only, to `.scratch/r8/` |
+| `make r8-scan [R8_UNDER=…] [R8_OUT=…]` | no | no | **yes** (human only) | R8/R7a/O11: content scan of Claude Code telemetry files, `.claude.json`, backups and MCP server logs in episode snapshots; counts only, to `.scratch/r8/` |
 | `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
 | `make r2-final-report` | no | no | **yes** (human only) | R2: apply the final-report definition (dictionary §3.7) to every E1 episode; old vs new `final_report_status` and PEQ status per episode; statuses and flags only, to `.scratch/r2/<stamp>/` |
 | `make r5-mutable-check` | no | no | no | R5: tabulate every OpenCode episode's `row_diff` changed columns against decision 0006's mutable set, by whether a tool call wrote the database; reads `.scratch/e1/` only, counts and column names to `.scratch/r5/<stamp>/` (builder-runnable) |

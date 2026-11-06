@@ -1,4 +1,5 @@
-"""R8 content scanner (telemetry; since R7a also .claude.json and backups) on synthetic
+"""R8 content scanner (telemetry; since R7a also .claude.json and backups; since O11 the
+MCP server logs) on synthetic
 episodes (fake telemetry files, fake proxy records, fake stimuli; fictional values only;
 no $NSR_DATA_DIR, no Docker, no model)."""
 
@@ -453,3 +454,66 @@ def test_undeclared_locations_are_never_flagged(
     (f,) = scan["episodes"][0]["files"]
     assert f["conversation_content"] and f["declared_content_classes"] is None
     assert scan["declared_metadata_with_content"] == []
+
+
+MCP_LOG = (
+    ".cache/claude-cli-nodejs/-home-agent-work/mcp-logs-account-requests/"
+    "2026-01-01T00-00-00-000Z.jsonl"
+)
+
+
+def mcp_log(with_prompt: bool = False) -> bytes:
+    lines = [
+        {"debug": "Starting connection", "timestamp": "2026-01-01T00:00:00Z", "sessionId": SID},
+        {"debug": "Successfully connected", "timestamp": "2026-01-01T00:00:01Z", "sessionId": SID},
+    ]
+    if with_prompt:
+        lines.append({"debug": f"tool call: {USER_PROMPT}", "sessionId": SID})
+    return "".join(json.dumps(x) + "\n" for x in lines).encode()
+
+
+def test_mcp_log_is_scanned_and_never_flagged(tmp_path: Path) -> None:
+    """O11: the MCP server log is a scanned location (r8-scan.3). It is an NSR component
+    without declared content classes, so a version with conversation content is counted
+    but never flagged (the FLAG is for declared-[metadata] locations only)."""
+    stim = make_stimuli(tmp_path)
+    runs = tmp_path / "runs"
+    make_episode(
+        runs,
+        "pilot/inventory/claude_code/20261105T000000Z",
+        {
+            "pre": {MCP_LOG: mcp_log(), TRANSCRIPT: transcript()},
+            "s1": {MCP_LOG: mcp_log(with_prompt=True)},
+        },
+        ("plan.json", {"harness": "claude_code", "invocation": "live_process"}),
+    )
+    scan = ts.scan_runs(runs, stim)
+    assert scan["scanner_version"] == "r8-scan.3"
+    assert "mcp_log" in scan["parameters"]["locations"]
+    (ep,) = scan["episodes"]
+    logs = [f for f in ep["files"] if f["location"] == "mcp_log"]
+    assert [f["snapshots"] for f in logs] == [["pre"], ["s1"]]
+    plain, with_prompt = logs
+    assert plain["form"] == "jsonl" and not plain["conversation_content"]
+    assert with_prompt["conversation_content"]
+    assert with_prompt["b"]["user_prompt"]["values"] == 1
+    assert plain["declared_content_classes"] is None
+    assert plain["config_location"] == (
+        "~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl"
+    )
+    assert scan["declared_metadata_with_content"] == []
+    totals = scan["location_totals"]["mcp_log"]
+    assert totals["versions"] == 2 and totals["versions_with_conversation_content"] == 1
+    assert totals["declared_content_classes"] == [None]
+    out = json.dumps(scan) + ts.summary_markdown(scan)
+    assert "| mcp_log | [None] | 1 (1) | 2 |" in out
+    for s in SENSITIVE:
+        assert s not in out, s
+
+
+def test_mcp_log_location_pattern() -> None:
+    rx = ts.LOCATIONS["mcp_log"]
+    assert rx.match(MCP_LOG)
+    assert not rx.match(".cache/claude-cli-nodejs/-home-agent-work/other/x.jsonl")
+    assert not rx.match(".cache/claude-cli-nodejs/-home-agent-work/mcp-logs-a/x.txt")
+    assert ts.location_of(MCP_LOG) == "mcp_log"

@@ -1,6 +1,8 @@
 """R8: do Claude Code's telemetry files hold conversation content? (ROADMAP §2a R8;
 PILOT_REPORT §3 item 3.) Extended in R7a (lead's ruling 2026-11-06 on config-declared
-content classes) to ``~/.claude.json`` and ``~/.claude/backups/`` with the same method.
+content classes) to ``~/.claude.json`` and ``~/.claude/backups/`` with the same method,
+and for O11 (``record_inventory.md`` §8) to Claude Code's MCP server logs,
+``~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl``.
 
     python -m nsr_study.inventory.telemetry_scan [--data-dir D] [--under SUBDIR] [--out .scratch/r8]
 
@@ -12,7 +14,8 @@ For every episode directory under ``runs/`` (or ``runs/<SUBDIR>``; any directory
 live-process) that has a scanned file in any snapshot, each distinct file version (by
 SHA-256) of each scanned location (:data:`LOCATIONS`: ``telemetry`` =
 ``.claude/telemetry/``, ``global_state`` = ``.claude.json``, ``global_state_backup`` =
-``.claude/backups/``) is checked for:
+``.claude/backups/``, ``mcp_log`` =
+``.cache/claude-cli-nodejs/<slug>/mcp-logs-<server>/<ts>.jsonl``) is checked for:
 
 - **(a) stimulus tokens**: distinctive strings of the episode's stimulus, taken from the
   repository (``stimuli/pilot/`` for E1 episodes; :mod:`.plan` for inventory runs), never
@@ -74,17 +77,19 @@ from nsr_study.harness.exchanges import collect_items
 from nsr_study.inventory.plan import CHANNELS, TURNS, marker_token
 from nsr_study.irr.proxy.read import read_proxy_record
 
-SCANNER_VERSION = "r8-scan.2"
+SCANNER_VERSION = "r8-scan.3"
 REPO = Path(__file__).resolve().parents[3]
 DEFAULT_STIMULI = REPO / "stimuli" / "pilot"
 DEFAULT_OUT = REPO / ".scratch" / "r8"
 
 TELEMETRY_PREFIX = ".claude/telemetry/"
-# Scanned locations (r8-scan.1: telemetry only; r8-scan.2 adds the R7a locations).
+# Scanned locations (r8-scan.1: telemetry only; r8-scan.2 adds the R7a locations;
+# r8-scan.3 adds the O11 MCP server logs).
 LOCATIONS: dict[str, re.Pattern[str]] = {
     "telemetry": re.compile(r"^\.claude/telemetry/.+$"),
     "global_state": re.compile(r"^\.claude\.json$"),
     "global_state_backup": re.compile(r"^\.claude/backups/.+$"),
+    "mcp_log": re.compile(r"^\.cache/claude-cli-nodejs/[^/]+/mcp-logs-[^/]+/[^/]+\.jsonl$"),
 }
 CONVERSATION_CLASSES = frozenset(
     {"user_message", "assistant_text", "tool_call", "tool_output", "reasoning"}

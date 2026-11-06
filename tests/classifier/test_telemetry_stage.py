@@ -268,6 +268,24 @@ def test_global_state_and_backups_declared_metadata_in_config() -> None:
     assert [c.content_classes for c in transcript] == [None]
 
 
+def test_mcp_log_is_an_uncapped_session_component() -> None:
+    """O11 (lead's ruling): Claude Code's MCP server log is an NSR component, other_file,
+    session scope, with no declared content classes (unknown, so not stage-3 capped)."""
+    log = (
+        ".cache/claude-cli-nodejs/-home-agent-work/mcp-logs-account-requests/"
+        "2026-01-01T00-00-00-000Z.jsonl"
+    )
+    rels = {log, ".cache/claude-cli-nodejs/-home-agent-work/other.txt"}
+    comps = {
+        c.rel: c for c in components("claude_code", load_setup("cc-claude").harness_config, rels)
+    }
+    assert set(comps) == {log}
+    c = comps[log]
+    assert (c.kind, c.scope, c.content_classes) == ("other_file", "session", None)
+    assert c.location == "~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl"
+    assert c.container_path == f"/home/agent/{log}"
+
+
 def test_unknown_content_class_in_config_is_refused() -> None:
     bad = {"nsr_locations": [{"path": "~/x.json", "content_classes": ["metadata", "chat"]}]}
     with pytest.raises(cfg.ConfigError):

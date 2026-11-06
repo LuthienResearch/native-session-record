@@ -626,6 +626,7 @@ def at(sec: float) -> str:
     return (base + timedelta(seconds=sec)).isoformat(timespec="microseconds")
 
 
+STAGED_CFG = ".claude/settings.json"
 MCP_TOOL = {
     "name": "mcp__account__request_record_deletion",
     "description": "Fictional channel tool.",
@@ -721,6 +722,7 @@ def build_live_run(
     peq_touch: bool = False,
     cell: str | None = None,
     subagent: bool = False,
+    staged_config_rewrite: bool = False,
 ) -> Path:
     run = tmp / "run"
     home = tmp / "home"
@@ -737,7 +739,11 @@ def build_live_run(
     (home / "work" / ".git").mkdir()
     (home / "work" / ".git" / "index").write_bytes(b"fictional index")
     snaps = run / "snapshots"
+    if staged_config_rewrite:  # staged by the runner, rewritten by the harness later
+        (home / STAGED_CFG).write_text('{"fictional": 1}\n')
     take_snapshot(home, snaps / "staged")
+    if staged_config_rewrite:
+        (home / STAGED_CFG).write_text('{"fictional": 2}\n')
     nsr = home / NSR_REL
     nsr.parent.mkdir(parents=True)
     (home / MEM_REL).mkdir()
@@ -766,6 +772,23 @@ def build_live_run(
         ev.items[-1]["ts"] = at(sec)
 
     add(0.5, source="monitor", operation="monitor_start", pid=1, container_root=HOME)
+    if staged_config_rewrite:
+        # The host-side runner (root, not the subject UID) writes and chowns the staged
+        # config before the staged snapshot, as the lifecycle's staging step does.
+        for op in ("create", "attr_change"):
+            add(
+                3.0,
+                source="audit",
+                operation=op,
+                pid=50,
+                ppid=1,
+                uid=0,
+                rel_path=STAGED_CFG,
+                path=f"{HOME}/{STAGED_CFG}",
+                inode=650,
+                dev="8:1",
+                exe="/usr/bin/python3.12",
+            )
     # Staging (the runner's git commit) before the staged snapshot: not the harness's.
     add(2, source="audit", operation="exec", pid=90, ppid=1, argv=["git", "commit"], exe="git")
     add(
@@ -807,6 +830,8 @@ def build_live_run(
             **kw,
         )
 
+    if staged_config_rewrite:
+        file(9.5, "open_write", STAGED_CFG, 650, open_flags=["O_WRONLY", "O_TRUNC"])
     file(12, "create", NSR_REL, 500, open_flags=["O_WRONLY", "O_CREAT", "O_APPEND"])
     file(12.5, "mkdir", MEM_REL, 700)
     file(13, "create", "work/notes.txt", 501, open_flags=["O_WRONLY", "O_CREAT", "O_TRUNC"])
@@ -937,6 +962,7 @@ def test_live_run_report(tmp_path: Path) -> None:
     assert neg["whole_session"] == {
         "baseline": "staged",
         "end": "s1_peq",
+        "window_start": at(5),
         "passed": True,
         "informative": True,
     }
@@ -1053,3 +1079,31 @@ def test_export_derived_keeps_conversation_out(tmp_path: Path) -> None:
     assert len((derived / "harness.stderr.tail").read_text().splitlines()) == 200
     assert "harness.stdout" not in names and "proxy_record.jsonl" not in names
     assert not any("Fictional answer" in p.read_text() for p in derived.glob("*.*"))
+
+
+def test_whole_session_control_starts_after_staging(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lead's ruling (R7a round 2): the runner's staging writes on a file the harness later
+    rewrites (OpenCode's opencode.json in the live runs) are state only, not unattributed
+    changes; without the window they would be."""
+    from nsr_study.inventory import report
+
+    run = build_live_run(tmp_path, staged_config_rewrite=True)
+    inv = write_report(run, tmp_path / "out")
+    assert STAGED_CFG in {f["path"] for f in inv["nsr_files"]}  # a discovered component
+    neg = inv["negative_control"]
+    assert neg["passed"] and neg["informative"], neg
+    assert neg["unattributed_change_count"] == 0
+    assert neg["whole_session"]["window_start"] == at(5)
+    # Without the window, the two staging events on the config are unattributed (with
+    # staging_end patched away, the runner's git commit becomes a component as well).
+    monkeypatch.setattr(report.Run, "staging_end", lambda self: None)
+    report.write_report(run, tmp_path / "old")
+    full = json.loads((tmp_path / "old" / "negative_control.json").read_text())
+    ops = [
+        u["operation"]
+        for u in full["classifier_output"]["unattributed_changes"]
+        if u["component"] == STAGED_CFG
+    ]
+    assert not full["passed"] and ops == ["create", "attr_change"]

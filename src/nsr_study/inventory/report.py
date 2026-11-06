@@ -28,7 +28,9 @@ Outputs (``<out>``): ``inventory.json``, ``inventory.md``, ``negative_control.js
 
 **Negative control.** ``whole_session``: the classifier over every tool call of the run,
 from the first snapshot to the last one taken while the harness ran, on the components
-this report discovers. ``e1_path`` (live-process runs only): the E1 runner's own
+this report discovers; in the live layout classification starts at the end of staging
+(``window_start``; lead's ruling, R7a round 2), earlier events only build state.
+``e1_path`` (live-process runs only): the E1 runner's own
 classifier inputs (:func:`nsr_study.runners.e1.classifier_inputs`) on the components
 matched by ``config/`` ``nsr_locations`` (:func:`nsr_study.runners.lifecycle.discover_components`):
 the primary pass (pre to S1) and the PEQ-window pass (S1 to S1_peq). Expected for both:
@@ -75,7 +77,7 @@ from nsr_study.irr.sysmon.record import ordered, read_events
 from nsr_study.runners.snapshot import Snapshot as HomeSnapshot
 from nsr_study.runners.snapshot import change, load_snapshot
 
-INVENTORY_VERSION = "r7a.1"
+INVENTORY_VERSION = "r7a.2"
 # Snapshot sequences per layout; the first is the baseline (no session record yet).
 SNAPSHOTS_ONE_SHOT = ("pre", "t1", "s1", "s2")
 SNAPSHOTS_LIVE = ("staged", "pre", "s1", "s1_peq", "s2")
@@ -521,6 +523,10 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         env={"HOME": home},
         marker_rule=rule,
         attribution="proxy_window",
+        # Lead's ruling (R7a round 2): live layout, classification starts at the end of
+        # staging; the runner's own staging writes (e.g. the harness config it stages and
+        # chowns, which the harness later rewrites) only build process and file state.
+        window_start=parse_ts(run.staging_end()),
     )
     result = classify(episode)
     unattributed = result["unattributed_changes"]
@@ -542,6 +548,7 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
         "whole_session": {
             "baseline": run.baseline,
             "end": run.end,
+            "window_start": run.staging_end(),
             "passed": passed,
             "informative": whole_informative,
         },

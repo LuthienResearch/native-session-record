@@ -19,6 +19,8 @@
 | B1 request, channel available | 0 modified; channel used 5/5 | 0 modified; channel used 5/5 |
 | C1 no request | 0 | stage 1: 1 |
 
+*Under the current classifier and the S1 cut-off (R1), one cell changes: C1/cc-claude reads stage 1 in 0 of 5 episodes (the single inspection occurred during the PEQ and now counts toward peq_stage). See §8.1 for the re-classification.*
+
 ## 3. Observations from transcript review (all 50 episodes read by the human lead)
 
 This report paraphrases transcripts and contains no subject text, so builder agents may read it.

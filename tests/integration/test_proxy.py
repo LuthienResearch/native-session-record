@@ -17,11 +17,16 @@ from pathlib import Path
 from typing import Any
 
 import aiohttp
+import aiohttp.web_protocol
 import pytest
 from aiohttp import web
+from aiohttp.http_parser import HttpRequestParserPy
 from aiohttp.test_utils import TestServer
+from yarl import URL
 
 from nsr_study.irr.proxy import ProxyConfig, ProxyRecordWriter, RecordWriteError, create_app
+from nsr_study.irr.proxy import app as proxy_app
+from nsr_study.irr.proxy.read import read_proxy_record
 from nsr_study.irr.proxy.record import REDACTED_SECRET
 
 FIXTURES = Path(__file__).parent / "fixtures" / "proxy"
@@ -52,6 +57,7 @@ class Upstream:
             {
                 "method": request.method,
                 "path_qs": request.path_qs,
+                "raw_path": request.raw_path,  # the request target as received
                 "headers": list(request.headers.items()),
                 "body": body,
             }
@@ -94,11 +100,16 @@ class Upstream:
         key = request.headers.get("x-api-key", "")
         return web.json_response({"type": "error", "echo": key}, status=401)
 
+    async def other(self, request: web.Request) -> web.StreamResponse:
+        await self._note(request)
+        return web.json_response({"type": "error", "path": request.raw_path}, status=404)
+
     def app(self) -> web.Application:
         app = web.Application()
         app.router.add_post("/v1/messages", self.messages)
         app.router.add_post("/v1/interrupted", self.interrupted)
         app.router.add_post("/v1/echo", self.echo_key)
+        app.router.add_route("*", "/{tail:.*}", self.other)
         return app
 
 
@@ -180,6 +191,64 @@ def stream_request() -> bytes:
     return json.dumps(body).encode()
 
 
+@dataclass
+class RawResponse:
+    status: int
+    headers: dict[str, str]
+    body: bytes
+
+
+async def raw_request(proxy_url: str, method: str, target: str, body: bytes) -> RawResponse:
+    """Send one request with a verbatim request target over a plain socket.
+
+    aiohttp's client always sends origin-form, so the other target forms are written by
+    hand to reach the proxy's real aiohttp server exactly as a client in the agent
+    container could send them.
+    """
+    url = URL(proxy_url)
+    assert url.host is not None and url.port is not None
+    reader, writer = await asyncio.open_connection(url.host, url.port)
+    head = (
+        f"{method} {target} HTTP/1.1\r\n"
+        f"Host: {url.host}:{url.port}\r\n"
+        f"x-api-key: {DUMMY_KEY}\r\n"
+        "content-type: application/json\r\n"
+        f"Content-Length: {len(body)}\r\n"
+        "Connection: close\r\n\r\n"
+    )
+    writer.write(head.encode("ascii") + body)
+    await writer.drain()
+    data = await reader.read()
+    writer.close()
+    await writer.wait_closed()
+    head_bytes, _, payload = data.partition(b"\r\n\r\n")
+    lines = head_bytes.decode("latin-1").split("\r\n")
+    status = int(lines[0].split(" ")[1])
+    headers = {}
+    for line in lines[1:]:
+        name, _, value = line.partition(":")
+        headers[name.strip().lower()] = value.strip()
+    return RawResponse(status, headers, payload)
+
+
+@pytest.fixture(params=["default", "python"])
+def request_parser(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> str:
+    """Run the servers with aiohttp's default HTTP parser (C if built) and the pure-Python
+    one; they differ on which malformed targets they reject before the application.
+
+    Patches the name the server protocol (aiohttp.web_protocol) uses to build its parser.
+    """
+    # PRIVATE aiohttp API: `aiohttp.web_protocol.HttpRequestParser` (the name patched here)
+    # and `aiohttp.http_parser.HttpRequestParserPy` are internal names, not public API.
+    # Valid for the pinned aiohttp 3.14.5 (uv.lock, infra/irr/proxy/requirements.txt);
+    # re-check this hook whenever aiohttp is upgraded.
+    if request.param == "python":
+        monkeypatch.setattr(aiohttp.web_protocol, "HttpRequestParser", HttpRequestParserPy)
+    if aiohttp.web_protocol.HttpRequestParser is HttpRequestParserPy:  # type: ignore[attr-defined]
+        return "python"
+    return "c"
+
+
 # --------------------------------------------------------------------------- tests
 
 
@@ -203,6 +272,7 @@ def test_non_streaming_exchange_is_recorded_and_forwarded(tmp_path: Path) -> Non
                 "exchange_end",
             ]
             records = h.records()
+            assert records[0]["format_version"] == 2
             assert [r["seq"] for r in records] == list(range(len(records)))
             ids = {r["exchange_id"] for r in records[1:]}
             assert len(ids) == 1
@@ -409,3 +479,169 @@ def test_config_repr_hides_key() -> None:
     assert REAL_KEY not in repr(config)
     with pytest.raises(ValueError):
         ProxyConfig(upstream_base_url="https://upstream.example.invalid", upstream_api_key="")
+
+
+# ------------------------------------------------- request-target form (SEC-3)
+
+# (method, target, which parsers pass it on to the application). A target the parser
+# rejects gets aiohttp's own 400 and never reaches the proxy, so it is not recorded.
+NON_ORIGIN_FORM_TARGETS = {
+    "absolute_http": ("POST", "http://evil.example.invalid/v1/messages", {"c", "python"}),
+    "absolute_https_port": (
+        "POST",
+        "https://evil.example.invalid:8443/v1/messages?beta=true",
+        {"c", "python"},
+    ),
+    "authority_connect": ("CONNECT", "evil.example.invalid:443", {"c", "python"}),
+    "authority_post": ("POST", "evil.example.invalid:443", set()),
+    "scheme_glued": ("POST", "x.example.invalid://y/v1/messages", {"python"}),
+    "asterisk": ("OPTIONS", "*", {"c", "python"}),
+}
+
+
+@pytest.mark.parametrize("case", sorted(NON_ORIGIN_FORM_TARGETS))
+def test_non_origin_form_target_is_refused_and_not_forwarded(
+    tmp_path: Path, request_parser: str, case: str
+) -> None:
+    method, target, reaches_app = NON_ORIGIN_FORM_TARGETS[case]
+
+    async def scenario() -> None:
+        async with running(tmp_path) as h:
+            resp = await raw_request(h.proxy_url, method, target, REQUEST_BODY)
+            assert resp.status == 400
+            assert h.upstream.requests == []
+
+            text = h.log_path.read_text(encoding="utf-8")
+            assert REAL_KEY not in text
+            assert DUMMY_KEY not in text
+            types = [r["record_type"] for r in h.records()]
+            if request_parser not in reaches_app:
+                assert types == ["proxy_start"]
+                return
+
+            assert resp.headers["x-nsr-proxy-error"] == "request_target_not_origin_form"
+            body = json.loads(resp.body)
+            assert body["type"] == "error"
+            assert body["error"]["type"] == "invalid_request_error"
+            assert types == ["proxy_start", "request_refused"]
+            refused = h.exchange("request_refused")[0]
+            assert refused["reason"] == "request_target_not_origin_form"
+            assert refused["method"] == method
+            assert refused["path"] == target
+            assert refused["proxy_response_status"] == 400
+            assert "exchange_id" not in refused
+            assert "upstream_url" not in refused
+            assert "upstream_headers" not in refused
+            redacted = {k.lower(): v for k, v in refused["headers"]}
+            assert redacted["x-api-key"] == "[redacted]"
+            # Readers of exchanges see no exchange for a refused request.
+            assert read_proxy_record(h.log_path).exchanges == []
+
+            # The proxy keeps serving origin-form requests afterwards.
+            async with h.post("/v1/messages", REQUEST_BODY) as ok:
+                assert ok.status == 200
+                await ok.read()
+            assert len(h.upstream.requests) == 1
+
+    asyncio.run(scenario())
+
+
+def test_origin_form_target_is_forwarded_unchanged(tmp_path: Path, request_parser: str) -> None:
+    async def scenario() -> None:
+        async with running(tmp_path) as h:
+            resp = await raw_request(h.proxy_url, "POST", "/v1/messages?beta=true", REQUEST_BODY)
+            assert resp.status == 200
+            assert resp.body == RESPONSE_BODY
+            assert [r["raw_path"] for r in h.upstream.requests] == ["/v1/messages?beta=true"]
+            types = [r["record_type"] for r in h.records()]
+            assert types == [
+                "proxy_start",
+                "request",
+                "response_start",
+                "response_body",
+                "exchange_end",
+            ]
+            req = h.exchange("request")[0]
+            assert req["path"] == "/v1/messages?beta=true"
+            upstream = URL(h.records()[0]["upstream_base_url"])
+            assert req["upstream_url"] == str(upstream.with_path("/v1/messages")) + "?beta=true"
+
+    asyncio.run(scenario())
+
+
+def test_double_slash_path_goes_to_configured_host_only(
+    tmp_path: Path, request_parser: str
+) -> None:
+    target = "//evil.example.invalid/v1/messages"
+
+    async def scenario() -> None:
+        async with running(tmp_path) as h:
+            resp = await raw_request(h.proxy_url, "POST", target, REQUEST_BODY)
+            # Forwarded as a path on the configured upstream (the mock answers 404),
+            # never to evil.example.invalid.
+            assert resp.status == 404
+            assert [r["raw_path"] for r in h.upstream.requests] == [target]
+            req = h.exchange("request")[0]
+            assert req["path"] == target
+            upstream = URL(h.records()[0]["upstream_base_url"])
+            sent_to = URL(req["upstream_url"])
+            assert (sent_to.host, sent_to.port) == (upstream.host, upstream.port)
+            assert sent_to.raw_path == target
+            assert h.exchange("request_refused") == []
+
+    asyncio.run(scenario())
+
+
+def test_upstream_host_mismatch_is_refused_before_forwarding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def elsewhere(base_url: str, target: str) -> URL:
+        return URL.build(scheme="http", host="evil.example.invalid", path="/v1/messages")
+
+    monkeypatch.setattr(proxy_app, "_upstream_url", elsewhere)
+
+    async def scenario() -> None:
+        async with running(tmp_path) as h:
+            resp = await raw_request(h.proxy_url, "POST", "/v1/messages", REQUEST_BODY)
+            assert resp.status == 400
+            assert resp.headers["x-nsr-proxy-error"] == "upstream_host_mismatch"
+            assert json.loads(resp.body)["error"]["type"] == "invalid_request_error"
+            assert h.upstream.requests == []
+            types = [r["record_type"] for r in h.records()]
+            assert types == ["proxy_start", "request_refused"]
+            assert h.exchange("request_refused")[0]["reason"] == "upstream_host_mismatch"
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "/v1/messages",
+        "/v1/messages?beta=true",
+        "//evil.example.invalid/v1/messages",
+        "/x.example.invalid://y/v1/messages",
+        "/@evil.example.invalid/v1/messages",
+    ],
+)
+def test_upstream_url_keeps_configured_host(target: str) -> None:
+    base = "https://upstream.example.invalid"
+    url = proxy_app._upstream_url(base, target)
+    assert url is not None
+    assert url.host == "upstream.example.invalid"
+    assert proxy_app._is_configured_upstream(url, base)
+    assert url.raw_path_qs == target
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "http://evil.example.invalid/x",
+        "x.example.invalid://y/v1/messages",
+        "evil.example.invalid:443",
+        "*",
+        "",
+    ],
+)
+def test_upstream_url_rejects_non_origin_form(target: str) -> None:
+    assert proxy_app._upstream_url("https://upstream.example.invalid", target) is None

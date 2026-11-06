@@ -23,6 +23,16 @@ if the response has not started, otherwise the connection to the harness is clos
 without completing the response) and every later request is refused without being
 forwarded.
 
+Request targets (SEC-3): only origin-form targets (starting with ``/``) are forwarded.
+Absolute-form, authority-form and asterisk-form targets, and any target whose upstream
+URL would not have the configured upstream host and port, get a 400 with an
+Anthropic-shaped error body and one ``request_refused`` record; nothing is sent upstream
+and the key is not used. The upstream URL is built with ``URL.build`` from the configured
+base's components and the target's path and query, never by joining strings, and the
+host is checked before every forward. ``request_refused`` carries a ``refusal_id``, not an
+``exchange_id``, so readers of exchanges skip it. Request targets the HTTP parser itself
+rejects (aiohttp answers 400) never reach the proxy and are not recorded.
+
 Slice limitations (close before confirmatory runs; see ROADMAP §3):
 - one fsync per record, done synchronously on the event loop; this serializes all
   concurrent exchanges on disk I/O, which is accepted for the pilot;
@@ -41,6 +51,7 @@ from typing import Any
 
 import aiohttp
 from aiohttp import web
+from aiohttp.typedefs import Handler
 from multidict import CIMultiDict
 from yarl import URL
 
@@ -48,7 +59,9 @@ from nsr_study.irr.proxy.record import ProxyRecordWriter, RecordWriteError, enco
 
 log = logging.getLogger("nsr_study.irr.proxy")
 
-PROXY_RECORD_FORMAT_VERSION = 1
+# 1: slice (V2). 2: adds the ``request_refused`` record type (SEC-3); every v1 record type
+# is unchanged, so a v1 record is also a valid v2 record.
+PROXY_RECORD_FORMAT_VERSION = 2
 
 REDACTED = "[redacted]"
 
@@ -143,10 +156,12 @@ def _upstream_request_headers(request: web.Request, api_key: str) -> CIMultiDict
     return out
 
 
-def _error_response(status: int, error_kind: str, message: str) -> web.Response:
+def _error_response(
+    status: int, error_kind: str, message: str, error_type: str = "api_error"
+) -> web.Response:
     """Anthropic-shaped error body, so harnesses surface it like an API error."""
     return web.json_response(
-        {"type": "error", "error": {"type": "api_error", "message": message}},
+        {"type": "error", "error": {"type": error_type, "message": message}},
         status=status,
         headers={"x-nsr-proxy-error": error_kind},
     )
@@ -154,6 +169,95 @@ def _error_response(status: int, error_kind: str, message: str) -> web.Response:
 
 def _record_unavailable() -> web.Response:
     return _error_response(503, "record_write_failed", "proxy record unavailable; not forwarded")
+
+
+# ``request_refused`` reasons.
+REFUSED_NOT_ORIGIN_FORM = "request_target_not_origin_form"
+REFUSED_HOST_MISMATCH = "upstream_host_mismatch"
+
+
+def _is_origin_form(target: str) -> bool:
+    """RFC 9112 §3.2.1 origin-form: an absolute path (optionally with a query)."""
+    return target.startswith("/")
+
+
+def _upstream_url(base_url: str, target: str) -> URL | None:
+    """Upstream URL for an origin-form request target; None if the target is not one.
+
+    Scheme, user info, host and port come only from the configured base. The target's
+    path is appended to the base's path and forwarded with its query exactly as received
+    (a fragment is dropped; clients do not send one). No string is ever parsed as a URL
+    here, so a target can never supply an authority.
+    """
+    if not _is_origin_form(target):
+        return None
+    base = URL(base_url)
+    path_and_query = target.partition("#")[0]
+    path, _, query = path_and_query.partition("?")
+    return URL.build(
+        scheme=base.scheme,
+        user=base.raw_user,
+        password=base.raw_password,
+        host=base.raw_host or "",
+        port=base.explicit_port,
+        path=base.raw_path.rstrip("/") + path,
+        query_string=query,
+        encoded=True,
+    )
+
+
+def _is_configured_upstream(url: URL, base_url: str) -> bool:
+    """Whether ``url`` points at the configured upstream host and port."""
+    base = URL(base_url)
+    return (
+        url.host is not None
+        and url.host == base.host
+        and url.scheme == base.scheme
+        and url.port == base.port
+    )
+
+
+def _refuse(request: web.Request, reason: str) -> web.Response:
+    """Record a refused request (no key, nothing forwarded) and answer 400.
+
+    If the record cannot be written, answer as for any record failure (503).
+    """
+    writer = request.app[WRITER_KEY]
+    refusal_id = str(uuid.uuid4())
+    # Neither the target nor any header is logged: both are client-controlled.
+    log.warning("refused request %s: %s", refusal_id, reason)
+    if writer.failed:
+        return _record_unavailable()
+    try:
+        writer.write(
+            "request_refused",
+            {
+                "refusal_id": refusal_id,
+                "reason": reason,
+                "method": request.method,
+                "path": request.raw_path,
+                "http_version": f"{request.version.major}.{request.version.minor}",
+                "headers": _header_pairs(request.headers),
+                "proxy_response_status": 400,
+            },
+        )
+    except RecordWriteError:
+        return _record_unavailable()
+    return _error_response(
+        400,
+        reason,
+        "request refused by proxy: only origin-form request targets for the configured "
+        "upstream are forwarded",
+        error_type="invalid_request_error",
+    )
+
+
+@web.middleware
+async def _origin_form_only(request: web.Request, handler: Handler) -> web.StreamResponse:
+    """Refuse non-origin-form targets before routing, including ones no route matches."""
+    if not _is_origin_form(request.raw_path):
+        return _refuse(request, REFUSED_NOT_ORIGIN_FORM)
+    return await handler(request)
 
 
 def _take_sse_events(buffer: bytearray) -> list[bytes]:
@@ -222,8 +326,14 @@ class _Exchange:
             log.error("refusing %s %s: proxy record failed", request.method, request.path)
             return _record_unavailable()
 
+        base_url = self.config.upstream_base_url
+        upstream_url = _upstream_url(base_url, request.raw_path)
+        if upstream_url is None:
+            return _refuse(request, REFUSED_NOT_ORIGIN_FORM)
+        if not _is_configured_upstream(upstream_url, base_url):
+            return _refuse(request, REFUSED_HOST_MISMATCH)
+
         body = await request.read()
-        upstream_url = URL(self.config.upstream_base_url.rstrip("/") + request.raw_path)
         upstream_headers = _upstream_request_headers(request, self.config.upstream_api_key)
         try:
             self.write(
@@ -409,7 +519,7 @@ async def _on_cleanup(app: web.Application) -> None:
 
 def create_app(config: ProxyConfig, writer: ProxyRecordWriter) -> web.Application:
     """Build the proxy application. The writer must redact ``config.upstream_api_key``."""
-    app = web.Application(client_max_size=config.max_request_bytes)
+    app = web.Application(client_max_size=config.max_request_bytes, middlewares=[_origin_form_only])
     app[CONFIG_KEY] = config
     app[WRITER_KEY] = writer
     app.on_startup.append(_on_startup)

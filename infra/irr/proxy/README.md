@@ -19,11 +19,14 @@ from its own environment (`--key-env`). Credential header values are written as
 `[redacted]`; any occurrence of the real key anywhere in a record is replaced by
 `[redacted:upstream_key]` before the line is written.
 
-## Record format (`format_version` 1)
+## Record format (`format_version` 2)
 
 One JSONL file per episode, opened `O_APPEND`, mode 0600. Every line has `record_type`,
 `seq` (per proxy process), `ts` (UTC, ISO 8601, microseconds) and `monotonic_ns`.
 Each line is written and fsynced before the bytes it describes are forwarded.
+
+Versions: `1` is the slice format (V2). `2` adds `request_refused` (SEC-3); every other
+record type is unchanged, so a version 1 record is read the same way.
 
 | `record_type` | Written | Fields |
 |---|---|---|
@@ -33,6 +36,7 @@ Each line is written and fsynced before the bytes it describes are forwarded.
 | `response_chunk` | SSE: one per event, before forwarding it | `chunk_index`, `partial` (bytes not ending in a blank line: stream end or interruption), `data` |
 | `response_body` | non-streaming: before forwarding | `body` |
 | `exchange_end` | last record of an exchange | `completion_status` (`complete` / `interrupted`), `interruption_reason` (`upstream_unreachable`, `upstream_disconnected`, `client_disconnected`, `cancelled`, or null), `chunk_count`, `body_bytes_forwarded`, optional `proxy_response_status` |
+| `request_refused` | instead of `request`, for a request that is not forwarded (since `format_version` 2; see below) | `refusal_id`, `reason` (`request_target_not_origin_form` or `upstream_host_mismatch`), `method`, `path` (the request target as received), `http_version`, `headers` (as received, credentials redacted), `proxy_response_status` (`400`) |
 | `proxy_stop` | on clean shutdown | — |
 
 Headers are ordered `[name, value]` pairs, duplicates kept. Payloads (`body`, `data`)
@@ -41,6 +45,27 @@ concatenated `response_chunk` payloads of an exchange equal the bytes forwarded.
 
 `exchange_end` with `complete` is written before the harness sees the end of the
 response. An exchange with no `exchange_end` was cut off by a record write failure.
+
+## Request targets (SEC-3)
+
+Only origin-form request targets (starting with `/`, e.g. `/v1/messages?beta=true`) are
+forwarded. The upstream URL takes its scheme, host and port from `--upstream` only; the
+target supplies the path and query, passed on as received. Before every forward the
+proxy checks that the URL's host, scheme and port are the configured upstream's.
+
+Absolute-form (`http://host/path`), authority-form (`host:443`, e.g. `CONNECT`),
+asterisk-form (`*`) and scheme-glued targets (`x.example.invalid://y/v1/messages`), and
+any failed host check, are refused: the client gets `400` with an Anthropic-style body
+(`{"type": "error", "error": {"type": "invalid_request_error", ...}}`) and header
+`x-nsr-proxy-error: <reason>`, one `request_refused` line is written, nothing is sent
+upstream and the real key is not used. If the record has failed, the answer is the usual
+`503`. The proxy log shows only the `refusal_id` and reason, never the target.
+
+`request_refused` has no `exchange_id`, so exchange readers (`read_proxy_record`, the
+runner's proxy watch) skip it: a refused request is never an exchange and never counts as
+an upstream failure. A target aiohttp's HTTP parser rejects itself (for example
+`POST host:443`, or a scheme-glued target under the C parser) gets aiohttp's own `400`
+before it reaches the proxy and is not recorded.
 
 ## Fail closed
 

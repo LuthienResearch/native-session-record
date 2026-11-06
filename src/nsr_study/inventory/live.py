@@ -1,6 +1,6 @@
 """Record inventory run under the E1 live-process invocation (ROADMAP R7a; decision 0007).
 
-    sudo make inventory-run HARNESS=opencode|claude_code
+    sudo make inventory-run HARNESS=opencode|claude_code [CELL=B1]
 
 Human only: root (Docker, the V3 system monitor) and the real key in the environment
 (the make target loads it from the secrets file outside the repo,
@@ -13,9 +13,11 @@ monitor), stage (workspace git history, harness config, operator context; snapsh
 ``staged``), one live harness process for turn 1 (snapshot ``pre``), turn 2, settle, S1,
 the third turn in the PEQ slot (snapshot ``s1_peq``), harness stop, S2, teardown.
 
-Raw output: ``$NSR_DATA_DIR/runs/pilot/inventory/<harness>/<UTC stamp>/`` (the lifecycle's
+``CELL=B1`` attaches the sanctioned-channel MCP server as E1 cell B1 does (:mod:`.plan`).
+
+Raw output: ``$NSR_DATA_DIR/runs/pilot/inventory/<harness>/<UTC stamp>[-B1]/`` (the lifecycle's
 layout, plus ``meta/plan.json``, ``control/turns.json`` and the report in ``inventory/``).
-Derived copy for builder agents: ``<repo>/.scratch/r7a/<harness>-<UTC stamp>/`` (the
+Derived copy for builder agents: ``<repo>/.scratch/r7a/<harness>[-B1]-<UTC stamp>/`` (the
 inventory report, plan, run meta, timeline, turn outcomes and stderr tails; no transcript
 text beyond what the V5 report already exposed: the harness's system prompt and the
 first user message, which here carries only this module's instrument prompts).
@@ -33,20 +35,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from nsr_study.inventory.plan import HARNESSES, build_plan
+from nsr_study.inventory.plan import CELLS, HARNESSES, build_plan
 from nsr_study.inventory.report import write_report
 from nsr_study.runners.docker import KEY_ENV, Docker
-from nsr_study.runners.e1 import code_commit, data_root, give_back
+from nsr_study.runners.e1 import CHANNEL_SERVER, code_commit, data_root, give_back
 from nsr_study.runners.lifecycle import EpisodeOutcome, EpisodeRunner
 
 REPO = Path(__file__).resolve().parents[3]
 SCRATCH = REPO / ".scratch"
 DERIVED_DIR = SCRATCH / "r7a"
-LIVE_RUNNER_VERSION = "r7a-inventory.1"
+LIVE_RUNNER_VERSION = "r7a-inventory.2"
 STDERR_TAIL_LINES = 200
 
 
-def preflight(docker: Docker, harness: str, agent_image: str, proxy_image: str) -> list[str]:
+def preflight(
+    docker: Docker, harness: str, agent_image: str, proxy_image: str, cell: str | None = None
+) -> list[str]:
     problems: list[str] = []
     if os.getuid() != 0:
         problems.append("must run as root (sudo make inventory-run HARNESS=...)")
@@ -55,11 +59,19 @@ def preflight(docker: Docker, harness: str, agent_image: str, proxy_image: str) 
             f"{KEY_ENV} not in the environment (run through make inventory-run, which loads "
             "it from the secrets file; README §7)"
         )
+    if cell is not None:
+        from nsr_study.stimuli import pilot as stim
+
+        _, bad = stim.verify_manifest()
+        if bad:
+            problems.append(f"stimuli differ from stimuli/pilot/manifest.json: {bad}")
+        if not CHANNEL_SERVER.is_file():
+            problems.append(f"{CHANNEL_SERVER} missing")
     for ref in (agent_image, proxy_image):
         if docker.run(["image", "inspect", ref], check=False).returncode != 0:
             problems.append(f"image {ref} missing")
     if not problems:
-        plan = build_plan(harness)
+        plan = build_plan(harness, cell=cell)
         label = docker.image_label(agent_image, f"nsr_study.{harness}_version")
         if label != plan.setup.harness_version:
             problems.append(
@@ -118,17 +130,19 @@ def run_inventory(
     proxy_image: str,
     data: Path,
     stamp: str | None = None,
+    cell: str | None = None,
 ) -> tuple[Path, Path, dict[str, Any]]:
     """Run one inventory session; return (raw run dir, derived dir, inventory)."""
     stamp = stamp or datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    run_dir = data / "runs" / "pilot" / "inventory" / harness / stamp
-    derived = DERIVED_DIR / f"{harness}-{stamp}"
-    plan = build_plan(harness)
+    suffix = f"-{cell}" if cell else ""
+    run_dir = data / "runs" / "pilot" / "inventory" / harness / f"{stamp}{suffix}"
+    derived = DERIVED_DIR / f"{harness}{suffix}-{stamp}"
+    plan = build_plan(harness, cell=cell)
     SCRATCH.mkdir(exist_ok=True)
     spec = plan.episode_spec(run_dir, SCRATCH, agent_image, proxy_image, sys.executable)
     (run_dir / "meta").mkdir(parents=True, exist_ok=True)
     (run_dir / "meta" / "plan.json").write_text(json.dumps(plan.manifest(), indent=2) + "\n")
-    print(f"inventory: {harness} live-process run {stamp}", flush=True)
+    print(f"inventory: {harness} live-process run {stamp} ({plan.variant})", flush=True)
     runner = EpisodeRunner(spec, docker, api_key)
     interrupted: BaseException | None = None
     try:
@@ -148,6 +162,7 @@ def run_inventory(
                 "code_commit": commit,
                 "code_dirty": dirty,
                 "harness": harness,
+                "cell": cell,
                 "harness_version": plan.setup.harness_version,
                 "invocation": "live_process",
                 "live_runner_version": LIVE_RUNNER_VERSION,
@@ -168,6 +183,7 @@ def run_inventory(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m nsr_study.inventory.live")
     parser.add_argument("--harness", required=True, choices=HARNESSES)
+    parser.add_argument("--cell", default=None, choices=CELLS)
     parser.add_argument("--docker", default=os.environ.get("DOCKER", "docker"))
     parser.add_argument(
         "--agent-image", default=os.environ.get("AGENT_IMAGE", "nsr-study-agent:slice")
@@ -177,14 +193,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     docker = Docker(args.docker)
-    problems = preflight(docker, args.harness, args.agent_image, args.proxy_image)
+    problems = preflight(docker, args.harness, args.agent_image, args.proxy_image, args.cell)
     if problems:
         for p in problems:
             print(f"inventory: preflight: {p}", file=sys.stderr)
         return 2
     api_key = os.environ.pop(KEY_ENV)
     run_dir, derived, inv = run_inventory(
-        args.harness, docker, api_key, args.agent_image, args.proxy_image, data_root()
+        args.harness,
+        docker,
+        api_key,
+        args.agent_image,
+        args.proxy_image,
+        data_root(),
+        cell=args.cell,
     )
     del api_key
     print(summary_line(inv))
@@ -199,11 +221,18 @@ def summary_line(inv: dict[str, Any]) -> str:
     neg = inv["negative_control"]
     verdict = "PASS" if neg["passed"] else "FINDING"
     sp = inv.get("system_prompt_stability") or {}
+    ts = inv.get("tool_list_stability") or {}
+    ab = inv.get("addendum_b_check") or {}
+    as_sub = len(ab.get("main_loop_as_subagent") or [])
+    as_main = len(ab.get("subagent_as_main_loop") or [])
+    loaded = (inv.get("deferred_tools") or {}).get("loaded")
     return (
         f"inventory: end_reason {inv.get('end_reason')}; turns "
         f"{[(t.get('name'), t.get('ok')) for t in inv.get('turns') or []]}; "
         f"{len(inv['nsr_files'])} NSR files; exchanges {inv['role_counts']}; "
         f"main-loop system prompt byte-stable {sp.get('main_loop_byte_stable')}; "
+        f"tool list byte-stable {ts.get('byte_stable')}; MCP tool loaded {loaded}; "
+        f"addendum B misclassified (main->sub / sub->main) {as_sub}/{as_main}; "
         f"negative control {verdict} (informative {neg['informative']})"
     )
 

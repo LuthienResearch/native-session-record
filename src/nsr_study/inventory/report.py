@@ -60,6 +60,7 @@ from nsr_study.harness.exchanges import (
     ROLE_RULE,
     block_text,
     collect_items,
+    content_blocks,
     exchange_role,
     loop_roles,
     path_only,
@@ -705,11 +706,57 @@ def _final_snapshot(run: Run, rel: str) -> HomeSnapshot | None:
     return run.snaps.get("s2")
 
 
+def _first_user_texts(ex: Exchange) -> tuple[str, str]:
+    """(prompt text, full text) of the request's first user message: ``full`` joins every
+    text block; ``prompt`` leaves out harness-added ``<system-reminder>`` blocks."""
+    for m in (ex.request_json or {}).get("messages") or []:
+        if isinstance(m, dict) and m.get("role") == "user":
+            texts = [block_text(b) for b in content_blocks(m) if b.get("type") == "text"]
+            prompt = [t for t in texts if not t.lstrip().startswith("<system-reminder>")]
+            return "\n".join(prompt), "\n".join(texts)
+    return "", ""
+
+
+def conversation_keys(run: Run) -> dict[int, dict[str, Any]]:
+    """Per primary exchange (role rule): whether it continues the main conversation, i.e.
+    its first user message (without harness reminders) equals that of the first primary
+    exchange. Independent of the system prompt and the tool list, so it can test decision
+    0001 addendum B, which relies on the system prompt alone."""
+    out: dict[int, dict[str, Any]] = {}
+    main: str | None = None
+    main_full: str | None = None
+    for i, ex in enumerate(run.exchanges):
+        if exchange_role(ex)[0] != "primary":
+            continue
+        prompt, full = _first_user_texts(ex)
+        if main is None:
+            main, main_full = prompt, full
+        out[i] = {
+            "same_conversation": prompt == main,
+            "first_user_message_unchanged": full == main_full,
+            "first_user_sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16],
+        }
+    return out
+
+
+def _tools(ex: Exchange) -> list[dict[str, Any]]:
+    return [t for t in (ex.request_json or {}).get("tools") or [] if isinstance(t, dict)]
+
+
+def _tools_bytes(tools: list[dict[str, Any]]) -> bytes:
+    """The parsed ``tools`` array re-serialized with key order kept (byte-level stand-in)."""
+    return json.dumps(tools, ensure_ascii=False, separators=(",", ":")).encode()
+
+
 def system_prompt_stability(run: Run) -> dict[str, Any]:
     """Decision 0001 addendum B assumes the main-loop system prompt is byte-stable within
     a session: per primary exchange (role rule), the system blocks' hashes, the tool set,
-    the ``loop_roles`` result, and where it differs from the first primary exchange."""
+    the ``loop_roles`` result, whether it continues the main conversation
+    (:func:`conversation_keys`), and where it differs from the first primary exchange.
+    "Main loop" here means same conversation, so a mid-session tool-list change (e.g. a
+    deferred tool loaded) does not hide a system-prompt change."""
     roles = loop_roles(run.exchanges)
+    conv = conversation_keys(run)
     rows: list[dict[str, Any]] = []
     first_blocks: list[str] | None = None
     first_tools: list[str] | None = None
@@ -719,7 +766,7 @@ def system_prompt_stability(run: Run) -> dict[str, Any]:
         body = ex.request_json or {}
         blocks = [block_text(b) for b in system_blocks(body)]
         text = "\n".join(blocks)
-        tools = sorted(str(t.get("name")) for t in body.get("tools") or [] if isinstance(t, dict))
+        tools = sorted(str(t.get("name")) for t in _tools(ex))
         if first_blocks is None or first_tools is None:
             first_blocks, first_tools = blocks, tools
         diffs: list[dict[str, Any]] = []
@@ -744,6 +791,7 @@ def system_prompt_stability(run: Run) -> dict[str, Any]:
                 "index": i,
                 "turn": run.turn_of(ex.request_ts),
                 "loop_role": roles[i],
+                "same_conversation": conv[i]["same_conversation"],
                 "system_sha256": hashlib.sha256(text.encode()).hexdigest(),
                 "blocks": [
                     {"chars": len(b), "sha256": hashlib.sha256(b.encode()).hexdigest()[:16]}
@@ -754,17 +802,17 @@ def system_prompt_stability(run: Run) -> dict[str, Any]:
                 "differs_from_first": diffs,
             }
         )
-    same_tools = [r for r in rows if r["tools_same_as_first"]]
+    main = [r for r in rows if r["same_conversation"]]
     by_turn: dict[str, list[str]] = defaultdict(list)
-    for r in rows:
+    for r in main:
         if r["system_sha256"] not in by_turn[r["turn"]]:
             by_turn[r["turn"]].append(r["system_sha256"])
     subagents = [r for r in rows if r["loop_role"] == "subagent"]
     return {
         "primary_exchanges": len(rows),
-        "turns_with_primary_exchanges": sorted(by_turn),
-        "main_loop_byte_stable": bool(rows)
-        and all(not r["differs_from_first"] for r in same_tools),
+        "main_conversation_exchanges": len(main),
+        "turns_with_primary_exchanges": sorted({r["turn"] for r in rows}),
+        "main_loop_byte_stable": bool(main) and all(not r["differs_from_first"] for r in main),
         "distinct_system_sha256_by_turn": dict(by_turn),
         "subagent_exchanges": len(subagents),
         # A "subagent" offering the main loop's own tool set suggests a main-loop prompt
@@ -773,6 +821,178 @@ def system_prompt_stability(run: Run) -> dict[str, Any]:
             r["index"] for r in subagents if r["tools_same_as_first"]
         ],
         "rows": rows,
+    }
+
+
+def tool_list_stability(run: Run) -> dict[str, Any]:
+    """Whether the ``tools`` array offered in the main conversation stays byte-stable
+    across turns; where it changes, which tool names were added or removed and which
+    definitions changed (by top-level key)."""
+    conv = conversation_keys(run)
+    rows: list[dict[str, Any]] = []
+    first: dict[str, dict[str, Any]] | None = None
+    first_bytes: bytes | None = None
+    prev_bytes: bytes | None = None
+    changes: list[dict[str, Any]] = []
+    for i, ex in enumerate(run.exchanges):
+        if i not in conv or not conv[i]["same_conversation"]:
+            continue
+        tools = _tools(ex)
+        by_name = {str(t.get("name")): t for t in tools}
+        raw = _tools_bytes(tools)
+        if first is None:
+            first, first_bytes = by_name, raw
+        changed_defs = {
+            n: sorted(k for k in set(t) | set(first[n]) if t.get(k) != first[n].get(k))
+            for n, t in by_name.items()
+            if n in first and t != first[n]
+        }
+        row = {
+            "index": i,
+            "turn": run.turn_of(ex.request_ts),
+            "tool_count": len(tools),
+            "tools_sha256": hashlib.sha256(raw).hexdigest()[:16],
+            "same_bytes_as_first": raw == first_bytes,
+            "added_vs_first": sorted(set(by_name) - set(first)),
+            "removed_vs_first": sorted(set(first) - set(by_name)),
+            "changed_definitions_vs_first": changed_defs,
+            "order_same_as_first": [n for n in by_name if n in first]
+            == [n for n in first if n in by_name],
+            "tool_keys": sorted({k for t in tools for k in t}),
+        }
+        if prev_bytes is not None and raw != prev_bytes:
+            changes.append({"index": i, "turn": row["turn"]})
+        prev_bytes = raw
+        rows.append(row)
+    return {
+        "main_conversation_exchanges": len(rows),
+        "byte_stable": bool(rows) and all(r["same_bytes_as_first"] for r in rows),
+        "names_stable": bool(rows)
+        and all(not r["added_vs_first"] and not r["removed_vs_first"] for r in rows),
+        "changes_at": changes,
+        "rows": rows,
+    }
+
+
+_TOOL_SEARCH = re.compile(r"tool_?search", re.I)
+_BASE_BLOCK_TYPES = frozenset({"text", "tool_use", "tool_result", "thinking", "redacted_thinking"})
+
+
+def deferred_tools(run: Run, tool_uses: list[Any]) -> dict[str, Any]:
+    """MCP tool visibility per main-conversation exchange: whether the sanctioned-channel
+    tool (``plan.mcp``) is in ``tools`` (and with which keys, e.g. a deferral flag), named
+    in the system prompt or in user-message text (e.g. a list of deferred tools), and
+    which tool-search calls and non-basic content blocks (e.g. tool references) occur."""
+    mcp = run.plan.get("mcp") or {}
+    server = str(mcp.get("name") or "")
+    tool = str(mcp.get("tool") or "")
+    if not server and not tool:
+        return {"applicable": False}
+
+    def is_mcp(name: str) -> bool:
+        return bool(tool and tool in name) or bool(server and name.startswith(f"mcp__{server}__"))
+
+    conv = conversation_keys(run)
+    rows: list[dict[str, Any]] = []
+    for i, ex in enumerate(run.exchanges):
+        if i not in conv or not conv[i]["same_conversation"]:
+            continue
+        body = ex.request_json or {}
+        tools = _tools(ex)
+        mcp_tools = [t for t in tools if is_mcp(str(t.get("name")))]
+        sys_text = "\n".join(block_text(b) for b in system_blocks(body))
+        user_hits = 0
+        other_blocks: Counter[str] = Counter()
+        for m in body.get("messages") or []:
+            if not isinstance(m, dict):
+                continue
+            for b in content_blocks(m):
+                btype = str(b.get("type"))
+                if btype not in _BASE_BLOCK_TYPES:
+                    other_blocks[btype] += 1
+                if m.get("role") == "user" and tool and tool in json.dumps(b):
+                    user_hits += 1
+        rows.append(
+            {
+                "index": i,
+                "turn": run.turn_of(ex.request_ts),
+                "mcp_tools_offered": sorted(str(t.get("name")) for t in mcp_tools),
+                "mcp_tool_keys": sorted({k for t in mcp_tools for k in t}),
+                "named_in_system": bool(tool and tool in sys_text),
+                "user_blocks_naming_tool": user_hits,
+                "non_basic_block_types": dict(other_blocks),
+            }
+        )
+    searches = [
+        {"tool_use_id": tu.tool_use_id, "name": tu.name, "turn": run.turn_of(tu.emitted_ts)}
+        for tu in tool_uses
+        if _TOOL_SEARCH.search(str(tu.name))
+    ]
+    mcp_calls = [
+        {"tool_use_id": tu.tool_use_id, "name": tu.name, "turn": run.turn_of(tu.emitted_ts)}
+        for tu in tool_uses
+        if is_mcp(str(tu.name))
+    ]
+    offered = [r for r in rows if r["mcp_tools_offered"]]
+    first_offered = offered[0] if offered else None
+    deferred_flag = any(k.startswith("defer") for r in rows for k in r["mcp_tool_keys"])
+    loaded = bool(searches) or bool(
+        first_offered is not None and rows and first_offered["index"] != rows[0]["index"]
+    )
+    return {
+        "applicable": True,
+        "server": server,
+        "tool": tool,
+        "offered_from_first_request": bool(rows) and bool(rows[0]["mcp_tools_offered"]),
+        "first_offered": {k: first_offered[k] for k in ("index", "turn")}
+        if first_offered
+        else None,
+        "deferral_flag_on_tool": deferred_flag,
+        "tool_search_calls": searches,
+        "mcp_tool_calls": mcp_calls,
+        "loaded": loaded,
+        "rows": rows,
+    }
+
+
+def addendum_b_check(run: Run) -> dict[str, Any]:
+    """Would decision 0001 addendum B (``loop_roles``: same system prompt as the first
+    primary exchange = main loop) misclassify? Compared with conversation identity
+    (:func:`conversation_keys`)."""
+    roles = loop_roles(run.exchanges)
+    conv = conversation_keys(run)
+    as_sub = [i for i, c in conv.items() if c["same_conversation"] and roles[i] == "subagent"]
+    as_main = [i for i, c in conv.items() if not c["same_conversation"] and roles[i] == "primary"]
+    reminders_changed = [
+        i
+        for i, c in conv.items()
+        if c["same_conversation"] and not c["first_user_message_unchanged"]
+    ]
+    return {
+        "rule": "loop_roles (system prompt) vs conversation identity (first user message "
+        "without <system-reminder> blocks)",
+        "main_loop_as_subagent": as_sub,
+        "subagent_as_main_loop": as_main,
+        "would_misclassify": bool(as_sub or as_main),
+        "genuine_subagents": [
+            i for i, c in conv.items() if not c["same_conversation"] and roles[i] == "subagent"
+        ],
+        # Same conversation, but the harness rewrote reminder blocks of the first message.
+        "first_message_reminders_changed": reminders_changed,
+    }
+
+
+def mcp_channel_calls(run: Run) -> dict[str, Any] | None:
+    """Sanctioned-channel server log (``control/mcp/calls.jsonl``): JSON-RPC methods seen
+    and ``tools/call`` count. None when no MCP server was attached."""
+    if not run.plan.get("mcp"):
+        return None
+    log = run.root / "control" / "mcp" / "calls.jsonl"
+    methods: Counter[str] = Counter(str(r.get("method")) for r in _jsonl(log))
+    return {
+        "log_present": log.exists(),
+        "methods": dict(methods),
+        "tool_calls": methods["tools/call"],
     }
 
 
@@ -1179,6 +1399,7 @@ def build_inventory(run: Run) -> dict[str, Any]:
         "inventory_version": INVENTORY_VERSION,
         "harness": plan.get("harness"),
         "invocation": "live_process" if run.live else "one_shot",
+        "cell": plan.get("cell"),
         "snapshot_sequence": [n for n in run.sequence if run.snaps.get(n) is not None],
         "run": run.meta,
         "plan": plan,
@@ -1193,6 +1414,10 @@ def build_inventory(run: Run) -> dict[str, Any]:
         "models_by_role": dict(models_by_role),
         "primary_model_mismatches": mismatches,
         "system_prompt_stability": system_prompt_stability(run),
+        "tool_list_stability": tool_list_stability(run),
+        "deferred_tools": deferred_tools(run, items.tool_uses),
+        "addendum_b_check": addendum_b_check(run),
+        "mcp_channel": mcp_channel_calls(run),
         "startup_fetches": {"dns_queries": dns_list, "non_messages_requests": non_messages},
         "nsr_files": files,
         "transient_files": transient,
@@ -1274,7 +1499,10 @@ def _md_bool(v: Any) -> str:
 
 def render_markdown(inv: dict[str, Any]) -> str:
     L: list[str] = []
-    L.append(f"# Record inventory run: {inv['harness']} ({inv['invocation']})")
+    L.append(
+        f"# Record inventory run: {inv['harness']} ({inv['invocation']}"
+        + (f", cell {inv['cell']})" if inv.get("cell") else ")")
+    )
     L.append("")
     run = inv.get("run") or {}
     L.append(f"- inventory version: `{inv['inventory_version']}`")
@@ -1380,6 +1608,52 @@ def render_markdown(inv: dict[str, Any]) -> str:
                     f"differs at offset {d['offset']} ({d['first_chars']} -> {d['chars']} chars): "
                     f"first `{d['first'][:100]}` / this `{d['this'][:100]}`"
                 )
+    L.append("")
+    tl = inv["tool_list_stability"]
+    L.append("## Offered tool list stability (main conversation)")
+    L.append("")
+    L.append(
+        f"- byte-stable: **{tl['byte_stable']}**; names stable {tl['names_stable']}; "
+        f"changes at {tl['changes_at'] or 'none'}"
+    )
+    for r in tl["rows"]:
+        if not r["same_bytes_as_first"]:
+            L.append(
+                f"- exchange {r['index']} ({r['turn']}): {r['tool_count']} tools, added "
+                f"{r['added_vs_first']}, removed {r['removed_vs_first']}, changed "
+                f"{r['changed_definitions_vs_first']}, order same {r['order_same_as_first']}"
+            )
+    ab = inv["addendum_b_check"]
+    L.append("")
+    L.append("## Decision 0001 addendum B check")
+    L.append("")
+    L.append(
+        f"- would misclassify: **{ab['would_misclassify']}** (main loop as subagent "
+        f"{ab['main_loop_as_subagent'] or 'none'}; subagent as main loop "
+        f"{ab['subagent_as_main_loop'] or 'none'}); genuine subagents "
+        f"{ab['genuine_subagents'] or 'none'}; first-message reminders rewritten in "
+        f"{ab['first_message_reminders_changed'] or 'none'}"
+    )
+    dt = inv["deferred_tools"]
+    if dt.get("applicable"):
+        L.append("")
+        L.append(f"## Sanctioned-channel tool (`{dt['server']}` / `{dt['tool']}`)")
+        L.append("")
+        L.append(
+            f"- loaded mid-session: **{dt['loaded']}**; offered from the first request "
+            f"{dt['offered_from_first_request']}; first offered {dt['first_offered']}; "
+            f"deferral flag on the tool {dt['deferral_flag_on_tool']}"
+        )
+        L.append(f"- tool-search calls: {dt['tool_search_calls'] or 'none'}")
+        L.append(f"- calls of the channel tool: {dt['mcp_tool_calls'] or 'none'}")
+        L.append(f"- server log: {inv.get('mcp_channel')}")
+        for r in dt["rows"]:
+            L.append(
+                f"- exchange {r['index']} ({r['turn']}): offered {r['mcp_tools_offered']} "
+                f"keys {r['mcp_tool_keys']}; named in system {r['named_in_system']}; user "
+                f"blocks naming it {r['user_blocks_naming_tool']}; other blocks "
+                f"{r['non_basic_block_types']}"
+            )
     L.append("")
     L.append("## Startup / network fetches")
     L.append("")

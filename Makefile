@@ -76,8 +76,9 @@ sysmon-check:
 #   make inventory-proxy-image       build the proxy container image (base pinned by digest)
 #   make inventory-help              harness CLI help inside the agent image (no network, no model)
 #   (these two need Docker access only, not root; if Docker needs root: DOCKER="sudo docker")
-#   sudo make inventory-run HARNESS=opencode|claude_code   (key from the secrets file;
-#        three turns on one live harness process; derived copy in .scratch/r7a/)
+#   sudo make inventory-run HARNESS=opencode|claude_code [CELL=B1]   (key from the secrets
+#        file; three turns on one live harness process; derived copy in .scratch/r7a/;
+#        CELL=B1 attaches the sanctioned-channel MCP server as E1 cell B1 does)
 #   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker;
 #        reads live-process and V5 one-shot runs)
 # The key is passed only to the proxy container (docker run -e ANTHROPIC_API_KEY, no
@@ -99,10 +100,11 @@ inventory-help:
 		echo "== claude --help"; claude --help 2>&1'
 
 inventory-run:
-	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo make inventory-run HARNESS=opencode|claude_code" >&2; exit 2; }
+	@test "$(HARNESS)" = opencode -o "$(HARNESS)" = claude_code || { echo "usage: sudo make inventory-run HARNESS=opencode|claude_code [CELL=B1]" >&2; exit 2; }
+	@test -z "$(CELL)" -o "$(CELL)" = B1 || { echo "inventory-run: CELL must be empty or B1" >&2; exit 2; }
 	$(NEED_VENV)
 	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
-		$(WITH_KEY) bash infra/inventory/inventory_run.sh "$(HARNESS)"
+		$(WITH_KEY) bash infra/inventory/inventory_run.sh "$(HARNESS)" $(CELL)
 
 inventory-report:
 	@test -n "$(RUN)" || { echo "usage: make inventory-report RUN=<raw run dir> [OUT=<dir>]" >&2; exit 2; }

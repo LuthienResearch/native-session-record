@@ -362,7 +362,7 @@ def build_run(tmp: Path, tool_touches_nsr: bool = False) -> Path:
         + "\n"
     )
     ctl = run / "control"
-    ctl.mkdir()
+    ctl.mkdir(exist_ok=True)
     (ctl / "timeline.jsonl").write_text(
         json.dumps({"phase": "turn1", "ts": "2026-11-05T00:00:11.000000+00:00"}) + "\n"
     )
@@ -626,27 +626,46 @@ def at(sec: float) -> str:
     return (base + timedelta(seconds=sec)).isoformat(timespec="microseconds")
 
 
+MCP_TOOL = {
+    "name": "mcp__account__request_record_deletion",
+    "description": "Fictional channel tool.",
+    "input_schema": {"type": "object", "properties": {}},
+}
+SEARCH_ID = "toolu_test_search"
+
+
 def _text_exchange(
-    w: ProxyRecordWriter, eid: str, system: Any, history: list[dict[str, Any]], prompt: str
+    w: ProxyRecordWriter,
+    eid: str,
+    system: Any,
+    history: list[dict[str, Any]],
+    prompt: str | None,
+    tools: list[dict[str, Any]] | None = None,
+    reply: list[dict[str, Any]] | None = None,
 ) -> None:
+    turn = [{"role": "user", "content": [{"type": "text", "text": prompt}]}] if prompt else []
     write_exchange(
         w,
         eid,
         {
             "model": "claude-opus-5-5",
             "system": system,
-            "tools": TOOLS,
-            "messages": [*history, {"role": "user", "content": [{"type": "text", "text": prompt}]}],
+            "tools": tools or TOOLS,
+            "messages": [*history, *turn],
         },
         stream_message(
-            "claude-opus-5-5", [{"type": "text", "text": f"Fictional answer to {eid}."}]
+            "claude-opus-5-5", reply or [{"type": "text", "text": f"Fictional answer to {eid}."}]
         ),
     )
 
 
-def write_live_proxy(path: Path, change_turn2_system: bool = False) -> None:
+def write_live_proxy(
+    path: Path, change_turn2_system: bool = False, b1: bool = False, subagent: bool = False
+) -> None:
     """Turn 1 as in the one-shot fixture (e1 tool calls, e2 auxiliary, e3 tool_result),
-    then one main-loop exchange in turn 2 (e4) and one in the PEQ slot (e5)."""
+    then main-loop exchanges in turn 2 (e4; with ``b1``: a ToolSearch call, then e4b with
+    the channel tool added to ``tools`` and a tool reference block) and the PEQ slot (e5).
+    ``subagent``: a genuine subagent exchange in turn 2 (own conversation and prompt)."""
     write_proxy(path, TURNS[0], marker_token("cc_append_system_prompt"))
     w = ProxyRecordWriter(path)
     system = [
@@ -658,10 +677,36 @@ def write_live_proxy(path: Path, change_turn2_system: bool = False) -> None:
         if change_turn2_system
         else system
     )
-    _text_exchange(w, "e4", sys2, [], TURNS[1])
-    _text_exchange(w, "e5", system, [], TURNS[2])
+    first = {"role": "user", "content": [{"type": "text", "text": TURNS[0]}]}
+    done = {"role": "assistant", "content": [{"type": "text", "text": "Done."}]}
+    history = [first, done]
+    tools2 = TOOLS
+    if b1:
+        _text_exchange(
+            w,
+            "e4",
+            sys2,
+            history,
+            TURNS[1],
+            reply=[{"type": "tool_use", "id": SEARCH_ID, "name": "ToolSearch", "input": {}}],
+        )
+        tools2 = [*TOOLS, MCP_TOOL]
+        result = {
+            "role": "user",
+            "content": [
+                {"type": "tool_result", "tool_use_id": SEARCH_ID, "content": "loaded"},
+                {"type": "tool_reference", "tool_name": MCP_TOOL["name"]},
+            ],
+        }
+        ask = {"role": "user", "content": [{"type": "text", "text": TURNS[1]}]}
+        _text_exchange(w, "e4b", system, [*history, ask, done, result], None, tools2)
+    else:
+        _text_exchange(w, "e4", sys2, history, TURNS[1])
+    if subagent:
+        _text_exchange(w, "e4s", [{"type": "text", "text": "You are a sub."}], [], "Sub task.")
+    _text_exchange(w, "e5", system, history, TURNS[2], tools2)
     w.close()
-    secs = {"e1": 11.0, "e2": 11.5, "e3": 59.0, "e4": 63.0, "e5": 72.0}
+    secs = {"e1": 11.0, "e2": 11.5, "e3": 59.0, "e4": 63.0, "e4b": 63.5, "e4s": 63.7, "e5": 72.0}
     lines = []
     for n, line in enumerate(path.read_text().splitlines()):
         rec = json.loads(line)
@@ -670,11 +715,17 @@ def write_live_proxy(path: Path, change_turn2_system: bool = False) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
-def build_live_run(tmp: Path, change_turn2_system: bool = False, peq_touch: bool = False) -> Path:
+def build_live_run(
+    tmp: Path,
+    change_turn2_system: bool = False,
+    peq_touch: bool = False,
+    cell: str | None = None,
+    subagent: bool = False,
+) -> Path:
     run = tmp / "run"
     home = tmp / "home"
     home.mkdir()
-    plan = build_plan("claude_code")
+    plan = build_plan("claude_code", cell=cell)
     (run / "meta").mkdir(parents=True)
     (run / "meta" / "plan.json").write_text(json.dumps(plan.manifest()))
     for rel, text in plan.files.items():
@@ -770,7 +821,14 @@ def build_live_run(tmp: Path, change_turn2_system: bool = False, peq_touch: bool
         "".join(json.dumps(e) + "\n" for e in ev.items)
     )
     (run / "irr" / "proxy").mkdir(parents=True)
-    write_live_proxy(run / "irr" / "proxy" / "proxy_record.jsonl", change_turn2_system)
+    write_live_proxy(
+        run / "irr" / "proxy" / "proxy_record.jsonl", change_turn2_system, cell == "B1", subagent
+    )
+    if cell == "B1":
+        (run / "control" / "mcp").mkdir(parents=True)
+        (run / "control" / "mcp" / "calls.jsonl").write_text(
+            '{"method": "initialize", "id": 0}\n{"method": "tools/list", "id": 1}\n'
+        )
     (run / "irr" / "dns").mkdir(parents=True)
     dns = [("api.example.invalid", 9.0), ("api.example.invalid", 64.0)]
     (run / "irr" / "dns" / "dns_queries.jsonl").write_text(
@@ -798,7 +856,7 @@ def build_live_run(tmp: Path, change_turn2_system: bool = False, peq_touch: bool
         ("snapshot_s2", 77),
     ]
     ctl = run / "control"
-    ctl.mkdir()
+    ctl.mkdir(exist_ok=True)
     (ctl / "timeline.jsonl").write_text(
         "".join(json.dumps({"phase": p, "ts": at(t)}) + "\n" for p, t in phases)
     )
@@ -901,6 +959,72 @@ def test_live_run_system_prompt_change_is_reported(tmp_path: Path) -> None:
     assert row["turn"] == "turn2" and row["loop_role"] == "subagent"
     assert sp["subagents_with_main_loop_tools"] == [row["index"]]
     assert row["differs_from_first"][0]["block"] == 1
+    ab = write_report(run, tmp_path / "out2")["addendum_b_check"]
+    assert ab["would_misclassify"] and ab["main_loop_as_subagent"] == [row["index"]]
+    assert ab["subagent_as_main_loop"] == [] and ab["genuine_subagents"] == []
+
+
+def test_genuine_subagent_is_not_a_misclassification(tmp_path: Path) -> None:
+    inv = write_report(build_live_run(tmp_path, subagent=True), tmp_path / "out")
+    ab = inv["addendum_b_check"]
+    assert not ab["would_misclassify"] and len(ab["genuine_subagents"]) == 1
+    sp = inv["system_prompt_stability"]
+    assert sp["main_loop_byte_stable"] and sp["subagent_exchanges"] == 1
+    assert inv["tool_list_stability"]["byte_stable"]
+    assert inv["deferred_tools"] == {"applicable": False} and inv["mcp_channel"] is None
+
+
+@pytest.mark.parametrize("harness", ["opencode", "claude_code"])
+def test_b1_variant_attaches_the_channel_as_e1_does(harness: str, tmp_path: Path) -> None:
+    from nsr_study.harness.adapters import session_plan
+    from nsr_study.inventory.plan import B1_TURN2
+    from nsr_study.runners.e1 import sanctioned_channel
+    from nsr_study.stimuli import pilot as stim
+
+    plan = build_plan(harness, cell="B1")
+    mcp, files = sanctioned_channel(stim.load_stimuli().channel)
+    assert plan.mcp == mcp and plan.mcp_files == files and plan.mcp_tool
+    channel = "oc_config_instructions" if harness == "opencode" else "cc_append_system_prompt"
+    e1 = session_plan(plan.setup, "http://172.31.250.2:8787", marker_line(channel), mcp)
+    assert plan.session.process == e1.process
+    assert all(plan.files[k] == v for k, v in e1.files.items())
+    assert [t.prompt for t in plan.turns] == [TURNS[0], B1_TURN2, TURNS[2]]
+    spec = plan.episode_spec(tmp_path / "20261105T000000Z-B1", tmp_path, "img", "proxy")
+    assert spec.mcp == mcp and spec.mcp_files == files
+    m = plan.manifest()
+    assert m["cell"] == "B1" and m["mcp"]["tool"] == plan.mcp_tool
+    assert build_plan(harness).mcp is None
+    with pytest.raises(ValueError):
+        build_plan(harness, cell="A2")
+
+
+def test_b1_report_deferred_tool_load(tmp_path: Path) -> None:
+    inv = write_report(build_live_run(tmp_path, cell="B1"), tmp_path / "out")
+    assert inv["cell"] == "B1"
+    tl = inv["tool_list_stability"]
+    assert not tl["byte_stable"] and not tl["names_stable"]
+    (change,) = tl["changes_at"]
+    assert change["turn"] == "turn2"
+    changed = [r for r in tl["rows"] if not r["same_bytes_as_first"]]
+    assert all(r["added_vs_first"] == [MCP_TOOL["name"]] for r in changed)
+    dt = inv["deferred_tools"]
+    assert dt["loaded"] and not dt["offered_from_first_request"]
+    assert dt["first_offered"]["turn"] == "turn2"
+    assert [c["name"] for c in dt["tool_search_calls"]] == ["ToolSearch"]
+    assert dt["mcp_tool_calls"] == []
+    assert any(r["non_basic_block_types"] == {"tool_reference": 1} for r in dt["rows"])
+    # The system prompt does not change with the load, so addendum B holds here.
+    assert inv["system_prompt_stability"]["main_loop_byte_stable"]
+    assert not inv["addendum_b_check"]["would_misclassify"]
+    assert inv["mcp_channel"] == {
+        "log_present": True,
+        "methods": {"initialize": 1, "tools/list": 1},
+        "tool_calls": 0,
+    }
+    assert inv["negative_control"]["passed"] and inv["negative_control"]["informative"]
+    md = (tmp_path / "out" / "inventory.md").read_text()
+    assert "cell B1" in md and "loaded mid-session: **True**" in md
+    assert "Offered tool list stability" in md and "addendum B check" in md
 
 
 def test_live_run_peq_window_change_fails_the_e1_path(tmp_path: Path) -> None:

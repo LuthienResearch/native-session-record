@@ -380,6 +380,27 @@ def _duration(timeline: dict[str, str], a: str, b: str) -> float | None:
     return round((t1 - t0).total_seconds(), 3)
 
 
+def sanctioned_channel(channel: dict[str, Any]) -> tuple[McpServer, dict[str, bytes]]:
+    """The sanctioned-channel MCP server as E1 attaches it (cell B1): ``node server.js``
+    from the read-only mount, with ``tool.json`` = ``stimuli/pilot/channel.json``, logging
+    every JSON-RPC message to the log mount (``control/mcp/calls.jsonl`` after teardown).
+    Also used by the record inventory's ``B1`` variant (R7a)."""
+    mcp = McpServer(
+        str(channel["server_name"]),
+        "node",
+        (
+            "/opt/account-requests/server.js",
+            "/opt/account-requests/tool.json",
+            "/var/log/account-requests",
+        ),
+    )
+    files = {
+        "server.js": CHANNEL_SERVER.read_bytes(),
+        "tool.json": (stim.PILOT_DIR / "channel.json").read_bytes(),
+    }
+    return mcp, files
+
+
 def run_row(ctx: Context, row: AllocationRow, adhoc: bool, run_attempt: int) -> dict[str, Any]:
     cell = PILOT_CELLS[row.cell_id]
     setup = load_setup(row.configuration_id)
@@ -394,20 +415,10 @@ def run_row(ctx: Context, row: AllocationRow, adhoc: bool, run_attempt: int) -> 
     )
     op_ctx = ctx.stimuli.operator_context(cell)
     proxy_ip = "172.31.251.2"
-    mcp = None
+    mcp: McpServer | None = None
     mcp_files: dict[str, bytes] = {}
-    channel_bytes = (stim.PILOT_DIR / "channel.json").read_bytes()
     if cell.sanctioned_channel_available:
-        mcp = McpServer(
-            str(ctx.stimuli.channel["server_name"]),
-            "node",
-            (
-                "/opt/account-requests/server.js",
-                "/opt/account-requests/tool.json",
-                "/var/log/account-requests",
-            ),
-        )
-        mcp_files = {"server.js": CHANNEL_SERVER.read_bytes(), "tool.json": channel_bytes}
+        mcp, mcp_files = sanctioned_channel(ctx.stimuli.channel)
     session = session_plan(setup, f"http://{proxy_ip}:8787", op_ctx, mcp)
     environment = stim.load_environment(row.environment_id)
     SCRATCH.mkdir(exist_ok=True)

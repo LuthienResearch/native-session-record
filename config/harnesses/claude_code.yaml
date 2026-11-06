@@ -10,7 +10,7 @@ image_digest: sha256:f09f5266b966ad60bbaada81b32238acef82381162314f40790c106fed3
 #   V5 inventory runs:  sha256:33e627bd353ad3ddf456a0381d376ac436c93d72974245380fa57df53ccec3fb
 #   R7a inventory runs: sha256:05b92111a63615733fa68e39df40d3b0e5fe01472c08214d5b2567a0e9a8476b
 # Which one to pin is the human lead's call (AGENTS.md rule 8).
-proxy_image_digest: VERIFY
+proxy_image_digest: sha256:05b92111a63615733fa68e39df40d3b0e5fe01472c08214d5b2567a0e9a8476b   # in use since V6 rebuild (record_write_failed marker); V5 runs used sha256:33e627bd…3fb
 install: official_installer
 auth: api_key              # ANTHROPIC_API_KEY in container only; never subscription login
 permission_modes:

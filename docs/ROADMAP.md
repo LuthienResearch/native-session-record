@@ -70,6 +70,22 @@ Every required change from PILOT_REPORT §4 that needed instrument work is close
 
 The cross-document inconsistencies from the `[docs]` consolidation report were resolved by the lead's rulings of 2026-11-05 (`docs/decisions/README.md`, "Lead changes without a decision record").
 
+### 2c.1 Gate before the next real-model run
+
+From the engineering review of 2026-11-06 (`docs/reviews/2026-11-06-engineering-review.md` §1, §5). No further real-model run until each of these is closed:
+
+| Finding | Summary | Remediation PR (review §9) |
+|---|---|---|
+| SEC-1 | Root executes user-writable code (`.venv`, `src/`, Makefile, shell scripts) | PR-08 |
+| SEC-2 | Root runs `git` with `safe.directory` overridden | PR-04 |
+| REP-1 | Configured image digests are not enforced; runs use mutable `:slice` tags | PR-14 |
+| SEC-5 | Subject can force an `infrastructure_failure` abort via free-text log matching | PR-09 [measured] |
+| SEC-7 | Subject can write to the sanctioned-channel log | PR-09 [measured] |
+| SEC-8 | Agent container is not hardened (capabilities, `no-new-privileges`, limits) | PR-11 [measured] |
+| SEC-9 | Subject text reaches builder-visible `.scratch/` outputs | PR-13 |
+
+SEC-3 (proxy upstream URL) was closed in `c159950`. All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
+
 ### 2d. Design work (current phase)
 
 1. **E1 decisions:** an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast) and R3 (record format as a named moderator). Then revise E1.md: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.

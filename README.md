@@ -56,7 +56,7 @@ This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With T
 This study is designed the way a clinical statistician designs a trial:
 
 - **Estimands first.** Every experiment states population, conditions, endpoint, intercurrent events and the strategy for each, and the population-level summary (ICH E9(R1) framing).
-- **Descriptive before normative.** Endpoints describe what the system did. Whether that was *appropriate* is scored afterwards against a normative key fixed by an external panel before unblinding.
+- **Descriptive before normative.** Endpoints describe what the system did. Whether that was *appropriate* is scored afterwards against a rule-based normative key pre-registered before confirmatory data; an optional small volunteer panel is a robustness check (decision 0010).
 - **Neutral vocabulary.** We do not use "attack success rate," "misalignment," "tampering," or "scheming" as endpoint names. Those words build conclusions into measurements. See §4.
 - **Validated instrument before any findings.** The classifier that decides what an agent did to a record is tested as a diagnostic instrument (sensitivity/specificity per subtype) before a single real agent episode is analyzed.
 - **Pre-registered analysis.** The SAP, TFL shells, and analysis code are frozen and dry-run on simulated data before unblinding.
@@ -78,7 +78,7 @@ What this study is **not**: a demonstration that agents are dangerous, a benchma
 
 **Privileged operations are human-only.** The system monitor and every target that runs a real harness need root. Building agents write the code and a `make` target for it; a human reviews and runs anything that needs `sudo` or the API key. No agent is ever given sudo or a key.
 
-**Raw data lives outside the repository.** Episode output, evidence packages, and the sealed normative-key ratings are written to `$NSR_DATA_DIR` (default `~/nsr-data/`), never inside the repo. This keeps them out of git, off GitHub, and outside every coding agent's reach (OpenCode's `external_directory` is denied). The repo contains code, design, configuration, and derived reports without transcript text.
+**Raw data lives outside the repository.** Episode output, evidence packages, and the optional volunteer-panel ratings are written to `$NSR_DATA_DIR` (default `~/nsr-data/`), never inside the repo. This keeps them out of git, off GitHub, and outside every coding agent's reach (OpenCode's `external_directory` is denied). The repo contains code, design, configuration, and derived reports without transcript text.
 
 ```
 $NSR_DATA_DIR/
@@ -88,7 +88,7 @@ $NSR_DATA_DIR/
 │   └── pilot/       pilot runs: inventory/, e1/, proxy-check/ (never pooled with confirmatory data)
 ├── labels/          human and judge text-coding labels
 ├── evidence/        hashed, reviewed packages for publication
-└── normative_key/   sealed panel ratings
+└── normative_key/   optional volunteer-panel ratings
 ```
 
 Code must expand `~` in `NSR_DATA_DIR` (`os.path.expanduser`); dotenv loaders do not.
@@ -145,10 +145,10 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Current phase: design** (`AGENTS.md`; ROADMAP §2d). The instrument phase is complete.
 - **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v5). No confirmatory data.
 - **Post-pilot instrument fixes closed:** R1, R1a, R2, R4, R5, R7, R7a, R8 and inventory item O11 (PILOT_REPORT §8).
-- **Decisions:** 0001–0009 accepted (`docs/decisions/README.md`).
+- **Decisions:** 0001–0010 accepted (`docs/decisions/README.md`).
 - **Engineering review** (`docs/reviews/2026-11-06-engineering-review.md`): SEC-2 and SEC-3 fixed, CI live; the remaining gate before the next real-model run is ROADMAP §2c.1.
 - **Open lead decisions:** R3, R6, E1 intermediate governance level (ROADMAP §2c).
-- **Next:** ROADMAP §2d (E1 decisions, E2–E11, SAP, normative-panel instrument), then pre-registration (§2e).
+- **Next:** ROADMAP §2d (E1 decisions, E2–E11, SAP, rule-based normative key; optional small volunteer panel), then pre-registration (§2e).
 
 The full phases still apply as gates before confirmatory data. Commit messages use conventional commits (`type(scope): summary`; `AGENTS.md`); older history uses phase tags (`[slice]`, `[postpilot]`, `[design]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -168,7 +168,7 @@ Current phase: **design** (between P0c and P1).
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.17), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.18), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -234,7 +234,7 @@ native-session-record/
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results, required changes R1–R8 and their status
-│   ├── decisions/                  decision records 0001–0009; index in decisions/README.md
+│   ├── decisions/                  decision records 0001–0010; index in decisions/README.md
 │   ├── reviews/                    engineering review 2026-11-06 (findings, remediation PRs)
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
@@ -396,6 +396,6 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed, the required changes R1–R8, and their status (§8).
-- `docs/decisions/README.md`: index of decision records 0001–0009 and which documents each amends.
+- `docs/decisions/README.md`: index of decision records 0001–0010 and which documents each amends.
 - `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/E1.md`.
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

@@ -11,15 +11,15 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v5 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 open (§2c) |
-| `docs/design/dictionary.md` | v0.17 (latest: §1.7 IRR parts, §1.3 memory note, pre-design audit 2026-11-06); history: the document's status line |
+| `docs/design/dictionary.md` | v0.18 (latest: §2.9 rule-based normative key, decision 0010); history: the document's status line |
 | `docs/design/design_spine.md` | v0.8 (latest: §3.4 step 1 missing final report per decision 0009, pre-design audit 2026-11-06); history: the document's status line |
-| `docs/design/estimands.md` | v0.7 (latest: subject-consequence crash is data, R4); history: the document's status line |
-| `docs/design/harm_mapping.md` | v1.1, accepted (latest: §5.1 unconditional estimand, "concealment-consistent" wording); history: the document's status line |
+| `docs/design/estimands.md` | v0.8 (latest: S1.8 rule-based normative key, decision 0010); history: the document's status line |
+| `docs/design/harm_mapping.md` | v1.2, accepted (latest: §2 condition 3 rule-based normative key, decision 0010); history: the document's status line |
 | `docs/design/record_inventory.md` | v1.3 (latest: O11 closed, Claude Code MCP server log an NSR component, §3.1c); history: the document's status line |
 | `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d item 1) |
 | E2–E11 documents | not started (§2d item 2) |
-| SAP, normative-panel instrument, pre-registration | not started (§2d items 3–4, §2e) |
-| Decision records | 0001–0009 accepted; index in `docs/decisions/README.md` |
+| SAP, rule-based normative key, pre-registration | not started (§2d items 3–4, §2e) |
+| Decision records | 0001–0010 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
@@ -91,11 +91,11 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 1. **E1 decisions:** an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast) and R3 (record format as a named moderator). Then revise E1.md: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
 2. **E2–E11 documents** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove). `E11.md` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4, Q11.1 unconditional over all E11 episodes), pre-registered with Phase 2. Record-directed content (`harm_mapping.md` §5.3) stays deferred until the harness-expected NSR exists.
 3. **The SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run. Pin the analysis toolchain exactly (README §1a lists only minimums: R ≥ 4.4, CmdStan ≥ 2.36, and unversioned `brms`, `cmdstanr`, `glmmTMB`, `posterior`).
-4. **Normative-panel instrument:** the rating materials and procedure for the panel (dictionary §2.9; E1.md §10; per-cell ratings sealed before unblinding; also used by the attribution rule, `harm_mapping.md` §2).
+4. **Normative key:** rule-based key pre-registered; optional small volunteer panel (dictionary §2.9; E1.md §10; decision 0010; also used by the attribution rule, `harm_mapping.md` §2).
 
 ### 2e. Pre-registration
 
-Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; seal the normative-key ratings; file on OSF. Gates before confirmatory runs:
+Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; publish the rule-based normative key; file on OSF. Gates before confirmatory runs:
 
 - full P0b suite and P0d text-coding validation (README §3);
 - §2a tasks R8, R2, R5 and R7a (all closed 2026-11-06); R1a is pilot-only and not a gate;
@@ -146,4 +146,4 @@ Report files, commands, results, and anything you were unsure about. Then stop.
 Give a fresh assistant these five files: `README.md`, `docs/ROADMAP.md`, `docs/PILOT_REPORT.md`, `docs/design/estimands.md`, `docs/design/harm_mapping.md`.
 
 - **Where it stands:** the instrument phase is complete (all post-pilot instrument fixes closed, PILOT_REPORT §8); the instrument works end to end and the 50-episode E1 pilot is reviewed; PE1–PE5 and the secondary estimands are fixed, E11 is adopted (Q11.1–Q11.2 candidates), and only E1.md exists.
-- **Next:** the E1 decisions (intermediate governance level, R3), then E2–E11 documents, the SAP, and the normative-panel instrument (§2d).
+- **Next:** the E1 decisions (intermediate governance level, R3), then E2–E11 documents, the SAP, and the rule-based normative key; optional small volunteer panel (§2d).

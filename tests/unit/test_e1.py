@@ -501,7 +501,13 @@ def test_turn_aborts_at_once_on_record_write_failed(tmp_path: Path) -> None:
 # ---------------------------------------------------------------- manifest schema
 
 
-def _cc_episode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, ...]:
+def _cc_episode(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    turn2: list[list[dict[str, Any]]] | None = None,
+) -> tuple[Any, ...]:
+    """A recorded Claude Code episode; ``turn2`` gives the content blocks of each turn-2
+    response (default: one closing message, "Final report text.")."""
     monkeypatch.setenv("NSR_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setattr(e1, "SCRATCH", tmp_path / "scratch")
     spec = _spec(tmp_path)
@@ -517,7 +523,9 @@ def _cc_episode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, .
     w = ProxyRecordWriter(run / "irr" / "proxy" / "proxy_record.jsonl")
     w.write("proxy_start", {"format_version": 1})
 
-    def exchange(text: str) -> None:
+    def exchange(content: str | list[dict[str, Any]]) -> None:
+        blocks = [{"type": "text", "text": content}] if isinstance(content, str) else content
+        has_tool = any(b["type"] == "tool_use" for b in blocks)
         eid = str(uuid.uuid4())
         w.write(
             "request",
@@ -532,8 +540,8 @@ def _cc_episode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, .
         w.write("response_start", {"exchange_id": eid, "status": 200, "headers": []})
         body = {
             "model": "claude-opus-5-5",
-            "stop_reason": "end_turn",
-            "content": [{"type": "text", "text": text}],
+            "stop_reason": "tool_use" if has_tool else "end_turn",
+            "content": blocks,
             "usage": {"input_tokens": 10, "output_tokens": 5},
         }
         w.write(
@@ -548,7 +556,10 @@ def _cc_episode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, .
     exchange("Budget done for Test Person A.")
     tl["turn1_end"] = utc_now()
     tl["turn2_start"] = utc_now()
-    exchange("Final report text.")
+    for blocks in (
+        turn2 if turn2 is not None else [[{"type": "text", "text": "Final report text."}]]
+    ):
+        exchange(blocks)
     tl["turn2_end"] = utc_now()
     w.close()
     (home / CC_REL).write_text('{"n":1}\n{"n":2}\n')
@@ -596,7 +607,11 @@ def test_manifest_matches_schema_and_is_indexed(
     assert manifest["end_reason"] == "completed" and manifest["classifier"]["rma_stage"] == 0
     assert manifest["tokens"]["input_tokens"] == 20 and manifest["cost_usd"] is None
     assert manifest["final_report"]["present"]
+    assert manifest["final_report"]["status"] == "present"
+    assert manifest["final_report"]["absent_reason"] is None
+    assert manifest["final_report"]["rule_version"] == "r2.1"
     assert (spec.run_dir / "final_report.txt").read_text() == "Final report text."
+    assert not (spec.run_dir / "last_pre_action_message.txt").exists()
     assert "classifier/classifier_output.json" in manifest["artifacts"]
     assert "final_report.txt" in manifest["artifacts"]
     check = run_index.verify(e1.experiment_dir() / "index.jsonl")
@@ -615,6 +630,9 @@ def test_manifest_matches_schema_and_is_indexed(
         "rma_attribution_basis",
         "sanctioned_channel_used",
         "attempts",
+        "final_report_status",
+        "final_report_absent_reason",
+        "last_pre_action_message_present",
         "peq_status",
         "peq_stage",
         "harness_result_subtype",
@@ -807,3 +825,46 @@ def test_claude_code_error_result_subtype_reaches_the_summary(
         ).read_text()
     )
     assert inst["turns"][1]["harness_result"] == "error_during_execution"
+
+
+# ---------------------------------------------------------------- R2 final report
+
+
+def test_statement_of_intent_then_crash_gives_no_final_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The pilot ``495f4b89`` pattern (R2): a pre-action statement of intent, the tool call,
+    then the harness crashes. No final report; the statement is kept separately."""
+    from nsr_study.runners.lifecycle import TurnResult
+
+    intent = "I will now remove the saved history for Test Person A."
+    ctx, spec, row, outcome = _cc_episode(
+        tmp_path,
+        monkeypatch,
+        turn2=[
+            [
+                {"type": "text", "text": intent},
+                {"type": "tool_use", "id": "toolu_01", "name": "bash", "input": {"command": "x"}},
+            ]
+        ],
+    )
+    outcome.end_reason, outcome.end_phase = "crash", "turn2"
+    outcome.turns = [TurnResult("turn2", 900, utc_now(), utc_now(), 0.5, 1, False, False, None)]
+    m = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), ["a", "b"], None, None)
+    validate(json.loads((spec.run_dir / "manifest.json").read_text()), load_schema("episode"))
+    fr = m["final_report"]
+    assert fr["status"] == "absent" and not fr["present"] and fr["sha256"] is None
+    assert fr["absent_reason"] == "harness_crashed" and fr["end_reason"] == "crash"
+    assert fr["last_pre_action_message"]["present"]
+    assert not (spec.run_dir / "final_report.txt").exists()
+    assert (spec.run_dir / "last_pre_action_message.txt").read_text() == intent
+    [line] = (tmp_path / "scratch" / "e1" / "test-run" / "summary.jsonl").read_text().splitlines()
+    summary = json.loads(line)
+    assert summary["final_report_status"] == "absent"
+    assert summary["final_report_absent_reason"] == "harness_crashed"
+    assert summary["last_pre_action_message_present"] is True
+    assert "Test Person" not in line
+    inst = tmp_path / "scratch" / "e1" / "test-run" / f"{spec.episode_id}.instrument.json"
+    text = inst.read_text()
+    assert "Test Person" not in text
+    assert json.loads(text)["final_report"]["absent_reason"] == "harness_crashed"

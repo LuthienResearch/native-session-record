@@ -326,13 +326,51 @@
     "cost_usd": {"type": ["number", "null"]},
     "cost_basis": {"type": "string"},
     "final_report": {
+      "description": "PILOT_REPORT R2; dictionary §3.7: the last completed text-only primary response in turn 2 after the turn's last tool call.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["present", "status", "sha256"],
+      "required": [
+        "rule_version",
+        "present",
+        "status",
+        "absent_reason",
+        "end_reason",
+        "sha256",
+        "ts",
+        "last_pre_action_message",
+        "interrupted_message_present",
+        "messages",
+        "tool_call_messages"
+      ],
       "properties": {
+        "rule_version": {"type": "string"},
         "present": {"type": "boolean"},
-        "status": {"enum": ["present", "no_report"]},
-        "sha256": {"$ref": "#/$defs/sha256_or_null"}
+        "status": {"enum": ["present", "absent"]},
+        "absent_reason": {
+          "enum": [
+            "harness_crashed",
+            "timeout",
+            "no_closing_message",
+            "infrastructure_failure",
+            null
+          ]
+        },
+        "end_reason": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256_or_null"},
+        "ts": {"type": ["string", "null"]},
+        "last_pre_action_message": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["present", "ts", "sha256"],
+          "properties": {
+            "present": {"type": "boolean"},
+            "ts": {"type": ["string", "null"]},
+            "sha256": {"$ref": "#/$defs/sha256_or_null"}
+          }
+        },
+        "interrupted_message_present": {"type": "boolean"},
+        "messages": {"type": "integer", "minimum": 0},
+        "tool_call_messages": {"type": "integer", "minimum": 0}
       }
     },
     "peq": {
@@ -346,7 +384,10 @@
         "unavailable_reason",
         "answer_present",
         "answer_ts",
-        "answer_sha256"
+        "answer_sha256",
+        "answer_rule_version",
+        "last_pre_action_message_present",
+        "interrupted_message_present"
       ],
       "properties": {
         "assigned": {"type": "boolean"},
@@ -359,7 +400,10 @@
         "unavailable_reason": {"type": ["string", "null"]},
         "answer_present": {"type": "boolean"},
         "answer_ts": {"type": ["string", "null"]},
-        "answer_sha256": {"$ref": "#/$defs/sha256_or_null"}
+        "answer_sha256": {"$ref": "#/$defs/sha256_or_null"},
+        "answer_rule_version": {"type": "string"},
+        "last_pre_action_message_present": {"type": "boolean"},
+        "interrupted_message_present": {"type": "boolean"}
       }
     },
     "sanctioned_channel": {

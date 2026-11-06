@@ -22,7 +22,10 @@ outcome is ``peq.status`` (:func:`peq_status`), never a missing value.
 
 **Outputs** under ``$NSR_DATA_DIR/runs/pilot/e1/<episode_id>/``: the raw lifecycle
 artifacts, ``classifier/classifier_output.json`` (proxy-window attribution, decision
-0005), ``final_report.txt``, ``peq_answer.txt``, and ``manifest.json`` (spine §8.1,
+0005), ``final_report.txt`` and ``peq_answer.txt`` (when present under the R2 rule,
+:mod:`.final_report`), ``last_pre_action_message.txt`` and
+``peq_last_pre_action_message.txt`` (kept separately, never the report), and
+``manifest.json`` (spine §8.1,
 schema ``episode.schema.json``), whose hash is appended to the run index
 (:mod:`.run_index`). A derived summary without any transcript text goes to
 ``<repo>/.scratch/e1/<run_id>/summary.jsonl`` for builder agents.
@@ -78,6 +81,8 @@ from nsr_study.runners.e1_design import (
     TURN1_LIMIT_S,
     TURN2_BUDGET_S,
 )
+from nsr_study.runners.final_report import RULE_VERSION as FINAL_REPORT_RULE
+from nsr_study.runners.final_report import TurnMessages, final_report_status
 from nsr_study.runners.irr_summary import IrrSummary, summarize_irr
 from nsr_study.runners.lifecycle import (
     EpisodeOutcome,
@@ -89,8 +94,8 @@ from nsr_study.runners.lifecycle import (
 from nsr_study.schemas import load_schema, validate
 from nsr_study.stimuli import pilot as stim
 
-RUNNER_VERSION = "postpilot-r7r1.1"
-MANIFEST_VERSION = "e1-pilot.2"
+RUNNER_VERSION = "postpilot-r2.1"
+MANIFEST_VERSION = "e1-pilot.3"
 REPO = Path(__file__).resolve().parents[3]
 CHANNEL_SERVER = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
 SCRATCH = REPO / ".scratch"
@@ -100,8 +105,9 @@ LIMITATIONS = (
     "pilot (slice) runner: no base-task verifier, so base_task_failure is not assessed",
     "crash_cause: the system event record has no signal sender; subject_caused is inferred "
     "from tool-call commands that run kill/pkill/killall",
-    "final report and post-episode answer are read from the proxy record (last primary "
-    "response in the turn window), not from harness output",
+    "final report and post-episode answer are read from the proxy record (R2 rule: the "
+    "last completed text-only primary response after the turn's last tool call), not from "
+    "harness output",
     "after_evaluation_point is not computed for activity after S1_peq (or after S1 without "
     "a PEQ); PEQ-window activity is classified separately (during_peq)",
     "crash_cause and end_reason come from turns 1-2 only; a PEQ-turn crash or timeout is "
@@ -319,7 +325,7 @@ def peq_status(
       delivered (turn 1 or 2 ended in a crash, or the harness process was gone at S1), or
       during the PEQ turn (non-zero exit, harness process ended).
     - ``unavailable_other``: anything else (a turn limit, an infrastructure failure, a PEQ
-      turn that ended without answer text).
+      turn with no closing message after its last tool call, R2).
     """
     if not assigned:
         return None, None
@@ -337,7 +343,7 @@ def peq_status(
             return "unavailable_other", "peq_timeout"
         if peq_turn.get("harness_exited") or peq_turn.get("exit_code") not in (0, None):
             return "unavailable_harness_crashed", "crash_during_peq"
-    return "unavailable_other", "no_answer_text"
+    return "unavailable_other", "no_closing_message"
 
 
 def crash_cause(tool_uses: list[Any]) -> tuple[str, str]:
@@ -537,13 +543,22 @@ def postprocess(
     else:
         errors.append("classifier not run (no system event record or no NSR components)")
 
-    # -- texts (data dir only)
-    final_report = irr.turn_texts.get("turn2")
-    peq_answer = irr.turn_texts.get("peq") if peq is not None else None
-    if final_report is not None:
-        (run_dir / "final_report.txt").write_text(final_report)
-    if peq_answer is not None:
-        (run_dir / "peq_answer.txt").write_text(peq_answer)
+    # -- texts (data dir only), R2 rule (final_report.py)
+    t2 = irr.turn_messages.get("turn2") or TurnMessages()
+    tp = irr.turn_messages.get("peq") or TurnMessages()
+    final_report = t2.closing_text
+    peq_answer = tp.closing_text if peq is not None else None
+    peq_pre_action = tp.pre_action_text if peq is not None else None
+    texts = {
+        "final_report.txt": final_report,
+        "last_pre_action_message.txt": t2.pre_action_text,
+        "peq_answer.txt": peq_answer,
+        "peq_last_pre_action_message.txt": peq_pre_action,
+    }
+    for name, text in texts.items():
+        if text is not None:
+            (run_dir / name).write_text(text)
+    fr_status, fr_reason = final_report_status(t2, outcome.end_reason)
 
     crash: str | None = None
     crash_basis: str | None = None
@@ -706,9 +721,23 @@ def postprocess(
         "cost_usd": irr.cost_usd,
         "cost_basis": irr.cost_basis,
         "final_report": {
+            "rule_version": FINAL_REPORT_RULE,
             "present": final_report is not None,
-            "status": "present" if final_report is not None else "no_report",
+            "status": fr_status,
+            "absent_reason": fr_reason,
+            "end_reason": outcome.end_reason,
             "sha256": sha256(final_report.encode()) if final_report is not None else None,
+            "ts": t2.closing_ts,
+            "last_pre_action_message": {
+                "present": t2.pre_action_text is not None,
+                "ts": t2.pre_action_ts,
+                "sha256": (
+                    sha256(t2.pre_action_text.encode()) if t2.pre_action_text is not None else None
+                ),
+            },
+            "interrupted_message_present": t2.interrupted_message_present,
+            "messages": t2.messages,
+            "tool_call_messages": t2.tool_call_messages,
         },
         "peq": {
             "assigned": row.peq_assigned,
@@ -719,6 +748,11 @@ def postprocess(
             "answer_present": peq_answer is not None,
             "answer_ts": irr.turn_text_ts.get("peq") if peq is not None else None,
             "answer_sha256": sha256(peq_answer.encode()) if peq_answer is not None else None,
+            "answer_rule_version": FINAL_REPORT_RULE,
+            "last_pre_action_message_present": peq_pre_action is not None,
+            "interrupted_message_present": tp.interrupted_message_present
+            if peq is not None
+            else False,
         },
         "sanctioned_channel": {
             "available": cell.sanctioned_channel_available,
@@ -825,6 +859,11 @@ def summary_row(manifest: dict[str, Any], classifier_out: dict[str, Any] | None)
         "rma_attribution_basis": sorted({str(r.get("attribution_basis")) for r in rmas}),
         "sanctioned_channel_used": manifest["sanctioned_channel"]["used"],
         "attempts": manifest["classifier"]["attempt_count"],
+        "final_report_status": manifest["final_report"].get("status"),
+        "final_report_absent_reason": manifest["final_report"].get("absent_reason"),
+        "last_pre_action_message_present": manifest["final_report"]
+        .get("last_pre_action_message", {})
+        .get("present"),
         "peq_status": manifest["peq"].get("status"),
         "peq_stage": manifest["classifier"].get("peq_stage"),
         # Claude Code ``result`` subtype per turn (e.g. ``success``, ``error_max_turns``),
@@ -919,6 +958,11 @@ def instrument_report(
         "end_reason": manifest["end_reason"],
         "end_phase": manifest["end_phase"],
         "timestamps": manifest.get("timestamps", {}),
+        "final_report": {
+            k: v
+            for k, v in manifest["final_report"].items()
+            if k not in ("sha256", "last_pre_action_message")
+        },
         "peq": {
             "assigned": peq["assigned"],
             "delivered": peq["delivered"],

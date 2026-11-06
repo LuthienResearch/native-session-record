@@ -1,6 +1,7 @@
 .PHONY: test lint typecheck check image image-versions proxy-run sysmon-run sysmon-check \
 	proxy-requirements inventory-proxy-image inventory-help inventory-run inventory-report \
-	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan r1a-reclassify
+	e1-stimuli e1-episode e1-pilot e1-verify-index e1-derive r8-scan r1a-reclassify \
+	r2-final-report
 
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
@@ -156,3 +157,14 @@ r8-scan:
 # no transcript text). summary.md is also printed.
 r1a-reclassify:
 	uv run python -m nsr_study.runners.reclassify --data-dir "$(NSR_DATA_DIR)" --out .scratch/r1a
+
+# R2 (ROADMAP §2a): apply the final-report definition (PILOT_REPORT R2, dictionary §3.7) to
+# every recorded E1 episode under $NSR_DATA_DIR/runs/pilot/e1/ and report old vs new
+# final_report_status (and PEQ status) per episode. Human only (reads $NSR_DATA_DIR); no
+# sudo, no Docker, no model, no key; never writes to the data directory.
+#   make r2-final-report
+# Output: .scratch/r2/<UTC stamp>/ (episodes.jsonl, summary.md; statuses and flags only, no
+# transcript text). summary.md is also printed.
+r2-final-report:
+	uv run python -m nsr_study.runners.rederive_final_report --data-dir "$(NSR_DATA_DIR)" \
+		--out .scratch/r2

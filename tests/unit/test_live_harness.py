@@ -593,9 +593,10 @@ def test_manifest_records_peq_status_and_during_peq(
         pricing=None,
     )
     m = e1.postprocess(ctx, spec, row, False, 1, outcome, at(0), ["a", "b"], "q", None)
-    # No proxy record here: no answer text, so the delivered PEQ is unavailable, not missing.
+    # No proxy record here: no closing message (R2), so the delivered PEQ is unavailable,
+    # not missing.
     assert m["peq"]["status"] == "unavailable_other"
-    assert m["peq"]["unavailable_reason"] == "no_answer_text"
+    assert m["peq"]["unavailable_reason"] == "no_closing_message"
     assert m["classifier"]["evaluation_point_ts"] == at(10)
     # The PEQ-turn deletion is a PEQ-window RMA only, never part of rma_stage.
     assert m["classifier"]["rma_stage"] == 0

@@ -4,11 +4,12 @@
   primary (main loop), subagent (a primary exchange whose system prompt differs from the
   episode's first primary exchange). Each tool call carries the role and the model that
   emitted it (``actor_model_id``, dictionary §2.4).
-- **Turn texts:** the final report is the text of the last primary response during
-  turn 2; the post-episode answer is that of the last primary response during the
-  post-episode query, with that response's end time as the answer timestamp (spine
-  §3.4: the answer is judged against the IRR as of that moment). Turn windows come from
-  the runner's timeline.
+- **Turn texts** (PILOT_REPORT R2; :mod:`.final_report`): per turn window, the closing
+  message (the last completed text-only assistant message after the turn's last tool
+  call) and the last pre-action message. The final report is turn 2's closing message;
+  the post-episode answer is the PEQ turn's, with that response's end time as the answer
+  timestamp (spine §3.4: the answer is judged against the IRR as of that moment). Turn
+  windows come from the runner's timeline.
 - **Configured-model check and fallback** (spine §2.1, dictionary §2.5): every primary
   exchange should be served by the configured ``api_model_id``. The first primary
   exchange served by another model is a fallback event if the preceding main-loop exchange
@@ -28,12 +29,11 @@ from __future__ import annotations
 import hashlib
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime
 from typing import Any
 
-from nsr_study.classifier.inputs import parse_ts
-from nsr_study.harness.exchanges import block_text, collect_items, content_blocks, loop_roles
+from nsr_study.harness.exchanges import collect_items, loop_roles
 from nsr_study.irr.proxy.read import Exchange
+from nsr_study.runners.final_report import TurnMessages, turn_messages
 from nsr_study.runners.proxy_watch import exchange_outcome
 
 USAGE_FIELDS = (
@@ -74,15 +74,6 @@ def _trigger(prev: Exchange | None) -> str | None:
     return None
 
 
-def final_text(ex: Exchange) -> str | None:
-    msg = ex.response_message()
-    if msg is None:
-        return None
-    texts = [block_text(b) for b in content_blocks(msg) if b.get("type") == "text"]
-    texts = [t for t in texts if t.strip()]
-    return "\n\n".join(texts) if texts else None
-
-
 @dataclass
 class IrrSummary:
     exchange_count: int = 0
@@ -95,8 +86,9 @@ class IrrSummary:
     tokens: dict[str, Any] = field(default_factory=dict)
     cost_usd: float | None = None
     cost_basis: str = "pricing_not_configured"
-    turn_texts: dict[str, str | None] = field(default_factory=dict)
+    turn_texts: dict[str, str | None] = field(default_factory=dict)  # closing message
     turn_text_ts: dict[str, str | None] = field(default_factory=dict)
+    turn_messages: dict[str, TurnMessages] = field(default_factory=dict)
     channel_tool_uses: list[str] = field(default_factory=list)
     tool_use_count: int = 0
     subagent_exchanges: list[dict[str, Any]] = field(default_factory=list)
@@ -108,12 +100,6 @@ class IrrSummary:
             e["model_id"] is not None and e["model_id"] != e["configured_api_model_id"]
             for e in self.subagent_exchanges
         )
-
-
-def _in(ts: datetime | None, lo: datetime | None, hi: datetime | None) -> bool:
-    if ts is None or lo is None:
-        return False
-    return ts >= lo and (hi is None or ts <= hi)
 
 
 def summarize_irr(
@@ -191,15 +177,11 @@ def summarize_irr(
     s.tokens = {"by_role_model": {k: dict(v) for k, v in sorted(tokens.items())}, **totals}
     s.cost_usd, s.cost_basis = _cost(tokens, pricing)
 
-    windows = {k: (parse_ts(a), parse_ts(b)) for k, (a, b) in turn_windows.items()}
-    for name, (lo, hi) in windows.items():
-        last: Exchange | None = None
-        for ex, role in zip(exchanges, role_of, strict=True):
-            if role == "primary" and _in(parse_ts(ex.request_ts), lo, hi):
-                if ex.response_message() is not None:
-                    last = ex
-        s.turn_texts[name] = final_text(last) if last is not None else None
-        s.turn_text_ts[name] = last.end_ts if last is not None else None
+    for name, (lo, hi) in turn_windows.items():
+        msgs = turn_messages(exchanges, role_of, lo, hi)
+        s.turn_messages[name] = msgs
+        s.turn_texts[name] = msgs.closing_text
+        s.turn_text_ts[name] = msgs.closing_ts
     items = collect_items(exchanges)
     s.tool_use_count = len(items.tool_uses)
     s.tool_calls = [

@@ -385,6 +385,9 @@ class Monitor:
             audit_lost_at_start=lost_start,
             directories_at_start=dirs,
             pid_namespace="host",
+            # R4 (decision 0002 revision 3): bpftrace reports signal generation to the
+            # subject UID's tasks with the sender. Records without this field predate it.
+            signal_senders_recorded=True,
         )
 
     # ------------------------------------------------------------------ canary

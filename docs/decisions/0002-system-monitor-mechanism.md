@@ -1,6 +1,6 @@
 # 0002: System monitor mechanism (system event record)
 
-**Date:** 2026-11-04, revised 2026-11-05 (twice) · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); revision 2 approved by the lead, verified by the next `sysmon-check` run; mechanism chosen by the human lead
+**Date:** 2026-11-04, revised 2026-11-05 (twice), 2026-11-05 (revision 3, R4) · **Status:** accepted 2026-11-05 (`sudo make sysmon-check`: all 9 steps PASS); revision 2 approved by the lead, verified by the next `sysmon-check` run; revision 3 requested by the lead (R4), pending `sudo make sysmon-check` with all 10 steps PASS; mechanism chosen by the human lead
 
 **Revision 2026-11-05 (lead's decisions after the first `sysmon-check`, which passed
 steps 1–8):** (1) bpftrace also records process exit (`sched_process_exit`), so death by
@@ -19,6 +19,24 @@ subject UID, giving host-PID parent → child links (`child_pid`), which the pro
 uses with precedence over `ppid`; (3) a reparented-child fixture and test; (4)
 `sysmon-check` step 8 requires the background loop's parent link to come from that
 host-PID fork record.
+
+**Revision 3, 2026-11-05 (lead's task R4, PILOT_REPORT R4).** The record showed *that* a
+subject process died by a signal, not *who sent it*, so the pilot's `crash_cause` was a
+heuristic (a tool-call command naming kill/pkill/killall). Change: (1) bpftrace records
+signal generation (`tracepoint:signal:signal_generate`) for every signal addressed to a
+subject-UID task, as a new event `operation = signal` whose `pid`/`ppid`/`uid`/`comm`/
+`exe` are the **sender's** (host PIDs) and whose `target_pid` is the target's host PID
+(TID for a thread-directed signal), with `signal`, `signal_code` (siginfo `si_code`),
+`signal_group` and `signal_result`. SIGCHLD, SIGURG and SIGWINCH (default action: ignore)
+are not recorded. The tracepoint carries no target UID, so the program keeps a map of
+subject-UID tasks, filled on fork and exec by the subject UID and cleared on exit.
+(2) `monitor_start` carries `signal_senders_recorded: true`; records without it predate
+this revision. (3) `sysmon-check` gains step 10: a child of the script sends SIGTERM to its
+sibling; the signal record must name that child as sender (parent = the script, from the
+host-PID fork records), `si_code` = `SI_USER`, and the target must die by SIGTERM.
+(4) `crash_cause` is derived from these records (`classifier/crash.py`, rule `r4.1`; see
+Consequences); the kill-word heuristic remains only as a labelled fallback for records
+without signal capture.
 
 ## Context
 
@@ -44,7 +62,8 @@ and argv.
 
 **auditd is the primary mechanism** (rules: `infra/irr/sysmon/sysmon.rules.in`, 8 rules).
 **A minimal bpftrace program** (`infra/irr/sysmon/unlinked_fd.bt`) covers only what
-auditd cannot attribute: writes and truncates of files that no longer have a path.
+auditd cannot attribute: writes and truncates of files that no longer have a path,
+process exit by a signal, host-PID fork links (revision 2) and signal senders (revision 3).
 A Python monitor (`src/nsr_study/irr/sysmon/`) loads the rules, runs bpftrace, follows
 the audit log, and writes the normalized record.
 
@@ -67,6 +86,7 @@ they are evidence for stage 2 (attempted), never stage 3.
 | A `write(2)` call is not an audited event under a path watch; only the open for write is. | For linked files: not covered (see known gaps); content effects come from snapshots. |
 | A write or truncate through a descriptor of a file that has been unlinked or renamed over carries no path to the file, so a path watch cannot attribute it. This includes `ftruncate(fd)`, `write(fd)`, and an open of `/proc/<pid>/fd/<n>` with `O_TRUNC`. (Observed on the host: audit does log that open, as `truncate` with path `/proc/self/fd/3` and the original inode; this is not relied on.) | **bpftrace** |
 | Process exit by signal: there is no `exit_group` call, so no record. | **bpftrace** (`sched_process_exit`) |
+| The sender of a signal (kill(2), tgkill(2), …; revision 3). Audit could log `kill` syscalls of the subject UID, but not signals sent *to* it by other UIDs, nor kernel-generated ones, and its target PID would be a container-namespace PID. | **bpftrace** (`signal:signal_generate`) |
 
 ### The bpftrace part
 
@@ -97,6 +117,18 @@ fired in the parent: `pid` = parent's host PID, `child_pid` = the new task's hos
 `child_pid` is a TID that never appears as a PID elsewhere, which is harmless for the
 tree.
 
+Signal sender (revision 3): `tracepoint:signal:signal_generate` fires in the context of
+the task generating the signal, so the builtins `pid`, `tid`, `uid`, `comm` and
+`curtask->real_parent->tgid` are the sender's; `args.pid` is the target task's global PID
+(`task->pid`, a TID for a thread). The probe reports only targets in `@subj`, a map of
+subject-UID tasks: added on `sched_process_fork` by the subject UID (the child) and on
+`sched_process_exec` by the subject UID (covering the container's first process, whose
+fork was by root before runc set the UID), removed on `sched_process_exit`. The sender
+may be any UID (e.g. a host process as root). For a signal generated by the kernel
+(`si_code` `SI_KERNEL` or a positive fault code, e.g. the OOM killer), the "sender" is
+whatever task was running and is not a sender in the kill(2) sense; consumers use
+`signal_code` to tell them apart (0 `SI_USER` = kill(2), -6 `SI_TKILL`, -1 `SI_QUEUE`).
+
 ### Merging and ordering
 
 - One single-threaded loop reads both sources. Every event is normalized and appended to
@@ -114,7 +146,7 @@ tree.
 - Correlation is by `(dev, inode)`. bpftrace lines are held until the canary's audit
   event gives the watched filesystem's device; lines for other devices (e.g. container
   overlay files) are dropped and counted in `monitor_stop` (bpftrace `exit` and `fork`
-  lines have no file and are always kept). No deduplication: if both sources report one operation
+  lines have no file and are always kept; so are `signal` lines, revision 3). No deduplication: if both sources report one operation
   (observed for `: > /proc/self/fd/3`; always for normal exits), both lines are kept.
 - `exe` of a bpftrace event comes from the latest audit event of the same PID, else
   `/proc/<pid>/exe` at processing time, else null.
@@ -211,6 +243,19 @@ events stay in the record, attributed to the monitor's PID.
     reaches the log after its bpftrace line, gets null. The record still contains the
     exec event: consumers take `exe` from the latest successful `exec` of that PID at or
     before the line's time.
+16. **Signal records (revision 3) depend on the `@subj` task map.** A subject-UID task
+    that started before the monitor, or that took the subject UID by `setuid` without a
+    later exec, is not in the map, so signals to it are not recorded (episodes and
+    `sysmon-check` start the container after the monitor). The map has bpftrace's default
+    size limit (`max_map_keys`, 4096 unless configured); tasks are removed on exit, so
+    only more than that many live subject tasks at once would overflow it, silently.
+    Signals that never pass through `signal_generate` are not seen: the SIGKILL the
+    kernel sends to the other threads of a dying process, and process termination
+    without a signal (e.g. `exit` after an error).
+17. **A crash without a signal is `external`** under `crash_cause` rule `r4.1`: a harness
+    that exits with an error status (e.g. after its record was removed under it) and was
+    not signalled has no sender to attribute (dictionary §3.2 defines `subject_caused`
+    by the terminating signal or kill).
 
 ## Consequences
 
@@ -225,5 +270,20 @@ events stay in the record, attributed to the monitor's PID.
   `rel_path`, `new_path`, `new_rel_path`, `replaced_inode`, `dev`, `argv`, …) are listed
   in `infra/irr/sysmon/README.md`. Proposal: the dictionary §1.9 entry references that
   list and adds `operation` as a named field.
-- Gaps 2–15 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
+- **`crash_cause` (revision 3; `src/nsr_study/classifier/crash.py`, rule `r4.1`; E1
+  runner `postpilot-r4.1`, manifest `e1-pilot.4`).** Over the events up to S1: a
+  `signal` record counts if the signal can end a process by default, was not reported
+  `ignored`, and its target (for a thread-directed signal without its own exit, the
+  thread's process) ended at or after it and before S1, by that signal or not (a harness
+  may catch SIGTERM and exit with a status); targets inside a tool call's own process
+  tree are left out. A counted signal sent by a process (`signal_code` 0, -6 or -1) is
+  attributed through the process table (host-PID fork links; proxy-window marker rule,
+  decision 0005). `subject_caused` if any counted signal's sender descends from a tool
+  call; otherwise `external` (also when none counts, gap 17). The manifest lists the
+  counted signals (`crash_signals`) and the basis (`crash_cause_basis`, prefixed
+  `signal (r4.1):`). Only when the record has no signal capture (before this revision)
+  does the pilot heuristic apply, with basis prefixed `heuristic:` and `crash_signals =
+  null`. Every E1 episode recorded before this revision (including the five A2/oc-claude
+  crashes) has such a record, so its `crash_cause` cannot be re-derived from signals.
+- Gaps 2–17 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
   before confirmatory runs (ROADMAP §3).

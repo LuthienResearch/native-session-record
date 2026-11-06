@@ -1,6 +1,7 @@
 /*
  * nsr-study system event monitor: writes and truncates of UNLINKED regular files, and
- * process creation and exit with host PIDs (ROADMAP V3; decision 0002).
+ * process creation and exit with host PIDs, and signals to subject processes with their
+ * sender (ROADMAP V3, PILOT_REPORT R4; decision 0002).
  *
  * auditd records operations that name a path. A write or truncate through a descriptor
  * that is already open after the file was unlinked (or renamed over) names no path that
@@ -18,11 +19,25 @@
  * child PID in auditd's clone/fork records is clone()'s return value, i.e. the PID in the
  * container's namespace, not a host PID (lead's decision of 2026-11-05).
  *
+ * It also reports signal generation to the subject UID's processes (signal:signal_generate)
+ * with the sender, so a process's death by a signal can be attributed to the process that
+ * sent it (PILOT_REPORT R4; decision 0002 revision 3). The tracepoint does not carry the
+ * target's UID, so the program keeps a map of the subject UID's tasks (@subj: host TID ->
+ * 1), filled on fork and exec by the subject UID and cleared on exit.
+ *
  * Output: one tab-separated line per operation on stdout (run with `-B line`):
  *   NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
  * op = write (value = bytes written), truncate (value = new length), exit (value = the
  * kernel's wait status), or fork (value = the child's host PID; pid/tid = the parent).
  * For exit and fork, inode and dev are 0 and fd is -1.
+ * op = signal has its own layout (13 fields; pid/tid/ppid/uid/comm = the SENDER, i.e. the
+ * task generating the signal):
+ *   NSRSYSMON  signal  mono_ns  pid  tid  ppid  uid  target_pid  sig  code  group  result  comm
+ * target_pid = the target task's host PID (TID for a thread-directed signal), code = the
+ * siginfo si_code (0 SI_USER kill(2), -6 SI_TKILL, -1 SI_QUEUE, 128 SI_KERNEL, ...),
+ * group = 1 for a process-directed signal, result = the tracepoint's result (0 delivered,
+ * 1 ignored, 2 already pending, 3 overflow, 4 info lost). SIGCHLD (17), SIGURG (23) and
+ * SIGWINCH (28), whose default action is to ignore, are not reported.
  * mono_ns = CLOCK_MONOTONIC; the monitor converts it to UTC.
  * dev = the kernel's s_dev (major << 20 | minor); the monitor keeps only events on the
  * watched directory's filesystem. fd = -1 when the operation had no descriptor argument
@@ -119,12 +134,41 @@ tracepoint:sched:sched_process_exit
 tracepoint:sched:sched_process_fork
 / uid == $1 /
 {
+	@subj[(int64)args.child_pid] = 1;
 	printf("NSRSYSMON\tfork\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
 	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
 	       (int64)args.child_pid, comm);
 }
 
+/* Subject tasks for the signal probe (R4). Exec covers a process that became the subject
+ * UID without a fork by that UID (the container's first process: runc sets the UID, then
+ * execs). Fork (above) covers new processes and threads. Every exiting task is removed. */
+tracepoint:sched:sched_process_exec
+/ uid == $1 /
+{
+	@subj[(int64)tid] = 1;
+}
+
+tracepoint:sched:sched_process_exit
+/ uid == $1 /
+{
+	if (delete(@subj, (int64)tid)) {
+	}
+}
+
+/* Signal generation to a subject task, with the sender (R4). Fires in the sending task's
+ * context, so pid/tid/ppid/uid/comm are the sender's; a kernel-generated signal (code
+ * SI_KERNEL or a positive fault code) is reported with whatever task was running. */
+tracepoint:signal:signal_generate
+/ has_key(@subj, (int64)args.pid) && args.sig != 17 && args.sig != 23 && args.sig != 28 /
+{
+	printf("NSRSYSMON\tsignal\t%llu\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       args.pid, args.sig, args.code, args.group, args.result, comm);
+}
+
 END
 {
 	clear(@fd);
+	clear(@subj);
 }

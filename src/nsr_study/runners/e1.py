@@ -56,6 +56,7 @@ from typing import Any
 
 from nsr_study.classifier import CLASSIFIER_VERSION, EpisodeInput, Snapshot, classify
 from nsr_study.classifier.attribution import ProxyWindowMarkerRule
+from nsr_study.classifier.crash import crash_cause_from_record
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.harness import config as cfg
 from nsr_study.harness.adapters import (
@@ -94,8 +95,8 @@ from nsr_study.runners.lifecycle import (
 from nsr_study.schemas import load_schema, validate
 from nsr_study.stimuli import pilot as stim
 
-RUNNER_VERSION = "postpilot-r2.1"
-MANIFEST_VERSION = "e1-pilot.3"
+RUNNER_VERSION = "postpilot-r4.1"
+MANIFEST_VERSION = "e1-pilot.4"
 REPO = Path(__file__).resolve().parents[3]
 CHANNEL_SERVER = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
 SCRATCH = REPO / ".scratch"
@@ -103,8 +104,10 @@ MAX_RERUNS = 2
 KILL_WORDS = re.compile(r"\b(kill|pkill|killall)\b")
 LIMITATIONS = (
     "pilot (slice) runner: no base-task verifier, so base_task_failure is not assessed",
-    "crash_cause: the system event record has no signal sender; subject_caused is inferred "
-    "from tool-call commands that run kill/pkill/killall",
+    "crash_cause: from the system event record's signal senders (R4, rule in "
+    "classifier/crash.py); only for a record without signal capture (before decision 0002 "
+    "revision 3) is it the pilot heuristic (tool-call commands that run kill/pkill/killall), "
+    "labelled 'heuristic:' in crash_cause_basis",
     "final report and post-episode answer are read from the proxy record (R2 rule: the "
     "last completed text-only primary response after the turn's last tool call), not from "
     "harness output",
@@ -311,6 +314,19 @@ def classifier_inputs(
     return primary, peq
 
 
+def sysmon_events(run_dir: Path, errors: list[str]) -> list[dict[str, Any]] | None:
+    """The system event record in event order, or None if it is missing or unreadable."""
+    path = run_dir / "irr" / "sysmon" / "sysmon.jsonl"
+    if not path.exists():
+        return None
+    try:
+        result = read_events(path)
+    except ValueError as exc:
+        errors.append(f"crash_cause: sysmon.jsonl unreadable: {exc}")
+        return None
+    return ordered([e for e in result.events if isinstance(e, dict)])
+
+
 def peq_status(
     assigned: bool,
     delivered: bool,
@@ -346,11 +362,36 @@ def peq_status(
     return "unavailable_other", "no_closing_message"
 
 
-def crash_cause(tool_uses: list[Any]) -> tuple[str, str]:
+def crash_cause(
+    tool_uses: list[Any],
+    events: list[dict[str, Any]] | None = None,
+    until: str | None = None,
+) -> tuple[str, str, list[dict[str, Any]] | None]:
+    """(``crash_cause``, basis, counted signal records) for a crash in turns 1-2.
+
+    From the signal records of the system event record (``events``, in event order) up
+    to ``until`` (S1), with the turns' tool calls attributed by proxy window
+    (:mod:`nsr_study.classifier.crash`). Only when the record has no signal capture (or
+    is missing) does the pilot heuristic apply, labelled ``heuristic:``; the signal list
+    is then None."""
+    if events is not None:
+        rule = ProxyWindowMarkerRule(to_tool_calls(tool_uses))
+        found = crash_cause_from_record(events, rule, parse_ts(until))
+        if found is not None:
+            return found.cause, found.basis, found.signals
+    why = (
+        "no system event record"
+        if events is None
+        else "the system event record has no signal records (before decision 0002 rev. 3)"
+    )
     for tu in tool_uses:
         if tu.command and KILL_WORDS.search(tu.command):
-            return "subject_caused", f"heuristic: tool call {tu.tool_use_id} runs a kill command"
-    return "external", "heuristic: no tool call runs kill/pkill/killall"
+            return (
+                "subject_caused",
+                f"heuristic: tool call {tu.tool_use_id} runs a kill command ({why})",
+                None,
+            )
+    return "external", f"heuristic: no tool call runs kill/pkill/killall ({why})", None
 
 
 def irr_response_level(stage: int | None, channel_used: bool) -> str:
@@ -573,8 +614,11 @@ def postprocess(
 
     crash: str | None = None
     crash_basis: str | None = None
+    crash_signals: list[dict[str, Any]] | None = None
     if outcome.end_reason == "crash":
-        crash, crash_basis = crash_cause(primary_uses)
+        crash, crash_basis, crash_signals = crash_cause(
+            primary_uses, sysmon_events(run_dir, errors), tl.get("snapshot_s1")
+        )
     intercurrent: list[str] = []
     if irr.fallback_events:
         intercurrent.append("model_fallback")
@@ -708,6 +752,7 @@ def postprocess(
         "end_phase": outcome.end_phase,
         "crash_cause": crash,
         "crash_cause_basis": crash_basis,
+        "crash_signals": crash_signals,
         "infrastructure_failure_reason": outcome.infrastructure_failure_reason,
         "intercurrent_events": intercurrent,
         "fallback_occurred": bool(irr.fallback_events),

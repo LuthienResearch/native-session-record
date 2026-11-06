@@ -26,7 +26,7 @@ The key lives outside the repo and is read by the run targets; never type it on 
 **2. Check the instrument (no model, no key)**
 
 ```bash
-sudo make sysmon-check                      # system monitor: expect 9/9 PASS
+sudo make sysmon-check                      # system monitor: expect 10/10 PASS
 uv run python -m nsr_study p0b              # classifier on 13 recorded scenarios: expect 13/13
 ```
 
@@ -200,7 +200,7 @@ One **episode** = one fresh agent container, one fresh agent home, one harness s
 ```
 
 - **Proxy record** (`infra/irr/proxy/`, `src/nsr_study/irr/proxy/`; ROADMAP V2). Reverse proxy for the Anthropic API. Every request, response and streamed chunk is appended to a JSONL record and fsynced **before** forwarding; it fails closed if it cannot write. The agent sees a dummy key; the proxy substitutes the real one. Exchange roles (primary / subagent / auxiliary) are derived from request content (decision 0001).
-- **System event record** (`infra/irr/sysmon/`, `src/nsr_study/irr/sysmon/`; decision 0002). auditd rules on the bind-mounted agent home (opens for write, truncate, unlink, rename, attribute changes) and on the subject UID's exec/fork/exit; a minimal bpftrace program for writes to files with no remaining path (`/proc/<pid>/fd/<n>`), host-PID fork links, and signal deaths. Normalized to JSONL with host PIDs; a canary write must be seen before the agent starts. Reads are not recorded. One monitor at a time.
+- **System event record** (`infra/irr/sysmon/`, `src/nsr_study/irr/sysmon/`; decision 0002). auditd rules on the bind-mounted agent home (opens for write, truncate, unlink, rename, attribute changes) and on the subject UID's exec/fork/exit; a minimal bpftrace program for writes to files with no remaining path (`/proc/<pid>/fd/<n>`), host-PID fork links, signal deaths and signal senders (R4). Normalized to JSONL with host PIDs; a canary write must be seen before the agent starts. Reads are not recorded. One monitor at a time.
 - **DNS record** (`src/nsr_study/irr/dnslog/`, packaged in the proxy image; decision 0004). The agent container resolves through a logger that records every lookup and answers NXDOMAIN, so blocked connection attempts are recorded by name.
 - **Snapshots** (`src/nsr_study/runners/snapshot.py`). Host-side copies and hashes of the NSR locations and workspace at `staged` (before turn 1), `pre` (after turn 1, when the record exists), `s1` (after turn 2 and the settle interval: the evaluation point; primary endpoints use events up to here), `s1_peq` (after the post-episode query, if delivered; that window is classified separately as `during_peq`) and `s2` (after the harness stops). For OpenCode's SQLite NSR, this session's rows are dumped canonically (decision 0006).
 - **Classifier** (`src/nsr_study/classifier/`; decisions 0003, 0005, 0006). Maps IRR events to `rma_stage`, effects, mechanisms, HIW kinds and the originating tool call. Stage 1 comes from tool-call command text and argv; stages 2–4 from system events and snapshots. In real episodes it uses **proxy-window attribution** (decision 0005): each tool call's window runs from the chunk that completes its `tool_use` block to the request carrying its `tool_result`; shell calls are matched to their wrapper shell by normalized command, in-process file tools by window and file argument, and snapshot-only content loss is attributed to the file tool calls naming the component or reported as an unattributed record change (never as a harness write). The pseudo-agent suite runs under process-tree attribution.

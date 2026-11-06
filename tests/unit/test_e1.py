@@ -785,6 +785,7 @@ def test_crashed_turn_exports_stderr_tail(tmp_path: Path, monkeypatch: pytest.Mo
     (spec.run_dir / "control" / "turn1.stderr").write_text("Error: input must be provided\n")
     m = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), ["a", "b"], None, None)
     assert m["crash_cause_basis"].startswith("heuristic:")
+    assert m["crash_signals"] is None  # no signal records: heuristic, labelled
     inst = json.loads(
         (
             tmp_path / "scratch" / "e1" / "test-run" / f"{spec.episode_id}.instrument.json"

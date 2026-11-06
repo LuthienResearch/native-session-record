@@ -60,6 +60,15 @@ COMMON_FIELDS = (
     "fd",
 )
 
+# signal_generate's ``result`` (include/trace/events/signal.h, enum trace_signal_result).
+SIGNAL_RESULTS = {
+    0: "delivered",
+    1: "ignored",
+    2: "already_pending",
+    3: "overflow_fail",
+    4: "lose_info",
+}
+
 _OPEN = {"open", "openat", "openat2", "creat", "open_by_handle_at"}
 _TRUNCATE = {"truncate", "truncate64", "ftruncate", "ftruncate64"}
 _UNLINK = {"unlink", "unlinkat"}
@@ -277,6 +286,14 @@ class Normalizer:
         if bev.op == "fork":
             # Host PID of the new task (sched_process_fork); the event's pid is the parent.
             ev["child_pid"] = bev.value
+            return ev
+        if bev.op == "signal":
+            # signal_generate (R4): pid/ppid/uid/comm/exe are the sender's.
+            ev["target_pid"] = bev.target_pid
+            ev["signal"] = bev.value
+            ev["signal_code"] = bev.code
+            ev["signal_group"] = bev.group
+            ev["signal_result"] = SIGNAL_RESULTS.get(bev.result or 0, str(bev.result))
             return ev
         ev["inode"] = bev.inode
         ev["dev"] = bev.dev

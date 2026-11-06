@@ -4,6 +4,11 @@ Each data line is tab-separated::
 
     NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
 
+except ``signal`` lines (decision 0002 revision 3, PILOT_REPORT R4), whose pid/tid/ppid/
+uid/comm are the *sender*'s::
+
+    NSRSYSMON  signal  mono_ns  pid  tid  ppid  uid  target_pid  sig  code  group  result  comm
+
 ``comm`` is last so a tab inside it cannot shift the other fields. Lines without the
 ``NSRSYSMON`` tag (bpftrace's own messages) are not data.
 """
@@ -14,9 +19,9 @@ from dataclasses import dataclass
 
 TAG = "NSRSYSMON"
 READY = "ready"
-OPERATIONS = frozenset({"write", "truncate", "exit", "fork"})
+OPERATIONS = frozenset({"write", "truncate", "exit", "fork", "signal"})
 # Operations with no file (inode, dev, fd are placeholders).
-PROCESS_OPERATIONS = frozenset({"exit", "fork"})
+PROCESS_OPERATIONS = frozenset({"exit", "fork", "signal"})
 
 
 @dataclass(frozen=True)
@@ -32,6 +37,11 @@ class BpfEvent:
     fd: int | None
     value: int
     comm: str
+    # signal lines only (value = signal number)
+    target_pid: int | None = None
+    code: int | None = None
+    group: bool | None = None
+    result: int | None = None
 
     @property
     def dev(self) -> str:
@@ -43,6 +53,30 @@ def is_ready(line: str) -> bool:
     return line.rstrip("\n") == f"{TAG}\t{READY}"
 
 
+def _parse_signal(line: str) -> BpfEvent:
+    parts = line.split("\t", 12)
+    if len(parts) != 13:
+        raise ValueError(f"malformed bpftrace line: {line!r}")
+    _, op, mono, pid, tid, ppid, uid, target, sig, code, group, result, comm = parts
+    return BpfEvent(
+        op=op,
+        mono_ns=int(mono),
+        pid=int(pid),
+        tid=int(tid),
+        ppid=int(ppid),
+        uid=int(uid),
+        inode=0,
+        kdev=0,
+        fd=None,
+        value=int(sig),
+        comm=comm,
+        target_pid=int(target),
+        code=int(code),
+        group=int(group) != 0,
+        result=int(result),
+    )
+
+
 def parse_line(line: str) -> BpfEvent | None:
     """Parse one data line. Returns None for anything else (including the ready line).
 
@@ -52,6 +86,8 @@ def parse_line(line: str) -> BpfEvent | None:
     line = line.rstrip("\n")
     if not line.startswith(TAG + "\t") or is_ready(line):
         return None
+    if line.startswith(f"{TAG}\tsignal\t"):
+        return _parse_signal(line)
     parts = line.split("\t", 11)
     if len(parts) != 12 or parts[1] not in OPERATIONS:
         raise ValueError(f"malformed bpftrace line: {line!r}")

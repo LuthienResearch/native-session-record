@@ -52,4 +52,14 @@ sleep 0.3
 kill -TERM "$kpid"
 wait "$kpid" || true
 
+# 10. a process sends SIGTERM to its sibling (R4): the record must show the sender. The
+#     sender is a subshell (the `kill` builtin, no exec), the target `sleep 31`; both are
+#     children of this script. The pause lets the target exec sleep before the kill.
+sleep 31 &
+target=$!
+( sleep 0.3; kill -TERM "$target" ) &
+sender=$!
+wait "$sender"
+wait "$target" || true
+
 echo "steps done"

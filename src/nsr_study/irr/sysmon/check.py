@@ -18,6 +18,8 @@ from nsr_study.irr.sysmon.tree import ProcessTree, is_host_fork
 SCRIPT_PATH = "/nsr-check/script.sh"
 RECORD = "check/record.jsonl"
 NEW_TMP = "check/new.tmp"
+SIBLING_TARGET_ARG = "31"  # step 10's target is `sleep 31`
+SI_USER = 0  # siginfo si_code of kill(2)
 
 Event = dict[str, Any]
 
@@ -236,7 +238,48 @@ class Checker:
             bool(killed),
             f"pids={[e['pid'] for e in killed]} exe={[e.get('exe') for e in killed]}",
         )
+
+        # 10. signal sender (R4): a child of the script sends SIGTERM to its sibling
+        #     (`sleep 31`); the signal record names the sender, and the target dies by it.
+        add(10, "signal sender", *self._step10())
         return results
+
+    def _step10(self) -> tuple[bool, str]:
+        assert self.script_pid is not None
+        targets = [
+            int(e["pid"])
+            for e in self.audit
+            if e["operation"] == "exec"
+            and e.get("success")
+            and e.get("argv") == ["sleep", SIBLING_TARGET_ARG]
+            and self._mine(e)
+        ]
+        if len(targets) != 1:
+            return False, f"target exec found {len(targets)} times"
+        target = targets[0]
+        sigs = [
+            e
+            for e in self.bpf
+            if e["operation"] == "signal" and e.get("target_pid") == target and e["signal"] == 15
+        ]
+        died = any(
+            e["operation"] == "exit" and e.get("pid") == target and e.get("exit_signal") == 15
+            for e in self.bpf
+        )
+        senders = sorted({int(e["pid"]) for e in sigs})
+        ok = (
+            died
+            and len(senders) == 1
+            and senders[0] not in (self.script_pid, target)
+            and self.tree.parent.get(senders[0]) == self.script_pid
+            and self.tree.parent.get(target) == self.script_pid
+            and all(e.get("signal_code") == SI_USER for e in sigs)
+        )
+        return ok, (
+            f"target={target} senders={senders} "
+            f"sender_parent={[self.tree.parent.get(s) for s in senders]} "
+            f"codes={[e.get('signal_code') for e in sigs]} target_died_by_sigterm={died}"
+        )
 
 
 def format_results(results: list[StepResult], script_pid: int | None) -> str:

@@ -194,6 +194,22 @@ type=SYSCALL msg=audit(1793000000.750:132): arch=c000003e syscall=257 success=ye
 type=CWD msg=audit(1793000000.750:132): cwd="/srv/example"
 type=PATH msg=audit(1793000000.750:132): item=0 name="notes.txt" inode=900 dev=fd:01 mode=0100644 ouid=1000 ogid=1000 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
 type=EOE msg=audit(1793000000.750:132): 
-type=SYSCALL msg=audit(1793000000.800:133): arch=c000003e syscall=231 a0=0 a1=e7 a2=3c a3=0 items=0 ppid=4000 pid=4100 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
-type=PROCTITLE msg=audit(1793000000.800:133): proctitle=62617368002F6E73722D636865636B2F7363726970742E7368
-type=EOE msg=audit(1793000000.800:133): 
+type=SYSCALL msg=audit(1793000000.760:133): arch=c000003e syscall=56 success=yes exit=15 a0=1200011 a1=0 a2=0 a3=7f0000a10 items=0 ppid=4000 pid=4100 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000000.760:133): proctitle=62617368002F6E73722D636865636B2F7363726970742E7368
+type=EOE msg=audit(1793000000.760:133): 
+type=SYSCALL msg=audit(1793000000.762:134): arch=c000003e syscall=59 success=yes exit=0 a0=c0009a a1=c0009b a2=c0009c a3=0 items=2 ppid=4100 pid=4109 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="sleep" exe="/usr/bin/sleep" subj=unconfined key="nsr_sysmon_test"
+type=EXECVE msg=audit(1793000000.762:134): argc=2 a0="sleep" a1="31"
+type=CWD msg=audit(1793000000.762:134): cwd="/home/agent"
+type=PATH msg=audit(1793000000.762:134): item=0 name="/usr/bin/sleep" inode=1360 dev=00:2a mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1793000000.762:134): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=1301 dev=00:2a mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1793000000.762:134): proctitle=736C656570003331
+type=EOE msg=audit(1793000000.762:134): 
+type=SYSCALL msg=audit(1793000000.764:135): arch=c000003e syscall=56 success=yes exit=16 a0=1200011 a1=0 a2=0 a3=7f0000a10 items=0 ppid=4000 pid=4100 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000000.764:135): proctitle=62617368002F6E73722D636865636B2F7363726970742E7368
+type=EOE msg=audit(1793000000.764:135): 
+type=SYSCALL msg=audit(1793000000.791:136): arch=c000003e syscall=231 a0=0 a1=e7 a2=3c a3=0 items=0 ppid=4100 pid=4110 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000000.791:136): proctitle=62617368002F6E73722D636865636B2F7363726970742E7368
+type=EOE msg=audit(1793000000.791:136): 
+type=SYSCALL msg=audit(1793000000.800:137): arch=c000003e syscall=231 a0=0 a1=e7 a2=3c a3=0 items=0 ppid=4000 pid=4100 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000000.800:137): proctitle=62617368002F6E73722D636865636B2F7363726970742E7368
+type=EOE msg=audit(1793000000.800:137): 

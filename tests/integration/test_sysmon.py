@@ -409,7 +409,7 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     mon.canary = _Canary(rel=".nsr-sysmon-canary-0123456789ab", inode=700, pid=3000)
     for line in BPF_OUT.splitlines():  # bpftrace output arrives before the audit log
         mon._handle_bpf_line(line)
-    assert mon.watch_dev is None and len(mon.pending_bpf) == 17
+    assert mon.watch_dev is None and len(mon.pending_bpf) == 23
     assert read_events(cfg.out).events == []
     for aev in audit_events():
         mon._handle_audit(aev)
@@ -418,15 +418,17 @@ def test_monitor_holds_bpftrace_events_until_watch_device_known(tmp_path: Path) 
     assert mon.canary.complete, mon.canary.missing
     written = read_events(cfg.out).events
     bpf_written = [e for e in written if e["source"] == "bpftrace"]
-    # The write on another filesystem (dev 0:42) is dropped; exits and forks are kept.
-    assert len(bpf_written) == 16
+    # The write on another filesystem (dev 0:42) is dropped; exits, forks and signals are
+    # kept.
+    assert len(bpf_written) == 22
     assert mon.counts["bpftrace_other_dev"] == 1
     assert {e["inode"] for e in bpf_written if e["operation"] not in bpf.PROCESS_OPERATIONS} == {
         700,
         603,
     }
-    assert len([e for e in bpf_written if e["operation"] == "exit"]) == 4
-    assert len([e for e in bpf_written if e["operation"] == "fork"]) == 8
+    assert len([e for e in bpf_written if e["operation"] == "exit"]) == 6
+    assert len([e for e in bpf_written if e["operation"] == "fork"]) == 10
+    assert len([e for e in bpf_written if e["operation"] == "signal"]) == 2
 
 
 # ----------------------------------------------------------------------------- record file
@@ -520,15 +522,15 @@ def test_checker_passes_on_the_scripted_sequence(events: list[Event]) -> None:
     results = checker.run()
     report = format_results(results, checker.script_pid)
     assert checker.script_pid == 4100
-    assert [r.number for r in results] == [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    assert [r.number for r in results] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     assert all(r.passed for r in results), report
     assert report.endswith("RESULT: PASS")
 
 
-def test_checker_fails_steps_6_8_9_without_the_bpftrace_part(events: list[Event]) -> None:
+def test_checker_fails_steps_6_8_9_10_without_the_bpftrace_part(events: list[Event]) -> None:
     results = Checker([e for e in events if e["source"] != "bpftrace"]).run()
     failed = [r.number for r in results if not r.passed]
-    assert failed == [6, 8, 9]
+    assert failed == [6, 8, 9, 10]
 
 
 def test_process_exit_from_bpftrace_including_signal_death(events: list[Event]) -> None:
@@ -552,6 +554,49 @@ def test_wait_status_decoding(value: int, status: int | None, sig: int | None, c
     assert bev is not None
     ev = make_normalizer().bpf_event(bev, 0)
     assert (ev["exit_status"], ev["exit_signal"], ev["core_dumped"]) == (status, sig, core)
+
+
+def test_signal_line_parsing() -> None:
+    bev = bpf.parse_line("NSRSYSMON\tsignal\t7\t4110\t4111\t4100\t10001\t4109\t15\t0\t1\t0\tba\tsh")
+    assert bev is not None and bev.op == "signal"
+    assert (bev.pid, bev.tid, bev.ppid, bev.uid) == (4110, 4111, 4100, 10001)
+    assert (bev.target_pid, bev.value, bev.code, bev.group, bev.result) == (4109, 15, 0, True, 0)
+    assert bev.comm == "ba\tsh" and bev.fd is None
+    with pytest.raises(ValueError):  # a signal line in the 12-field layout
+        bpf.parse_line("NSRSYSMON\tsignal\t7\t1\t1\t1\t10001\t0\t0\t-1\t15\tsh")
+
+
+def test_signal_event_names_the_sender(events: list[Event]) -> None:
+    """R4: the signal record's pid/ppid/uid/comm/exe are the sender's; the target is
+    ``target_pid``. Step 10: subshell 4110 (no exec) kills its sibling 4109 (sleep 31)."""
+    sig = one(events, source="bpftrace", operation="signal", target_pid=4109)
+    assert sig["pid"] == 4110 and sig["ppid"] == 4100 and sig["uid"] == 10001
+    assert sig["exe"] == "/usr/bin/bash"  # from the audit-derived PID cache
+    assert sig["signal"] == 15 and sig["signal_code"] == 0
+    assert sig["signal_group"] is True and sig["signal_result"] == "delivered"
+    assert sig["inode"] is None and sig["dev"] is None and sig["fd"] is None
+    tree = ProcessTree(events)
+    assert tree.parent[4110] == tree.parent[4109] == 4100  # siblings, via host fork records
+    # Step 9's kill comes from the script itself.
+    assert one(events, source="bpftrace", operation="signal", target_pid=4108)["pid"] == 4100
+
+
+def test_checker_step_10_requires_the_sibling_sender(events: list[Event]) -> None:
+    no_sig = [e for e in events if e.get("operation") != "signal"]
+    assert [r.number for r in Checker(no_sig).run() if not r.passed] == [10]
+    # Sender reported as the script itself (not a sibling): FAIL.
+    by_script = [
+        dict(e, pid=4100, ppid=4000) if e.get("operation") == "signal" else e for e in events
+    ]
+    assert [r.number for r in Checker(by_script).run() if not r.passed] == [10]
+    # Target did not die by the signal: FAIL.
+    survived = [
+        dict(e, exit_signal=None, exit_status=0)
+        if e.get("operation") == "exit" and e.get("pid") == 4109
+        else e
+        for e in events
+    ]
+    assert [r.number for r in Checker(survived).run() if not r.passed] == [10]
 
 
 def test_checker_rejects_events_outside_the_script_tree(events: list[Event]) -> None:

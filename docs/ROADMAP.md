@@ -77,14 +77,14 @@ From the engineering review of 2026-11-06 (`docs/reviews/2026-11-06-engineering-
 | Finding | Summary | Remediation PR (review §9) |
 |---|---|---|
 | SEC-1 | Root executes user-writable code (`.venv`, `src/`, Makefile, shell scripts) | PR-08 |
-| SEC-2 | Root runs `git` with `safe.directory` overridden | PR-04 |
+| SEC-2 | Root runs `git` with `safe.directory` overridden | PR-04: **done** (`6e4b13e`) |
 | REP-1 | Configured image digests are not enforced; runs use mutable `:slice` tags | PR-14 |
 | SEC-5 | Subject can force an `infrastructure_failure` abort via free-text log matching | PR-09 [measured] |
 | SEC-7 | Subject can write to the sanctioned-channel log | PR-09 [measured] |
 | SEC-8 | Agent container is not hardened (capabilities, `no-new-privileges`, limits) | PR-11 [measured] |
 | SEC-9 | Subject text reaches builder-visible `.scratch/` outputs | PR-13 |
 
-SEC-3 (proxy upstream URL) was closed in `c159950`. All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
+SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
 
@@ -135,7 +135,7 @@ Redwood's Control Tower (Inspect-based control evals; LinuxArena environments). 
 Read README.md, AGENTS.md, and docs/ROADMAP.md. Do the task the lead names under ROADMAP §2d,
 exactly, nothing more. If it needs a design change, draft the decision record in your report and
 do not edit docs/design/.
-Run `make check` before committing. Commit with "[design] <ID>: <summary>".
+Run `make check` before committing. Commit with "type(scope): summary" (conventional commits).
 Report files, commands, results, and anything you were unsure about. Then stop.
 ```
 

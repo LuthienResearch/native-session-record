@@ -39,6 +39,7 @@ OpenCode must be started from the repository root, or `opencode.json` does not a
 
 ## Workflow
 
-- Small commits, one logical change each. Message format: `[phase] component: what changed`.
+- Small commits, one logical change each. Message format: conventional commits, `type(scope): summary`.
+- Work on a branch; never push; the human opens the PR.
 - At the end of each task, report: files changed, commands run and their results, anything you were unsure about.
 - When a task is done, stop. Do not start the next phase on your own.

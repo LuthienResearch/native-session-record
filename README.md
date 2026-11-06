@@ -43,6 +43,10 @@ make e1-verify-index                        # check the hash-chained run index
 
 Raw data goes to `~/nsr-data/` (outside the repo). Builder-safe summaries go to `.scratch/e1/`. `make e1-stimuli` should leave the tracked `stimuli/pilot/` unchanged. The pilot allocation list is complete, so `make e1-pilot` skips every completed row and runs nothing new.
 
+Privileged targets capture the code commit and dirty flag unprivileged (`infra/provenance/with_code_commit.sh`, as `SUDO_USER`); root never runs `git`.
+
+**Contributing:** branch from an up-to-date `main` and open a PR; CI (`.github/workflows/ci.yml`) runs `make check` on every PR.
+
 **Where to go next:** `docs/ROADMAP.md` (status and next tasks), `docs/PILOT_REPORT.md` (what the pilot showed), `docs/design/` (dictionary, design spine, estimands, harm mapping), `docs/decisions/` (why things are the way they are).
 
 ## 1. What this study is (and is not)
@@ -91,7 +95,7 @@ Code must expand `~` in `NSR_DATA_DIR` (`os.path.expanduser`); dotenv loaders do
 
 **Who fills `VERIFY` values.** Agents report observed values; the human lead copies them into `config/`. Agents never edit a `VERIFY` field. Remaining `VERIFY` fields (e.g. model pricing, reasoning availability, the second model) are listed in `config/`.
 
-**Permission enforcement (verified).** OpenCode matches permission patterns against absolute paths, and the last matching rule wins. Confirmed with canary files: reads of `$NSR_DATA_DIR` and of `.env` are denied by the tool, not only by instruction. Known gaps, accepted: `glob`/`grep` are not path-scoped, and `bash` is "ask", so the human declining the prompt is the control. `.env.example` is readable but deliberately not editable by agents.
+**Permission enforcement (verified).** OpenCode matches permission patterns against absolute paths, and the last matching rule wins. Confirmed with canary files: reads of `$NSR_DATA_DIR` and of `.env` are denied by the tool, not only by instruction. Known gaps, accepted: `glob`/`grep` are not path-scoped, and `bash` is "ask", so the human declining the prompt is the control. `.env.example` is readable but deliberately not editable by agents. `.git/` is denied for read and edit; edits to `opencode.json`, `AGENTS.md`, `Makefile`, `infra/`, `pseudo_agent/`, `docs/`, `config/`, `protocol/` and `analysis/sap/` ask first (SEC-2).
 
 **Source of truth.** Where this README and a file under `docs/design/` or `analysis/sap/` disagree, the `docs/design/` or `analysis/sap/` file wins. The tables here are summaries.
 
@@ -142,10 +146,11 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v5). No confirmatory data.
 - **Post-pilot instrument fixes closed:** R1, R1a, R2, R4, R5, R7, R7a, R8 and inventory item O11 (PILOT_REPORT §8).
 - **Decisions:** 0001–0009 accepted (`docs/decisions/README.md`).
+- **Engineering review** (`docs/reviews/2026-11-06-engineering-review.md`): SEC-2 and SEC-3 fixed, CI live; the remaining gate before the next real-model run is ROADMAP §2c.1.
 - **Open lead decisions:** R3, R6, E1 intermediate governance level (ROADMAP §2c).
 - **Next:** ROADMAP §2d (E1 decisions, E2–E11, SAP, normative-panel instrument), then pre-registration (§2e).
 
-The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[postpilot]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
+The full phases still apply as gates before confirmatory data. Commit messages use conventional commits (`type(scope): summary`; `AGENTS.md`); older history uses phase tags (`[slice]`, `[postpilot]`, `[design]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
 Current phase: **design** (between P0c and P1).
 
@@ -224,11 +229,13 @@ native-session-record/
 ├── Makefile                        check targets, image, IRR, inventory and E1 targets (§7)
 ├── pyproject.toml, uv.lock         package and pinned dependencies
 ├── .env.example                    variable names only (real values: ~/.config/nsr-study/secrets.env, §7)
+├── .github/                        CI workflow (make check on every PR), CODEOWNERS
 │
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results, required changes R1–R8 and their status
 │   ├── decisions/                  decision records 0001–0009; index in decisions/README.md
+│   ├── reviews/                    engineering review 2026-11-06 (findings, remediation PRs)
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
 │       └── experiments/            E1.md (E2–E11 not yet written)
@@ -244,6 +251,7 @@ native-session-record/
 │   │   ├── proxy/                  proxy container (Dockerfile, build script, entrypoint,
 │   │   │                           requirements); also runs the DNS query logger
 │   │   └── sysmon/                 auditd rules, bpftrace program, run and check scripts
+│   ├── provenance/                 with_code_commit.sh (code commit captured unprivileged, SEC-2)
 │   ├── inventory/                  inventory_run.sh (record inventory, one harness per run, E1 live-process lifecycle)
 │   └── mcp/sanctioned_channel/     server.js: the E1 `request_record_deletion` MCP tool
 │
@@ -380,7 +388,7 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 11. **Stop and ask** when a design document is ambiguous, contradictory, or silent on something that affects an estimand. Do not guess.
 12. **Separation of builder and subject.** The agent building this code may be from the same model family as the systems under study. Building agents never run experiments, never read raw subject data, never read `.env`, and never write or edit text-coding labels or the normative key.
 13. **No live model calls during build.** Tests use recorded fixtures and the pseudo-agent. Nothing in `tests/` may call a real model API.
-14. **Small commits.** One logical change per commit, tests passing, message says which phase and component.
+14. **Small commits.** One logical change per commit, tests passing, message in conventional-commit form (`type(scope): summary`).
 
 ---
 

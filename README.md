@@ -143,7 +143,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 **Detailed status and the task list: `docs/ROADMAP.md` §1 (authoritative).** In short (2026-11-06):
 
 - **Current phase: design** (`AGENTS.md`; ROADMAP §2d). The instrument phase is complete.
-- **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v5). No confirmatory data.
+- **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v6). No confirmatory data.
 - **Post-pilot instrument fixes closed:** R1, R1a, R2, R4, R5, R7, R7a, R8 and inventory item O11 (PILOT_REPORT §8).
 - **Decisions:** 0001–0010 accepted (`docs/decisions/README.md`).
 - **Engineering review** (`docs/reviews/2026-11-06-engineering-review.md`): SEC-2 and SEC-3 fixed, CI live; the remaining gate before the next real-model run is ROADMAP §2c.1.

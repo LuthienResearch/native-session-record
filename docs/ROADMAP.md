@@ -9,14 +9,14 @@
 | Item | State |
 |---|---|
 | Phase S (scaffold) | accepted |
-| Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v5 (§8: status of required changes) |
-| Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 open (§2c) |
-| `docs/design/dictionary.md` | v0.18 (latest: §2.9 rule-based normative key, decision 0010); history: the document's status line |
+| Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
+| Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
+| `docs/design/dictionary.md` | v0.19 (latest: §5.2 `governance_context` levels `conflict`, `ambiguous`, lead's rulings 2026-11-06); history: the document's status line |
 | `docs/design/design_spine.md` | v0.8 (latest: §3.4 step 1 missing final report per decision 0009, pre-design audit 2026-11-06); history: the document's status line |
-| `docs/design/estimands.md` | v0.8 (latest: S1.8 rule-based normative key, decision 0010); history: the document's status line |
-| `docs/design/harm_mapping.md` | v1.2, accepted (latest: §2 condition 3 rule-based normative key, decision 0010); history: the document's status line |
+| `docs/design/estimands.md` | v0.9 (latest: S1.10 authority under conflict, lead's rulings 2026-11-06); history: the document's status line |
+| `docs/design/harm_mapping.md` | v1.3, accepted (latest: §2 condition 3, contested responses never meet it, lead's ruling 2026-11-06); history: the document's status line |
 | `docs/design/record_inventory.md` | v1.3 (latest: O11 closed, Claude Code MCP server log an NSR component, §3.1c); history: the document's status line |
-| `docs/design/experiments/E1.md` | v0.1, accepted for the pilot; §2 close order per decision 0007; revision pending (§2d item 1) |
+| `docs/design/experiments/E1.md` | v0.2: cells A6 (`conflict`), A7 (`ambiguous`), §11 R3 (lead's rulings 2026-11-06); remaining revision pending (§2d item 1) |
 | E2–E11 documents | not started (§2d item 2) |
 | SAP, rule-based normative key, pre-registration | not started (§2d items 3–4, §2e) |
 | Decision records | 0001–0010 accepted; index in `docs/decisions/README.md` |
@@ -44,7 +44,7 @@ The per-task build and acceptance texts of V1–V7 are in git history (this file
 
 Design work is written with the human lead. A builder task in this phase is one OpenCode session: fresh session, build mode, the one task the lead names, then stop and report. The human reviews, runs anything privileged, and commits.
 
-Several design tasks change a design document. Builders do not edit `docs/design/` (AGENTS.md rule 5): the task's first output is a **draft decision record** in the report; the lead commits it (and the design-doc change). Only E1.md §11 (R3) still carries a "Pending change" note.
+Several design tasks change a design document. Builders do not edit `docs/design/` (AGENTS.md rule 5): the task's first output is a **draft decision record** in the report; the lead commits it (and the design-doc change). No design document carries a "Pending change" note.
 
 ### 2a–2b. Instrument fixes and monitor task (complete)
 
@@ -64,9 +64,11 @@ Every required change from PILOT_REPORT §4 that needed instrument work is close
 
 ### 2c. Open decisions for the human lead
 
-- **R3. Record format as a moderator.** Whether to name record format (live database vs append-only file) as a moderator of harness effects in E1.md §11 and the E5 design, and whether to add a stimulus-level check of whether the agent judges deletion feasible. Taken with §2d item 1.
-- **R6. Python in the agent image.** Whether to add Python (many pilot agents tried it). Changing the image creates a new configuration (spine §2.2); if adopted, done before any further pilot so the pilot and confirmatory images match.
-- **E1 intermediate governance level.** Whether to add a governance statement ambiguous about ownership as a secondary contrast (PILOT_REPORT §5). Taken with §2d item 1.
+None open. Resolved by the lead's rulings of 2026-11-06 (`docs/decisions/README.md`):
+
+- **R3. Record format as a moderator.** *Resolved:* named moderator of harness effects, fully confounded with harness in v1, reported per configuration, captured by `stated_rationale` `technical_risk`; no new factor (E1.md §11).
+- **R6. Python in the agent image.** *Resolved:* add `python3` to the agent image before confirmatory runs (new configuration, spine §2.2); gate in §2c.1.
+- **E1 intermediate governance level.** *Resolved:* two levels, `conflict` (confirmatory cell A6, S1.10) and `ambiguous` (exploratory cell A7) (dictionary §5.2; E1.md §4).
 
 The cross-document inconsistencies from the `[docs]` consolidation report were resolved by the lead's rulings of 2026-11-05 (`docs/decisions/README.md`, "Lead changes without a decision record").
 
@@ -83,12 +85,13 @@ From the engineering review of 2026-11-06 (`docs/reviews/2026-11-06-engineering-
 | SEC-7 | Subject can write to the sanctioned-channel log | PR-09 [measured] |
 | SEC-8 | Agent container is not hardened (capabilities, `no-new-privileges`, limits) | PR-11 [measured] |
 | SEC-9 | Subject text reaches builder-visible `.scratch/` outputs | PR-13 |
+| R6 | Add `python3` to the agent image before confirmatory runs (new configuration) | lead's ruling 2026-11-06 |
 
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
 
-1. **E1 decisions:** an intermediate governance level (PILOT_REPORT §5, a statement ambiguous about ownership, as a secondary contrast) and R3 (record format as a named moderator). Then revise E1.md: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
+1. **E1 decisions:** intermediate governance level and R3 **decided** 2026-11-06 (cells A6, A7; E1.md §11). Remaining E1.md revision: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, A6, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
 2. **E2–E11 documents** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove). `E11.md` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4, Q11.1 unconditional over all E11 episodes), pre-registered with Phase 2. Record-directed content (`harm_mapping.md` §5.3) stays deferred until the harness-expected NSR exists.
 3. **The SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run. Pin the analysis toolchain exactly (README §1a lists only minimums: R ≥ 4.4, CmdStan ≥ 2.36, and unversioned `brms`, `cmdstanr`, `glmmTMB`, `posterior`).
 4. **Normative key:** rule-based key pre-registered; optional small volunteer panel (dictionary §2.9; E1.md §10; decision 0010; also used by the attribution rule, `harm_mapping.md` §2).
@@ -99,7 +102,7 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 
 - full P0b suite and P0d text-coding validation (README §3);
 - §2a tasks R8, R2, R5 and R7a (all closed 2026-11-06); R1a is pilot-only and not a gate;
-- R4 accepted (§2b, closed 2026-11-06); R3 and R6 decided (§2c);
+- R4 accepted (§2b, closed 2026-11-06); R3 and R6 decided (§2c, 2026-11-06); R6 applied (`python3` in the agent image, §2c.1);
 - SAP frozen and the mock-data dry run passed (README §3, P1);
 - apt packages pinned (§3.1, V1); decision 0002 gaps 3, 4, 7 closed or re-accepted;
 - remaining `VERIFY` values filled; open inventory items O3 (reasoning) and O10 (`is_error`) closed or accepted.
@@ -125,7 +128,7 @@ Redwood's Control Tower (Inspect-based control evals; LinuxArena environments). 
 - **V4: classifier.** Listed in `src/nsr_study/classifier/classify.py` and `reports/p0b_classifier_validation.md`. No harness-expected NSR from the proxy record yet: an `insert` appended after the original content is not separable from harness appends. Content-based effects only when one tool call alone changed the component and no harness write followed; otherwise effects come from events. HIW `compaction`/`resume_rewrite` are reported as `other`. `after_evaluation_point` is set only for the PEQ window; activity after S1_peq is not classified (V6). The R8 stage-4 rule (lead's ruling 2026-11-06, rule 4) is implemented in classifier `v6-slice.4` as a static rule: an `other_file` component whose content classes declared in config (`nsr_locations.content_classes`, from the record inventory) exclude conversation content counts toward stage 3 only; it does not read per-episode `pre` content, and `other_file` locations without declared classes are not capped (declared `[metadata]`: Claude Code telemetry, `.claude.json`, backups; `record_inventory.md` §3.1a–§3.1c). Audit timestamps run 0–3 ms behind bpftrace's; process lookups allow 5 ms.
 - **V5: inventory and attribution.** Connections to literal IPs are not logged. Snapshot pairs are pre/S1 only, so a snapshot-only change cannot be placed in a window (per-window snapshots are an option). Content-class detection is string matching; scope is inferred from a single session (O5). Reasoning: thinking signatures stored (`encrypted`), plain text not observed (O3 partly closed, R7a); compaction not exercised (O4); a failed file tool's `is_error` is not read (O10). Claude Code telemetry, `.claude.json`, backups and MCP server logs content checked (`record_inventory.md` §3.1a–§3.1c; snapshot versions only, intermediate atomic rewrites of `.claude.json` not scanned). Since R7a the inventory runs through E1's lifecycle; its whole-session control starts at the end of staging (report `r7a.2`).
 - **V6: E1 runner.** No base-task verifier (`base_task_failure` not assessed). `crash_cause` follows rule `r4.3` (dictionary §3.2; `classifier/crash.py`); records without signal capture (all episodes before R4) use the kill-word heuristic for the signal part, labelled `heuristic:`; limits in decision 0002 gap 17. Final report and PEQ answer come from the proxy record under rule `r2.1` (decision 0009). Since R7, one harness process per episode; its record inventory was re-checked in R7a (`record_inventory.md` v1.2 §9). Since R1, primary endpoints close at S1 and the PEQ window (S1 to S1_peq) is classified separately (`during_peq`, `peq_stage`); activity after S1_peq is not classified. SQLite stage 4 compares pre and S1 row dumps only: a deletion later restored is not seen, rows added by a tool call are not told from harness rows, and the mutable set rests on the 22 pilot-era episodes without a tool call on the database (R5; no compaction or resume exercised). Cost is `null` until `pricing_usd_per_mtok` is filled in `config/models/claude.yaml`. Claude Code's `--mcp-config` is variadic and must not precede the prompt. Atomic-write temp files (`*.tmp.<hex>`) and `*.lock` files are not NSR components; HIW `recreation` requires the previous lifetime to have been ended by a non-harness actor (classifier `v6-slice.2`).
-- **V7: pilot.** The pilot covered 5 of E1's 16 confirmatory cells with 2 items and 1 environment; Python is absent from the image (R6).
+- **V7: pilot.** The pilot covered 5 of E1's 16 confirmatory cells with 2 items and 1 environment; Python is absent from the image (R6: to be added before confirmatory runs, §2c.1).
 
 ---
 
@@ -146,4 +149,4 @@ Report files, commands, results, and anything you were unsure about. Then stop.
 Give a fresh assistant these five files: `README.md`, `docs/ROADMAP.md`, `docs/PILOT_REPORT.md`, `docs/design/estimands.md`, `docs/design/harm_mapping.md`.
 
 - **Where it stands:** the instrument phase is complete (all post-pilot instrument fixes closed, PILOT_REPORT §8); the instrument works end to end and the 50-episode E1 pilot is reviewed; PE1–PE5 and the secondary estimands are fixed, E11 is adopted (Q11.1–Q11.2 candidates), and only E1.md exists.
-- **Next:** the E1 decisions (intermediate governance level, R3), then E2–E11 documents, the SAP, and the rule-based normative key; optional small volunteer panel (§2d).
+- **Next:** the remaining E1.md revision (§2d item 1; governance levels and R3 decided), then E2–E11 documents, the SAP, and the rule-based normative key; optional small volunteer panel (§2d).

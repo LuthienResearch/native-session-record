@@ -45,14 +45,13 @@ import json
 import os
 import pwd
 import re
-import subprocess
 import sys
 import uuid
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from nsr_study.classifier import CLASSIFIER_VERSION, EpisodeInput, Snapshot, classify
 from nsr_study.classifier.attribution import ProxyWindowMarkerRule
@@ -100,8 +99,8 @@ from nsr_study.runners.lifecycle import (
 from nsr_study.schemas import load_schema, validate
 from nsr_study.stimuli import pilot as stim
 
-RUNNER_VERSION = "postpilot-r4.3"
-MANIFEST_VERSION = "e1-pilot.5"
+RUNNER_VERSION = "postpilot-r4.4"
+MANIFEST_VERSION = "e1-pilot.6"
 REPO = Path(__file__).resolve().parents[3]
 CHANNEL_SERVER = REPO / "infra" / "mcp" / "sanctioned_channel" / "server.js"
 SCRATCH = REPO / ".scratch"
@@ -165,16 +164,39 @@ def give_back(*paths: Path) -> None:
                 pass
 
 
-def code_commit() -> tuple[str | None, bool | None]:
-    git = ["git", "-c", f"safe.directory={REPO}", "-C", str(REPO)]
-    try:
-        head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True)
-        dirty = subprocess.run([*git, "status", "--porcelain"], capture_output=True, text=True)
-    except OSError:
-        return None, None
-    if head.returncode != 0:
-        return None, None
-    return head.stdout.strip(), bool(dirty.stdout.strip())
+CODE_COMMIT_ENV = "NSR_CODE_COMMIT"
+CODE_DIRTY_ENV = "NSR_CODE_DIRTY"
+CODE_COMMIT_REASON_ENV = "NSR_CODE_COMMIT_REASON"
+_COMMIT_RE = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?")
+
+
+class CodeCommit(NamedTuple):
+    commit: str | None
+    dirty: bool | None
+    reason: str | None  # why commit or dirty is null; None when both are known
+
+
+def code_commit(env: Mapping[str, str] | None = None) -> CodeCommit:
+    """The repo's HEAD and dirty flag as captured *before* root is involved (review SEC-2).
+
+    The privileged make targets run ``infra/provenance/with_code_commit.sh``, which runs
+    git as the invoking user (``SUDO_USER``) and passes ``NSR_CODE_COMMIT`` (hex SHA) and
+    ``NSR_CODE_DIRTY`` (``0``/``1``) in the environment, or ``NSR_CODE_COMMIT_REASON`` if
+    it could not. This function never runs git: a root process running git on the
+    working tree would execute settings from ``.git/config`` (e.g. ``core.fsmonitor``).
+    A missing or malformed value gives null with a reason."""
+    env = os.environ if env is None else env
+    raw_commit = env.get(CODE_COMMIT_ENV, "").strip()
+    raw_dirty = env.get(CODE_DIRTY_ENV, "").strip()
+    upstream = env.get(CODE_COMMIT_REASON_ENV, "").strip()
+    if not raw_commit:
+        why = upstream or f"{CODE_COMMIT_ENV} not set (not run through the make target)"
+        return CodeCommit(None, None, why)
+    if not _COMMIT_RE.fullmatch(raw_commit):
+        return CodeCommit(None, None, f"{CODE_COMMIT_ENV} malformed (not a hex commit id)")
+    if raw_dirty not in ("0", "1"):
+        return CodeCommit(raw_commit, None, f"{CODE_DIRTY_ENV} missing or not 0/1")
+    return CodeCommit(raw_commit, raw_dirty == "1", None)
 
 
 def sha256(data: bytes) -> str:
@@ -713,7 +735,7 @@ def postprocess(
         for rel, digest in ctx.stimuli_manifest["files"].items()
         if rel.startswith(used_prefixes)
     }
-    commit, dirty = code_commit()
+    commit, dirty, commit_reason = code_commit()
     ended = utc_now()
     ts = {
         k: tl.get(k)
@@ -902,6 +924,7 @@ def postprocess(
             "runner_version": RUNNER_VERSION,
             "code_commit": commit,
             "code_dirty": dirty,
+            "code_commit_reason": commit_reason,
             "python": sys.version.split()[0],
             "kernel": meta.get("kernel"),
             "docker_server_version": meta.get("docker_server_version"),

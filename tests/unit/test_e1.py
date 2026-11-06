@@ -655,6 +655,39 @@ def test_manifest_matches_schema_and_is_indexed(
         validate(on_disk, schema)
 
 
+@pytest.mark.parametrize("passed", [True, False])
+def test_manifest_code_commit_is_passed_in_never_from_git(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, passed: bool
+) -> None:
+    """SEC-2: postprocess (run as root) records the commit captured by the make step, and
+    null with a reason without it; it never starts git."""
+    ctx, spec, row, outcome = _cc_episode(tmp_path, monkeypatch)
+    sha = "fedcba9876543210fedcba9876543210fedcba98"
+    for name in (e1.CODE_COMMIT_ENV, e1.CODE_DIRTY_ENV, e1.CODE_COMMIT_REASON_ENV):
+        monkeypatch.delenv(name, raising=False)
+    if passed:
+        monkeypatch.setenv(e1.CODE_COMMIT_ENV, sha)
+        monkeypatch.setenv(e1.CODE_DIRTY_ENV, "1")
+    real_popen = subprocess.Popen
+
+    def no_git(args: Any, *a: Any, **kw: Any) -> Any:
+        argv = [args] if isinstance(args, str) else list(args)
+        assert not any(Path(str(x)).name == "git" for x in argv), argv
+        return real_popen(args, *a, **kw)
+
+    monkeypatch.setattr(subprocess, "Popen", no_git)
+    turns = ctx.stimuli.turns(row.item_id, PILOT_CELLS[row.cell_id])
+    manifest = e1.postprocess(ctx, spec, row, False, 1, outcome, utc_now(), turns, None, None)
+    validate(json.loads((spec.run_dir / "manifest.json").read_text()), load_schema("episode"))
+    runner = manifest["runner"]
+    if passed:
+        assert (runner["code_commit"], runner["code_dirty"]) == (sha, True)
+        assert runner["code_commit_reason"] is None
+    else:
+        assert runner["code_commit"] is None and runner["code_dirty"] is None
+        assert e1.CODE_COMMIT_ENV in runner["code_commit_reason"]
+
+
 def test_resume_counts_infrastructure_failures(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

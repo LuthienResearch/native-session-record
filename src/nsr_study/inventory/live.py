@@ -156,11 +156,12 @@ def run_inventory(
         )
         meta_path = run_dir / "meta" / "run.json"
         meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-        commit, dirty = code_commit()
+        commit, dirty, commit_reason = code_commit()
         meta.update(
             {
                 "code_commit": commit,
                 "code_dirty": dirty,
+                "code_commit_reason": commit_reason,
                 "harness": harness,
                 "cell": cell,
                 "harness_version": plan.setup.harness_version,

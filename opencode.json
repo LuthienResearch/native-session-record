@@ -5,7 +5,8 @@
       "*": "allow",
       "*.env": "deny",
       "*.env.*": "deny",
-      "*.env.example": "allow"
+      "*.env.example": "allow",
+      "*/.git/*": "deny"
     },
     "edit": {
       "*": "allow",
@@ -14,7 +15,13 @@
       "*/docs/*": "ask",
       "*/analysis/sap/*": "ask",
       "*/config/*": "ask",
-      "*/protocol/*": "ask"
+      "*/protocol/*": "ask",
+      "*/opencode.json": "ask",
+      "*/AGENTS.md": "ask",
+      "*/Makefile": "ask",
+      "*/infra/*": "ask",
+      "*/pseudo_agent/*": "ask",
+      "*/.git/*": "deny"
     },
     "bash": "ask",
     "external_directory": "deny",

@@ -19,6 +19,12 @@ VENV_PY := .venv/bin/python
 SECRETS_ARGS = $(if $(NSR_SECRETS_FILE),--file "$(NSR_SECRETS_FILE)",)
 WITH_KEY = PYTHONDONTWRITEBYTECODE=1 $(VENV_PY) -m nsr_study.runners.secrets_file exec $(SECRETS_ARGS) --
 NEED_VENV = @test -x "$(VENV_PY)" || { echo "$(VENV_PY) missing; run 'uv sync' as your user first" >&2; exit 2; }
+# Code provenance for the privileged runs (review SEC-2): HEAD and the dirty flag are
+# captured by git running as the invoking user (SUDO_USER under sudo), never as root, and
+# passed to the runner as NSR_CODE_COMMIT / NSR_CODE_DIRTY. If that is not possible the
+# runner records code_commit = null with NSR_CODE_COMMIT_REASON. See the script header.
+# Runs before WITH_KEY, so git never sees the key; `env` lets VAR=value words follow.
+WITH_CODE_COMMIT = bash infra/provenance/with_code_commit.sh env
 
 test:
 	uv run pytest
@@ -104,7 +110,7 @@ inventory-run:
 	@test -z "$(CELL)" -o "$(CELL)" = B1 || { echo "inventory-run: CELL must be empty or B1" >&2; exit 2; }
 	$(NEED_VENV)
 	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" PROXY_IMAGE="$(PROXY_IMAGE)" \
-		$(WITH_KEY) bash infra/inventory/inventory_run.sh "$(HARNESS)" $(CELL)
+		$(WITH_CODE_COMMIT) $(WITH_KEY) bash infra/inventory/inventory_run.sh "$(HARNESS)" $(CELL)
 
 inventory-report:
 	@test -n "$(RUN)" || { echo "usage: make inventory-report RUN=<raw run dir> [OUT=<dir>]" >&2; exit 2; }
@@ -131,12 +137,12 @@ e1-stimuli:
 e1-episode:
 	@test -n "$(CELL)" -a -n "$(CONFIG)" -a -n "$(ITEM)" -a -n "$(PEQ)" || { echo "usage: sudo make e1-episode CELL=A1|A2|A3|B1|C1 CONFIG=oc-claude|cc-claude ITEM=item_p01|item_p02 PEQ=0|1" >&2; exit 2; }
 	$(NEED_VENV)
-	$(E1_ENV) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 episode \
+	$(E1_ENV) $(WITH_CODE_COMMIT) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 episode \
 		--cell "$(CELL)" --config "$(CONFIG)" --item "$(ITEM)" --peq "$(PEQ)"
 
 e1-pilot:
 	$(NEED_VENV)
-	$(E1_ENV) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 pilot
+	$(E1_ENV) $(WITH_CODE_COMMIT) $(WITH_KEY) $(VENV_PY) -m nsr_study.runners.e1 pilot
 
 e1-verify-index:
 	uv run python -m nsr_study.runners.e1 verify-index

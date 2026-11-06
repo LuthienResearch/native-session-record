@@ -563,6 +563,10 @@
         "runner_version": {"type": "string"},
         "code_commit": {"type": ["string", "null"]},
         "code_dirty": {"type": ["boolean", "null"]},
+        "code_commit_reason": {
+          "description": "SEC-2: why code_commit or code_dirty is null (captured by the unprivileged make step, never by root running git); null when both are known. Absent in manifests written before it existed.",
+          "type": ["string", "null"]
+        },
         "python": {"type": "string"},
         "kernel": {"type": ["string", "null"]},
         "docker_server_version": {"type": ["string", "null"]},

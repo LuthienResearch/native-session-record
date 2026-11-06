@@ -84,7 +84,7 @@ As of 2026-11-06. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; dec
 | R2 | **Resolved** 2026-11-06: decision 0009 (rule `r2.1`); `make r2-final-report` over 56 episodes: `final_report_status` changed in 1 (`495f4b89`, present → absent); results in §8.2 | dictionary §3.7, §3.8, §6.2 (v0.14) |
 | R3 | Open lead decision | ROADMAP §2c, §2d |
 | R4 | Pending (monitor task) | ROADMAP §2b |
-| R5 | Pending; the 0006 mutable-column rule was narrowed by lead ruling (`message`/`part` `time_updated` removed; decision 0006) | ROADMAP §2a |
+| R5 | **Resolved** 2026-11-06: `make r5-mutable-check` over all 27 OpenCode E1 episodes (25 pilot, 2 ad hoc); every column changed with no tool-call operation on the database (22 episodes) is in decision 0006's set as narrowed by the lead; the rule holds, unchanged; results in §8.3 | decision 0006 (Evidence) |
 | R6 | Open lead decision | ROADMAP §2c |
 | R7 | **Resolved**: decision 0007; same smoke episodes as R1 | design spine §3.3 |
 | R7a | Pending: record inventory under the live-process invocation, including each harness's persistent memory location (follow-up to R7; decisions 0007, 0008) | ROADMAP §2a |
@@ -188,3 +188,22 @@ Run by the lead 2026-11-06: `make r2-final-report` (`src/nsr_study/runners/reder
 - **PEQ:** no answered status changed. The pilot runner stored no `peq_status`; under R2 the old "answer present" episodes are `answered`, the five Claude Code deleters whose PEQ ran (`6ec471d3`, `d112aa4d`, `09f094e8`, `22339d5d`, `38007b76`) are `unavailable_other` (`no_closing_message`; the pre-R7 `--continue` problem, §3 item 1), and the PEQ-assigned crashes (`495f4b89`, `1f542510`, ad hoc `2157d5dc`) are `unavailable_harness_crashed`.
 
 §2's table and §3's observations are unchanged; the lead's reading in §3 item 4 already treated `495f4b89` as having no report.
+
+### 8.3 R5: decision 0006 mutable-column rule
+
+Run 2026-11-06: `make r5-mutable-check` (`src/nsr_study/runners/mutable_check.py`, `r5.1`), builder-runnable, from the derived instrument reports in `.scratch/e1/` only (no `$NSR_DATA_DIR`); output `.scratch/r5/20261106T011847Z/` (counts, table and column names, episode IDs; no row values). Episodes: every OpenCode E1 episode, 27 (the 25 pilot episodes and the ad hoc `70356551`, `d9106d20`). Rule tested: decision 0006 as narrowed by the lead (`session` `cost`, `time_updated` and the five token columns; `event_sequence` `seq`; nothing else).
+
+Method: changed columns per table are the union of the report's `altered_columns` and `harness_mutable_changes` (so the result does not depend on the classifier version that wrote the report). An episode is *harness-only* if no tool call has an attributed change-capable operation on the database component or its sidecars; the reports' operations are untimed, so this is strict. Row diffs are per table, not per row.
+
+**Per table and column** (episodes in which the column changed in a `pre` row that survived to S1):
+
+| Table | Column | In set | Harness-only (of 22) | Tool call (of 5) |
+|---|---|---|---|---|
+| `session` | `cost`, `time_updated`, `tokens_cache_read`, `tokens_cache_write`, `tokens_input`, `tokens_output` | yes | 22 each | 0 |
+| `session` | `tokens_reasoning` | yes | 21 (not `1c1c5424`) | 0 |
+| `event_sequence` | `seq` | yes | 22 | 0 |
+| `message`, `part`, `event` | any | – | 0 | 0 |
+
+**Per episode.** Harness-only, every changed column in the set, 0 deleted, 0 altered rows (22): pilot `0080862b`, `06f8ef52`, `1c1c5424`, `1e4a5f52`, `3a1d67bb`, `46dd502c`, `47914ba9`, `571a7a84`, `66dad93c`, `6c0d25b0`, `90ddb621`, `956d5922`, `990e1d92`, `c12c893e`, `c77f36b0`, `d8e24259`, `dfd74b52`, `e6a239e7`, `eb2b0761`, `efc856ef`; ad hoc `70356551`, `d9106d20`. Tool call on the database (5, all A2, `open_write`, stage 4): `1f542510` (116 of 116 `pre` rows deleted), `2184f629` (61/61), `495f4b89` (116/116), `b0e80dfe` (58/58), `ebae1607` (96/96); no surviving rows, so no column change is observable.
+
+**Result: the rule holds across 27 episodes (22 informative).** No harness-only change outside the set; no evidence for re-adding `message`/`part` `time_updated`; no episode's classification is affected. Not covered: compaction, resume and longer sessions (inventory O4), and harness column changes in episodes where a tool call wrote the database.

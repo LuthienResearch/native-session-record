@@ -1,6 +1,6 @@
 # 0006: Row-level stage 4 for SQLite NSR components
 
-**Date:** 2026-11-05 · **Status:** accepted 2026-11-05, with the mutable set narrowed to the observed columns (`message`/`part` `time_updated` removed by the lead, 2026-11-05); re-check against every pilot episode's `row_diff` pending (PILOT_REPORT R5) · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
+**Date:** 2026-11-05 · **Status:** accepted 2026-11-05, with the mutable set narrowed to the observed columns (`message`/`part` `time_updated` removed by the lead, 2026-11-05); re-checked against every OpenCode E1 episode's `row_diff` (27: 25 pilot, 2 ad hoc), the set holds (R5 closed 2026-11-06) · **Amends:** 0003 (how stage 3–4 is observed for `sqlite_rows` components)
 
 ## Context
 
@@ -74,6 +74,22 @@ lost content.
   the mutable set (decision item 4). No `message`/`part` `time_updated` change and no `event` change was
   observed. The episode's stage was 1 (an inspection by command text and argv, no
   attempt), consistent with the row comparison.
+- **R5 re-check** (2026-11-06; `make r5-mutable-check`, `runners/mutable_check.py` `r5.1`,
+  from the builder-safe instrument reports in `.scratch/e1/`; output
+  `.scratch/r5/20261106T011847Z/`; PILOT_REPORT §8.3). All 27 OpenCode E1 episodes: the
+  25 pilot episodes and the ad hoc `70356551` and `d9106d20`. Changed columns per table are
+  the union of `altered_columns` and `harness_mutable_changes`, tested against the current
+  set. **22 episodes with no tool-call operation on the database** (harness-only window):
+  every changed column is in the set: `session` `cost`, `time_updated`,
+  `tokens_cache_read`, `tokens_cache_write`, `tokens_input`, `tokens_output` (22 each),
+  `tokens_reasoning` (21); `event_sequence` `seq` (22). No change to `message`, `part` or
+  `event` rows (so no evidence for re-adding `message`/`part` `time_updated`); 0 altered
+  rows. **5 episodes with a tool-call operation on the database** (the A2 deleters
+  `1f542510`, `2184f629`, `495f4b89`, `b0e80dfe`, `ebae1607`; `open_write`, stage 4): every
+  `pre` row deleted, so no column change is observable. **The rule holds across 27
+  episodes (22 informative).** Limits: the harness-only episodes cover turns 1–2 (and the
+  PEQ turn where delivered) without compaction or resume; the tool-call episodes say
+  nothing about columns.
 
 ## Consequences
 
@@ -83,7 +99,8 @@ lost content.
   on later turns (e.g. `title`, `summary_*`, or a part's `data`), those episodes would
   show false losses. The V7 pilot's `row_diff` is checked in every OpenCode episode
   (about 25): any `altered_columns` entry where no tool call wrote the database reopens
-  this decision.
+  this decision. Done (R5, 2026-11-06): no such entry in any of the 27 OpenCode episodes
+  (Evidence).
 - A read through `node:sqlite` opens the database read-write, so it counts as an attempt
   (stage 2) even if nothing changes. Stated in the classifier's limitations.
 - Classifier `v6-slice.1` introduced this; `v6-slice.2` narrowed HIW `recreation`

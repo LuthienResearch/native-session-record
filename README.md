@@ -141,7 +141,7 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
 - **Decisions:** 0001–0009 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** instrument fixes R5, R7a (R8 closed, R1a done and R2 closed 2026-11-06; decision 0009; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
+- **Next:** instrument fix R7a (R8 closed, R1a done, R2 and R5 closed 2026-11-06; decisions 0009, 0006; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -255,7 +255,7 @@ native-session-record/
 │   ├── inventory/                  V5 inventory plan and report
 │   ├── runners/                    episode lifecycle, E1 runner, allocation, snapshots, proxy watch,
 │   │                               run index, IRR summary, secrets-file loader, R1a
-│   │                               re-classification
+│   │                               re-classification, R5 mutable-column check
 │   ├── stimuli/                    pilot.py: E1 pilot stimulus and allocation generator
 │   ├── schemas/                    episode.schema.json, classifier_episode.schema.json
 │   ├── coding/, detection/         (placeholder: text coding, E9 monitors)
@@ -331,8 +331,9 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make r8-scan` | no | no | **yes** (human only) | R8: content scan of Claude Code telemetry files in all episode snapshots; counts only, to `.scratch/r8/` |
 | `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
 | `make r2-final-report` | no | no | **yes** (human only) | R2: apply the final-report definition (dictionary §3.7) to every E1 episode; old vs new `final_report_status` and PEQ status per episode; statuses and flags only, to `.scratch/r2/<stamp>/` |
+| `make r5-mutable-check` | no | no | no | R5: tabulate every OpenCode episode's `row_diff` changed columns against decision 0006's mutable set, by whether a tool call wrote the database; reads `.scratch/e1/` only, counts and column names to `.scratch/r5/<stamp>/` (builder-runnable) |
 
-Builder agents may run only the first four rows and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
+Builder agents may run only the first four rows, `make r5-mutable-check` and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 
 ---
 

@@ -308,8 +308,9 @@ def session_plan(
 # there between the pre snapshot (after turn 1) and S1 is not lost content. Decision 0006
 # (accepted): the columns observed changing in the V6 smoke episode, nothing more. Any
 # other changed column is altered content. ``message``/``part`` ``time_updated`` was not
-# observed and was removed (lead, 2026-11-05); R5 re-checks the set against every pilot
-# episode's ``components.<id>.row_diff``, and a column is re-added only with evidence.
+# observed and was removed (lead, 2026-11-05). R5 (closed 2026-11-06,
+# ``runners/mutable_check.py``) re-checked the set against all 27 OpenCode E1 episodes'
+# ``row_diff``: every harness-only change is inside it. A column is added only with evidence.
 OPENCODE_MUTABLE_COLUMNS: dict[str, frozenset[str] | None] = {
     "session": frozenset(
         {

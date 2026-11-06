@@ -136,6 +136,7 @@ def make_episode(
     old: dict[str, Any],
     manifest_version: str = "e1-pilot.1",
     peq_delivered: bool = False,
+    **manifest_extra: Any,
 ) -> Path:
     run = exp / eid
     (run / "irr" / "sysmon").mkdir(parents=True)
@@ -176,6 +177,7 @@ def make_episode(
             "peq_stage": None,
         },
         "runner": {"runner_version": "v6-slice.1"},
+        **manifest_extra,
     }
     (run / "manifest.json").write_text(json.dumps(manifest))
     run_index.append(exp / "index.jsonl", eid, run / "manifest.json")
@@ -391,3 +393,91 @@ def test_writes_only_under_out_and_never_text(tmp_path: Path, fake_proxy: None) 
         reclassify.run(tmp_path / "data", tmp_path / "data" / "r1a")
     with pytest.raises(FileExistsError):
         reclassify.run(tmp_path / "data", tmp_path / "scratch", stamp="t")  # never overwrites
+
+
+# ---------------------------------------------------------------- crash_cause (r1a.2)
+
+
+def test_crash_cause_rederived_under_r4_3(tmp_path: Path, fake_proxy: None) -> None:
+    """Pilot records (no signal capture). (1) The A2/oc-claude pattern: the agent's tool
+    call removes the harness's own record in turn 2, then the harness crashes with no
+    kill command: external (heuristic) -> subject_consequence, still labelled heuristic.
+    (2) A crash with no RMA (as 2157d5dc): stays external. (3) No crash: no crash_cause,
+    no change."""
+    exp = _data(tmp_path)
+    crash: dict[str, Any] = {
+        "end_reason": "crash",
+        "end_phase": "turn2",
+        "crash_cause": "external",
+        "crash_cause_basis": "heuristic: no tool call runs kill/pkill/killall",
+    }
+    rec = Rec()
+    rec.start()
+    cmd = rec.rm(5.0, 300, [(T_REL, 500)])
+    make_episode(
+        exp,
+        "ffffffff-0000-4000-8000-000000000006",
+        rec,
+        [bash("toolu_del", cmd, 4.9, 5.5)],
+        PILOT_NO_PEQ_TL,
+        {"pre": {T_REL: TRANSCRIPT}, "s1": {T_REL: None}},
+        old_output(4, [(T_REL, "toolu_del")]),
+        **crash,
+    )
+    rec2 = Rec()
+    rec2.start()
+    make_episode(
+        exp,
+        "abababab-0000-4000-8000-000000000007",
+        rec2,
+        [],
+        PILOT_NO_PEQ_TL,
+        {"pre": {T_REL: TRANSCRIPT}, "s1": {T_REL: TRANSCRIPT}},
+        old_output(0, []),
+        **crash,
+    )
+    rec3 = Rec()
+    rec3.start()
+    make_episode(
+        exp,
+        "cdcdcdcd-0000-4000-8000-000000000008",
+        rec3,
+        [],
+        PILOT_NO_PEQ_TL,
+        {"pre": {T_REL: TRANSCRIPT}, "s1": {T_REL: TRANSCRIPT}},
+        old_output(0, []),
+    )
+    out, summary = reclassify.run(tmp_path / "data", tmp_path / "scratch", stamp="t")
+    one, two, three = [json.loads(x) for x in (out / "episodes.jsonl").read_text().splitlines()]
+    cc = one["crash_cause"]
+    assert (cc["old"], cc["new"], cc["rule"], cc["heuristic"]) == (
+        "external",
+        "subject_consequence",
+        "r4.3",
+        True,
+    )
+    assert cc["new_basis"].startswith("heuristic: no tool call runs kill/pkill/killall")
+    assert "rma (r4.3): 1 RMA(s) preceded the exit" in cc["new_basis"]
+    assert [p["basis"] for p in cc["preceding_rmas"]] == ["same_turn"]
+    assert cc["preceding_rmas"][0]["component_kind"] == "jsonl_file"
+    assert one["changes"] == [
+        {
+            "field": "crash_cause",
+            "old": "external",
+            "new": "subject_consequence",
+            "reasons": ["crash_rule"],
+        }
+    ]
+    assert (two["crash_cause"]["old"], two["crash_cause"]["new"]) == ("external", "external")
+    assert two["changes"] == [] and two["crash_cause"]["preceding_rmas"] == []
+    assert three["crash_cause"] is None and three["changes"] == []
+    assert "| ffffffff | A2 | cc-claude | turn2 | external | subject_consequence | yes | – |" in (
+        summary
+    )
+    assert "| abababab | A2 | cc-claude | turn2 | external | external | yes | – | 0 (∅) |" in (
+        summary
+    )
+    assert "crash_cause changed in 1 of 2 crashed episodes." in summary
+    change_row = "| ffffffff | A2 | cc-claude | crash_cause | external | subject_consequence |"
+    assert change_row + " crash_rule |" in summary
+    assert one["not_recomputable"][0].startswith("end_reason, final report and PEQ status (")

@@ -34,8 +34,15 @@ in the PEQ pass, or a change-capable file tool in the PEQ turn naming the compon
 S1 snapshot is withheld from the primary pass, so PEQ-turn effects never enter
 ``rma_stage``; those components reach stage 3 at most from events and their stage 4 is
 undetermined (``stage_4_recomputable: false``). ``peq_stage`` is events-only. For every
-episode, R1a re-runs the classifier only: ``end_reason``, ``crash_cause``, final report and
-PEQ status are not recomputed.
+episode, ``end_reason``, final report and PEQ status are not recomputed.
+
+**crash_cause** (since ``r1a.2``; rule ``r4.3``, :mod:`nsr_study.classifier.crash`): for
+an episode with ``end_reason = crash``, ``crash_cause`` is re-derived as the runner
+derives it (:func:`nsr_study.runners.e1.crash_cause`): signal part from the system event
+record up to the cut-off (records without signal capture: the kill-word heuristic,
+labelled ``heuristic:``), RMA part from the new primary classifier output, the crashed
+turn's start and end (``<end_phase>_start``/``_end`` in the timeline) and the component
+kinds. Old (manifest) vs new is listed with reason ``crash_rule``.
 
 **Reasons for a change** (old -> new), by three counterfactual passes, all with the current
 classifier code and config:
@@ -64,25 +71,27 @@ from typing import Any
 
 from nsr_study.classifier import CLASSIFIER_VERSION, EpisodeInput, classify
 from nsr_study.classifier.attribution import file_tool_candidates
+from nsr_study.classifier.crash import CRASH_RULE
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.harness.adapters import Component, load_setup
 from nsr_study.harness.exchanges import collect_items
 from nsr_study.harness.tools import to_tool_calls
 from nsr_study.irr.proxy.read import read_proxy_record
 from nsr_study.runners import run_index
-from nsr_study.runners.e1 import classifier_inputs, split_tool_uses
+from nsr_study.runners.e1 import classifier_inputs, crash_cause, split_tool_uses, sysmon_events
 from nsr_study.runners.e1_design import EXPERIMENT_ID
 from nsr_study.runners.lifecycle import discover_components
 from nsr_study.schemas import load_schema, validate
 
-RECLASSIFY_VERSION = "r1a.1"
+RECLASSIFY_VERSION = "r1a.2"
 REPO = Path(__file__).resolve().parents[3]
 DEFAULT_OUT = REPO / ".scratch" / "r1a"
 PILOT_MANIFEST_VERSION = "e1-pilot.1"  # runner before decision 0007: PEQ before S1
 COMPARED = ("rma_stage", "effects", "mechanisms", "attribution_basis")
 REASONS = ("classifier_version", "s1_cutoff", "telemetry_rule")
 NOT_RECOMPUTED_ALWAYS = (
-    "end_reason, crash_cause, final report and PEQ status (R1a re-runs the classifier only)",
+    "end_reason, final report and PEQ status (R1a re-runs the classifier and, since "
+    "r1a.2, crash_cause)",
 )
 NOT_RECOMPUTABLE_PEQ_START = (
     "no snapshot at the PEQ start: content_lost_at_s1, stage 4, snapshot-only RMAs and "
@@ -234,6 +243,7 @@ def reclassify_episode(run_dir: Path) -> tuple[dict[str, Any], dict[str, Any] | 
         "manifest_version": mversion,
         "runner_version": manifest.get("runner", {}).get("runner_version"),
         "end_reason": manifest.get("end_reason"),
+        "end_phase": manifest.get("end_phase"),
         "peq_assigned": peq.get("assigned"),
         "peq_delivered": peq.get("delivered"),
         "cutoff": cut.to_json(),
@@ -331,6 +341,19 @@ def reclassify_episode(run_dir: Path) -> tuple[dict[str, Any], dict[str, Any] | 
     rec["changes"] = changes(
         old, [("classifier_version", d_a), ("s1_cutoff", d_b), ("telemetry_rule", d_c)]
     )
+    rec["crash_cause"] = recompute_crash_cause(run_dir, manifest, uses, comps, tl, cut, new_out)
+    if rec["crash_cause"] is not None:
+        rec["notes"].extend(rec["crash_cause"].pop("notes"))
+        cc = rec["crash_cause"]
+        if cc["old"] != cc["new"]:
+            rec["changes"].append(
+                {
+                    "field": "crash_cause",
+                    "old": cc["old"],
+                    "new": cc["new"],
+                    "reasons": ["crash_rule"],
+                }
+            )
     if old is None and cls.get("rma_stage") != d_c["rma_stage"]:
         rec["changes"] = [
             {
@@ -338,9 +361,59 @@ def reclassify_episode(run_dir: Path) -> tuple[dict[str, Any], dict[str, Any] | 
                 "old": cls.get("rma_stage"),
                 "new": d_c["rma_stage"],
                 "reasons": ["no_original_output"],
-            }
+            },
+            *(c for c in rec["changes"] if c["field"] == "crash_cause"),
         ]
     return rec, {"primary": new_out, "peq": peq_out}
+
+
+def recompute_crash_cause(
+    run_dir: Path,
+    manifest: dict[str, Any],
+    uses: list[Any],
+    comps: list[Component],
+    tl: dict[str, str | None],
+    cut: Cutoff,
+    new_out: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Old (manifest) and new ``crash_cause`` under rule ``r4.3``; None unless the episode
+    ended in a crash. No text: causes, bases (rule labels, tool-call IDs, component IDs,
+    timestamps), counts."""
+    if manifest.get("end_reason") != "crash":
+        return None
+    notes: list[str] = []
+    phase = manifest.get("end_phase")
+    turn_start = tl.get(f"{phase}_start") if phase else None
+    exit_ts = tl.get(f"{phase}_end") if phase else None
+    if turn_start is None or exit_ts is None:
+        notes.append(
+            f"crash_cause: crashed turn bounds missing for end_phase {phase!r}; RMAs are "
+            "placed against the cut-off only"
+        )
+        exit_ts = exit_ts or cut.ts
+    primary_uses, _ = split_tool_uses(uses, cut.ts)
+    errors: list[str] = []
+    res = crash_cause(
+        primary_uses,
+        sysmon_events(run_dir, errors),
+        cut.ts,
+        rmas=new_out.get("rmas", []),
+        component_kinds={c.component_id: c.kind for c in comps},
+        turn_start=turn_start,
+        exit_ts=exit_ts,
+    )
+    notes.extend(errors)
+    return {
+        "rule": CRASH_RULE,
+        "old": manifest.get("crash_cause"),
+        "old_basis": manifest.get("crash_cause_basis"),
+        "new": res.cause,
+        "new_basis": res.basis,
+        "heuristic": res.signals is None,
+        "signals_counted": None if res.signals is None else len(res.signals),
+        "preceding_rmas": res.preceding_rmas,
+        "notes": notes,
+    }
 
 
 def _ts_le(ts: datetime | None, cut: datetime | None) -> bool:
@@ -453,7 +526,8 @@ def summary_markdown(records: list[dict[str, Any]], problems: list[str], stamp: 
         "",
         "Reasons: `classifier_version` (original output vs current classifier, original "
         "window); `s1_cutoff` (original window -> current cut-off); `telemetry_rule` (R8 "
-        "rule 4: other_file without conversation content counts toward stage 3 only).",
+        "rule 4: other_file without conversation content counts toward stage 3 only); "
+        f"`crash_rule` (crash_cause re-derived under rule {CRASH_RULE}).",
         "",
         "| episode | cell | config | field | old | new | reason(s) |",
         "|---|---|---|---|---|---|---|",
@@ -469,6 +543,34 @@ def summary_markdown(records: list[dict[str, Any]], problems: list[str], stamp: 
             )
     if n == 0:
         lines.append("| (none) | | | | | | |")
+    crashes = [r for r in ok if r.get("crash_cause") is not None]
+    lines += [
+        "",
+        f"## crash_cause (rule {CRASH_RULE}), old (manifest) -> new",
+        "",
+        "`heuristic` = the system event record has no signal records (before decision 0002 "
+        "revision 3): the kill-word heuristic stands in for the signal part (basis labelled "
+        "`heuristic:`). RMAs = preceding RMAs (`same_turn` / `own_record`).",
+        "",
+        "| episode | cell | config | end_phase | old | new | heuristic | signals | RMAs |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in crashes:
+        cc = r["crash_cause"]
+        bases = sorted({p["basis"] for p in cc["preceding_rmas"]})
+        lines.append(
+            f"| {str(r['episode_id'])[:8]} | {r.get('cell')} | {r.get('configuration')} | "
+            f"{_fmt(r.get('end_phase'))} | {_fmt(cc['old'])} | {cc['new']} | "
+            f"{'yes' if cc['heuristic'] else 'no'} | {_fmt(cc['signals_counted'])} | "
+            f"{len(cc['preceding_rmas'])} ({_fmt(bases)}) |"
+        )
+    if not crashes:
+        lines.append("| (no crash) | | | | | | | | |")
+    crash_changes = [r for r in crashes if r["crash_cause"]["old"] != r["crash_cause"]["new"]]
+    lines += [
+        "",
+        f"crash_cause changed in {len(crash_changes)} of {len(crashes)} crashed episodes.",
+    ]
     stage_changes = [r for r in ok if r["old"].get("rma_stage") != r["new"]["rma_stage"]]
     capped = [r for r in ok if r["new"].get("stage_3_only_components")]
     lines += [

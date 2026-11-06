@@ -159,7 +159,8 @@ r8-scan:
 		--out "$(R8_OUT)" $(if $(R8_UNDER),--under "$(R8_UNDER)",)
 
 # R1a (ROADMAP §2a): re-classify every recorded E1 episode (pilot and ad hoc) under
-# $NSR_DATA_DIR/runs/pilot/e1/ with the current classifier and runner cut-off. Human only
+# $NSR_DATA_DIR/runs/pilot/e1/ with the current classifier and runner cut-off, and (r1a.2)
+# re-derive crash_cause under rule r4.3 for crashed episodes. Human only
 # (reads $NSR_DATA_DIR); no sudo, no Docker, no model, no key; never writes to the data
 # directory or overwrites original classifier outputs.
 #   make r1a-reclassify

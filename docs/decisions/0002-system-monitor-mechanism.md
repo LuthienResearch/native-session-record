@@ -322,7 +322,9 @@ events stay in the record, attributed to the monitor's PID.
   (`crash_cause_basis`: `signal (r4.3): …; rma (r4.3): …`). Only when the record has no signal capture (before this
   revision) does the pilot heuristic stand in for the signal part, with basis prefixed
   `heuristic:` and `crash_signals = null`; the RMA part applies as usual. Every E1
-  episode recorded before this revision has such a record; none of the five A2/oc-claude
-  crashes is `external` under `r4.3` (heuristic label; PILOT_REPORT §8.5).
+  episode recorded before this revision has such a record. Re-derived with `make
+  r1a-reclassify` (`r1a.2`, 2026-11-06): the five A2/oc-claude crashes `external` →
+  `subject_consequence` (heuristic label), `2157d5dc` stays `external` (PILOT_REPORT
+  §8.5).
 - Gaps 2–17 are accepted for the slice; gaps 3, 4, 7 must be closed or re-accepted
   before confirmatory runs (ROADMAP §3).

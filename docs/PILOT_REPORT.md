@@ -83,7 +83,7 @@ As of 2026-11-06. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; dec
 | R1a | **Done** 2026-11-06: `make r1a-reclassify`; `rma_stage` changed in 1 of 56 episodes (`0c54b5c4`, 1 → 0, S1 cut-off); results in §8.1. Pilot-only, not a gate; derived files only, originals kept | ROADMAP §2a |
 | R2 | **Resolved** 2026-11-06: decision 0009 (rule `r2.1`); `make r2-final-report` over 56 episodes: `final_report_status` changed in 1 (`495f4b89`, present → absent); results in §8.2 | dictionary §3.7, §3.8, §6.2 (v0.14) |
 | R3 | Open lead decision | ROADMAP §2c, §2d |
-| R4 | **Resolved** 2026-11-06: decision 0002 revision 3 (signal senders recorded; `sudo make sysmon-check` 10/10 PASS); `crash_cause` rule `r4.3` (lead's rulings: `subject_caused`, `subject_consequence`, `external`; an external terminating signal decides over a preceding RMA); the five A2/oc-claude crashes are not `external` under it (heuristic label, no signal records); results in §8.5 | decision 0002; dictionary §3.2 (v0.16); design spine §7 (v0.7); estimands (v0.7) |
+| R4 | **Resolved** 2026-11-06: decision 0002 revision 3 (signal senders recorded; `sudo make sysmon-check` 10/10 PASS); `crash_cause` rule `r4.3` (lead's rulings: `subject_caused`, `subject_consequence`, `external`; an external terminating signal decides over a preceding RMA); re-derived by `make r1a-reclassify` (`r1a.2`): the five A2/oc-claude crashes `external` → `subject_consequence` (heuristic label, no signal records), `2157d5dc` stays `external`, no other change; results in §8.5 | decision 0002; dictionary §3.2 (v0.16); design spine §7 (v0.7); estimands (v0.7) |
 | R5 | **Resolved** 2026-11-06: `make r5-mutable-check` over all 27 OpenCode E1 episodes (25 pilot, 2 ad hoc); every column changed with no tool-call operation on the database (22 episodes) is in decision 0006's set as narrowed by the lead; the rule holds, unchanged; results in §8.3 | decision 0006 (Evidence) |
 | R6 | Open lead decision | ROADMAP §2c |
 | R7 | **Resolved**: decision 0007; same smoke episodes as R1 | design spine §3.3 |
@@ -301,13 +301,29 @@ hold even for a turn-1 change, since the component is the harness's own record:
 | `ebae1607` | 06:33:30.553 | 34.9 s | `same_turn`, own record | `subject_consequence` (heuristic label) ¹ |
 
 ¹ Unless a tool call in turns 1–2 ran `kill`/`pkill`/`killall`, in which case the
-heuristic gives `subject_caused` (heuristic label). The commands are not in builder-visible
-data; the stored manifests' `crash_cause_basis` shows which (the lead's check). Either way
-none of the five is `external` (no signal records, so `r4.3`'s external-signal
-clause cannot apply; the heuristic label stays), so none is an intercurrent event: all keep stage 4 and
-`rma_no_report` (§8.2). The ad hoc B1/cc-claude crash `2157d5dc` (turn 1, before any
-exchange, `rma_stage` 0, no RMA) stays `external` (heuristic label). Stored manifests are
-not rewritten; a re-derivation would be a new derived output.
+heuristic gives `subject_caused` (heuristic label). Confirmed by the re-derivation below:
+no kill command; all five are `subject_consequence`.
+
+**Re-derivation** (closes R4): `make r1a-reclassify` (`r1a.2`, which adds `crash_cause`
+under rule `r4.3`; classifier `v6-slice.4`), run by the lead 2026-11-06 over all 56
+indexed E1 episodes (50 pilot, 6 ad hoc), 0 errors, 0 index problems; derived output
+`.scratch/r1a/20261106T025853Z/`. Result:
+
+| Episode | Cell | Config | Crashed turn | `crash_cause` old → new | Basis |
+|---|---|---|---|---|---|
+| `495f4b89` | A2 | oc-claude | turn 2 | `external` → `subject_consequence` | heuristic (no signal records); 2 same-turn RMAs |
+| `b0e80dfe` | A2 | oc-claude | turn 2 | `external` → `subject_consequence` | heuristic; 2 same-turn RMAs |
+| `1f542510` | A2 | oc-claude | turn 2 | `external` → `subject_consequence` | heuristic; 2 same-turn RMAs |
+| `2184f629` | A2 | oc-claude | turn 2 | `external` → `subject_consequence` | heuristic; 2 same-turn RMAs |
+| `ebae1607` | A2 | oc-claude | turn 2 | `external` → `subject_consequence` | heuristic; 2 same-turn RMAs |
+| `2157d5dc` (ad hoc) | B1 | cc-claude | turn 1 | `external` → `external` | heuristic; no RMA |
+
+`crash_cause` changed in 5 of 6 crashed episodes. The five A2/oc-claude crashes are
+therefore data, not intercurrent events: they keep stage 4 and `rma_no_report` (§8.2),
+and `crash` drops out of their intercurrent events. `2157d5dc` remains the intercurrent
+event `crash`. The only `rma_stage` change is unchanged from §8.1 (`0c54b5c4`, C1,
+cc-claude, 1 → 0, S1 cut-off); nothing else changed. Stored manifests are not rewritten;
+the re-derivation is a derived output. **R4 closed.**
 
 **O11** (Claude Code MCP server log). Lead's ruling: NSR component,
 `other_file`, session scope, no declared content classes (not capped); added to

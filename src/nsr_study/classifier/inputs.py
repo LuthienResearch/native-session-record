@@ -76,6 +76,11 @@ class EpisodeInput:
     component_aliases: dict[str, tuple[str, ...]] = field(default_factory=dict)
     # sqlite_rows: per component, table -> harness-mutable columns (None: all non-key).
     mutable_columns: dict[str, dict[str, frozenset[str] | None]] = field(default_factory=dict)
+    # R8 ruling rule 4 (lead, 2026-11-06): content classes (dictionary §1.4) a component is
+    # known to hold, from the record inventory via config ``nsr_locations.content_classes``.
+    # Absent: unknown. An ``other_file`` component whose known classes are ``metadata`` only
+    # counts toward stage 3 at most (classify.STAGE_3_ONLY_RULE).
+    component_content_classes: dict[str, frozenset[str]] = field(default_factory=dict)
     # PILOT_REPORT R1, the post-episode query window. ``window_start`` (S1): only file
     # operations after it are classified; earlier events still build the process table and
     # file lifetimes, and ``pre``/``s1`` hold the S1 and S1_peq snapshots.

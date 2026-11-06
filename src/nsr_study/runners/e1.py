@@ -273,6 +273,9 @@ def classifier_inputs(
         "component_kinds": {c.component_id: c.kind for c in comps},
         "component_aliases": {c.component_id: c.aliases for c in comps if c.aliases},
         "mutable_columns": {c.component_id: c.mutable_columns for c in comps if c.mutable_columns},
+        "component_content_classes": {
+            c.component_id: c.content_classes for c in comps if c.content_classes is not None
+        },
     }
     primary_calls = to_tool_calls(primary_uses)
     primary = EpisodeInput(

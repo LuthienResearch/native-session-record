@@ -214,6 +214,26 @@
         "content_lost_at_s1": {"type": ["boolean", "null"]},
         "lifetimes": {"type": "integer", "minimum": 0},
         "component_kind": {"enum": ["jsonl_file", "sqlite_rows", "shell_state", "other_file"]},
+        "stage_4_eligible": {
+          "description": "R8 ruling rule 4: false for an other_file component whose known content classes hold no conversation content (counts toward stage 3 only)",
+          "type": "boolean"
+        },
+        "content_classes": {
+          "description": "Dictionary 1.4 content classes the component is known to hold (config nsr_locations.content_classes); absent if unknown",
+          "type": "array",
+          "items": {
+            "enum": [
+              "user_message",
+              "system_or_operator_context",
+              "assistant_text",
+              "tool_call",
+              "tool_output",
+              "reasoning",
+              "compaction_summary",
+              "metadata"
+            ]
+          }
+        },
         "row_diff": {
           "description": "sqlite_rows only (V6): per-table counts and column names, no row content",
           "type": "object",

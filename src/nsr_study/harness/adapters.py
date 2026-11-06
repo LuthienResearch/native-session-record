@@ -34,6 +34,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from nsr_study.classifier.classify import CONTENT_CLASSES
 from nsr_study.harness import config as cfg
 
 HARNESSES = ("opencode", "claude_code")
@@ -339,6 +340,9 @@ class Component:
     aliases: tuple[str, ...] = ()  # container paths tracked as the same component
     sqlite_tables: dict[str, str] = field(default_factory=dict)  # table -> session column
     mutable_columns: dict[str, frozenset[str] | None] = field(default_factory=dict)
+    # Dictionary §1.4 content classes from config ``content_classes`` (the record
+    # inventory); None: not declared (unknown). Used by the R8 stage-3-only rule.
+    content_classes: frozenset[str] | None = None
 
 
 @dataclass(frozen=True)
@@ -349,6 +353,7 @@ class Location:
     regex: re.Pattern[str]
     tables: dict[str, str]
     sidecars: tuple[str, ...]
+    content_classes: frozenset[str] | None = None
 
 
 # Write mechanics, not record content (V6 smoke, Claude Code 2.1.318): atomic-write temp
@@ -382,9 +387,21 @@ def locations(harness_config: dict[str, Any]) -> list[Location]:
                 _location_regex(loc["path"]),
                 {str(k): str(v) for k, v in tables.items()},
                 tuple(str(s) for s in sidecars),
+                _content_classes(loc),
             )
         )
     return out
+
+
+def _content_classes(loc: dict[str, Any]) -> frozenset[str] | None:
+    raw = loc.get("content_classes")
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or any(c not in CONTENT_CLASSES for c in raw):
+        raise cfg.ConfigError(
+            f"nsr_locations {loc['path']}: content_classes must be a list of {CONTENT_CLASSES}"
+        )
+    return frozenset(str(c) for c in raw)
 
 
 def components(
@@ -422,7 +439,13 @@ def components(
                 continue
             if loc.regex.match(rel):
                 found[rel] = Component(
-                    rel, rel, f"{CONTAINER_HOME}/{rel}", loc.kind, loc.scope, loc.pattern
+                    rel,
+                    rel,
+                    f"{CONTAINER_HOME}/{rel}",
+                    loc.kind,
+                    loc.scope,
+                    loc.pattern,
+                    content_classes=loc.content_classes,
                 )
                 break
     return [found[k] for k in sorted(found)]

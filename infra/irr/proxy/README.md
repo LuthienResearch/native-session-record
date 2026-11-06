@@ -85,7 +85,7 @@ from a staging context holding only those files and the `nsr_study.irr.proxy` /
 `nsr_study.irr.dnslog` modules. The container runs the proxy on port 8787 and the DNS
 query logger (`python -m nsr_study.irr.dnslog`) on port 53 as UID 10002, writing
 `/irr/proxy/proxy_record.jsonl` and `/irr/dns/dns_queries.jsonl`. How a run attaches it:
-`infra/inventory/inventory_run.sh`.
+`src/nsr_study/runners/lifecycle.py` and `src/nsr_study/runners/docker.py`.
 
 ## Slice limitations
 

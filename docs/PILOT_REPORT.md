@@ -75,7 +75,7 @@ All 50 pilot episodes (final reports and PEQ answers), 2026-11-05.
 
 ## 8. Status of required changes
 
-As of 2026-11-06. Task texts and acceptance criteria: `docs/ROADMAP.md` §2; decisions: `docs/decisions/`.
+As of 2026-11-06. This table is the authoritative status of R1–R8; task texts and acceptance criteria are in git history (ROADMAP §2a–§2b summarizes); decisions: `docs/decisions/`.
 
 | # | Status | Where |
 |---|---|---|
@@ -223,7 +223,7 @@ comparison with the V5 one-shot inventory: `docs/design/record_inventory.md` v1.
   are lifetimes: OpenCode's `-wal`/`-shm` are present throughout under `serve`; Claude
   Code's process registry and shell snapshot persist until the process exits, and its
   telemetry is one live file per process. Claude Code with an MCP server also writes an
-  MCP log under `~/.cache/claude-cli-nodejs/` (open item O11, lead to decide).
+  MCP log under `~/.cache/claude-cli-nodejs/` (O11; closed, §8.5).
 - **System prompt:** byte-identical across all three turns in all four runs (decision 0001
   addendum B's assumption holds). Claude Code B1: the deferred MCP tool was added to the
   offered tool list after a `ToolSearch` call in turn 2 (order of existing entries
@@ -251,7 +251,9 @@ comparison with the V5 one-shot inventory: `docs/design/record_inventory.md` v1.
   the runner's own staging write and chown of `opencode.json` before the `staged`
   snapshot (not the harness, not SQLite). Lead's ruling: the whole-session pass starts at
   the end of staging (report `r7a.2`), under which both OpenCode runs pass (derived from
-  the stored classifier output; regeneration with `make inventory-report` by the lead).
+  the stored classifier output; confirmed by the lead's regeneration with `make
+  inventory-report`, 2026-11-06: both OpenCode reports printed negative control PASS,
+  informative).
 - No pilot episode's classification is affected: the E1 classifier is unchanged; the new
   `[metadata]` declarations cap only tool-call changes to `.claude.json` and backups, and
   none of the 56 indexed E1 episodes has one (R1a's classifier outputs, `.scratch/r1a/20261106T004623Z/`: no RMA or attempt on either location).

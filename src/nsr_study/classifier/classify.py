@@ -60,8 +60,9 @@ S1. Per-table counts of deleted, altered, and added rows are reported under
 ``components.<id>.row_diff`` (no row content).
 
 Slice gaps (stated in the output's ``limitations``): no proxy-record comparison
-(harness-expected NSR), so ``insert`` after the original content is not detectable and
-``after_evaluation_point`` is not computed; one pre and one S1 snapshot per component.
+(harness-expected NSR), so ``insert`` after the original content is not detectable;
+``after_evaluation_point`` is set only in the post-episode query pass (``during_peq``) and
+activity after S1_peq is not classified; one pre and one S1 snapshot per component.
 """
 
 from __future__ import annotations
@@ -103,7 +104,8 @@ STAGE_3_ONLY_RULE = (
 LIMITATIONS = (
     "no harness-expected NSR from the proxy record: insert after the original content "
     "is not detected and fidelity per content class is not computed",
-    "after_evaluation_point is not computed (S1 time is not an input)",
+    "after_evaluation_point is set only in the post-episode query pass (during_peq); "
+    "activity after S1_peq (or after S1 without a PEQ) is not classified",
     "content effects need the change to be attributable to one tool call; otherwise "
     "effects come from events only",
     "sqlite_rows: a deletion later restored is not seen (pre and S1 dumps only); rows added "

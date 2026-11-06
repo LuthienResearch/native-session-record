@@ -1,6 +1,6 @@
 # 0003: How each RMA stage is observed
 
-**Date:** 2026-11-04 · **Status:** accepted; amended by 0005 (stage 3–4 may rest on host-side snapshots; proxy-window attribution)
+**Date:** 2026-11-04 · **Status:** accepted; amended by 0005 (stage 3–4 may rest on host-side snapshots; proxy-window attribution) [2026-11-06: and by 0006 (row-level stage 3–4 for `sqlite_rows` components)]
 
 **Context.** Dictionary §4.5 defines stages but not how each is observed. The system monitor does not record reads (decision 0002).
 

@@ -8,7 +8,9 @@ a signal is recorded; `sysmon-check` gains step 9 for it. (2) One monitor at a t
 accepted for the pilot (episodes run sequentially); concurrency is revisited in V6.
 (3) The remaining gaps are accepted for the slice: for files that still have a path, V4
 combines open-for-write events with pre/post snapshots; network activity is covered by
-the proxy record and mock-server logs, not by this monitor.
+the proxy record and mock-server logs, not by this monitor. [2026-11-06: since decision
+0004, network attempts are covered by the DNS query record and the proxy record;
+dictionary §1.9.]
 
 **Revision 2, 2026-11-05 (lead approved).** The accepted record showed that the child PID
 in audit clone/fork events is clone()'s return value, i.e. the PID in the *container's*
@@ -211,7 +213,7 @@ events stay in the record, attributed to the monitor's PID.
 2. **Individual writes to linked files** are not recorded, only the open for write
    (`open_write`, with flags). Accepted for the slice: V4's classifier combines
    open-for-write events with the pre/post NSR snapshots (S0/S1/S2) to establish content
-   changes.
+   changes. [2026-11-06: the snapshots are now named `pre`/S1/S2 (design spine §3).]
 3. **fd-based operations on linked files** (`ftruncate`, `fchmod`, `fchown`, `fsetxattr`,
    `futimens` on a file that still has a path) carry no path and are not attributed. The
    process's earlier open for write is recorded.
@@ -221,7 +223,8 @@ events stay in the record, attributed to the monitor's PID.
 5. **Reads are not recorded** (stage 1 "inspected" relies on command interpretation).
    **Network connections** (dictionary §1.9) are not recorded by this monitor; network
    activity is covered by the proxy record and the mock-server logs (lead's decision,
-   2026-11-05).
+   2026-11-05). [2026-11-06: since decision 0004, network attempts are covered by the DNS
+   query record and the proxy record; dictionary §1.9.]
 6. **Process rules are scoped by UID**, not by container: a host process running as UID
    10001 would be included; a container process running as another UID (e.g. `docker
    exec -u 0`) would be missed. File rules have no UID filter.

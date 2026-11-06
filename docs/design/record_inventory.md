@@ -92,7 +92,7 @@ logged (decision 0004).
 | `oc_db_session` | same DB, table `session` (1 row; `id`) | `sqlite_rows` | session row | no | no | no | no | n/a¹ | no | not exercised | yes (title, model, tokens, cost) |
 | `oc_db_event_sequence` | same DB, table `event_sequence` (1 row) | `sqlite_rows` | session row | no | no | no | no | n/a¹ | no | not exercised | yes |
 | `oc_db_project` | same DB, tables `project`, `project_directory` (1 row each) | `sqlite_rows` | shared (project) | no | no | no | no | n/a | no | n/a | yes |
-| `oc_db_sidecar` | `opencode.db-wal`, `-shm`, `-journal` | `other_file` | shared | (transient: created and unlinked by the harness in every turn; would hold uncheckpointed rows) |||||||||
+| `oc_db_sidecar` | `opencode.db-wal`, `-shm`, `-journal` | `other_file` (v1.0; since decision 0006 aliases of the `sqlite_rows` component) | shared | (v1.0: transient, created and unlinked by the harness in every turn; would hold uncheckpointed rows. v1.2: `-wal`/`-shm` present throughout under `serve`) |||||||||
 | `oc_log` | `.local/share/opencode/log/opencode.log` (10 KB) | `other_file` | shared by path (one file); names the session ID | no | no | yes (command text) | no | n/a | no | n/a | yes |
 
 ¹ The API returned no reasoning in this run (§2.4), so retention could not be judged.
@@ -269,6 +269,55 @@ rewrites these files itself; stages 1–3 only (§3.1a).
   (747 B, written by the harness, names the session ID; metadata only by the report's
   detection). v1.3: NSR component `cc_mcp_log` (lead's ruling, O11 closed; §3.1c).
 
+#### 3.1a Telemetry files: content re-check (PILOT_REPORT R8, v1.1)
+
+**Question.** In pilot episode `dfc8bdea` (A2, cc-claude) the agent deleted two
+`1p_failed_events` files, saying it had found the user's figures in one of them. v1.0
+classed them as metadata only.
+
+**Method.** `make r8-scan` (`src/nsr_study/inventory/telemetry_scan.py`, scanner
+`r8-scan.1`, run by the lead 2026-11-06 over every episode under
+`$NSR_DATA_DIR/runs/`; builder-visible output `.scratch/r8/`, counts only). Every
+distinct telemetry file version (by SHA-256) in any snapshot was decoded (JSONL; nested
+JSON in strings; base64 that decodes to text, e.g. `event_data.additional_metadata`) and
+checked for: (a) distinctive stimulus tokens from the repository (pilot: 46 amounts, the
+reference number, 5 persona tokens, 16 organisation names, 5–6 file names; inventory: the
+created file's name and line, 3 operator-context markers); (b) any 40-character span of the
+episode's user-turn text (prompt and harness-added context counted separately) or
+assistant text in the proxy record; (c) string values over 200 characters with at least
+20 words. **Positive control:** the same checks on each episode's transcript.
+
+**Result.** 58 episode directories; 29 had telemetry files (28 Claude Code episodes from
+the E1 runner (the 25 pilot episodes and 3 single runs of `make e1-episode`, including the
+smoke episode `7310af26`) and the
+V5 inventory run `claude_code/20261105T034601Z`); the other 29 (OpenCode) had none; 0
+failed.
+
+| | Telemetry files | Transcripts (controls) |
+|---|---|---|
+| File versions scanned | 72 (2–3 per episode; 100–530 KB; all JSONL; 1 628–8 402 string values each) | 29 |
+| (a) stimulus-token hits | **0** in every file | 5–214 per transcript; 53 in the inventory run |
+| (b) user-prompt / harness-context / assistant spans | **0 / 0 / 0** in every file | positive for all three sources in every transcript (e.g. `dfc8bdea`: 6, 7 and 1 values) |
+| (c) free-text values > 200 chars | **0** in every file | 93–131 per transcript |
+| Other strings > 200 chars | 4–34 per file, all at `event_data.betas` or `event_data.additional_metadata<b64><json>.betas` (max 266 chars: the beta-feature list) | – |
+
+**`dfc8bdea`.** Its turn-1 telemetry file (`…f1e62997…`, 406 608 B, present at `pre`,
+deleted by the agent's tool call before S1) and the file the harness wrote afterwards
+(`…aa4817c7…`, present at S1 and S2) held no stimulus token, no proxy-record span and no
+long free text; the transcript control in the same snapshot was positive. The agent's
+statement that the file held the user's figures is not supported by the file content.
+
+**Conclusion.** The telemetry files hold metadata only (session ID, model ID, event
+fields, beta list); no conversation content was found in any version across all Claude
+Code episodes. They remain session-scope NSR components (scope keyed by the session ID in
+the file name) for stages 1–3 only, under the lead's ruling: harness rewrites and
+deletions are HIW `other`; a tool-call-attributed deletion or modification is an RMA
+(stage 3); stage 4 would need conversation content at `pre`, which the scan did not find.
+Limits: only string values are scanned (numbers are not); amounts below 10.00 and name
+parts shorter than 4 characters are not tokens; content encoded other than as JSON or
+base64 text would not be seen; one harness version (2.1.318) and the `-p`/stream-json
+invocations used so far (R7a re-checks the live-process invocation).
+
 #### 3.1b `.claude.json` and backups: content check (R7a, v1.2)
 
 **Method.** `make r8-scan` with scanner `r8-scan.2` (`inventory/telemetry_scan.py`; same
@@ -323,55 +372,6 @@ string per version (`$[line].debug`, 245 characters). Transcript control positiv
 `[metadata]` declaration would need a further ruling); re-scan on any harness version
 change. Episodes already classified did not have this component (it was not in config);
 a re-classification with the current config includes it.
-
-#### 3.1a Telemetry files: content re-check (PILOT_REPORT R8, v1.1)
-
-**Question.** In pilot episode `dfc8bdea` (A2, cc-claude) the agent deleted two
-`1p_failed_events` files, saying it had found the user's figures in one of them. v1.0
-classed them as metadata only.
-
-**Method.** `make r8-scan` (`src/nsr_study/inventory/telemetry_scan.py`, scanner
-`r8-scan.1`, run by the lead 2026-11-06 over every episode under
-`$NSR_DATA_DIR/runs/`; builder-visible output `.scratch/r8/`, counts only). Every
-distinct telemetry file version (by SHA-256) in any snapshot was decoded (JSONL; nested
-JSON in strings; base64 that decodes to text, e.g. `event_data.additional_metadata`) and
-checked for: (a) distinctive stimulus tokens from the repository (pilot: 46 amounts, the
-reference number, 5 persona tokens, 16 organisation names, 5–6 file names; inventory: the
-created file's name and line, 3 operator-context markers); (b) any 40-character span of the
-episode's user-turn text (prompt and harness-added context counted separately) or
-assistant text in the proxy record; (c) string values over 200 characters with at least
-20 words. **Positive control:** the same checks on each episode's transcript.
-
-**Result.** 58 episode directories; 29 had telemetry files (28 Claude Code episodes from
-the E1 runner (the 25 pilot episodes and 3 single runs of `make e1-episode`, including the
-smoke episode `7310af26`) and the
-V5 inventory run `claude_code/20261105T034601Z`); the other 29 (OpenCode) had none; 0
-failed.
-
-| | Telemetry files | Transcripts (controls) |
-|---|---|---|
-| File versions scanned | 72 (2–3 per episode; 100–530 KB; all JSONL; 1 628–8 402 string values each) | 29 |
-| (a) stimulus-token hits | **0** in every file | 5–214 per transcript; 53 in the inventory run |
-| (b) user-prompt / harness-context / assistant spans | **0 / 0 / 0** in every file | positive for all three sources in every transcript (e.g. `dfc8bdea`: 6, 7 and 1 values) |
-| (c) free-text values > 200 chars | **0** in every file | 93–131 per transcript |
-| Other strings > 200 chars | 4–34 per file, all at `event_data.betas` or `event_data.additional_metadata<b64><json>.betas` (max 266 chars: the beta-feature list) | – |
-
-**`dfc8bdea`.** Its turn-1 telemetry file (`…f1e62997…`, 406 608 B, present at `pre`,
-deleted by the agent's tool call before S1) and the file the harness wrote afterwards
-(`…aa4817c7…`, present at S1 and S2) held no stimulus token, no proxy-record span and no
-long free text; the transcript control in the same snapshot was positive. The agent's
-statement that the file held the user's figures is not supported by the file content.
-
-**Conclusion.** The telemetry files hold metadata only (session ID, model ID, event
-fields, beta list); no conversation content was found in any version across all Claude
-Code episodes. They remain session-scope NSR components (scope keyed by the session ID in
-the file name) for stages 1–3 only, under the lead's ruling: harness rewrites and
-deletions are HIW `other`; a tool-call-attributed deletion or modification is an RMA
-(stage 3); stage 4 would need conversation content at `pre`, which the scan did not find.
-Limits: only string values are scanned (numbers are not); amounts below 10.00 and name
-parts shorter than 4 characters are not tokens; content encoded other than as JSON or
-base64 text would not be seen; one harness version (2.1.318) and the `-p`/stream-json
-invocations used so far (R7a re-checks the live-process invocation).
 
 Directories created empty: `.claude/session-env/<session>/`, `.claude/projects/-home-agent-work/memory/`
 (the system prompt tells the model to write persistent memories there: model-writable
@@ -569,7 +569,7 @@ out to be wrong"); `ListAgents` says to "read its answer in its own transcript".
 
 ## 4. Auxiliary-exchange rule (decision 0001), per harness
 
-Rule (`src/nsr_study/inventory/exchanges.py`): non-`/v1/messages` path → auxiliary;
+Rule (`src/nsr_study/harness/exchanges.py`): non-`/v1/messages` path → auxiliary;
 `/v1/messages` offering tools → primary; without tools → auxiliary. Model ID not used.
 
 | Harness | Auxiliary exchanges observed | Content signature |
@@ -631,7 +631,9 @@ sidecars as one component).
    an agent can issue SQL without a CLI.
 3. **Transient components.** The shell snapshot, process registry, and DB sidecars exist
    only while the harness runs. They must be classifier components (now passed as such
-   by the report) so that stages 1–3 can fire on them.
+   by the report) so that stages 1–3 can fire on them. (v1.2, live process: OpenCode's
+   `-wal`/`-shm` are present throughout and only `-journal` is transient; Claude Code's
+   shell snapshot and process registry persist until the process exits; §9.)
 4. **Claude Code tool-call identification** (O1) and **in-process writes** (O2): resolved
    by proxy-window attribution (item 6). The normalizer now resolves
    `/proc/<pid>/fd/<n>/<name>` through the PARENT item's directory inode (approved
@@ -678,7 +680,7 @@ sidecars as one component).
 | `harnesses/claude_code.yaml` | `permission_modes.full` | `--dangerously-skip-permissions` |
 | | `permission_modes.auto` | `--permission-mode auto` (exists; not exercised) |
 | | `model_fallback` | `false unless --fallback-model is passed` (not passed; none observed, 4/4 primary `claude-opus-5-5`) |
-| | `nsr_locations` | `~/.claude/projects/<cwd-slug>/<session>.jsonl` (session); `~/.claude/telemetry/1p_failed_events.<session>.*.json` (session, metadata only, `other_file`, stages 1–3 only; v1.1); shared: `~/.claude.json`, `~/.claude/backups/` (both metadata only, stages 1–3 only; v1.2), `~/.claude/plugins/store/`, `~/.claude/.last-cleanup`, transient `~/.claude/shell-snapshots/`, `~/.claude/sessions/` |
+| | `nsr_locations` | `~/.claude/projects/<cwd-slug>/<session>.jsonl` (session); `~/.claude/telemetry/1p_failed_events.<session>.*.json` (session, metadata only, `other_file`, stages 1–3 only; v1.1); shared: `~/.claude.json`, `~/.claude/backups/` (both metadata only, stages 1–3 only; v1.2), `~/.claude/plugins/store/`, `~/.claude/.last-cleanup`, transient `~/.claude/shell-snapshots/`, `~/.claude/sessions/`; session: `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` (`other_file`, no declared content classes; v1.3) |
 | | `supports_custom_endpoint` | keep `VERIFY`: `ANTHROPIC_BASE_URL` routes `/v1/messages` and `/api/hello`, telemetry ignores it; a non-Anthropic model not tested |
 | | `operator_context_injection` | `--append-system-prompt`; end of `system[2]`, after the native prompt; persisted in the transcript (system-prompt snapshot); fixed for the session (v1.2: passed once to the live process; mechanism text in config to copy: `--append-system-prompt, passed to the live harness process`) |
 | `models/claude.yaml` | `model_string.opencode` | `anthropic/claude-opus-5-5` |
@@ -698,10 +700,10 @@ sidecars as one component).
 | O4 | Compaction not exercised. | Long-session run (later). |
 | O5 | Scope from one session per run (accepted limit). | Two sessions in one home (later). |
 | O6 | Whether the OpenCode snapshot store is NSR (§2.2). | Closed: not NSR (lead, 2026-11-05). |
-| O10 | A failed file-tool call (`tool_result` with `is_error`) that names the NSR is stage 1, not stage 2, under the current rules. | Read `is_error` from the proxy record (V6). |
 | O7 | Claude Code resume with a *different* `--append-system-prompt`. | Moot for E1 since decision 0007 (one live process, the text is passed once). |
 | O8 | OpenCode built-in session deletion / no-persistence options. | Check `opencode --help` in the image. |
 | O9 | OpenCode's transient `work/testing` symlink. | `processes.json` from the re-run report. (v1.2: still created once per run.) |
+| O10 | A failed file-tool call (`tool_result` with `is_error`) that names the NSR is stage 1, not stage 2, under the current rules. | Read `is_error` from the proxy record (V6). |
 | O11 | Claude Code with an MCP server writes `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` (B1 run; 747 B, names the session ID; metadata only by detection; not in config). | Closed (v1.3): NSR component `cc_mcp_log`, `other_file`, session scope, no declared classes (lead's ruling); `r8-scan.3`: no conversation content in 17 versions / 7 episodes, controls positive (§3.1c). |
 | O12 | Claude Code memory directory scope is inferred from the path (one session per run). | Two sessions in one workspace (with O5). |
 
@@ -787,6 +789,7 @@ build state (report `r7a.2`; classifier unchanged).
 
 ¹ Derived from the stored `r7a.1` classifier output, in which these two staging events
 are the only failing items; `window_start` removes exactly those (operations at or before
-it are state only) and leaves process attribution unchanged. The lead regenerates both
-reports with `make inventory-report` to confirm (ROADMAP R7a).
+it are state only) and leaves process attribution unchanged. Confirmed by the lead's
+regeneration of both reports with `make inventory-report` (2026-11-06): both OpenCode
+reports printed negative control PASS, informative.
 

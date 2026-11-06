@@ -4,6 +4,14 @@
 # builder agent with the human lead's one-time authorization (2026-11-05).
 name: opencode
 version: 1.19.5
+# Images (both harnesses run from the same agent image; the proxy image is shared too).
+# The built image's ID is the authoritative pin until apt packages are pinned (ROADMAP §3.1 V1).
+image_digest: sha256:f09f5266b966ad60bbaada81b32238acef82381162314f40790c106fed32f65a   # agent image nsr-study-agent:slice (V1; the agent_image_id of every V5 and R7a inventory run)
+# Proxy image nsr-study-proxy:slice: two IDs were observed (rebuilt after V5, V6 record_write_failed):
+#   V5 inventory runs:  sha256:33e627bd353ad3ddf456a0381d376ac436c93d72974245380fa57df53ccec3fb
+#   R7a inventory runs: sha256:05b92111a63615733fa68e39df40d3b0e5fe01472c08214d5b2567a0e9a8476b
+# Which one to pin is the human lead's call (AGENTS.md rule 8).
+proxy_image_digest: VERIFY
 install: npm               # installed in the image only, never from host
 auth: api_key              # never host login
 permission_modes:

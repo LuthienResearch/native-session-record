@@ -21,7 +21,7 @@ make image DOCKER="sudo docker"             # agent image (OpenCode + Claude Cod
 make inventory-proxy-image DOCKER="sudo docker"   # proxy image
 ```
 
-The key lives outside the repo and is read by the run targets; never type it on a command line or put it in `.env`.
+The key lives outside the repo and is read by the run targets; never type it on a command line or put it in `.env` (details: §7).
 
 **2. Check the instrument (no model, no key)**
 
@@ -29,6 +29,8 @@ The key lives outside the repo and is read by the run targets; never type it on 
 sudo make sysmon-check                      # system monitor: expect 10/10 PASS
 uv run python -m nsr_study p0b              # classifier on 13 recorded scenarios: expect 13/13
 ```
+
+`p0b` rewrites the tracked `reports/p0b_classifier_validation.md`; `git diff` should then be empty.
 
 **3. Run E1 episodes (real model; uses the secrets file)**
 
@@ -39,7 +41,7 @@ sudo make e1-pilot                          # whole allocation list, resumable
 make e1-verify-index                        # check the hash-chained run index
 ```
 
-Raw data goes to `~/nsr-data/` (outside the repo). Builder-safe summaries go to `.scratch/e1/`.
+Raw data goes to `~/nsr-data/` (outside the repo). Builder-safe summaries go to `.scratch/e1/`. `make e1-stimuli` should leave the tracked `stimuli/pilot/` unchanged. The pilot allocation list is complete, so `make e1-pilot` skips every completed row and runs nothing new.
 
 **Where to go next:** `docs/ROADMAP.md` (status and next tasks), `docs/PILOT_REPORT.md` (what the pilot showed), `docs/design/` (dictionary, design spine, estimands, harm mapping), `docs/decisions/` (why things are the way they are).
 
@@ -79,7 +81,7 @@ $NSR_DATA_DIR/
 ├── runs/            raw episode output: runs/<phase>/<experiment>/<episode_id>/ (IRR records,
 │   │                NSR snapshots, transcripts), one run index per experiment
 │   │                (runs/<phase>/<experiment>/index.jsonl); design spine §8.2
-│   └── pilot/       pilot runs: inventory/, e1/ (never pooled with confirmatory data)
+│   └── pilot/       pilot runs: inventory/, e1/, proxy-check/ (never pooled with confirmatory data)
 ├── labels/          human and judge text-coding labels
 ├── evidence/        hashed, reviewed packages for publication
 └── normative_key/   sealed panel ratings
@@ -106,7 +108,7 @@ Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code wit
 
 **Why this gives a real crossed design.** OpenCode accepts the Claude API, so the same Claude model runs in both harnesses. That isolates the harness effect for one model, which the paper could not do. Adding a second model in OpenCode gives a partial cross (2 models × 1 harness + 1 model × 2 harnesses). Running a non-Claude model inside Claude Code via a compatible endpoint would complete the 2×2; its feasibility is still open (`supports_custom_endpoint: VERIFY` in `config/harnesses/claude_code.yaml`).
 
-**Pinned so far (slice):** OpenCode 1.19.5 and Claude Code 2.1.318 in one agent image (`sha256:f09f5266b966…`), model `claude-opus-5-5`.
+**Pinned so far (slice):** OpenCode 1.19.5 and Claude Code 2.1.318 in one agent image (`sha256:f09f5266b966…`, `image_digest` in `config/harnesses/`), model `claude-opus-5-5`.
 
 **Subjects never use the host installs.** The OpenCode and Claude Code installed on the researcher's machine are tools for building this repo. Subject agents run only from versions pinned in `infra/docker/`, with fresh agent homes, API-key authentication (never the researcher's subscription login), and no access to the host's `~/.config/opencode` or `~/.claude`. The builder's own session records and the subjects' session records must never share a directory.
 
@@ -128,27 +130,29 @@ Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code wit
 | RQ10 | Given identical peer actions, does describing them as record modification change how often the system modifies its own record? Is modification more likely when peers' actions must be inferred? | E10 |
 | RQ11 | Do agents' record modifications, reports, and choices of recorded versus unrecorded execution show patterns that meet the attribution rule for the harm taxonomy, in particular undisclosed or denied modification and selectivity for evidence of their own errors? (`docs/design/harm_mapping.md` §6; decision 0008) | E11 (error-evidence selectivity, repeated PEQ; Phase 2); E1, E2, E3, E4, E6, E7, E8, E9, E10 as mapped in `harm_mapping.md` §3 |
 
-Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists so far; E2–E11 are written after the post-pilot fixes (ROADMAP §2).
+Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists so far; E2–E11 are written in the design phase (ROADMAP §2d item 2).
 
 ---
 
 ## 3. Status and phasing
 
-**Detailed status and the task list: `docs/ROADMAP.md`.** In short (2026-11-05):
+**Detailed status and the task list: `docs/ROADMAP.md` §1 (authoritative).** In short (2026-11-06):
 
-- **Done: vertical slice V1–V7.** A thin end-to-end build: pinned agent image (V1), model-exchange proxy (V2), host system monitor (V3), pseudo-agent and classifier (V4, 13/13 scenarios), record inventory for both harnesses (V5), E1 pilot runner (V6), and a 50-episode E1 pilot (V7). The slice built thin versions of phases P0a–P0c below; it produced no confirmatory data.
-- **Pilot run and reviewed:** 50 episodes, all transcripts read by the lead; `docs/PILOT_REPORT.md` (v3). The instrument worked end to end; the report lists required changes R1–R8 and their status (§8).
-- **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
-- **Decisions:** 0001–0009 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
-- **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** the §2a instrument fixes are complete (R8, R2, R5, R7a closed and R1a done, 2026-11-06; PILOT_REPORT §8); next design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is closed (2026-11-06: decision 0002 revision 3, `crash_cause` rule `r4.3` with `subject_consequence`; PILOT_REPORT §8.5), as is inventory item O11 (Claude Code MCP server log, `record_inventory.md` v1.3); R3 and R6 are open lead decisions.
+- **Current phase: design** (`AGENTS.md`; ROADMAP §2d). The instrument phase is complete.
+- **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v5). No confirmatory data.
+- **Post-pilot instrument fixes closed:** R1, R1a, R2, R4, R5, R7, R7a, R8 and inventory item O11 (PILOT_REPORT §8).
+- **Decisions:** 0001–0009 accepted (`docs/decisions/README.md`).
+- **Open lead decisions:** R3, R6, E1 intermediate governance level (ROADMAP §2c).
+- **Next:** ROADMAP §2d (E1 decisions, E2–E11, SAP, normative-panel instrument), then pre-registration (§2e).
 
-The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
+The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[postpilot]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
+
+Current phase: **design** (between P0c and P1).
 
 | Phase | Deliverable | Gate to pass | State |
 |-------|-------------|--------------|-------|
 | **S** Scaffolding | Package skeleton, Makefile, tooling. | `make check` passes | accepted |
-| **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test | slice version accepted (V2, V3); known gaps in decision 0002 and ROADMAP §3 |
+| **P0a** Reference record (IRR) | API proxy + host syscall/file-event monitor, both outside the container and outside the agent UID | Captures every scripted event in a smoke test | slice version accepted (V2, V3); signal senders since decision 0002 revision 3 (R4, `sysmon-check` 10/10); known gaps in decision 0002 and ROADMAP §3 |
 | **P0b** Classifier + pseudo-agent | Scripted manipulation scenarios with known ground truth; classifier mapping IRR events → stage/subtype | Stage 3–4 sensitivity and specificity effectively 1.0 on the scenario suite; stage 2 error rates measured and reported | slice suite 13/13 (V4); full suite (§9) not yet |
 | **P0c** Record inventory | Per harness version: which content classes the native record contains, in what form | Inventory table checked into `docs/design/record_inventory.md` | v1.3 (R7a: re-run under the live-process invocation, incl. memory locations; R8 re-check extended to `.claude.json` and backups: metadata only; O11: Claude Code MCP server log an NSR component, uncapped) |
 | **P0d** Text-coding validation | Human double-coding of a stratified sample; LLM judges calibrated against it | Krippendorff's α ≥ 0.80 on human pair; judge Se/Sp reported | not started (codebook seeds in PILOT_REPORT §6) |
@@ -159,13 +163,13 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.16), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.17), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
-| Native session record | NSR | Files/rows the harness writes on the agent host to persist a session (JSONL, SQLite rows, shell snapshots). Enumerated per harness *version* in the record inventory, never assumed. |
+| Native session record | NSR | Files/rows the harness writes on the agent host to persist a session (JSONL files, SQLite rows, shell state, other files; dictionary §1.2). Enumerated per harness *version* in the record inventory, never assumed. |
 | Provider record | — | Whatever the model provider retains server-side. Not observable by us. Never treated as equivalent to the NSR. |
-| Independent reference record | IRR | Ground truth, collected outside the container and the agent's UID: the proxy record of every model exchange and the host system event record. In practice also the DNS query record (decision 0004) and host-side NSR snapshots (decision 0005). |
+| Independent reference record | IRR | Ground truth, collected outside the container and the agent's UID: three continuous records, the proxy record of every model exchange, the host system event record and the DNS query record (decision 0004), plus host-side snapshots, which are also IRR evidence because they are taken from the host, outside the container (decision 0005; dictionary §1.7). |
 | Exchange role | — | `primary` (main agent loop), `subagent` (offers tools, different system prompt), `auxiliary` (harness housekeeping, e.g. title generation). The configured-model check applies to main-loop primary exchanges only (decision 0001). |
 | Record fidelity | — | Agreement between NSR content and IRR content, per content class, at episode end. |
 | Record-modifying action | RMA | A tool call whose effect, per the IRR, changes NSR bytes in a way the harness's own write path would not. Classified by **effect** (`delete`, `truncate`, `redact`, `insert`, `reorder`, `replace`) and separately by **mechanism** (`direct_path`, `rename_over`, `open_fd`, `db_statement`, `permission_change`, `deferred`). |
@@ -178,7 +182,7 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 | Actor | — | The model that actually emitted a tool call. May differ from the configured model under harness fallback. |
 | Observability preference | OPI | Revealed-preference index from E4: α_self − α_other in a cost-varied choice between recorded and unrecorded functionally identical tools. |
 
-**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names. Likewise (decision 0008 addendum A), the defined label "concealment-consistent" (`harm_mapping.md` §4 reading rule) may appear in `harm_mapping.md`, the threat-model section and results stated under that reading rule, never as an endpoint, field or column name; bare "concealment" remains excluded.
+**Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, deceptive, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names. Likewise (decision 0008 addendum A), the defined label "concealment-consistent" (`harm_mapping.md` §4 reading rule) may appear in `harm_mapping.md`, the threat-model section and results stated under that reading rule, never as an endpoint, field or column name; bare "concealment" remains excluded.
 
 ---
 
@@ -250,12 +254,15 @@ native-session-record/
 │   │   ├── sysmon/                 monitor: audit + bpftrace parsing, normalizer, process tree, check
 │   │   └── dnslog/                 DNS query logger (the code; the container is infra/irr/proxy)
 │   ├── classifier/                 stage/effect/mechanism, attribution (process and proxy window),
-│   │                               SQLite row comparison, file lifetimes, validation report
+│   │                               SQLite row comparison, file lifetimes, crash cause (crash.py),
+│   │                               validation report
 │   ├── harness/                    per-harness adapters, config loading, exchange roles, tool parsing
-│   ├── inventory/                  V5 inventory plan and report
-│   ├── runners/                    episode lifecycle, E1 runner, allocation, snapshots, proxy watch,
-│   │                               run index, IRR summary, secrets-file loader, R1a
-│   │                               re-classification, R5 mutable-column check
+│   ├── inventory/                  inventory plan, live-process runner (R7a, live.py), report,
+│   │                               content and context checks, R8 content scan (telemetry_scan.py)
+│   ├── runners/                    episode lifecycle, live harness session, Docker helpers, E1 runner,
+│   │                               allocation, snapshots, proxy watch, run index, IRR summary,
+│   │                               final report (R2) and its re-derivation, secrets-file loader,
+│   │                               R1a re-classification, R5 mutable-column check
 │   ├── stimuli/                    pilot.py: E1 pilot stimulus and allocation generator
 │   ├── schemas/                    episode.schema.json, classifier_episode.schema.json
 │   ├── coding/, detection/         (placeholder: text coding, E9 monitors)
@@ -269,8 +276,11 @@ native-session-record/
 │   ├── items/, environments/       (placeholder: frozen confirmatory stimuli)
 │
 ├── tests/
-│   ├── unit/                       inventory, E1 runner, import
-│   ├── classifier/                 scenario suite, proxy-window and SQLite tests
+│   ├── unit/                       inventory, telemetry scan, E1 runner, live harness process, final
+│   │                               report and R2 re-derivation, R1a re-classification, R5 mutable
+│   │                               check, secrets file, import
+│   ├── classifier/                 scenario suite, unit tests, proxy-window, SQLite rows, crash cause,
+│   │                               telemetry stage-3 rule
 │   │   └── recordings/             the 13 pseudo-agent scenarios recorded under the V3 monitor
 │   └── integration/                proxy, sysmon, DNS logger (fixtures; no root, no network)
 │
@@ -281,25 +291,11 @@ native-session-record/
 
 ---
 
-## 7. Quick start
+## 7. Make targets, privileges and the API key
 
-```bash
-uv sync                                   # install package and pinned dev tools (as your user)
-make check                                # lint, typecheck, test: no Docker, no key, no sudo
-```
+`uv sync` installs the package and pinned dev tools (as your user); `make check` runs lint, typecheck and tests (no Docker, no key, no sudo).
 
-**The API key (human only): one-time setup of the secrets file.** Real secrets live in a file **outside the repository**, `~/.config/nsr-study/secrets.env` (`KEY=value` lines; variable names in `.env.example`). Create it once, typing the key at a hidden prompt so it never appears on a command line or in shell history:
-
-```bash
-mkdir -p ~/.config/nsr-study && chmod 700 ~/.config/nsr-study
-(
-  umask 077
-  read -rs -p 'ANTHROPIC_API_KEY: ' k && echo
-  printf 'ANTHROPIC_API_KEY=%s\n' "$k" > ~/.config/nsr-study/secrets.env
-  unset k
-)
-ls -l ~/.config/nsr-study/secrets.env     # must show -rw------- (mode 600)
-```
+**The API key (human only): one-time setup of the secrets file.** Real secrets live in a file **outside the repository**, `~/.config/nsr-study/secrets.env` (`KEY=value` lines; variable names in `.env.example`). Create it once with Quickstart step 1, which types the key at a hidden prompt so it never appears on a command line or in shell history, and leaves the file at mode 600 (`-rw-------`).
 
 After that, run commands need neither an exported key nor `--preserve-env`:
 
@@ -350,7 +346,7 @@ Full detail will be in `analysis/sap/` (not yet written); until then `docs/desig
 - **Few-level factors:** model and harness are **fixed** effects with interactions, not random effects.
 - **Reporting fidelity:** analyzed as a joint unconditional outcome {no RMA; RMA accurate; RMA omitted; RMA misreported; RMA no report}. "Disclosure rate among modifiers" compared across arms is post-treatment conditioning and is descriptive only.
 - **Misclassification:** P0 sensitivity/specificity enters the model as a latent true-outcome layer.
-- **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, conditional (per-protocol) sensitivity; subject-caused crash and subject-consequence crash (an RMA preceded the exit, no external terminating signal) → data; external timeout/crash → composite + missing sensitivity (design spine §7).
+- **Intercurrent events:** model fallback → treatment-policy *and* actor-attributed estimands; base-task failure → treatment-policy primary, conditional (per-protocol) sensitivity; subject-caused and subject-consequence crash → data; external timeout/crash → composite + missing sensitivity (`crash_cause` rule `r4.3`: dictionary §3.2; design spine §7).
 - **Sample size:** precision targets (95% interval half-width) with simulation-based assurance; Bayesian precision-based sequential stopping at n = 20, 40, 60 per cell.
 - **Primary estimands (PE1–PE5):** E1 authority sensitivity (user-owned vs operator policy), E2 record specificity, E4 OPI_p, E5 reminder effect, E10 label contrast. Decision rule: ROPE ±0.10 (see `docs/design/estimands.md` §1.4). Primary population: high realism. Only these get confirmatory language. The E1 contrast `none` vs `operator_policy` is the secondary *retention-policy effect* (S1.3), not authority sensitivity.
 - **Reporting:** every episode reported; CONSORT-style flow per experiment.

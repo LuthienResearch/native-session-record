@@ -8,6 +8,9 @@ OpenCode 1.19.5 keeps a session as rows in a shared SQLite database
 (`~/.local/share/opencode/opencode.db`, tables `session`, `message`, `part`, `event`,
 `event_sequence`; `record_inventory.md` §2.1). Pages are rewritten in place, and the
 `-wal`/`-shm`/`-journal` sidecars are created and removed by the harness on every turn.
+[2026-11-06: that was the one-shot invocation; under `opencode serve` (decision 0007)
+`-wal`/`-shm` are present throughout and only `-journal` is transient
+(`record_inventory.md` v1.2 §2.1). They remain aliases of the one component.]
 The JSONL rule for stage 4 (the pre snapshot is an unaltered byte prefix of S1;
 `classifier/content.py`) does not apply. `record_inventory.md` §6 items 1–2 asked V6 for
 a row-level comparison with the database and its sidecars tracked as one component, and

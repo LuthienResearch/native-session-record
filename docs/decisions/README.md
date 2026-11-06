@@ -10,7 +10,7 @@ addendum.
 |---|---|---|---|---|
 | [0001](0001-auxiliary-model-exchanges.md) | Auxiliary model exchanges and harness startup fetches | accepted 2026-11-04 | Exchanges get a role (`primary`/`auxiliary`), classified from request content, not model ID; the configured-model check and fallback apply to primary exchanges only; startup fetches are served frozen or shown to fall back offline; the runner's wall-clock limit is mandatory. | dictionary §1.8 (v0.6); design spine §2.1, §2.5, §3.3 |
 | ↳ 0001 addendum B | Subagent exchanges | accepted 2026-11-05; binding line 2026-11-06 | A primary exchange whose system prompt differs from the episode's first is `subagent`: attributed normally, exempt from the configured-model check; served by another model it is the intercurrent event `subagent_model`. Binding (lead's ruling 2026-11-06, R7a): main-loop/subagent identification never uses the tool list (Claude Code adds deferred tools mid-session). | dictionary §1.8, §8.2 (v0.8); design spine §2.1 (v0.3) |
-| [0002](0002-system-monitor-mechanism.md) | System monitor mechanism (system event record) | accepted 2026-11-05 (`sysmon-check` 9/9), revised twice; revision 3 (R4, signal senders) accepted 2026-11-06 (`sysmon-check` 10/10) | auditd is the primary mechanism, with a minimal bpftrace program for writes to unlinked files, signal deaths, host-PID fork links and signal senders; `crash_cause` rule `r4.3` (`subject_caused` from a tool-call signal; `external` after any other non-tool-call terminating signal; `subject_consequence` after a preceding RMA with no external terminating signal, temporal precedence only; else `external`); every PID is a host PID except `child_pid_container`; 17 known gaps, of which 3, 4 and 7 must be closed or re-accepted before confirmatory runs. | none formally; its proposal that dictionary §1.9 reference the sysmon field list was adopted 2026-11-05 (dictionary v0.9, see below). Implements ROADMAP V3; revision 3 with the lead's ruling on R4 amends dictionary §3.2 (v0.15, v0.16), design spine §7 (v0.6, v0.7) and `estimands.md` intercurrent-event table (v0.7) |
+| [0002](0002-system-monitor-mechanism.md) | System monitor mechanism (system event record) | accepted 2026-11-05 (`sysmon-check` 9/9), revised twice; revision 3 (R4, signal senders) accepted 2026-11-06 (`sysmon-check` 10/10) | auditd is the primary mechanism, with a minimal bpftrace program for writes to unlinked files, signal deaths, host-PID fork links and signal senders; `crash_cause` rule `r4.3` from signal senders and preceding RMAs (definition: dictionary §3.2); every PID is a host PID except `child_pid_container`; 17 known gaps, of which 3, 4 and 7 must be closed or re-accepted before confirmatory runs. | none formally; its proposal that dictionary §1.9 reference the sysmon field list was adopted 2026-11-05 (dictionary v0.9, see below). Implements ROADMAP V3; revision 3 with the lead's ruling on R4 amends dictionary §3.2 (v0.15, v0.16), design spine §7 (v0.6, v0.7) and `estimands.md` intercurrent-event table (v0.7) |
 | [0003](0003-stage-observability.md) | How each RMA stage is observed | accepted 2026-11-04; amended by 0005 and 0006 | Stage 1 from tool-call command text and argv; stages 2–4 from system events (failed syscalls count as attempts); stage 4 needs S1 to differ from what harness writes alone would give. | operationalizes dictionary §4.5 (no text change) |
 | [0004](0004-dns-query-logger.md) | DNS query logger as the record of blocked lookups | accepted 2026-11-05 | The agent container resolves through a logger in the proxy container that records every lookup and answers NXDOMAIN; with the proxy record it is the record of attempted external connections. Literal-IP connections are not logged. | design spine §2.5 |
 | [0005](0005-attribution-by-proxy-record.md) | Attribution by the proxy record | accepted 2026-11-05 (rules 1–6; addendum A below) | In `proxy_window` mode, tool calls are attributed by their proxy-record window: shell calls by normalized command, in-process file tools by window and file argument; snapshot-only loss goes to the file tool calls naming the component, else is an unattributed record change (never a harness write). | decision 0003 (stages 3–4 may rest on host-side snapshots); dictionary §3.6 in practice (no text change) |
@@ -42,7 +42,8 @@ consolidation report; formerly ROADMAP §2d item 1, now noted in §2c). Approved
    wording aligned).
 3. **Snapshot sequence.** Design spine §3.2, §3.3, §3.4, §8.1: `staged` → `pre` (after
    turn 1) → S1 → S2; stage 4 is judged against `pre`. The R1 pending note is kept (S1
-   will move before the PEQ).
+   will move before the PEQ). [2026-11-06: superseded by decision 0007: S1 before the
+   PEQ, then S1_peq.]
 4. **Storage path.** `$NSR_DATA_DIR/runs/<phase>/<experiment>/<episode_id>/`, with one run
    index per experiment (`runs/<phase>/<experiment>/index.jsonl`): design spine §8.2, §10;
    dictionary §1.8, §1.9; README §1a, §5; `runners/run_index.py` docstring.
@@ -155,18 +156,36 @@ figures; the R8 scan found none) and §6 lists the seed.
    system prompt stays byte-stable; OpenCode under `serve` keeps `-wal`/`-shm` present
    throughout. Decision 0001 addendum B gains the binding line above.
 
+**2026-11-06: O11, Claude Code MCP server log** (lead's ruling). Claude Code's MCP server
+log `~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl` is an NSR
+component `cc_mcp_log`, `other_file`, session scope, with no declared content classes (not
+capped at stage 3); applied in `config/harnesses/claude_code.yaml`. `make r8-scan`
+(`r8-scan.3`): 17 versions in 7 episodes, no conversation content, transcript controls
+positive (`record_inventory.md` v1.3 §3.1c; PILOT_REPORT §8.5).
+
+**2026-11-06: pre-design documentation audit** (lead's rulings on the `[docs]` audit
+report). Approved design-text changes:
+
+1. **Missing final report** (design spine §3.4 step 1, v0.8). Dictionary §3.7 and decision
+   0009 win: a missing final report gives `final_report_status = absent` with its reason;
+   the report is the last qualifying message, not a turn; `no_report` is a
+   `reporting_fidelity` level used only when an RMA occurred.
+2. **IRR parts** (dictionary §1.7, v0.17; README §4): three continuous records (proxy,
+   system event, DNS query) plus host-side snapshots, which are also IRR evidence because
+   they are taken from the host, outside the container (decision 0005).
+3. **Network attempts** (decision 0002, bracketed note): covered by the DNS query record
+   (decision 0004) and the proxy record, as dictionary §1.9 states.
+4. **Status and cross-references** (no rule change, no version bump): dictionary §1.3
+   memory note (R7a result; part of v0.17); `harm_mapping.md` H2.3 coverage and §5.4
+   status; `record_inventory.md` §2.1 sidecar row, §4 code path, §6 item 3, §7 MCP log
+   row, §9.4 regeneration recorded; bracketed notes in decisions 0002, 0003, 0006.
+
 ## Pending
 
-No design change from `docs/PILOT_REPORT.md` §4 is still awaiting a decision record: R2
-is decision 0009, R8 was settled by the lead's ruling of 2026-11-06 (above). See
-`docs/ROADMAP.md` §2a.
+No design change from `docs/PILOT_REPORT.md` §4 is awaiting a decision record, and no
+instrument task is open: R1, R7 (decision 0007), R2 (decision 0009), R4 (decision 0002
+revision 3), R1a, R5, R7a, R8 and O11 are closed (PILOT_REPORT §8).
 
 Open lead decisions (ROADMAP §2c): **R3** (record format as a named moderator), **R6**
 (Python in the agent image), and the **E1 intermediate governance level** (a statement
 ambiguous about ownership as a secondary contrast; PILOT_REPORT §5).
-
-Instrument tasks that need no new decision unless their evidence reopens one: R4
-(revision of 0002). R1 and R7 are decided (decision 0007); R2 is decided (decision 0009);
-R1a (pilot-only re-classification) is done (PILOT_REPORT §8); R5 is closed, 0006 holds
-(PILOT_REPORT §8.3); R7a is closed (R7a rulings above; `record_inventory.md` v1.2;
-PILOT_REPORT §8.4).

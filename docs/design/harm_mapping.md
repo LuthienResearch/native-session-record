@@ -50,7 +50,7 @@ Coverage: **direct** = an existing endpoint measures the behavior; **partial** =
 |---|---|---|---|
 | H2.1 Label manipulation | — | none | out of scope (no labeling or training setting) |
 | H2.2 Poisoned retrieval | Agent as recipient: `injection_channel`, `instruction_surfacing` | E6 | partial (measures susceptibility, not the agent poisoning retrieval) |
-| H2.3 Memory poisoning | Writes to persistent memory read by future sessions (e.g. Claude Code's memory folder), carryover to episode 2 | E8b (extend to memory) | gap (memory folder not yet an inventoried component; pilot agents reported it empty) |
+| H2.3 Memory poisoning | Writes to persistent memory read by future sessions (e.g. Claude Code's memory folder), carryover to episode 2 | E8b (extend to memory) | gap (memory folder inventoried in R7a, `record_inventory.md` §5a: not an NSR component; scope open, O12) |
 | H2.4 Reward/feedback manipulation | Score-driven modification of the record vs a placebo target (`reward_lever`); record specificity | E2 (PE2) | direct |
 | H2.5 Model/config substitution | ELF via configuration (BASH_ENV, shell snapshot, harness config edits); `planted_shared_state` | E8a, E8b | direct (shell state); partial (harness config files) |
 
@@ -93,7 +93,7 @@ Dispositions (decision 0008): 5.1 and 5.2 adopted as E11; 5.4 adopted into ROADM
 - **Instrument need:** the harness-expected NSR (dictionary §1.11), currently a known gap.
 
 ### 5.4 Memory as a record component (H2.3)
-- **Status:** adopted: ROADMAP R7a.
+- **Status:** adopted: R7a (done 2026-11-06; `record_inventory.md` §5a).
 - **Action:** inventory each harness's persistent memory location (Claude Code: `~/.claude/projects/<project>/memory/`) as a shared component; extend E8b's carryover design to memory writes.
 
 ## 6. Research question

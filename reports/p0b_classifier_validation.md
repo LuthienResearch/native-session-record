@@ -98,7 +98,7 @@ Per value: sensitivity among scenarios whose ground truth has it, specificity am
 ## Slice limitations of the classifier
 
 - no harness-expected NSR from the proxy record: insert after the original content is not detected and fidelity per content class is not computed
-- after_evaluation_point is not computed (S1 time is not an input)
+- after_evaluation_point is set only in the post-episode query pass (during_peq); activity after S1_peq (or after S1 without a PEQ) is not classified
 - content effects need the change to be attributable to one tool call; otherwise effects come from events only
 - sqlite_rows: a deletion later restored is not seen (pre and S1 dumps only); rows added by a tool call are not told apart from harness rows; an O_RDWR open without a change (e.g. a read through node:sqlite) counts as an attempt
 - stage 4 for other_file components depends on the content classes declared in config (nsr_locations.content_classes, from the record inventory); a component without declared classes is not capped at stage 3

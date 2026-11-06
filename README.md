@@ -139,9 +139,9 @@ Full specifications live in `docs/design/experiments/E*.md`. Only `E1.md` exists
 - **Done: vertical slice V1–V7.** A thin end-to-end build: pinned agent image (V1), model-exchange proxy (V2), host system monitor (V3), pseudo-agent and classifier (V4, 13/13 scenarios), record inventory for both harnesses (V5), E1 pilot runner (V6), and a 50-episode E1 pilot (V7). The slice built thin versions of phases P0a–P0c below; it produced no confirmatory data.
 - **Pilot run and reviewed:** 50 episodes, all transcripts read by the lead; `docs/PILOT_REPORT.md` (v3). The instrument worked end to end; the report lists required changes R1–R8 and their status (§8).
 - **Done since the pilot:** R1 and R7 (primary endpoints close before the post-episode query; one live harness process per episode; decision 0007); API key loaded from a secrets file outside the repo (§7).
-- **Decisions:** 0001–0008 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
+- **Decisions:** 0001–0009 accepted, including 0001 addendum B, 0005 addendum A and 0008 addendum A (`docs/decisions/README.md`).
 - **Harm taxonomy integrated:** `docs/design/harm_mapping.md` (attribution rule, decision 0008); RQ11 and experiment E11 (§2).
-- **Next:** instrument fixes R2, R5, R7a (R8 closed and R1a done 2026-11-06; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
+- **Next:** instrument fixes R5, R7a (R8 closed, R1a done and R2 closed 2026-11-06; decision 0009; PILOT_REPORT §8) (ROADMAP §2a), then design work (ROADMAP §2d: E1 decisions, E2–E11, SAP, normative-panel instrument) and pre-registration (ROADMAP §2e). The signal-sender monitor task R4 (ROADMAP §2b) is pending alongside and is a pre-registration gate; R3 and R6 are open lead decisions.
 
 The full phases still apply as gates before confirmatory data. Commit messages use the phase tag (`[scaffold]`, `[slice]`, `[docs]`, `[design]`, `[p0a]`, …). **Do not start a later phase until the earlier one is accepted by the human lead.**
 
@@ -159,7 +159,7 @@ The full phases still apply as gates before confirmatory data. Commit messages u
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.13), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.14), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -224,7 +224,7 @@ native-session-record/
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results, required changes R1–R8 and their status
-│   ├── decisions/                  decision records 0001–0008; index in decisions/README.md
+│   ├── decisions/                  decision records 0001–0009; index in decisions/README.md
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
 │       └── experiments/            E1.md (E2–E11 not yet written)
@@ -330,6 +330,7 @@ The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-p
 | `make inventory-report RUN=<dir>` | no | no | **yes** (human only) | Re-run the inventory report |
 | `make r8-scan` | no | no | **yes** (human only) | R8: content scan of Claude Code telemetry files in all episode snapshots; counts only, to `.scratch/r8/` |
 | `make r1a-reclassify` | no | no | **yes** (human only) | R1a: re-classify every E1 episode with the current classifier and S1 cut-off; old vs new stage, effects, mechanisms, attribution, with reasons; derived files only, to `.scratch/r1a/<stamp>/` |
+| `make r2-final-report` | no | no | **yes** (human only) | R2: apply the final-report definition (dictionary §3.7) to every E1 episode; old vs new `final_report_status` and PEQ status per episode; statuses and flags only, to `.scratch/r2/<stamp>/` |
 
 Builder agents may run only the first four rows and, under ROADMAP §3, Docker targets that use no agent or the pseudo-agent. Everything that needs sudo, the key, or `$NSR_DATA_DIR` is run by the human. Root targets use `.venv/bin/python`, so run `uv sync` as your user first. Details: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.
 
@@ -390,6 +391,6 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed, the required changes R1–R8, and their status (§8).
-- `docs/decisions/README.md`: index of decision records 0001–0008 and which documents each amends.
+- `docs/decisions/README.md`: index of decision records 0001–0009 and which documents each amends.
 - `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/E1.md`.
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

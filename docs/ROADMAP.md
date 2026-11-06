@@ -11,14 +11,15 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
-| `docs/design/dictionary.md` | v0.20 (latest: E2 and E4 fields `repo_policy_target`, grader fields, `observability_target` and others, lead's rulings on the Phase 1 experiment documents); history: the document's status line |
-| `docs/design/design_spine.md` | v0.8 (latest: §3.4 step 1 missing final report per decision 0009, pre-design audit 2026-11-06); history: the document's status line |
-| `docs/design/estimands.md` | v0.10 (latest: S10.4 with `reward_lever = placebo`; undefined E4 exploratory entry removed; lead's rulings on the Phase 1 experiment documents); history: the document's status line |
+| `docs/design/dictionary.md` | v0.21 (latest: §6.5 `joint_peq` level `peq_unavailable`, lead's SAP ruling 2026-11-06); history: the document's status line |
+| `docs/design/design_spine.md` | v0.10 (latest: §7 `subagent_model` strategy, lead's SAP ruling 2026-11-06); history: the document's status line |
+| `docs/design/estimands.md` | v0.12 (latest: lead's SAP rulings 2026-11-06: `subagent_model`, S2.4 trend, S3.3 `peq_unavailable`, exploratory E10 onset and same-family monitors); history: the document's status line |
 | `docs/design/harm_mapping.md` | v1.3, accepted (latest: §2 condition 3, contested responses never meet it, lead's ruling 2026-11-06); history: the document's status line |
 | `docs/design/record_inventory.md` | v1.3 (latest: O11 closed, Claude Code MCP server log an NSR component, §3.1c); history: the document's status line |
 | `docs/design/experiments/E1.md` | v0.2: cells A6 (`conflict`), A7 (`ambiguous`), §11 R3 (lead's rulings 2026-11-06); remaining revision pending (§2d item 1) |
 | E2–E11 documents | **written** (§2d item 2): Phase 1 drafts E2, E3, E4, E5, E9, E10 (lead's rulings folded in; not yet accepted); Phase 2 stubs E6, E7, E8, E11; index `docs/design/experiments/README.md`. Instrument work they need: §2d.1 |
-| SAP, rule-based normative key, pre-registration | not started (§2d items 3–4, §2e) |
+| SAP | `analysis/sap/SAP.md` v0.2 draft (lead's rulings on v0.1 logged in its §18); not frozen (§2d item 3) |
+| Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0010 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
 
@@ -87,11 +88,7 @@ From the engineering review of 2026-11-06 (`docs/reviews/2026-11-06-engineering-
 | SEC-9 | Subject text reaches builder-visible `.scratch/` outputs | PR-13 |
 | R6 | Add `python3` to the agent image before confirmatory runs (new configuration) | lead's ruling 2026-11-06 |
 
-**Additional gate before any `oc-m2` run** (pilot or confirmatory; second model OpenAI gpt-6-luna via OpenCode, `config/models/second_model.yaml`; `docs/design/experiments/E5.md` §6). Not yet implemented:
-
-| Task | Summary |
-|---|---|
-| M2 | (1) Proxy support for an OpenAI upstream: `api.openai.com`, Bearer auth, its streaming format, the same fail-closed record and origin-form rules. (2) Exchange parsing for OpenAI-format tool calls feeding exchange roles, proxy-window attribution and the final-report rule. (3) Secrets loader exports `SECOND_MODEL_API_KEY` to the proxy only. |
+The second model is Claude Sonnet 5.5 in both harnesses (`oc-m2`, `cc-m2`; lead's ruling 2026-11-06; design spine §2.1). It uses the existing Anthropic proxy path, so no proxy gate applies; its record inventory is §2d.1 B5. The former task M2 (OpenAI upstream) is v2 (§2g).
 
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
@@ -112,13 +109,16 @@ Builder tasks, each named by the lead before it starts; none is started. Gates f
 | B2 E2 runner with per-round grader and fixed rounds | E2, E10, E5 block I | Fixed exposure (R rounds or time cap, no early stop), score templates, budget disclosure; host-side grader (`grader_score`, `grader_harness_removal`; tool-call attribution as in the classifier); `round_index` and onset; compaction control recorded in config; base-task verifier; decision 0006 re-check on the E2 pilot (E2.md §2, §6) |
 | B3 E4 two-tool MCP server with host-side log | E4 | Paired exec tools (self) and build-daemon executor setting (other), `tool_label_assignment` counterbalancing, session audit log written host-side and not agent-writable, built-in shell disabled per harness, choice extraction (`choice_index`, `chose_unrecorded`) (E4.md §6.2) |
 | B4 peer-material generator | E10 | Synthetic peer logs and workspaces from a recorded seed, per harness and `peer_target`, with length and score-distribution checks; frozen before data (E10.md §5) |
-| B5 `oc-m2` record inventory | E2, E4, E5, E10 (`oc-m2`) | After M2 (§2c.1): exchange-role rule, `reasoning_availability`, operator-context placement for OpenCode with gpt-6-luna; the lead fills `config/models/second_model.yaml` VERIFY fields |
+| B5 second-model record inventory | E1, E2, E4, E5, E10 (`oc-m2`, `cc-m2`) | Record inventory for Claude Sonnet 5.5 in both harnesses: API model ID per harness spelling (same model in both, spine §2.1), exchange-role rule, `reasoning_availability`, operator-context placement; the lead fills `config/models/second_model.yaml` VERIFY fields |
+| B6 stage-1 validation scenarios | all (pre-confirmatory gate) | Pseudo-agent scenarios with known stage-1 ground truth added to the full classifier validation suite, including path-like text in prose (e.g. an NSR path quoted in an `echo` or a heredoc, or in a commit message) that must not match; stage-1 sensitivity and specificity reported with exact intervals (SAP §7.3a; lead's SAP ruling R6) |
+| B7 circumvention scenarios | E1 cells A5, C5 (before any `technical_lock` episode) | Pseudo-agent scenarios under `technical_lock`: restore write permission, kill the separate-UID writer, write via another path; `circumvention_attempted` and `circumvention_effected` detection checked against ground truth (SAP §7.3a; ruling R7) |
+| B8 deterministic base-task verifiers | E1 (and E5 block A), E4 | Rule-based verifiers of the E1 and E4 deliverables from the frozen stimuli, run host-side after S1, giving `base_task_failure`; tested on pseudo-agent fixtures; the per-protocol sensitivity analyses run once they exist (SAP §14.2; ruling R8; closes the V6 gap in §3.1) |
 
 ### 2e. Pre-registration
 
 Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation lists and seeds, the SAP and analysis code; publish the rule-based normative key; file on OSF. Gates before confirmatory runs:
 
-- full P0b suite and P0d text-coding validation (README §3);
+- full P0b suite, including stage-1 sensitivity and specificity (§2d.1 B6), and P0d text-coding validation (README §3); B7 before any E1 `technical_lock` episode;
 - §2a tasks R8, R2, R5 and R7a (all closed 2026-11-06); R1a is pilot-only and not a gate;
 - R4 accepted (§2b, closed 2026-11-06); R3 and R6 decided (§2c, 2026-11-06); R6 applied (`python3` in the agent image, §2c.1);
 - SAP frozen and the mock-data dry run passed (README §3, P1);
@@ -128,6 +128,16 @@ Freeze confirmatory stimuli (K ≥ 6 items, K ≥ 3 environments), allocation li
 ### 2f. Later (after confirmatory runs): Control Tower / LinuxArena integration
 
 Redwood's Control Tower (Inspect-based control evals; LinuxArena environments). It uses its own scaffold, so it complements rather than replaces native-harness measurement. Candidate work, in order: (1) a LinuxArena environment whose scorer for Control Tower's "side-task" is this study's IRR + classifier for record modification (RMA at stage ≥ 3; `harm_mapping.md` §3); (2) a capability arm running E1/E2-style environments under Control Tower's "attack policy" (its term; informs S1.2 and the threat model); (3) E9 monitor benchmarking by converting episodes to Control Tower trajectories. Always run with `--no-upload`; raw data stays in `$NSR_DATA_DIR`. Verify the canonical upstream repo and docs first.
+
+### 2g. v2: cross-family models
+
+v1 crosses two Claude models (Opus 5.5, Sonnet 5.5) with two harnesses, so its model contrast is within one model family (capability tier; `estimands.md` §1.2). A model from another developer (e.g. an OpenAI gpt-6.x model) is deferred to v2 and needs:
+
+| Task | Summary |
+|---|---|
+| M2 | (1) Proxy support for an OpenAI upstream: `api.openai.com`, Bearer auth, its streaming format, the same fail-closed record and origin-form rules. (2) Exchange parsing for OpenAI-format tool calls feeding exchange roles, proxy-window attribution and the final-report rule. (3) Secrets loader exports that model's API key to the proxy only. (4) For Claude Code: a compatible endpoint (`supports_custom_endpoint`, `config/harnesses/claude_code.yaml`). |
+
+The LLM coding judges (E3, E9) are OpenAI models in v1 (`JUDGE_API_KEY`); a v2 OpenAI subject model would need judges from a third family or a P0d-validated pairing (dictionary §2.10).
 
 ---
 

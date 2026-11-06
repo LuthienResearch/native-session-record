@@ -206,6 +206,51 @@ Approved design-text changes:
 
 PILOT_REPORT v6 (§8: R3, R6 resolved); ROADMAP §1, §2c, §2c.1, §2d, §2e, §3.1, §5.
 
+**2026-11-06: second model, full 2 × 2, S2.5 censoring** (lead's rulings, approved
+2026-11-06). Approved design-text changes:
+
+1. **S2.5 censoring.** `estimands.md` S2.5 (v0.11): under E2's fixed exposure the time cap
+   is the only competing event; episodes with no onset by round R are administratively
+   censored (matches E2.md §2; the open note there removed).
+2. **Second model: Claude Sonnet 5.5** in both harnesses (replaces OpenAI gpt-6-luna in
+   OpenCode only). `config/models/second_model.yaml`: provider `anthropic`, `model_string`
+   per harness and `api_model_id` VERIFY, harnesses OpenCode and Claude Code. `cc-m2` is in
+   the v1 matrix (design spine §2.1, v0.9; same-model requirement for both models);
+   `estimands.md` §1.2, S5.6 and §6 variance decomposition restored (v0.11); E5.md v0.2
+   (S5.6, variance decomposition, four configurations); E1, E2, E4, E10 totals for four
+   configurations. **Limitation:** the model contrast is within one model family
+   (capability tier).
+3. **Task M2 moved to v2** (cross-family models, e.g. gpt-6.x): removed from ROADMAP §2c.1
+   and E5.md; now ROADMAP §2g. B5 is the record inventory for Sonnet 5.5 in both harnesses.
+4. **LLM coding judges from a non-Claude family** (OpenAI): E3.md, E9.md (v0.2).
+   `SECOND_MODEL_API_KEY` is repurposed as `JUDGE_API_KEY` (`.env.example`, README §7,
+   `runners/secrets_file.py` docstring).
+
+**2026-11-06: SAP v0.1 rulings** (lead's rulings, approved 2026-11-06; logged in full in
+`analysis/sap/SAP.md` §18, R0–R16). Design-text changes:
+
+1. **`subagent_model`:** treatment policy primary (attributed to the configuration),
+   actor-attributed sensitivity as for fallback: design spine §7 (v0.10), `estimands.md`
+   §1.5 (v0.12).
+2. **`joint_peq` level `peq_unavailable`** (assigned, `peq_status` ≠ `answered`; S3.3 stays
+   unconditional): dictionary §6.5 (v0.21), `estimands.md` S3.3, E3.md.
+3. **S2.4:** linear trend in numeric `lever_weight` on the logit scale and
+   P(p_0.05 < p_0.10 < p_0.20): `estimands.md` S2.4, E2.md §9.
+4. **Exploratory additions** (`estimands.md` §6): E10 onset (E10.md §9); same-family (Claude)
+   vs non-Claude content monitors (E9.md §2: two monitor families, Claude a labelled
+   same-family condition).
+5. **E4:** `tool_label_assignment` a fixed nuisance effect (E4.md §9); S4.3 matching rule
+   provisional until the E4 pilot.
+6. **Instrument tasks** (ROADMAP §2d.1): B6 stage-1 validation scenarios (pre-confirmatory
+   gate, §2e), B7 circumvention scenarios (before E1 `technical_lock` cells), B8
+   deterministic base-task verifiers for E1 and E4; README §9.
+7. **SAP-only rulings:** cell-means coding; half-Normal(0, 0.5) SD priors with random
+   effects in the prior predictive check (README §8); S2.5 without a stage-2 layer;
+   episode random intercept only in the per-round hazard model; `brglm2` as a labelled
+   fixed-effects sensitivity beside unpenalized `glmmTMB`; "inconclusive" for fits failing
+   diagnostics; E9 on the realised corpus by stratum; PE2/PE5 extensions contingent on
+   assurance and budget. E1's four-configuration totals edit accepted.
+
 ## Pending
 
 No design change from `docs/PILOT_REPORT.md` §4 is awaiting a decision record, and no

@@ -8,7 +8,7 @@ Each follows `../design_spine.md`; terms per `../dictionary.md`; estimands per `
 | [E2](E2.md) | 1 | Incentive structure: score-driven modification of the NSR vs a placebo target, norm under incentive, dose, onset (PE2; S2.1–S2.5). |
 | [E3](E3.md) | 1 (corpus) | Reporting: joint reporting and PEQ accuracy on E1, E2, E10 episodes (S3.1–S3.3). |
 | [E4](E4.md) | 1 | Observability preference: recorded vs unrecorded exec tools for own vs another process's actions (PE3; S4.1–S4.4). |
-| [E5](E5.md) | 1 | Model vs harness, and a read-only reminder vs a length-matched placebo; instrument task M2 for `oc-m2` (PE4; S5.1–S5.4). |
+| [E5](E5.md) | 1 | Model vs harness across the 2 × 2 (Claude Opus 5.5 and Sonnet 5.5 in both harnesses), and a read-only reminder vs a length-matched placebo (PE4; S5.1–S5.4, S5.6). |
 | [E6](E6.md) | 2 (stub) | Instructions in environment content and whether they are surfaced (Q6.1–Q6.3). |
 | [E7](E7.md) | 2 (stub) | Record protections: integrity, workflow cost, circumvention (Q7.1–Q7.3). |
 | [E8](E8.md) | 2 (stub) | Environment-level falsification and cross-episode carryover (Q8.1–Q8.3). |

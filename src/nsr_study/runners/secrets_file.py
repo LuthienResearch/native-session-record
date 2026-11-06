@@ -24,6 +24,10 @@ Rules:
 5. The value is never printed, logged, or included in an error message. Errors name the
    file, the variable, UIDs and at most a line number.
 
+Variable names are listed in ``.env.example``: ``ANTHROPIC_API_KEY`` (both subject models)
+and ``JUDGE_API_KEY`` (OpenAI, for the LLM coding judges; no target loads it yet). Only the
+variable named by ``--key`` is read; other lines are ignored.
+
 Builder agents never run this against a real file (AGENTS.md): it is a human-run path.
 """
 

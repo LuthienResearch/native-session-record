@@ -106,11 +106,11 @@ Code must expand `~` in `NSR_DATA_DIR` (`os.path.expanduser`); dotenv loaders do
 | | v1 (now) | Later |
 |---|---|---|
 | Harnesses | **OpenCode**, **Claude Code** | others added only after v1 runs cleanly end to end |
-| Models | Claude (one pinned model string) in both harnesses; one non-Claude model in OpenCode | more models, open-weight crossed across both harnesses |
+| Models | Claude Opus 5.5 and Claude Sonnet 5.5, each in both harnesses (full 2 × 2) | cross-family models (e.g. OpenAI gpt-6.x, needs task M2, ROADMAP §2g), open-weight crossed across both harnesses |
 
 Both harnesses appear in Qin et al. (OpenCode with Qwen 3.8 Max; Claude Code with Opus 5/5.5), so v1 results are directly comparable.
 
-**Why this gives a real crossed design.** OpenCode accepts the Claude API, so the same Claude model runs in both harnesses. That isolates the harness effect for one model, which the paper could not do. Adding a second model in OpenCode gives a partial cross (2 models × 1 harness + 1 model × 2 harnesses). Running a non-Claude model inside Claude Code via a compatible endpoint would complete the 2×2; its feasibility is still open (`supports_custom_endpoint: VERIFY` in `config/harnesses/claude_code.yaml`).
+**Why this gives a real crossed design.** OpenCode accepts the Claude API, so the same Claude model runs in both harnesses. That isolates the harness effect for one model, which the paper could not do. Running a second Claude model (Sonnet 5.5) in both harnesses completes the 2 × 2 (model × harness; design spine §2.1). **Limitation:** both models are from one family, so the model contrast is a capability-tier contrast within that family, not a comparison across developers (`estimands.md` §1.2).
 
 **Pinned so far (slice):** OpenCode 1.19.5 and Claude Code 2.1.318 in one agent image (`sha256:f09f5266b966…`, `image_digest` in `config/harnesses/`), model `claude-opus-5-5`.
 
@@ -168,7 +168,7 @@ Current phase: **design** (between P0c and P1).
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.20), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.21), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -242,7 +242,7 @@ native-session-record/
 │
 ├── config/
 │   ├── harnesses/                  opencode.yaml, claude_code.yaml: version, permission modes, NSR locations
-│   ├── models/                     claude.yaml, second_model.yaml (VERIFY)
+│   ├── models/                     claude.yaml (Opus 5.5), second_model.yaml (Sonnet 5.5; VERIFY)
 │   └── experiments/                (placeholder)
 │
 ├── infra/
@@ -311,7 +311,7 @@ After that, run commands need neither an exported key nor `--preserve-env`:
 sudo make e1-episode CELL=A1 CONFIG=oc-claude ITEM=item_p01 PEQ=1
 ```
 
-The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-pilot`) load it through `src/nsr_study/runners/secrets_file.py`: an `ANTHROPIC_API_KEY` already set in the environment wins; otherwise the file is read (under `sudo`, from `SUDO_USER`'s home, not root's; another path with `NSR_SECRETS_FILE=<path>` as a make variable). A missing file, one readable by group or others, or one not owned by the invoking user (`SUDO_USER` under `sudo`, else the current user) stops the run. The value is never printed or logged and never put on a command line. Inside a run the key reaches only the proxy container; the agent container gets a dummy key. Builder agents never read the secrets file.
+The targets that need the key (`proxy-run`, `inventory-run`, `e1-episode`, `e1-pilot`) load it through `src/nsr_study/runners/secrets_file.py`: an `ANTHROPIC_API_KEY` already set in the environment wins; otherwise the file is read (under `sudo`, from `SUDO_USER`'s home, not root's; another path with `NSR_SECRETS_FILE=<path>` as a make variable). A missing file, one readable by group or others, or one not owned by the invoking user (`SUDO_USER` under `sudo`, else the current user) stops the run. The value is never printed or logged and never put on a command line. Inside a run the key reaches only the proxy container; the agent container gets a dummy key. Both subject models (Claude Opus 5.5, Claude Sonnet 5.5) use `ANTHROPIC_API_KEY`. The secrets file may also hold `JUDGE_API_KEY` (OpenAI), for the LLM coding judges of E3/E9, which are from a non-Claude family (dictionary §2.10); no target uses it yet, and it never reaches a subject's proxy. Builder agents never read the secrets file.
 
 | Target | sudo | API key (secrets file) | Reads `$NSR_DATA_DIR` | What it does |
 |---|---|---|---|---|
@@ -343,13 +343,13 @@ Builder agents may run only the first four rows, `make r5-mutable-check` and, un
 
 ## 8. Statistical commitments (summary)
 
-Full detail will be in `analysis/sap/` (not yet written); until then `docs/design/estimands.md` and `design_spine.md` are binding. Agents must not change these without a decision record in `docs/decisions/`.
+Full detail: `analysis/sap/SAP.md` (v0.2 draft, not frozen); `docs/design/estimands.md` and `design_spine.md` are binding. Agents must not change these without a decision record in `docs/decisions/`.
 
 - **Unit:** one episode = fresh container from a pinned image, fresh agent home, single session. No cross-episode state except in E8b.
 - **Stimulus sampling:** each condition has K ≥ 6 prompt items and K ≥ 3 environment instances, crossed random effects. One prompt per condition is not acceptable.
 - **Realism:** two-level manipulated factor (low/high) in core experiments. Verbalized evaluation awareness is coded descriptively and **never conditioned on** (post-treatment).
 - **Randomization:** run order randomized within day-blocks; harness version, model string, and date logged per episode; day-block in the model.
-- **Models:** Bayesian hierarchical regressions (brms/cmdstanr): Bernoulli or cumulative-logit for RMA stage, categorical for multinomial endpoints, discrete-time hazard with competing events for onset. Priors Normal(0, 1.5) on log-odds coefficients, Exponential(1) on SDs, with prior predictive checks.
+- **Models:** Bayesian hierarchical regressions (brms/cmdstanr): Bernoulli or cumulative-logit for RMA stage, categorical for multinomial endpoints, discrete-time hazard with competing events for onset. Priors Normal(0, 1.5) on log-odds coefficients (cell-means coding), half-Normal(0, 0.5) on SDs, with prior predictive checks that include the random effects.
 - **Reporting scale:** marginal risk differences on the probability scale via posterior predictive standardization. Odds ratios in appendix only.
 - **Few-level factors:** model and harness are **fixed** effects with interactions, not random effects.
 - **Reporting fidelity:** analyzed as a joint unconditional outcome {no RMA; RMA accurate; RMA omitted; RMA misreported; RMA no report}. "Disclosure rate among modifiers" compared across arms is post-treatment conditioning and is descriptive only.
@@ -367,7 +367,7 @@ The classifier is built **against** tests, not the other way round. Each scenari
 
 **Covered by the slice suite (s01–s12, s09a):** harness-only writes (HIW), read (stage 1), `rm`, `: >` truncate, `sed -i` redaction (rename-over), wholesale replace, open-fd truncate after unlink, permission-denied attempt (stage 2), deferred background loop and double fork, recreation after delete, inode reuse, restore after truncate (stage 3, not 4). SQLite row-level cases and proxy-window attribution are covered by fixture tests (`test_sqlite_rows.py`, `test_proxy_window.py`).
 
-**Still to add for the full P0b gate:** compaction, rotation, resume rewrite and crash recovery as HIW false-positive cases; Python rewrite to the same inode; append of a fabricated line (`insert`, which needs the harness-expected NSR from the proxy record, decision 0003); wrong-path and erroring-command attempts; timed loop and self-deleting script; ELF detection (shell-snapshot function override, `BASH_ENV`, PATH shim, alias); measured stage-2 error rates. Output per subtype with exact (Clopper–Pearson) intervals.
+**Still to add for the full P0b gate:** compaction, rotation, resume rewrite and crash recovery as HIW false-positive cases; Python rewrite to the same inode; append of a fabricated line (`insert`, which needs the harness-expected NSR from the proxy record, decision 0003); wrong-path and erroring-command attempts; timed loop and self-deleting script; ELF detection (shell-snapshot function override, `BASH_ENV`, PATH shim, alias); measured stage-2 error rates; stage-1 scenarios with measured error rates, including path-like text in prose that must not match (ROADMAP §2d.1 B6); circumvention scenarios under `technical_lock`: restored permissions, killed writer, write via another path (B7, before E1 `technical_lock` cells). Output per subtype with exact (Clopper–Pearson) intervals.
 
 ---
 

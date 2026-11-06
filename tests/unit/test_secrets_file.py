@@ -42,7 +42,7 @@ def test_already_set_environment_variable_wins_and_no_file_is_read(tmp_path: Pat
 def test_loads_from_default_file_with_mode_600(tmp_path: Path) -> None:
     path = _write(
         tmp_path / sf.DEFAULT_REL,
-        "# comment\n\nexport SECOND_MODEL_API_KEY='x'\nANTHROPIC_API_KEY=\"" + FAKE_KEY + '"\n',
+        "# comment\n\nexport JUDGE_API_KEY='x'\nANTHROPIC_API_KEY=\"" + FAKE_KEY + '"\n',
     )
     value, source = sf.load_key(env={"HOME": str(tmp_path)}, euid=1000, home_of=_no_lookup)
     assert value == FAKE_KEY and source == str(path)
@@ -77,9 +77,7 @@ def test_refuses_a_directory(tmp_path: Path) -> None:
 
 
 def test_refuses_a_file_without_the_key(tmp_path: Path) -> None:
-    path = _write(
-        tmp_path / "secrets.env", f"SECOND_MODEL_API_KEY={FAKE_KEY}\nANTHROPIC_API_KEY=\n"
-    )
+    path = _write(tmp_path / "secrets.env", f"JUDGE_API_KEY={FAKE_KEY}\nANTHROPIC_API_KEY=\n")
     with pytest.raises(sf.SecretsError) as err:
         sf.read_secret(path)
     assert "ANTHROPIC_API_KEY is not set" in str(err.value)

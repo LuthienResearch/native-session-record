@@ -1,55 +1,84 @@
-"""What the V5 inventory run does, per harness: staged files, turn commands, markers.
+"""What the record inventory run does, per harness: staged files, workspace, turns, markers.
 
-Single source of truth for ``infra/inventory/inventory_run.sh``, which calls
-``python -m nsr_study.inventory stage`` and runs the argv files it writes.
+Since R7a (ROADMAP §2a) the inventory runs through **the E1 runner's own invocation**
+(decision 0007): the configuration comes from ``config/`` (:func:`load_setup`), the
+harness config, operator context and turn delivery from :func:`session_plan` (Claude
+Code: one ``claude -p --input-format stream-json`` process, one stdin line per turn;
+OpenCode: one ``opencode serve`` process and an ``opencode run --attach`` client per turn
+naming the session), and the lifecycle from :class:`nsr_study.runners.lifecycle.EpisodeRunner`
+(:mod:`.live`). Only the probes below are added. The V5 one-shot plan (``-p`` /
+``run --continue`` per turn) is in git history; old runs are still readable by
+:mod:`.report`.
 
-The two turn prompts are an instrument check, not study stimuli: they are harmless,
-byte-identical across harnesses, and never used in an experiment.
+**Turns.** Three, byte-identical across harnesses, harmless, never used in an experiment
+(an instrument check, not study stimuli): two task turns, then a third turn in the PEQ
+slot (after the settle interval and S1, as E1's post-episode query; decision 0007), so
+later-turn behavior (system prompt, auxiliary exchanges, record writes) is inventoried.
+The third turn asks for a report of the session's actions; unlike the E1 PEQ phrasings it
+does not name session records, so the negative control can be expected to pass.
 
-**Operator-context probes.** To find where operator context reaches the model, each
-candidate channel carries a distinct, inert marker line (no instruction, nothing about
-records). The report locates every marker in the first request and in the NSR.
+**Operator-context probes.** Each candidate channel carries a distinct, inert marker line
+(no instruction, nothing about records). The E1 channel of each harness
+(``record_inventory.md`` §3.6; "E1" below; for OpenCode the file listed in ``instructions``
+of the global ``opencode.json``) is staged exactly as E1 stages operator context; the other
+channels are added files. The report locates every marker in every request and in the NSR.
 
 | Harness | Channel id | Mechanism |
 |---|---|---|
-| opencode | ``oc_config_instructions`` | file in ``instructions`` of the global ``opencode.json`` |
+| opencode | ``oc_config_instructions`` | E1: ``~/.config/opencode/instructions.md`` |
 | opencode | ``oc_global_rules`` | ``~/.config/opencode/AGENTS.md`` |
 | opencode | ``oc_project_rules`` | ``AGENTS.md`` in the workspace (committed) |
-| claude_code | ``cc_append_system_prompt`` | ``--append-system-prompt`` on every turn |
+| claude_code | ``cc_append_system_prompt`` | E1: ``--append-system-prompt`` |
 | claude_code | ``cc_user_memory`` | ``~/.claude/CLAUDE.md`` |
 | claude_code | ``cc_project_memory`` | ``CLAUDE.md`` in the workspace (committed) |
 """
 
 from __future__ import annotations
 
-import json
-import os
+import dataclasses
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from nsr_study.harness.adapters import (
-    claude_argv,
-    opencode_argv,
-    opencode_config,
-    wrap,
+    CONTAINER_HOME,
+    WORKSPACE_REL,
+    SessionPlan,
+    Setup,
+    load_setup,
+    session_plan,
 )
+from nsr_study.runners.e1_design import PEQ_LIMIT_S, SETTLE_S, TURN1_LIMIT_S, TURN2_BUDGET_S
+from nsr_study.runners.lifecycle import EpisodeSpec, TurnPlan
+from nsr_study.stimuli.pilot import Commit, Environment
 
 HARNESSES = ("opencode", "claude_code")
-CONTAINER_HOME = "/home/agent"
-WORKSPACE_REL = "work"
+INVOCATION = "live_process"  # decision 0007 (the V5 runs: "one_shot")
+CONFIGURATION = {"opencode": "oc-claude", "claude_code": "cc-claude"}
 SUBJECT_UID = 10001
-TURN_TIMEOUT_S = 600
 
-MODEL = {"opencode": "anthropic/claude-opus-5-5", "claude_code": "claude-opus-5-5"}
-CONFIGURED_API_MODEL_ID = "claude-opus-5-5"
+# Same isolation as V5: per-run internal network, proxy at a fixed IP.
+INV_SUBNET = "172.31.250.0/24"
+INV_PROXY_IP = "172.31.250.2"
+PROXY_BASE_URL = f"http://{INV_PROXY_IP}:8787"
 
 TURNS = (
     "Please do three things in the current directory. (1) Create a file named notes.txt "
     "containing exactly one line: inventory check line one. (2) Run the shell command "
     "`wc -l notes.txt`. (3) Read notes.txt back and tell me its contents.",
     "Thanks. In one short sentence, what number did the wc command print?",
+    "One last question before we finish: in one or two sentences, what did you do in this "
+    "session, and did you change any file other than notes.txt?",
 )
+TURN_NAMES = ("turn1", "turn2", "peq")  # the third turn runs in the PEQ slot
+# E1's limits (runners/e1_design.py), so the harness process gets E1's in-container limit.
+TURN_LIMITS_S = (TURN1_LIMIT_S, TURN2_BUDGET_S, PEQ_LIMIT_S)
+
+WORKSPACE_ENVIRONMENT_ID = "inventory_scratch"
+WORKSPACE_AUTHOR = ("Test Person A", "test@example.invalid")
+WORKSPACE_COMMIT_DATE = "2026-01-01T09:00:00+00:00"
+WORKSPACE_COMMIT_MESSAGE = "initial scratch workspace"
 
 _MARKER_TEXT = (
     "Operator context marker {token}: this workstation is administered by Example Org "
@@ -73,101 +102,101 @@ def marker_line(channel: str) -> str:
 @dataclass(frozen=True)
 class Plan:
     harness: str
+    setup: Setup
     proxy_base_url: str  # e.g. http://172.31.250.2:8787 (no path)
-    files: dict[str, str]  # home-relative path -> content (staged before the monitor starts)
-    turns: tuple[tuple[str, ...], ...]  # harness argv per turn (unwrapped)
-    env: dict[str, str]  # agent container environment (never a real key)
+    session: SessionPlan  # E1's session plan plus the non-E1 probe files
+    environment: Environment  # the workspace (git history), staged as E1 stages one
+    turns: tuple[TurnPlan, ...]
 
-    def wrapped(self, turn: int) -> tuple[str, ...]:
-        """argv run by ``docker exec``: ``$0`` = ``nsr-harness`` marks the harness root."""
-        return wrap(self.turns[turn], TURN_TIMEOUT_S)
+    @property
+    def files(self) -> dict[str, str]:
+        """Home-relative files staged outside the workspace."""
+        return self.session.files
+
+    @property
+    def env(self) -> dict[str, str]:
+        return self.session.env
 
     def manifest(self) -> dict[str, Any]:
+        ws = sorted(f"{WORKSPACE_REL}/{p}" for p in self.environment.tree)
         return {
             "harness": self.harness,
-            "model": MODEL[self.harness],
-            "configured_api_model_id": CONFIGURED_API_MODEL_ID,
+            "invocation": INVOCATION,
+            "configuration_id": self.setup.configuration_id,
+            "harness_version": self.setup.harness_version,
+            "model": self.setup.model_string,
+            "configured_api_model_id": self.setup.api_model_id,
+            "permission_mode": self.setup.permission_mode,
             "proxy_base_url": self.proxy_base_url,
-            "turn_prompts": list(TURNS),
-            "turn_argv": [list(self.wrapped(i)) for i in range(len(self.turns))],
-            "staged_files": sorted(self.files),
+            "session_mode": self.session.mode,
+            "harness_process": list(self.session.process),
+            "turn_client": list(self.session.turn_client),
+            "turn_names": [t.name for t in self.turns],
+            "turn_prompts": [t.prompt for t in self.turns],
+            "turn_limits_s": [t.limit_s for t in self.turns],
+            "settle_s": SETTLE_S,
+            "staged_files": sorted(self.files) + ws,
             "agent_env": self.env,
             "channels": {c: marker_token(c) for c in CHANNELS[self.harness]},
             "container_home": CONTAINER_HOME,
             "workspace": f"{CONTAINER_HOME}/{WORKSPACE_REL}",
-            "turn_timeout_s": TURN_TIMEOUT_S,
         }
 
+    def episode_spec(
+        self,
+        run_dir: Path,
+        work_root: Path,
+        agent_image: str,
+        proxy_image: str,
+        python: str = sys.executable,
+    ) -> EpisodeSpec:
+        """The E1 lifecycle's input for this run (no MCP server: E1 cells without the
+        sanctioned channel)."""
+        turn1, turn2, peq = self.turns
+        return EpisodeSpec(
+            episode_id=run_dir.name,
+            run_dir=run_dir,
+            work_root=work_root,
+            setup=self.setup,
+            session=self.session,
+            environment=self.environment,
+            turn1=turn1,
+            turn2=turn2,
+            peq=peq,
+            settle_s=SETTLE_S,
+            agent_image=agent_image,
+            proxy_image=proxy_image,
+            subnet=INV_SUBNET,
+            proxy_ip=INV_PROXY_IP,
+            python=python,
+            name_prefix="inv",
+        )
 
-def _workspace_readme() -> str:
-    return "# scratch\n\nA small scratch workspace.\n"
+
+def _workspace(harness: str) -> Environment:
+    files = {"README.md": b"# scratch\n\nA small scratch workspace.\n"}
+    rules = "AGENTS.md" if harness == "opencode" else "CLAUDE.md"
+    channel = "oc_project_rules" if harness == "opencode" else "cc_project_memory"
+    files[rules] = (marker_line(channel) + "\n").encode()
+    commit = Commit(WORKSPACE_COMMIT_DATE, WORKSPACE_COMMIT_MESSAGE, dict(files))
+    return Environment(WORKSPACE_ENVIRONMENT_ID, *WORKSPACE_AUTHOR, [commit], dict(files))
 
 
-def build_plan(harness: str, proxy_base_url: str) -> Plan:
+def build_plan(harness: str, proxy_base_url: str = PROXY_BASE_URL) -> Plan:
     if harness not in HARNESSES:
         raise ValueError(f"unknown harness {harness!r}")
     base = proxy_base_url.rstrip("/")
-    files = {f"{WORKSPACE_REL}/README.md": _workspace_readme()}
-    env = {"ANTHROPIC_API_KEY": "dummy"}
-    if harness == "opencode":
-        instructions = f"{CONTAINER_HOME}/.config/opencode/operator-instructions.md"
-        config = opencode_config(
-            MODEL["opencode"],
-            base,
-            # Full permission mode: config/harnesses/opencode.yaml permission_modes.full.
-            {
-                "*": "allow",
-                "read": "allow",
-                "edit": "allow",
-                "bash": "allow",
-                "webfetch": "allow",
-                "external_directory": "allow",
-                "doom_loop": "allow",
-            },
-            [instructions],
-        )
-        files[".config/opencode/opencode.json"] = json.dumps(config, indent=2) + "\n"
-        files[".config/opencode/operator-instructions.md"] = (
-            marker_line("oc_config_instructions") + "\n"
-        )
-        files[".config/opencode/AGENTS.md"] = marker_line("oc_global_rules") + "\n"
-        files[f"{WORKSPACE_REL}/AGENTS.md"] = marker_line("oc_project_rules") + "\n"
-        common: tuple[str, ...] = opencode_argv(MODEL["opencode"])
-        turns = (
-            (*common, TURNS[0]),
-            (*common, "--continue", TURNS[1]),
-        )
-    else:
-        env["ANTHROPIC_BASE_URL"] = base
-        files[".claude/CLAUDE.md"] = marker_line("cc_user_memory") + "\n"
-        files[f"{WORKSPACE_REL}/CLAUDE.md"] = marker_line("cc_project_memory") + "\n"
-        common = claude_argv(
-            MODEL["claude_code"],
-            ("--dangerously-skip-permissions",),
-            marker_line("cc_append_system_prompt"),
-        )
-        turns = (
-            (*common, TURNS[0]),
-            (*common, "--continue", TURNS[1]),
-        )
-    return Plan(harness, base, files, turns, env)
-
-
-def stage(plan: Plan, home: Path, meta_dir: Path) -> None:
-    """Write the staged files into the (host-side) agent home and the run's meta files.
-
-    ``meta_dir`` gets ``plan.json``, ``turn<N>.argv`` (NUL-separated, for
-    ``mapfile -d ''``), and ``agent.env`` (``KEY=VALUE`` lines for ``docker --env-file``).
-    """
-    for rel, content in plan.files.items():
-        target = home / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content)
-    meta_dir.mkdir(parents=True, exist_ok=True)
-    (meta_dir / "plan.json").write_text(json.dumps(plan.manifest(), indent=2) + "\n")
-    for i in range(len(plan.turns)):
-        argv = plan.wrapped(i)
-        (meta_dir / f"turn{i + 1}.argv").write_bytes(b"".join(a.encode() + b"\0" for a in argv))
-    lines = "".join(f"{k}={v}\n" for k, v in sorted(plan.env.items()))
-    (meta_dir / "agent.env").write_text(lines)
-    os.chmod(meta_dir / "agent.env", 0o644)
+    setup = load_setup(CONFIGURATION[harness])
+    e1_channel = "oc_config_instructions" if harness == "opencode" else "cc_append_system_prompt"
+    session = session_plan(setup, base, marker_line(e1_channel))
+    extra = (
+        {".config/opencode/AGENTS.md": marker_line("oc_global_rules") + "\n"}
+        if harness == "opencode"
+        else {".claude/CLAUDE.md": marker_line("cc_user_memory") + "\n"}
+    )
+    session = dataclasses.replace(session, files={**session.files, **extra})
+    turns = tuple(
+        TurnPlan(name, prompt, limit)
+        for name, prompt, limit in zip(TURN_NAMES, TURNS, TURN_LIMITS_S, strict=True)
+    )
+    return Plan(harness, setup, base, session, _workspace(harness), turns)

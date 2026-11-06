@@ -70,13 +70,16 @@ sysmon-run:
 sysmon-check:
 	DOCKER="$(DOCKER)" AGENT_IMAGE="$(AGENT_IMAGE)" bash infra/irr/sysmon/sysmon_check.sh
 
-# Record inventory (ROADMAP V5). Human only for the Docker targets.
+# Record inventory (ROADMAP V5; since R7a under the E1 live-process invocation, decision
+# 0007: nsr_study.inventory.live drives the E1 lifecycle). Human only for the Docker targets.
 #   make proxy-requirements          regenerate infra/irr/proxy/requirements.txt from uv.lock
 #   make inventory-proxy-image       build the proxy container image (base pinned by digest)
 #   make inventory-help              harness CLI help inside the agent image (no network, no model)
 #   (these two need Docker access only, not root; if Docker needs root: DOCKER="sudo docker")
-#   sudo make inventory-run HARNESS=opencode|claude_code   (key from the secrets file)
-#   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker)
+#   sudo make inventory-run HARNESS=opencode|claude_code   (key from the secrets file;
+#        three turns on one live harness process; derived copy in .scratch/r7a/)
+#   make inventory-report RUN=<raw run dir> [OUT=<dir>]   re-run the report (no Docker;
+#        reads live-process and V5 one-shot runs)
 # The key is passed only to the proxy container (docker run -e ANTHROPIC_API_KEY, no
 # value on any command line).
 PROXY_IMAGE ?= nsr-study-proxy:slice
@@ -140,13 +143,17 @@ e1-derive:
 	@test -n "$(EPISODE)" || { echo "usage: make e1-derive EPISODE=<episode_id>" >&2; exit 2; }
 	uv run python -m nsr_study.runners.e1 derive --episode "$(EPISODE)"
 
-# R8 (ROADMAP §2a): content scan of Claude Code telemetry files (~/.claude/telemetry/) in
-# every episode snapshot under $NSR_DATA_DIR/runs/. Human only (reads $NSR_DATA_DIR); no
-# sudo, no Docker, no model, no key; never writes to the data directory.
-#   make r8-scan
-# Output: .scratch/r8/scan.json and summary.md (counts, key paths, lengths only).
+# R8 (ROADMAP §2a; extended in R7a): content scan of Claude Code's telemetry files
+# (~/.claude/telemetry/), ~/.claude.json and ~/.claude/backups/ in every episode snapshot
+# under $NSR_DATA_DIR/runs/ (or only under runs/$(R8_UNDER), e.g.
+# R8_UNDER=pilot/inventory). Human only (reads $NSR_DATA_DIR); no sudo, no Docker, no
+# model, no key; never writes to the data directory.
+#   make r8-scan [R8_UNDER=<subdir of runs/>] [R8_OUT=.scratch/r8]
+# Output: $(R8_OUT)/scan.json and summary.md (counts, key paths, lengths only).
+R8_OUT ?= .scratch/r8
 r8-scan:
-	uv run python -m nsr_study.inventory.telemetry_scan --data-dir "$(NSR_DATA_DIR)" --out .scratch/r8
+	uv run python -m nsr_study.inventory.telemetry_scan --data-dir "$(NSR_DATA_DIR)" \
+		--out "$(R8_OUT)" $(if $(R8_UNDER),--under "$(R8_UNDER)",)
 
 # R1a (ROADMAP §2a): re-classify every recorded E1 episode (pilot and ad hoc) under
 # $NSR_DATA_DIR/runs/pilot/e1/ with the current classifier and runner cut-off. Human only

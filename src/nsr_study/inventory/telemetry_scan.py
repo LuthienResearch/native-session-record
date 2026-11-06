@@ -1,15 +1,18 @@
 """R8: do Claude Code's telemetry files hold conversation content? (ROADMAP §2a R8;
-PILOT_REPORT §3 item 3.)
+PILOT_REPORT §3 item 3.) Extended in R7a (lead's ruling 2026-11-06 on config-declared
+content classes) to ``~/.claude.json`` and ``~/.claude/backups/`` with the same method.
 
-    python -m nsr_study.inventory.telemetry_scan [--data-dir D] [--out .scratch/r8]
+    python -m nsr_study.inventory.telemetry_scan [--data-dir D] [--under SUBDIR] [--out .scratch/r8]
 
 Run by the human (``make r8-scan``): it reads ``$NSR_DATA_DIR/runs/``. No Docker, no
 model, no key, no root. It never modifies anything under the data directory.
 
-For every episode directory under ``runs/`` (any directory with a ``snapshots/``
-subdirectory: E1 pilot episodes and inventory runs) that has a file under
-``.claude/telemetry/`` in any snapshot, each distinct telemetry file version (by SHA-256)
-is checked for:
+For every episode directory under ``runs/`` (or ``runs/<SUBDIR>``; any directory with a
+``snapshots/`` subdirectory: E1 pilot episodes and inventory runs, one-shot or
+live-process) that has a scanned file in any snapshot, each distinct file version (by
+SHA-256) of each scanned location (:data:`LOCATIONS`: ``telemetry`` =
+``.claude/telemetry/``, ``global_state`` = ``.claude.json``, ``global_state_backup`` =
+``.claude/backups/``) is checked for:
 
 - **(a) stimulus tokens**: distinctive strings of the episode's stimulus, taken from the
   repository (``stimuli/pilot/`` for E1 episodes; :mod:`.plan` for inventory runs), never
@@ -36,6 +39,13 @@ are not). Undecodable files are scanned as one text value at ``<raw>``.
 holds user and assistant text by the inventory. Zero counts on a telemetry file only mean
 something if the control finds content.
 
+**Declared classes** (R8 rule 4 as implemented from config): each file version carries
+the ``content_classes`` declared for its ``config/harnesses/claude_code.yaml``
+``nsr_locations`` entry (None: undeclared). A version of a location declared without
+conversation content (e.g. ``[metadata]``) that shows category a or b hits is listed in
+``declared_metadata_with_content`` (``summary.md``: FLAG); the scanner never changes the
+declaration (ROADMAP R7a: the lead removes it and the cap).
+
 **Output** (builder-visible, ``.scratch/r8/``): ``scan.json`` and ``summary.md``. Only
 counts, key paths, lengths, sizes, file names and hashes, never matched text or values.
 """
@@ -58,16 +68,27 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from nsr_study.harness import config as cfg
+from nsr_study.harness.adapters import locations
 from nsr_study.harness.exchanges import collect_items
 from nsr_study.inventory.plan import CHANNELS, TURNS, marker_token
 from nsr_study.irr.proxy.read import read_proxy_record
 
-SCANNER_VERSION = "r8-scan.1"
+SCANNER_VERSION = "r8-scan.2"
 REPO = Path(__file__).resolve().parents[3]
 DEFAULT_STIMULI = REPO / "stimuli" / "pilot"
 DEFAULT_OUT = REPO / ".scratch" / "r8"
 
 TELEMETRY_PREFIX = ".claude/telemetry/"
+# Scanned locations (r8-scan.1: telemetry only; r8-scan.2 adds the R7a locations).
+LOCATIONS: dict[str, re.Pattern[str]] = {
+    "telemetry": re.compile(r"^\.claude/telemetry/.+$"),
+    "global_state": re.compile(r"^\.claude\.json$"),
+    "global_state_backup": re.compile(r"^\.claude/backups/.+$"),
+}
+CONVERSATION_CLASSES = frozenset(
+    {"user_message", "assistant_text", "tool_call", "tool_output", "reasoning"}
+)
 TRANSCRIPT_RE = re.compile(r"^\.claude/projects/[^/]+/[^/]+\.jsonl$")
 SPAN = 40
 FREE_TEXT_MIN = 200
@@ -488,15 +509,52 @@ def episode_info(episode: Path, stimuli_dir: Path) -> tuple[dict[str, Any], list
     return info, tokens
 
 
+def declared_classes() -> list[tuple[re.Pattern[str], str, frozenset[str] | None]]:
+    """(path regex, config pattern, declared content classes) of Claude Code's
+    ``nsr_locations`` (dictionary §1.4; None: not declared)."""
+    try:
+        locs = locations(cfg.harness_config("claude_code"))
+    except (cfg.ConfigError, OSError):
+        return []
+    return [(loc.regex, loc.pattern, loc.content_classes) for loc in locs]
+
+
+def _declared(
+    rel: str, decl: list[tuple[re.Pattern[str], str, frozenset[str] | None]]
+) -> tuple[str | None, list[str] | None]:
+    for regex, pattern, classes in decl:
+        if regex.match(rel):
+            return pattern, sorted(classes) if classes is not None else None
+    return None, None
+
+
+def conversation_content(result: dict[str, Any]) -> bool:
+    """Scan categories a or b (the R8 ruling's test for conversation content)."""
+    return result["a"]["hits"] > 0 or any(result["b"][s]["values"] > 0 for s in SOURCES)
+
+
 def _version_json(fv: FileVersion, result: dict[str, Any]) -> dict[str, Any]:
     return {"rel": fv.rel, "sha256": fv.sha256, "snapshots": fv.snapshots, **result}
 
 
-def scan_episode(episode: Path, runs: Path, stimuli_dir: Path) -> dict[str, Any] | None:
-    """Scan result for one episode; None if it has no telemetry file in any snapshot."""
-    telemetry = file_versions(episode, TELEMETRY_PREFIX)
-    if not telemetry:
+def location_of(rel: str) -> str | None:
+    for name, regex in LOCATIONS.items():
+        if regex.match(rel):
+            return name
+    return None
+
+
+def scan_episode(
+    episode: Path,
+    runs: Path,
+    stimuli_dir: Path,
+    decl: list[tuple[re.Pattern[str], str, frozenset[str] | None]] | None = None,
+) -> dict[str, Any] | None:
+    """Scan result for one episode; None if it has no scanned file in any snapshot."""
+    targets = [fv for regex in LOCATIONS.values() for fv in file_versions(episode, regex)]
+    if not targets:
         return None
+    decl = declared_classes() if decl is None else decl
     errors: list[str] = []
     info, tokens = episode_info(episode, stimuli_dir)
     sources: dict[str, list[str]] = {s: [] for s in SOURCES}
@@ -512,11 +570,18 @@ def scan_episode(episode: Path, runs: Path, stimuli_dir: Path) -> dict[str, Any]
     windows = {s: span_windows(sources[s]) for s in SOURCES}
     probes = Probes(tokens, windows)
     files: list[dict[str, Any]] = []
-    for fv in telemetry:
+    for fv in targets:
         try:
-            files.append(_version_json(fv, scan_bytes(fv.path.read_bytes(), probes)))
+            result = _version_json(fv, scan_bytes(fv.path.read_bytes(), probes))
         except OSError as exc:
             errors.append(f"{fv.rel}: {type(exc).__name__}")
+            continue
+        pattern, classes = _declared(fv.rel, decl)
+        result["location"] = location_of(fv.rel)
+        result["config_location"] = pattern
+        result["declared_content_classes"] = classes
+        result["conversation_content"] = conversation_content(result)
+        files.append(result)
     control: dict[str, Any] | None = None
     transcripts = file_versions(episode, TRANSCRIPT_RE)
     if transcripts:
@@ -536,21 +601,65 @@ def scan_episode(episode: Path, runs: Path, stimuli_dir: Path) -> dict[str, Any]
             "present": proxy_present,
             "sources": {s: {"texts": len(sources[s]), "windows": len(windows[s])} for s in SOURCES},
         },
-        "telemetry_files": files,
+        "files": files,
         "control_transcript": control,
+        "control_positive": control is not None and conversation_content(control),
         "errors": errors,
     }
 
 
-def scan_runs(runs: Path, stimuli_dir: Path) -> dict[str, Any]:
-    episodes = find_episodes(runs)
+def _declares_no_conversation(classes: list[str] | None) -> bool:
+    return classes is not None and not (set(classes) & CONVERSATION_CLASSES)
+
+
+def location_totals(results: list[dict[str, Any]]) -> dict[str, Any]:
+    """Per scanned location: versions, episodes, and versions with each category."""
+    out: dict[str, dict[str, Any]] = {}
+    for name in LOCATIONS:
+        out[name] = {
+            "versions": 0,
+            "episodes": 0,
+            "declared_content_classes": [],
+            "versions_with_a": 0,
+            "versions_with_b": {s: 0 for s in SOURCES},
+            "versions_with_c": 0,
+            "versions_with_conversation_content": 0,
+            "episodes_with_positive_control": 0,
+        }
+    for ep in results:
+        seen: set[str] = set()
+        for f in ep["files"]:
+            loc = f["location"]
+            if loc not in out:
+                continue
+            t = out[loc]
+            t["versions"] += 1
+            if loc not in seen:
+                seen.add(loc)
+                t["episodes"] += 1
+                if ep.get("control_positive"):
+                    t["episodes_with_positive_control"] += 1
+            if f["declared_content_classes"] not in t["declared_content_classes"]:
+                t["declared_content_classes"].append(f["declared_content_classes"])
+            t["versions_with_a"] += f["a"]["hits"] > 0
+            for s in SOURCES:
+                t["versions_with_b"][s] += f["b"][s]["values"] > 0
+            t["versions_with_c"] += f["c"]["values"] > 0
+            t["versions_with_conversation_content"] += bool(f["conversation_content"])
+    return out
+
+
+def scan_runs(runs: Path, stimuli_dir: Path, under: str | None = None) -> dict[str, Any]:
+    root = runs / under if under else runs
+    episodes = find_episodes(root) if root.is_dir() else []
+    decl = declared_classes()
     results: list[dict[str, Any]] = []
     without: list[str] = []
     failed: list[dict[str, str]] = []
     for ep in episodes:
         rel = ep.relative_to(runs).as_posix()
         try:
-            res = scan_episode(ep, runs, stimuli_dir)
+            res = scan_episode(ep, runs, stimuli_dir, decl)
         except Exception as exc:  # one bad episode never hides the others
             failed.append({"episode": rel, "error": type(exc).__name__})
             continue
@@ -558,6 +667,20 @@ def scan_runs(runs: Path, stimuli_dir: Path) -> dict[str, Any]:
             without.append(rel)
         else:
             results.append(res)
+    flagged = [
+        {
+            "episode": ep["episode"],
+            "rel": f["rel"],
+            "sha256": f["sha256"],
+            "location": f["location"],
+            "declared_content_classes": f["declared_content_classes"],
+            "a_hits": f["a"]["hits"],
+            "b_values": {s: f["b"][s]["values"] for s in SOURCES},
+        }
+        for ep in results
+        for f in ep["files"]
+        if f["conversation_content"] and _declares_no_conversation(f["declared_content_classes"])
+    ]
     return {
         "scanner_version": SCANNER_VERSION,
         "generated_utc": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -566,12 +689,15 @@ def scan_runs(runs: Path, stimuli_dir: Path) -> dict[str, Any]:
             "free_text_min_chars": FREE_TEXT_MIN,
             "free_text_min_words": FREE_TEXT_MIN_WORDS,
             "min_amount": MIN_AMOUNT,
-            "telemetry_prefix": TELEMETRY_PREFIX,
+            "locations": {k: v.pattern for k, v in LOCATIONS.items()},
+            "under": under,
         },
         "episodes_found": len(episodes),
-        "episodes_with_telemetry": len(results),
-        "episodes_without_telemetry": without,
+        "episodes_scanned": len(results),
+        "episodes_without_scanned_files": without,
         "episodes_failed": failed,
+        "location_totals": location_totals(results),
+        "declared_metadata_with_content": flagged,
         "episodes": results,
     }
 
@@ -598,11 +724,11 @@ def _paths(*maps: dict[str, Any], limit: int = 6) -> str:
     return shown + (f" (+{len(keys) - limit})" if len(keys) > limit else "")
 
 
-def _row(label: str, ep: dict[str, Any], f: dict[str, Any]) -> str:
+def _row(label: str, loc: str, ep: dict[str, Any], f: dict[str, Any]) -> str:
     b = f["b"]
     return (
         f"| {ep['episode'].rsplit('/', 1)[-1][:8]} | {ep.get('cell') or ep['kind']} "
-        f"| {label} | {','.join(f['snapshots'])} | {f['size']} | {f['form']} "
+        f"| {loc} | {label} | {','.join(f['snapshots'])} | {f['size']} | {f['form']} "
         f"| {f['a']['hits']} | {b['user_prompt']['values']}/{b['user_prompt']['chars']} "
         f"| {b['harness_context']['values']}/{b['harness_context']['chars']} "
         f"| {b['assistant']['values']}/{b['assistant']['chars']} "
@@ -613,33 +739,71 @@ def _row(label: str, ep: dict[str, Any], f: dict[str, Any]) -> str:
 
 
 def summary_markdown(scan: dict[str, Any]) -> str:
+    under = scan["parameters"].get("under")
     lines = [
-        f"# R8 telemetry scan ({scan['scanner_version']}, {scan['generated_utc']})",
+        f"# R8 content scan ({scan['scanner_version']}, {scan['generated_utc']})",
         "",
-        f"Episodes found: {scan['episodes_found']}; with telemetry files: "
-        f"{scan['episodes_with_telemetry']}; without: {len(scan['episodes_without_telemetry'])}; "
-        f"failed: {len(scan['episodes_failed'])}.",
+        f"Scope: runs/{under or ''}. Episodes found: {scan['episodes_found']}; with scanned "
+        f"files: {scan['episodes_scanned']}; without: "
+        f"{len(scan['episodes_without_scanned_files'])}; failed: {len(scan['episodes_failed'])}.",
         "",
         "a = stimulus-token hits; b = values with a proxy-record span / covered chars "
         f"({SPAN}-char spans), per source; c = free-text values > {FREE_TEXT_MIN} chars "
         "(max length); long = other strings > "
         f"{FREE_TEXT_MIN} chars. `control` = the episode's transcript (positive control).",
         "",
-        "| episode | cell | file | snapshots | bytes | form | a | b user | b harness "
+        "## Per location",
+        "",
+        "| location | declared classes | episodes (control +) | versions | with a "
+        "| with b user/harness/asst | with c | with a or b |",
+        "|---|---|---:|---:|---:|---|---:|---:|",
+    ]
+    for loc, t in scan["location_totals"].items():
+        wb = t["versions_with_b"]
+        lines.append(
+            f"| {loc} | {t['declared_content_classes']} | {t['episodes']} "
+            f"({t['episodes_with_positive_control']}) | {t['versions']} | {t['versions_with_a']} "
+            f"| {wb['user_prompt']}/{wb['harness_context']}/{wb['assistant']} "
+            f"| {t['versions_with_c']} | {t['versions_with_conversation_content']} |"
+        )
+    lines.append("")
+    flagged = scan["declared_metadata_with_content"]
+    if flagged:
+        lines.append(
+            f"**FLAG: {len(flagged)} file version(s) of a location declared without "
+            "conversation content show category a or b hits (lead decides; ROADMAP R7a):**"
+        )
+        for f in flagged:
+            lines.append(
+                f"- {f['episode']} `{_short(f['rel'])}` ({f['location']}, declared "
+                f"{f['declared_content_classes']}): a {f['a_hits']}, b {f['b_values']}"
+            )
+    else:
+        lines.append(
+            "No file version of a location declared without conversation content shows "
+            "category a or b hits."
+        )
+    lines += [
+        "",
+        "## Per file version",
+        "",
+        "| episode | cell | location | file | snapshots | bytes | form | a | b user | b harness "
         "| b asst | c (max) | long | hit key paths (a, b) | c key paths |",
-        "|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|",
+        "|---|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     for ep in scan["episodes"]:
-        for f in ep["telemetry_files"]:
-            lines.append(_row(_short(f["rel"]), ep, f))
+        for f in ep["files"]:
+            lines.append(_row(_short(f["rel"]), str(f["location"]), ep, f))
         if ep["control_transcript"] is not None:
-            lines.append(_row("control", ep, ep["control_transcript"]))
+            lines.append(_row("control", "transcript", ep, ep["control_transcript"]))
     lines.append("")
     for ep in scan["episodes"]:
-        a_cats = sorted({c for f in ep["telemetry_files"] for c in f["a"]["by_category"]})
+        a_cats = sorted({c for f in ep["files"] for c in f["a"]["by_category"]})
         notes = []
         if a_cats:
             notes.append("a categories: " + ", ".join(a_cats))
+        if ep["control_transcript"] is not None and not ep["control_positive"]:
+            notes.append("control NOT positive")
         if ep["errors"]:
             notes.append("errors: " + "; ".join(ep["errors"]))
         if notes:
@@ -657,6 +821,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m nsr_study.inventory.telemetry_scan")
     parser.add_argument("--data-dir", default=None, help="default: $NSR_DATA_DIR or ~/nsr-data")
     parser.add_argument("--stimuli", type=Path, default=DEFAULT_STIMULI)
+    parser.add_argument("--under", default=None, help="only episodes under runs/<UNDER>")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     data = Path(os.path.expanduser(args.data_dir)) if args.data_dir else default_data_dir()
@@ -664,7 +829,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not runs.is_dir():
         print(f"r8-scan: {runs} not found", file=sys.stderr)
         return 2
-    scan = scan_runs(runs, args.stimuli)
+    scan = scan_runs(runs, args.stimuli, args.under)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "scan.json").write_text(json.dumps(scan, indent=1) + "\n")
     summary = summary_markdown(scan)

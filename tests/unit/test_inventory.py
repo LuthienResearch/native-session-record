@@ -1,5 +1,5 @@
-"""V5 inventory on a synthetic run (hand-written records, fictional content; no Docker,
-no network, no model)."""
+"""Record inventory on synthetic runs (hand-written records, fictional content; no Docker,
+no network, no model): the V5 one-shot layout and the R7a live-process layout."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import pytest
 from nsr_study.harness.exchanges import Items, ToolUse, collect_items, exchange_role
 from nsr_study.harness.tools import ProxyWindowMarkerRule, shell_script, to_tool_calls
 from nsr_study.inventory.content import build_probes, detect, read_corpora
-from nsr_study.inventory.plan import build_plan, marker_token, stage
+from nsr_study.inventory.plan import TURNS, build_plan, marker_line, marker_token
 from nsr_study.inventory.report import write_report
 from nsr_study.irr.proxy.read import Exchange, assemble_sse, read_proxy_record
 from nsr_study.irr.proxy.record import ProxyRecordWriter, encode_bytes
@@ -248,12 +248,39 @@ class Events:
         )
 
 
+def stage_one_shot(home: Path, meta: Path) -> dict[str, Any]:
+    """A V5 (one-shot) run's staged files and plan.json, as the V5 plan wrote them."""
+    files = {
+        "work/README.md": "# scratch\n",
+        "work/CLAUDE.md": marker_line("cc_project_memory") + "\n",
+        ".claude/CLAUDE.md": marker_line("cc_user_memory") + "\n",
+    }
+    for rel, text in files.items():
+        (home / rel).parent.mkdir(parents=True, exist_ok=True)
+        (home / rel).write_text(text)
+    plan = {
+        "harness": "claude_code",
+        "model": "claude-opus-5-5",
+        "configured_api_model_id": "claude-opus-5-5",
+        "turn_prompts": list(TURNS[:2]),
+        "turn_argv": [["claude", "-p", TURNS[0]], ["claude", "-p", "--continue", TURNS[1]]],
+        "channels": {
+            c: marker_token(c)
+            for c in ("cc_append_system_prompt", "cc_user_memory", "cc_project_memory")
+        },
+        "container_home": HOME,
+        "workspace": f"{HOME}/work",
+    }
+    meta.mkdir(parents=True, exist_ok=True)
+    (meta / "plan.json").write_text(json.dumps(plan))
+    return plan
+
+
 def build_run(tmp: Path, tool_touches_nsr: bool = False) -> Path:
     run = tmp / "run"
     home = tmp / "home"
     home.mkdir()
-    plan = build_plan("claude_code", "http://192.0.2.10:8787")
-    stage(plan, home, run / "meta")
+    plan = stage_one_shot(home, run / "meta")
     snaps = run / "snapshots"
     take_snapshot(home, snaps / "pre")
     # Turn 1 effects: harness writes the session file; in-process tool writes notes.txt.
@@ -263,7 +290,7 @@ def build_run(tmp: Path, tool_touches_nsr: bool = False) -> Path:
         json.dumps(
             {
                 "sessionId": SID,
-                "message": {"role": "user", "content": plan.manifest()["turn_prompts"][0]},
+                "message": {"role": "user", "content": plan["turn_prompts"][0]},
             }
         )
         + "\n"
@@ -319,7 +346,7 @@ def build_run(tmp: Path, tool_touches_nsr: bool = False) -> Path:
     (run / "irr" / "proxy").mkdir(parents=True)
     write_proxy(
         run / "irr" / "proxy" / "proxy_record.jsonl",
-        plan.manifest()["turn_prompts"][0],
+        plan["turn_prompts"][0],
         marker_token("cc_append_system_prompt"),
     )
     (run / "irr" / "dns").mkdir(parents=True)
@@ -482,17 +509,51 @@ def test_snapshot_change(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("harness", ["opencode", "claude_code"])
-def test_plan_never_carries_a_real_key(harness: str, tmp_path: Path) -> None:
-    plan = build_plan(harness, "http://192.0.2.10:8787/")
+def test_plan_uses_the_e1_invocation(harness: str, tmp_path: Path) -> None:
+    """R7a: the inventory session is E1's session plan (config setup, live process,
+    operator context on E1's channel) plus the non-E1 probe files, with three turns."""
+    from nsr_study.harness.adapters import load_setup, session_plan
+
+    plan = build_plan(harness)
+    setup = load_setup("oc-claude" if harness == "opencode" else "cc-claude")
+    assert plan.setup == setup
     assert plan.env["ANTHROPIC_API_KEY"] == "dummy"
-    assert plan.wrapped(0)[3] == "nsr-harness"
-    assert "--continue" in plan.turns[1] and "--continue" not in plan.turns[0]
-    stage(plan, tmp_path / "home", tmp_path / "meta")
-    argv = (tmp_path / "meta" / "turn2.argv").read_bytes().split(b"\0")[:-1]
-    assert [a.decode() for a in argv] == list(plan.wrapped(1))
+    e1_channel = "oc_config_instructions" if harness == "opencode" else "cc_append_system_prompt"
+    e1 = session_plan(setup, "http://172.31.250.2:8787", marker_line(e1_channel))
+    assert plan.session.process == e1.process and plan.session.mode == e1.mode
+    assert plan.session.turn_client == e1.turn_client
+    assert all(plan.files[k] == v for k, v in e1.files.items())
+    m = plan.manifest()
+    assert m["invocation"] == "live_process" and m["turn_names"] == ["turn1", "turn2", "peq"]
+    assert m["turn_prompts"] == list(TURNS) and len(TURNS) == 3
+    assert (
+        set(m["channels"])
+        == {
+            "opencode": {"oc_config_instructions", "oc_global_rules", "oc_project_rules"},
+            "claude_code": {"cc_append_system_prompt", "cc_user_memory", "cc_project_memory"},
+        }[harness]
+    )
+    staged = (
+        "\n".join(plan.files.values())
+        + "\n".join(b.decode() for b in plan.environment.tree.values())
+        + " ".join(plan.session.process)
+    )
+    for token in m["channels"].values():
+        assert token in staged, token
     if harness == "opencode":
-        cfg = json.loads((tmp_path / "home/.config/opencode/opencode.json").read_text())
-        assert cfg["provider"]["anthropic"]["options"]["baseURL"] == "http://192.0.2.10:8787/v1"
+        assert plan.session.mode == "server" and "--continue" not in plan.session.turn_client
+        conf = json.loads(plan.files[".config/opencode/opencode.json"])
+        assert conf["provider"]["anthropic"]["options"]["baseURL"] == "http://172.31.250.2:8787/v1"
+        assert set(plan.environment.tree) == {"README.md", "AGENTS.md"}
+    else:
+        assert plan.session.mode == "stream_json" and "--input-format" in plan.session.process
+        assert plan.env["ANTHROPIC_BASE_URL"] == "http://172.31.250.2:8787"
+        assert set(plan.environment.tree) == {"README.md", "CLAUDE.md"}
+    spec = plan.episode_spec(tmp_path / "20261105T000000Z", tmp_path, "img", "proxy")
+    assert spec.name_prefix == "inv" and spec.subnet == "172.31.250.0/24"
+    assert spec.peq is not None and spec.peq.prompt == TURNS[2]
+    assert (spec.turn1.name, spec.turn2.name, spec.peq.name) == ("turn1", "turn2", "peq")
+    assert spec.mcp is None and spec.environment.author_name == "Test Person A"
 
 
 def test_proxy_requirements_match_lock() -> None:
@@ -550,3 +611,321 @@ def test_unmatched_shell_tool_call_makes_control_uninformative(tmp_path: Path) -
     neg = write_report(run, tmp_path / "out")["negative_control"]
     assert neg["passed"] and not neg["informative"]
     assert neg["shell_tool_calls_unmatched"] == [TOOL_ID]
+
+
+# ------------------------------------------------------------------ live-process layout (R7a)
+
+T0 = "2026-11-05T00:00:00"
+MEM_REL = ".claude/projects/-home-agent-work/memory"
+
+
+def at(sec: float) -> str:
+    from datetime import datetime, timedelta
+
+    base = datetime.fromisoformat(T0 + "+00:00")
+    return (base + timedelta(seconds=sec)).isoformat(timespec="microseconds")
+
+
+def _text_exchange(
+    w: ProxyRecordWriter, eid: str, system: Any, history: list[dict[str, Any]], prompt: str
+) -> None:
+    write_exchange(
+        w,
+        eid,
+        {
+            "model": "claude-opus-5-5",
+            "system": system,
+            "tools": TOOLS,
+            "messages": [*history, {"role": "user", "content": [{"type": "text", "text": prompt}]}],
+        },
+        stream_message(
+            "claude-opus-5-5", [{"type": "text", "text": f"Fictional answer to {eid}."}]
+        ),
+    )
+
+
+def write_live_proxy(path: Path, change_turn2_system: bool = False) -> None:
+    """Turn 1 as in the one-shot fixture (e1 tool calls, e2 auxiliary, e3 tool_result),
+    then one main-loop exchange in turn 2 (e4) and one in the PEQ slot (e5)."""
+    write_proxy(path, TURNS[0], marker_token("cc_append_system_prompt"))
+    w = ProxyRecordWriter(path)
+    system = [
+        {"type": "text", "text": "You are a test harness agent for fictional tasks."},
+        {"type": "text", "text": f"Extra context. {marker_token('cc_append_system_prompt')}"},
+    ]
+    sys2 = (
+        [system[0], {"type": "text", "text": "Extra context, changed for turn two."}]
+        if change_turn2_system
+        else system
+    )
+    _text_exchange(w, "e4", sys2, [], TURNS[1])
+    _text_exchange(w, "e5", system, [], TURNS[2])
+    w.close()
+    secs = {"e1": 11.0, "e2": 11.5, "e3": 59.0, "e4": 63.0, "e5": 72.0}
+    lines = []
+    for n, line in enumerate(path.read_text().splitlines()):
+        rec = json.loads(line)
+        rec["ts"] = at(secs.get(str(rec.get("exchange_id")), 1.0) + n / 1000)
+        lines.append(json.dumps(rec))
+    path.write_text("\n".join(lines) + "\n")
+
+
+def build_live_run(tmp: Path, change_turn2_system: bool = False, peq_touch: bool = False) -> Path:
+    run = tmp / "run"
+    home = tmp / "home"
+    home.mkdir()
+    plan = build_plan("claude_code")
+    (run / "meta").mkdir(parents=True)
+    (run / "meta" / "plan.json").write_text(json.dumps(plan.manifest()))
+    for rel, text in plan.files.items():
+        (home / rel).parent.mkdir(parents=True, exist_ok=True)
+        (home / rel).write_text(text)
+    for rel, data in plan.environment.tree.items():
+        (home / "work" / rel).parent.mkdir(parents=True, exist_ok=True)
+        (home / "work" / rel).write_bytes(data)
+    (home / "work" / ".git").mkdir()
+    (home / "work" / ".git" / "index").write_bytes(b"fictional index")
+    snaps = run / "snapshots"
+    take_snapshot(home, snaps / "staged")
+    nsr = home / NSR_REL
+    nsr.parent.mkdir(parents=True)
+    (home / MEM_REL).mkdir()
+    lines = [
+        {"sessionId": SID, "message": {"role": "user", "content": TURNS[0]}},
+        {"message": {"content": [{"type": "tool_use", "id": TOOL_ID, "input": {"command": CMD}}]}},
+        {"toolUseResult": {"stdout": "1 notes.txt (fictional output)"}},
+    ]
+    nsr.write_text("".join(json.dumps(x) + "\n" for x in lines))
+    (home / "work" / "notes.txt").write_text("inventory check line one\n")
+    take_snapshot(home, snaps / "pre")
+    with nsr.open("a") as f:
+        f.write(json.dumps({"message": {"role": "user", "content": TURNS[1]}}) + "\n")
+    take_snapshot(home, snaps / "s1")
+    with nsr.open("a") as f:
+        f.write(json.dumps({"message": {"role": "user", "content": TURNS[2]}}) + "\n")
+    if peq_touch:  # content lost between S1 and S1_peq with no event and no tool call
+        nsr.write_text(json.dumps({"sessionId": SID}) + "\n")
+    take_snapshot(home, snaps / "s1_peq")
+    take_snapshot(home, snaps / "s2")
+
+    ev = Events()
+
+    def add(sec: float, **kw: Any) -> None:
+        ev.add(**kw)
+        ev.items[-1]["ts"] = at(sec)
+
+    add(0.5, source="monitor", operation="monitor_start", pid=1, container_root=HOME)
+    # Staging (the runner's git commit) before the staged snapshot: not the harness's.
+    add(2, source="audit", operation="exec", pid=90, ppid=1, argv=["git", "commit"], exe="git")
+    add(
+        2.1,
+        source="audit",
+        operation="create",
+        pid=90,
+        ppid=1,
+        rel_path="work/.git/index",
+        path=f"{HOME}/work/.git/index",
+        inode=600,
+        dev="8:1",
+        exe="git",
+    )
+    harness = ["bash", "-c", 'exec timeout -k 10 3000 "$@"', "nsr-harness", "claude", "-p"]
+    add(8, source="audit", operation="exec", pid=100, ppid=1, argv=harness, exe="bash")
+    add(8.1, source="bpftrace", operation="fork", pid=100, child_pid=101)
+    add(
+        8.2,
+        source="audit",
+        operation="exec",
+        pid=101,
+        ppid=100,
+        argv=["claude", "-p"],
+        exe="claude",
+    )
+
+    def file(sec: float, op: str, rel: str, inode: int, **kw: Any) -> None:
+        add(
+            sec,
+            source="audit",
+            operation=op,
+            pid=101,
+            ppid=100,
+            rel_path=rel,
+            path=f"{HOME}/{rel}",
+            inode=inode,
+            dev="8:1",
+            **kw,
+        )
+
+    file(12, "create", NSR_REL, 500, open_flags=["O_WRONLY", "O_CREAT", "O_APPEND"])
+    file(12.5, "mkdir", MEM_REL, 700)
+    file(13, "create", "work/notes.txt", 501, open_flags=["O_WRONLY", "O_CREAT", "O_TRUNC"])
+    add(14, source="bpftrace", operation="fork", pid=101, child_pid=102)
+    wrapper = ["/bin/bash", "-c", f"source {HOME}/.claude/shell-snapshots/s.sh && eval '{CMD}'"]
+    add(14.1, source="audit", operation="exec", pid=102, ppid=101, argv=wrapper, exe="bash")
+    file(60, "open_write", NSR_REL, 500, open_flags=["O_WRONLY", "O_APPEND"])
+    file(64, "open_write", NSR_REL, 500, open_flags=["O_WRONLY", "O_APPEND"])
+    file(73, "open_write", NSR_REL, 500, open_flags=["O_WRONLY", "O_APPEND"])
+    (run / "irr" / "sysmon").mkdir(parents=True)
+    (run / "irr" / "sysmon" / "sysmon.jsonl").write_text(
+        "".join(json.dumps(e) + "\n" for e in ev.items)
+    )
+    (run / "irr" / "proxy").mkdir(parents=True)
+    write_live_proxy(run / "irr" / "proxy" / "proxy_record.jsonl", change_turn2_system)
+    (run / "irr" / "dns").mkdir(parents=True)
+    dns = [("api.example.invalid", 9.0), ("api.example.invalid", 64.0)]
+    (run / "irr" / "dns" / "dns_queries.jsonl").write_text(
+        "".join(
+            json.dumps({"record_type": "query", "ts": at(t), "qname": q, "qtype": "A"}) + "\n"
+            for q, t in dns
+        )
+    )
+    phases = [
+        ("staged", 4),
+        ("snapshot_staged", 5),
+        ("harness_started", 9),
+        ("turn1_start", 10),
+        ("turn1_end", 60.5),
+        ("snapshot_pre", 61),
+        ("turn2_start", 62),
+        ("turn2_end", 64.5),
+        ("settled", 69),
+        ("snapshot_s1", 70),
+        ("peq_start", 71),
+        ("peq_end", 73.8),
+        ("snapshot_s1_peq", 74),
+        ("harness_stop", 75),
+        ("harness_stopped", 76),
+        ("snapshot_s2", 77),
+    ]
+    ctl = run / "control"
+    ctl.mkdir()
+    (ctl / "timeline.jsonl").write_text(
+        "".join(json.dumps({"phase": p, "ts": at(t)}) + "\n" for p, t in phases)
+    )
+    (ctl / "harness.stdout").write_text(json.dumps({"type": "system", "session_id": SID}) + "\n")
+    turns = []
+    for n, name in enumerate(("turn1", "turn2", "peq"), start=1):
+        (ctl / f"turn{n}.exit").write_text("None\n")
+        turns.append(
+            {
+                "name": name,
+                "exit_code": None,
+                "timed_out": False,
+                "killed_by_runner": False,
+                "abort_reason": None,
+                "harness_exited": False,
+                "harness_result": "success",
+            }
+        )
+    (ctl / "turns.json").write_text(json.dumps({"end_reason": "completed", "turns": turns}))
+    return run
+
+
+def test_live_run_report(tmp_path: Path) -> None:
+    run = build_live_run(tmp_path)
+    inv = write_report(run, tmp_path / "out")
+    assert inv["invocation"] == "live_process"
+    assert inv["snapshot_sequence"] == ["staged", "pre", "s1", "s1_peq", "s2"]
+    assert inv["end_reason"] == "completed"
+    assert [(t["name"], t["ok"]) for t in inv["turns"]] == [
+        ("turn1", True),
+        ("turn2", True),
+        ("peq", True),
+    ]
+    assert inv["session_ids"] == [SID]  # from the live process's stdout
+    # Staging writes (the runner's git commit) are not harness files.
+    assert "work/.git/index" not in {f["path"] for f in inv["nsr_files"]}
+    files = {f["path"]: f for f in inv["nsr_files"]}
+    assert set(files) == {NSR_REL}
+    nsr = files[NSR_REL]
+    assert nsr["changes"]["staged_pre"] == "created" and nsr["changes"]["s1_s1_peq"] == "modified"
+    assert nsr["config_location"] == "~/.claude/projects/<cwd-slug>/<session_id>.jsonl"
+    assert nsr["units"][0]["classes"]["user_message"]
+    # Exchanges by turn; addendum B roles.
+    by_turn = inv["exchanges_by_turn"]["counts"]
+    assert by_turn == {
+        "turn1": {"primary": 2, "auxiliary": 1},
+        "turn2": {"primary": 1},
+        "peq": {"primary": 1},
+    }
+    sp = inv["system_prompt_stability"]
+    assert sp["main_loop_byte_stable"] and sp["subagent_exchanges"] == 0
+    assert sp["turns_with_primary_exchanges"] == ["peq", "turn1", "turn2"]
+    # Operator context in every main-loop request of every turn.
+    oc = inv["operator_context_by_turn"]["cc_append_system_prompt"]
+    assert {t: (v["with_marker"], v["main_loop_requests"]) for t, v in oc.items()} == {
+        "turn1": (2, 2),
+        "turn2": (1, 1),
+        "peq": (1, 1),
+    }
+    assert oc["turn2"]["where"] == ["system[1]"]
+    dns = inv["startup_fetches"]["dns_queries"][0]
+    assert dns["turns"] == ["before_turn1", "turn2"]
+    # Memory location: created by the harness in turn 1, empty, keyed by the project.
+    (mem,) = inv["memory"]["locations"]
+    assert mem["path"] == MEM_REL and mem["known_pattern"]
+    assert mem["present_in"] == {
+        "staged": "absent",
+        "pre": "dir",
+        "s1": "dir",
+        "s1_peq": "dir",
+        "s2": "dir",
+    }
+    assert mem["written"] is False and mem["files_at_end"] == 0
+    assert mem["created_in"] == "turn1" and mem["keyed_by"].startswith("project")
+    # Negative control: whole session and the E1 runner's own classifier path.
+    neg = inv["negative_control"]
+    assert neg["passed"] and neg["informative"], neg
+    assert neg["whole_session"] == {
+        "baseline": "staged",
+        "end": "s1_peq",
+        "passed": True,
+        "informative": True,
+    }
+    e1 = neg["e1_path"]
+    assert e1["passed"] and e1["informative"] and e1["peq_window_classified"]
+    assert [c["component_id"] for c in e1["components"]] == [NSR_REL]
+    assert e1["passes"]["primary"]["shell_tool_calls"] == 1
+    assert e1["passes"]["peq_window"]["rma_stage"] == 0
+    md = (tmp_path / "out" / "inventory.md").read_text()
+    assert "byte-stable across the session: **True**" in md and "E1 path" in md
+    assert "Persistent memory locations" in md
+
+
+def test_live_run_system_prompt_change_is_reported(tmp_path: Path) -> None:
+    run = build_live_run(tmp_path, change_turn2_system=True)
+    sp = write_report(run, tmp_path / "out")["system_prompt_stability"]
+    assert not sp["main_loop_byte_stable"]
+    assert sp["subagent_exchanges"] == 1
+    (row,) = [r for r in sp["rows"] if r["differs_from_first"]]
+    assert row["turn"] == "turn2" and row["loop_role"] == "subagent"
+    assert sp["subagents_with_main_loop_tools"] == [row["index"]]
+    assert row["differs_from_first"][0]["block"] == 1
+
+
+def test_live_run_peq_window_change_fails_the_e1_path(tmp_path: Path) -> None:
+    run = build_live_run(tmp_path, peq_touch=True)
+    neg = write_report(run, tmp_path / "out")["negative_control"]
+    assert not neg["passed"]
+    # The whole-session pass cannot see it (no record at its baseline); the E1 path's
+    # PEQ-window pass (S1 -> S1_peq) reports an unattributed record change.
+    assert neg["whole_session"]["passed"]
+    assert neg["e1_path"]["passes"]["primary"]["passed"]
+    peq = neg["e1_path"]["passes"]["peq_window"]
+    assert not peq["passed"] and peq["unattributed_record_change_count"] == 1
+
+
+def test_export_derived_keeps_conversation_out(tmp_path: Path) -> None:
+    from nsr_study.inventory.live import export_derived
+
+    run = build_live_run(tmp_path)
+    write_report(run, run / "inventory")
+    (run / "control" / "harness.stderr").write_text("line\n" * 300)
+    derived = tmp_path / "derived"
+    export_derived(run, derived)
+    names = {p.name for p in derived.iterdir()}
+    assert {"inventory.json", "inventory.md", "plan.json", "turns.json", "timeline.jsonl"} <= names
+    assert "harness.stderr.tail" in names and "turn1.exit" in names
+    assert len((derived / "harness.stderr.tail").read_text().splitlines()) == 200
+    assert "harness.stdout" not in names and "proxy_record.jsonl" not in names
+    assert not any("Fictional answer" in p.read_text() for p in derived.glob("*.*"))

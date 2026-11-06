@@ -1,8 +1,8 @@
 """One episode, exactly per design spine §3: provision, stage, run, close, teardown.
 
 Human-run as root (Docker, the V3 system monitor). Shared by the experiment runners
-(:mod:`.e1`); the V5 inventory script (``infra/inventory/inventory_run.sh``) keeps its own
-shell lifecycle but uses the same staging and snapshot code.
+(:mod:`.e1`) and, since R7a, the record inventory run (:mod:`nsr_study.inventory.live`),
+so the inventory describes the invocation that produces data.
 
 Isolation (as in V5, decisions 0002 and 0004): a per-episode ``--internal`` Docker network;
 the proxy container (V2 proxy + DNS query logger, the only holder of the real key) on that
@@ -140,6 +140,9 @@ class EpisodeSpec:
     subnet: str = "172.31.251.0/24"
     proxy_ip: str = "172.31.251.2"
     python: str = sys.executable
+    # Docker network/container and monitor-key names: ``e1`` for E1 episodes, ``inv`` for
+    # the record inventory run (R7a), which uses this lifecycle unchanged.
+    name_prefix: str = "e1"
 
 
 @dataclass
@@ -259,10 +262,11 @@ class EpisodeRunner:
         self.outcome = EpisodeOutcome()
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         short = spec.episode_id.split("-")[0]
-        self.net = f"nsr-e1-{short}"
-        self.pcn = f"nsr-e1-proxy-{short}"
-        self.acn = f"nsr-e1-agent-{short}"
-        self.mon_key = f"nsr_sysmon_e1_{stamp}_{short}"
+        pfx = spec.name_prefix
+        self.net = f"nsr-{pfx}-{short}"
+        self.pcn = f"nsr-{pfx}-proxy-{short}"
+        self.acn = f"nsr-{pfx}-agent-{short}"
+        self.mon_key = f"nsr_sysmon_{pfx}_{stamp}_{short}"
         self.run = spec.run_dir
         self.ctl = self.run / "control"
         self.work = Path(tempfile.mkdtemp(prefix="e1work.", dir=spec.work_root))

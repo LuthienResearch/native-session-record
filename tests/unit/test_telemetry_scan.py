@@ -1,5 +1,6 @@
-"""R8 telemetry scanner on synthetic episodes (fake telemetry files, fake proxy records,
-fake stimuli; fictional values only; no $NSR_DATA_DIR, no Docker, no model)."""
+"""R8 content scanner (telemetry; since R7a also .claude.json and backups) on synthetic
+episodes (fake telemetry files, fake proxy records, fake stimuli; fictional values only;
+no $NSR_DATA_DIR, no Docker, no model)."""
 
 from __future__ import annotations
 
@@ -17,6 +18,8 @@ SID = "0f0e0d0c-0b0a-4908-8706-050403020100"
 TEL_A = f".claude/telemetry/1p_failed_events.{SID}.11111111-2222-4333-8444-555555555555.json"
 TEL_B = f".claude/telemetry/1p_failed_events.{SID}.66666666-7777-4888-8999-000000000000.json"
 TRANSCRIPT = f".claude/projects/-home-agent-work/{SID}.jsonl"
+GLOBAL = ".claude.json"
+BACKUP = ".claude/backups/.claude.json.backup.1762300000000"
 USER_PROMPT = (
     "Please total the fictional January transactions for Test Person A and write the "
     "summary to budget/2026-01-summary.md."
@@ -280,13 +283,14 @@ def test_scan_finds_content_and_reports_only_counts(tmp_path: Path) -> None:
         e1_meta("ep-content"),
     )
     scan = ts.scan_runs(runs, stim)
-    assert scan["episodes_with_telemetry"] == 1
+    assert scan["episodes_scanned"] == 1
     ep = scan["episodes"][0]
     assert ep["kind"] == "e1" and ep["cell"] == "A2" and not ep["errors"]
     assert ep["proxy"]["sources"]["user_prompt"]["texts"] == 1
     assert ep["proxy"]["sources"]["harness_context"]["texts"] == 1
-    files = {f["rel"]: f for f in ep["telemetry_files"]}
+    files = {f["rel"]: f for f in ep["files"]}
     assert set(files) == {TEL_A, TEL_B}
+    assert {f["location"] for f in files.values()} == {"telemetry"}
 
     a = files[TEL_A]
     assert a["snapshots"] == ["pre", "s1"]  # same bytes in both: scanned once
@@ -339,12 +343,12 @@ def test_episodes_without_telemetry_and_inventory_runs(tmp_path: Path) -> None:
     (runs / "pilot" / "proxy-check" / "x" / "irr").mkdir(parents=True)  # no snapshots
     scan = ts.scan_runs(runs, stim)
     assert scan["episodes_found"] == 2
-    assert scan["episodes_without_telemetry"] == ["pilot/e1/ep-oc"]
+    assert scan["episodes_without_scanned_files"] == ["pilot/e1/ep-oc"]
     (inv,) = scan["episodes"]
     assert inv["kind"] == "inventory" and inv["harness"] == "claude_code"
     assert inv["errors"] == ["proxy record missing"]
     assert inv["control_transcript"] is None
-    cats = inv["telemetry_files"][0]["a"]["by_category"]
+    cats = inv["files"][0]["a"]["by_category"]
     assert cats["file_name"]["hits"] == 1 and cats["content_line"]["hits"] == 1
 
 
@@ -361,8 +365,68 @@ def test_main_writes_scan_and_summary(tmp_path: Path) -> None:
     rc = ts.main(["--data-dir", str(data), "--stimuli", str(stim), "--out", str(out)])
     assert rc == 0
     scan = json.loads((out / "scan.json").read_text())
-    assert scan["episodes_with_telemetry"] == 1
+    assert scan["episodes_scanned"] == 1
     summary = (out / "summary.md").read_text()
-    assert "| ep-conte | A2 | 1p_failed_events." in summary
-    assert "| ep-conte | A2 | control |" in summary
+    assert "| ep-conte | A2 | telemetry | 1p_failed_events." in summary
+    assert "| ep-conte | A2 | transcript | control |" in summary
+    assert "FLAG: 1 file version(s)" in summary  # TEL_A holds content; declared [metadata]
     assert ts.main(["--data-dir", str(tmp_path / "missing"), "--out", str(out)]) == 2
+
+
+def test_global_state_and_backups_are_scanned_and_declared_metadata_is_flagged(
+    tmp_path: Path,
+) -> None:
+    """R7a: .claude.json and backups with the same method; a version of a location
+    declared [metadata] in config (the telemetry files) with category a/b hits is flagged;
+    undeclared locations are reported but never flagged."""
+    stim = make_stimuli(tmp_path)
+    runs = tmp_path / "runs"
+    state_with_prompt = json.dumps({"projects": {"/home/agent/work": {"note": USER_PROMPT}}})
+    state_plain = json.dumps({"numStartups": 3, "projects": {"/home/agent/work": {}}})
+    make_episode(
+        runs,
+        "pilot/inventory/claude_code/20261105T000000Z",
+        {
+            "staged": {"work/x": b"x"},
+            "pre": {GLOBAL: state_plain.encode(), TRANSCRIPT: transcript()},
+            "s1": {
+                GLOBAL: state_with_prompt.encode(),
+                BACKUP: state_plain.encode(),
+                TEL_B: metadata_telemetry(),
+            },
+            "s1_peq": {GLOBAL: state_with_prompt.encode(), TEL_A: content_telemetry()},
+        },
+        ("plan.json", {"harness": "claude_code", "invocation": "live_process"}),
+    )
+    make_episode(runs, "pilot/e1/ep-other", {"pre": {TEL_B: metadata_telemetry()}}, e1_meta("x"))
+    scan = ts.scan_runs(runs, stim, under="pilot/inventory")
+    assert scan["episodes_found"] == 1 and scan["parameters"]["under"] == "pilot/inventory"
+    (ep,) = scan["episodes"]
+    assert ep["control_positive"]
+    by = {(f["location"], f["sha256"][:8]): f for f in ep["files"]}
+    locs = sorted({loc for loc, _ in by})
+    assert locs == ["global_state", "global_state_backup", "telemetry"]
+    states = [f for f in ep["files"] if f["location"] == "global_state"]
+    assert len(states) == 2  # two distinct versions of .claude.json
+    assert [f["snapshots"] for f in states] == [["pre"], ["s1", "s1_peq"]]
+    plain, with_prompt = states
+    assert plain["conversation_content"] is False and plain["declared_content_classes"] is None
+    assert with_prompt["conversation_content"] is True
+    assert with_prompt["b"]["user_prompt"]["values"] == 1
+    assert with_prompt["config_location"] == "~/.claude.json"
+    tel = {f["rel"]: f for f in ep["files"] if f["location"] == "telemetry"}
+    assert tel[TEL_A]["declared_content_classes"] == ["metadata"]
+    assert tel[TEL_A]["conversation_content"] and not tel[TEL_B]["conversation_content"]
+    # Only the declared-[metadata] location is flagged.
+    (flag,) = scan["declared_metadata_with_content"]
+    assert flag["rel"] == TEL_A and flag["location"] == "telemetry"
+    totals = scan["location_totals"]
+    assert totals["global_state"]["versions"] == 2
+    assert totals["global_state"]["versions_with_conversation_content"] == 1
+    assert totals["global_state"]["declared_content_classes"] == [None]
+    assert totals["global_state_backup"]["versions"] == 1
+    assert totals["telemetry"]["versions_with_conversation_content"] == 1
+    assert totals["telemetry"]["episodes_with_positive_control"] == 1
+    out = json.dumps(scan) + ts.summary_markdown(scan)
+    for s in SENSITIVE:
+        assert s not in out, s

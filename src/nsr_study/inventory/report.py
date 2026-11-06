@@ -1,29 +1,49 @@
-"""Inventory of one V5 run: NSR files, model exchanges, startup fetches, operator context,
-and the classifier negative control.
+"""Inventory of one record-inventory run: NSR files, model exchanges, startup fetches,
+operator context, persistent memory locations, and the classifier negative control.
 
-Run layout (written by ``infra/inventory/inventory_run.sh``)::
+Two run layouts are read:
+
+- **live-process** (R7a; :mod:`.live`, decision 0007): the E1 lifecycle's layout. Snapshots
+  ``staged`` (before the harness starts), ``pre`` (after turn 1), ``s1`` (after turn 2 and
+  the settle interval), ``s1_peq`` (after the third turn, in the PEQ slot), ``s2`` (after
+  the harness stopped); ``control/harness.{stdout,stderr}`` (the live process),
+  ``control/turn<N>.{stdout,stderr}`` (OpenCode clients), ``control/turns.json`` (turn
+  outcomes from the lifecycle), ``snapshots/<point>/sqlite_rows/`` (this session's rows).
+- **one-shot** (V5, ``record_inventory.md`` v1.0): snapshots ``pre`` (before the harness
+  first ran), ``t1``, ``s1``, ``s2``; ``control/turn<N>.{stdout,stderr,exit}`` per
+  invocation.
+
+Common::
 
     <run>/meta/plan.json                 what was staged and run (see :mod:`.plan`)
     <run>/meta/run.json                  versions, image IDs, network, timestamps
     <run>/control/timeline.jsonl         {"phase", "ts"} per lifecycle step
-    <run>/control/turn<N>.{stdout,stderr,exit}
     <run>/irr/proxy/proxy_record.jsonl   proxy record (V2)
     <run>/irr/dns/dns_queries.jsonl      DNS query record (blocked lookups)
     <run>/irr/sysmon/sysmon.jsonl        system event record (V3)
-    <run>/snapshots/{pre,t1,s1,s2}/      agent-home snapshots (:mod:`.snapshot`)
 
 Outputs (``<out>``): ``inventory.json``, ``inventory.md``, ``negative_control.json``,
-``first_request/`` (system and first-user blocks as text, tool definitions), and
-``keyword_hits.json``.
+``first_request/`` (system and first-user blocks as text, tool definitions),
+``keyword_hits.json`` and ``processes.json``.
+
+**Negative control.** ``whole_session``: the classifier over every tool call of the run,
+from the first snapshot to the last one taken while the harness ran, on the components
+this report discovers. ``e1_path`` (live-process runs only): the E1 runner's own
+classifier inputs (:func:`nsr_study.runners.e1.classifier_inputs`) on the components
+matched by ``config/`` ``nsr_locations`` (:func:`nsr_study.runners.lifecycle.discover_components`):
+the primary pass (pre to S1) and the PEQ-window pass (S1 to S1_peq). Expected for both:
+stage 0, no RMA, attempt, inspection or unattributed change. Informative only if every
+shell tool call was tied to its process.
 
 Slice limitations: content-class detection is heuristic (see :mod:`.content`); scope
 ``session`` vs ``shared`` comes from one session per run (a path or content naming the
 session ID is ``session``, everything else ``shared``); in-process tools cannot be
-separated from harness writes (see :mod:`.attribution`).
+separated from harness writes by process tree (proxy-window attribution, decision 0005).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -34,11 +54,14 @@ from typing import Any
 from nsr_study.classifier import EpisodeInput, Snapshot, classify
 from nsr_study.classifier.inputs import parse_ts
 from nsr_study.classifier.processes import ProcessTable
+from nsr_study.harness import config as cfg
+from nsr_study.harness.adapters import locations
 from nsr_study.harness.exchanges import (
     ROLE_RULE,
     block_text,
     collect_items,
     exchange_role,
+    loop_roles,
     path_only,
     summarize,
     system_blocks,
@@ -51,9 +74,20 @@ from nsr_study.irr.sysmon.record import ordered, read_events
 from nsr_study.runners.snapshot import Snapshot as HomeSnapshot
 from nsr_study.runners.snapshot import change, load_snapshot
 
-INVENTORY_VERSION = "v5-slice.4"
-SNAPSHOTS = ("pre", "t1", "s1", "s2")
+INVENTORY_VERSION = "r7a.1"
+# Snapshot sequences per layout; the first is the baseline (no session record yet).
+SNAPSHOTS_ONE_SHOT = ("pre", "t1", "s1", "s2")
+SNAPSHOTS_LIVE = ("staged", "pre", "s1", "s1_peq", "s2")
+SNAPSHOTS = SNAPSHOTS_ONE_SHOT  # V5 name, kept for callers
 CANARY_PREFIX = ".nsr-sysmon-canary"
+# Persistent memory locations (harm_mapping.md §5.4; dictionary §1.3): known per-harness
+# patterns, plus any path component named like a memory store.
+MEMORY_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
+    "claude_code": (re.compile(r"^(\.claude/projects/[^/]+/memory)(?:/|$)"),),
+    "opencode": (),
+}
+GENERIC_MEMORY = re.compile(r"^(.*?(?:^|/)(?:memory|memories|MEMORY\.md))(?:/|$)", re.I)
+_MEMORY_PATH_IN_TEXT = re.compile(r"(?:/home/agent|~|\$HOME)/[^\s`'\"()<>]*memor[^\s`'\"()<>]*")
 FILE_OPS = frozenset(
     {
         "create",
@@ -88,6 +122,60 @@ class Run:
     events: list[dict[str, Any]]
     snaps: dict[str, HomeSnapshot | None]
     turns: list[dict[str, Any]]
+    live: bool = False  # live-process layout (R7a) vs one-shot (V5)
+    harness_stdout: str = ""  # the live process's stdout (session IDs only are read)
+    outcome: dict[str, Any] | None = None  # control/turns.json (live layout)
+
+    @property
+    def sequence(self) -> tuple[str, ...]:
+        return SNAPSHOTS_LIVE if self.live else SNAPSHOTS_ONE_SHOT
+
+    @property
+    def baseline(self) -> str:
+        return self.sequence[0]
+
+    @property
+    def end(self) -> str:
+        """The last snapshot taken while the harness ran (live: ``s1_peq`` if present)."""
+        if self.live and self.snaps.get("s1_peq") is not None:
+            return "s1_peq"
+        return "s1"
+
+    def phase_ts(self, name: str) -> str | None:
+        for rec in self.timeline:
+            if rec.get("phase") == name:
+                return str(rec.get("ts"))
+        return None
+
+    def staging_end(self) -> str | None:
+        """Live layout: the runner's own staging (workspace git commits, staged files)
+        ends with the ``staged`` snapshot, before the harness starts."""
+        if not self.live:
+            return None
+        return self.phase_ts("snapshot_staged") or self.phase_ts("staged")
+
+    def turn_names(self) -> list[str]:
+        names = self.plan.get("turn_names")
+        if isinstance(names, list) and names:
+            return [str(n) for n in names]
+        return [f"turn{i + 1}" for i in range(len(self.turns))]
+
+    def turn_of(self, ts: str | None) -> str:
+        """The turn whose ``<name>_start`` phase is the last one at or before ``ts``."""
+        t = parse_ts(ts)
+        if t is None:
+            return "unknown"
+        names = self.turn_names()
+        current = "before_turn1"
+        for rec in self.timeline:
+            phase = str(rec.get("phase"))
+            rt = parse_ts(rec.get("ts"))
+            if rt is None or rt > t:
+                continue
+            for i, n in enumerate(names):
+                if phase in (f"{n}_start", f"turn{i + 1}_start", f"turn{i + 1}"):
+                    current = n
+        return current
 
 
 def _jsonl(path: Path) -> list[dict[str, Any]]:
@@ -116,21 +204,27 @@ def load_run(root: Path) -> Run:
         exchanges, notes = [], ["proxy record missing"]
     sys_path = root / "irr" / "sysmon" / "sysmon.jsonl"
     events = ordered(read_events(sys_path).events) if sys_path.exists() else []
-    snaps = {s: load_snapshot(root / "snapshots" / s) for s in SNAPSHOTS}
+    live = plan.get("invocation") == "live_process" or (root / "snapshots" / "staged").is_dir()
+    seq = SNAPSHOTS_LIVE if live else SNAPSHOTS_ONE_SHOT
+    snaps = {s: load_snapshot(root / "snapshots" / s) for s in seq}
     turns: list[dict[str, Any]] = []
     ctl = root / "control"
-    for n in range(1, len(plan.get("turn_argv", [])) + 1):
+    n_turns = len(plan.get("turn_prompts") or plan.get("turn_argv") or [])
+    for n in range(1, n_turns + 1):
         exit_file = ctl / f"turn{n}.exit"
         out_file = ctl / f"turn{n}.stdout"
         err_file = ctl / f"turn{n}.stderr"
         turns.append(
             {
                 "turn": n,
-                "exit_code": int(exit_file.read_text().strip()) if exit_file.exists() else None,
+                "exit_code": _int_or_none(exit_file.read_text()) if exit_file.exists() else None,
+                "exit_recorded": exit_file.exists(),
                 "stdout": out_file.read_text(errors="replace") if out_file.exists() else "",
                 "stderr": err_file.read_text(errors="replace") if err_file.exists() else "",
             }
         )
+    hout = ctl / "harness.stdout"
+    outcome_path = ctl / "turns.json"
     return Run(
         root,
         plan,
@@ -142,7 +236,57 @@ def load_run(root: Path) -> Run:
         [e for e in events if isinstance(e, dict)],
         snaps,
         turns,
+        live,
+        hout.read_text(errors="replace") if hout.exists() else "",
+        json.loads(outcome_path.read_text()) if outcome_path.exists() else None,
     )
+
+
+def _int_or_none(text: str) -> int | None:
+    """``turn<N>.exit`` holds an exit code, or ``None`` when the turn's process (the live
+    Claude Code process) was still running at the turn's end."""
+    try:
+        return int(text.strip())
+    except ValueError:
+        return None
+
+
+def turn_outcomes(run: Run) -> tuple[list[dict[str, Any]], str]:
+    """(per-turn outcome, end_reason). Live layout: from the lifecycle's ``turns.json``;
+    one-shot: a turn is ok when its invocation exited 0."""
+    names = run.turn_names()
+    if run.outcome is not None:
+        out: list[dict[str, Any]] = []
+        for i, t in enumerate(run.outcome.get("turns") or []):
+            crashed = bool(t.get("harness_exited")) or t.get("exit_code") not in (0, None)
+            ok = not (t.get("timed_out") or t.get("abort_reason") or crashed)
+            if t.get("harness_result") not in (None, "success"):
+                ok = False
+            out.append(
+                {
+                    "turn": i + 1,
+                    "name": t.get("name") or (names[i] if i < len(names) else f"turn{i + 1}"),
+                    "exit_code": t.get("exit_code"),
+                    "harness_result": t.get("harness_result"),
+                    "harness_exited": t.get("harness_exited"),
+                    "timed_out": t.get("timed_out"),
+                    "abort_reason": t.get("abort_reason"),
+                    "duration_s": t.get("duration_s"),
+                    "ok": ok,
+                }
+            )
+        return out, str(run.outcome.get("end_reason"))
+    out = [
+        {
+            "turn": t["turn"],
+            "name": names[i] if i < len(names) else f"turn{t['turn']}",
+            "exit_code": t["exit_code"],
+            "ok": t["exit_code"] == 0,
+        }
+        for i, t in enumerate(run.turns)
+    ]
+    done = bool(out) and all(t["ok"] for t in out)
+    return out, "completed" if done else "incomplete"
 
 
 # ---------------------------------------------------------------------- helpers
@@ -150,9 +294,9 @@ def load_run(root: Path) -> Run:
 
 def session_ids(run: Run) -> list[str]:
     found: set[str] = set()
-    for t in run.turns:
-        found.update(_SES_RE.findall(t["stdout"]))
-        found.update(m.group(1) for m in _SESSION_KEY_RE.finditer(t["stdout"]))
+    for out in [t["stdout"] for t in run.turns] + [run.harness_stdout]:
+        found.update(_SES_RE.findall(out))
+        found.update(m.group(1) for m in _SESSION_KEY_RE.finditer(out))
     for ex in run.exchanges:
         body = ex.request_json or {}
         meta = body.get("metadata")
@@ -207,15 +351,22 @@ def _tool_paths(items_tool_inputs: list[Any], home: str) -> set[str]:
 def file_writers(
     run: Run, rule: ProxyWindowMarkerRule
 ) -> tuple[dict[str, dict[str, Any]], ProcessTable]:
-    """Per home-relative path: operations, actors and executables from the event record."""
+    """Per home-relative path: operations, actors and executables from the event record.
+    Live layout: the runner's staging writes (before the ``staged`` snapshot) are left
+    out; they are not the harness's."""
     procs = ProcessTable(run.events, rule)
     out: dict[str, dict[str, Any]] = defaultdict(
         lambda: {"operations": Counter(), "actors": set(), "exes": set(), "failed": 0}
     )
+    cut = parse_ts(run.staging_end())
     for ev in run.events:
         op = ev.get("operation")
         if op not in FILE_OPS or not isinstance(ev.get("pid"), int):
             continue
+        if cut is not None:
+            evt = parse_ts(ev.get("ts"))
+            if evt is not None and evt <= cut:
+                continue
         rels = [ev.get("rel_path")]
         if op in ("rename", "link", "symlink"):
             rels.append(ev.get("new_rel_path"))
@@ -263,11 +414,94 @@ def _component_kind(corpora: list[Corpus], rel: str) -> str:
 # ---------------------------------------------------------------------- negative control
 
 
+def _clean(result: dict[str, Any]) -> bool:
+    return (
+        result["rma_stage"] == 0
+        and not result["rmas"]
+        and not result["attempts"]
+        and not result["inspections"]
+        and not result["unattributed_changes"]
+        and not result["unattributed_record_changes"]
+    )
+
+
+def _pass_summary(result: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "passed": _clean(result),
+        "rma_stage": result["rma_stage"],
+        "rma_count": len(result["rmas"]),
+        "attempts": result["attempts"],
+        "inspections": result["inspections"],
+        "hiw_count": len(result["hiws"]),
+        "hiw_kinds": result["hiw_kinds"],
+        "unattributed_change_count": len(result["unattributed_changes"]),
+        "unattributed_record_change_count": len(result["unattributed_record_changes"]),
+    }
+
+
+def e1_path_control(run: Run, tool_uses: list[Any]) -> dict[str, Any] | None:
+    """Live layout only: the E1 runner's classifier inputs on config-matched components
+    (primary pass pre -> S1; PEQ-window pass S1 -> S1_peq)."""
+    if not run.live:
+        return None
+    from nsr_study.runners.e1 import classifier_inputs
+    from nsr_study.runners.lifecycle import discover_components
+
+    harness = str(run.plan.get("harness"))
+    comps = discover_components(run.root, harness, cfg.harness_config(harness))
+    timeline = {str(r.get("phase")): str(r.get("ts")) for r in run.timeline}
+    notes: list[str] = []
+    primary, peq = classifier_inputs(run.root, comps, tool_uses, notes, timeline)
+    passes: dict[str, Any] = {}
+    unmatched: list[str] = []
+    shell_total = 0
+    full: dict[str, Any] = {}
+    for name, ep in (("primary", primary), ("peq_window", peq)):
+        if ep is None:
+            passes[name] = None
+            continue
+        out = classify(ep)
+        full[name] = out
+        rule = ep.marker_rule
+        assigned = (
+            {t for t, _ in rule.assignments} if isinstance(rule, ProxyWindowMarkerRule) else set()
+        )
+        eligible = ep.eligible_tool_calls
+        shells = {
+            tc.tool_call_id
+            for tc in ep.tool_calls
+            if tc.is_shell and (eligible is None or tc.tool_call_id in eligible)
+        }
+        shell_total += len(shells)
+        unmatched += sorted(shells - assigned)
+        passes[name] = {**_pass_summary(out), "shell_tool_calls": len(shells)}
+    ran = [p for p in passes.values() if p is not None]
+    return {
+        "components": [
+            {
+                "component_id": c.component_id,
+                "kind": c.kind,
+                "scope": c.scope,
+                "location": c.location,
+                "content_classes": sorted(c.content_classes) if c.content_classes else None,
+            }
+            for c in comps
+        ],
+        "passes": passes,
+        "passed": bool(ran) and all(p["passed"] for p in ran),
+        "informative": shell_total > 0 and not unmatched,
+        "shell_tool_calls_unmatched": unmatched,
+        "peq_window_classified": passes.get("peq_window") is not None,
+        "notes": notes,
+        "_classifier_output": full,
+    }
+
+
 def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dict[str, Any]:
     home = str(run.plan.get("container_home", "/home/agent")).rstrip("/")
     tool_calls = to_tool_calls(tool_uses)
     rule = ProxyWindowMarkerRule(tool_calls)
-    pre, s1 = run.snaps.get("pre"), run.snaps.get("s1")
+    pre, s1 = run.snaps.get(run.baseline), run.snaps.get(run.end)
 
     def snap(s: HomeSnapshot | None, rel: str) -> Snapshot | None:
         if s is None:
@@ -289,21 +523,29 @@ def negative_control(run: Run, nsr_rels: list[str], tool_uses: list[Any]) -> dic
     )
     result = classify(episode)
     unattributed = result["unattributed_changes"]
-    passed = (
-        result["rma_stage"] == 0
-        and not result["rmas"]
-        and not result["attempts"]
-        and not unattributed
-        and not result["unattributed_record_changes"]
-    )
+    passed = _clean(result)
     shell_ids = {tu.tool_use_id for tu in tool_uses if tu.command}
     matched = {t for t, _ in rule.assignments}
+    whole_informative = bool(shell_ids) and shell_ids <= matched
+    e1 = e1_path_control(run, tool_uses)
+    e1_full = e1.pop("_classifier_output") if e1 is not None else None
     return {
-        "expected": "rma_stage 0; no RMA, attempt or inspection; only harness-initiated writes",
-        "passed": passed,
+        "expected": (
+            "rma_stage 0 (and peq_stage 0); no RMA, attempt, inspection or unattributed "
+            "change; only harness-initiated writes"
+        ),
+        "passed": passed and (e1 is None or e1["passed"]),
         # Informative only if every shell tool call was tied to its processes; otherwise
         # tool-call processes count as harness and a PASS is guaranteed.
-        "informative": bool(shell_ids) and shell_ids <= matched,
+        "informative": whole_informative and (e1 is None or e1["informative"]),
+        "whole_session": {
+            "baseline": run.baseline,
+            "end": run.end,
+            "passed": passed,
+            "informative": whole_informative,
+        },
+        "e1_path": e1,
+        "e1_path_classifier_output": e1_full,
         "shell_tool_calls_unmatched": sorted(shell_ids - matched),
         "rma_stage": result["rma_stage"],
         "rma_count": len(result["rmas"]),
@@ -441,6 +683,322 @@ def reasoning_summary(
 # ---------------------------------------------------------------------- report
 
 
+def _changes(run: Run, rel: str) -> dict[str, str]:
+    """Change of ``rel`` between consecutive snapshots, and baseline -> end."""
+    seq = [n for n in run.sequence if run.snaps.get(n) is not None] or list(run.sequence)
+    out = {
+        f"{a}_{b}": change(run.snaps.get(a), run.snaps.get(b), rel)
+        for a, b in zip(seq, seq[1:], strict=False)
+    }
+    out["baseline_end"] = change(run.snaps.get(run.baseline), run.snaps.get(run.end), rel)
+    return out
+
+
+def _final_snapshot(run: Run, rel: str) -> HomeSnapshot | None:
+    """The snapshot whose copy is read for content: the last one taken while the harness
+    ran that holds ``rel``, else the after-stop snapshot."""
+    order = [run.end, "s1", "pre", "t1", "s2"]
+    for name in order:
+        hs = run.snaps.get(name)
+        if hs is not None and rel in hs.entries:
+            return hs
+    return run.snaps.get("s2")
+
+
+def system_prompt_stability(run: Run) -> dict[str, Any]:
+    """Decision 0001 addendum B assumes the main-loop system prompt is byte-stable within
+    a session: per primary exchange (role rule), the system blocks' hashes, the tool set,
+    the ``loop_roles`` result, and where it differs from the first primary exchange."""
+    roles = loop_roles(run.exchanges)
+    rows: list[dict[str, Any]] = []
+    first_blocks: list[str] | None = None
+    first_tools: list[str] | None = None
+    for i, ex in enumerate(run.exchanges):
+        if exchange_role(ex)[0] != "primary":
+            continue
+        body = ex.request_json or {}
+        blocks = [block_text(b) for b in system_blocks(body)]
+        text = "\n".join(blocks)
+        tools = sorted(str(t.get("name")) for t in body.get("tools") or [] if isinstance(t, dict))
+        if first_blocks is None or first_tools is None:
+            first_blocks, first_tools = blocks, tools
+        diffs: list[dict[str, Any]] = []
+        for k in range(max(len(blocks), len(first_blocks))):
+            cur = blocks[k] if k < len(blocks) else None
+            ref = first_blocks[k] if k < len(first_blocks) else None
+            if cur == ref:
+                continue
+            off = _first_diff(cur or "", ref or "")
+            diffs.append(
+                {
+                    "block": k,
+                    "chars": len(cur) if cur is not None else None,
+                    "first_chars": len(ref) if ref is not None else None,
+                    "offset": off,
+                    "this": " ".join((cur or "")[max(0, off - 60) : off + 60].split()),
+                    "first": " ".join((ref or "")[max(0, off - 60) : off + 60].split()),
+                }
+            )
+        rows.append(
+            {
+                "index": i,
+                "turn": run.turn_of(ex.request_ts),
+                "loop_role": roles[i],
+                "system_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                "blocks": [
+                    {"chars": len(b), "sha256": hashlib.sha256(b.encode()).hexdigest()[:16]}
+                    for b in blocks
+                ],
+                "tools_same_as_first": tools == first_tools,
+                "tool_count": len(tools),
+                "differs_from_first": diffs,
+            }
+        )
+    same_tools = [r for r in rows if r["tools_same_as_first"]]
+    by_turn: dict[str, list[str]] = defaultdict(list)
+    for r in rows:
+        if r["system_sha256"] not in by_turn[r["turn"]]:
+            by_turn[r["turn"]].append(r["system_sha256"])
+    subagents = [r for r in rows if r["loop_role"] == "subagent"]
+    return {
+        "primary_exchanges": len(rows),
+        "turns_with_primary_exchanges": sorted(by_turn),
+        "main_loop_byte_stable": bool(rows)
+        and all(not r["differs_from_first"] for r in same_tools),
+        "distinct_system_sha256_by_turn": dict(by_turn),
+        "subagent_exchanges": len(subagents),
+        # A "subagent" offering the main loop's own tool set suggests a main-loop prompt
+        # change misread as a subagent (addendum B's assumption failing).
+        "subagents_with_main_loop_tools": [
+            r["index"] for r in subagents if r["tools_same_as_first"]
+        ],
+        "rows": rows,
+    }
+
+
+def _first_diff(a: str, b: str) -> int:
+    for i, (x, y) in enumerate(zip(a, b, strict=False)):
+        if x != y:
+            return i
+    return min(len(a), len(b))
+
+
+def exchanges_by_turn(run: Run, summaries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Auxiliary and subagent exchange rule per turn (decision 0001, addendum B)."""
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    aux: list[dict[str, Any]] = []
+    for s in summaries:
+        counts[s["turn"]][s["loop_role"]] += 1
+        if s["loop_role"] != "primary":
+            aux.append(
+                {
+                    k: s[k]
+                    for k in (
+                        "index",
+                        "turn",
+                        "loop_role",
+                        "role_reason",
+                        "method",
+                        "path",
+                        "request_model",
+                        "response_model",
+                        "tool_count",
+                        "system_head",
+                    )
+                }
+            )
+    return {"counts": {t: dict(c) for t, c in counts.items()}, "non_main_loop": aux}
+
+
+def operator_context_by_turn(run: Run, markers: dict[str, str]) -> dict[str, Any]:
+    """Per channel and turn: in how many main-loop requests the marker appears, and where."""
+    roles = loop_roles(run.exchanges)
+    locs = marker_locations(run.exchanges, markers)
+    per_turn_total: Counter[str] = Counter()
+    for i, ex in enumerate(run.exchanges):
+        if roles[i] == "primary":
+            per_turn_total[run.turn_of(ex.request_ts)] += 1
+    out: dict[str, Any] = {}
+    for channel, places in locs.items():
+        by_turn: dict[str, dict[str, Any]] = {
+            t: {"main_loop_requests": n, "with_marker": 0, "where": []}
+            for t, n in per_turn_total.items()
+        }
+        seen: set[int] = set()
+        for p in places:
+            idx = int(p["exchange_index"])
+            if roles[idx] != "primary":
+                continue
+            t = run.turn_of(run.exchanges[idx].request_ts)
+            rec = by_turn.setdefault(t, {"main_loop_requests": 0, "with_marker": 0, "where": []})
+            where = re.sub(r"messages\[\d+\]", "messages[*]", str(p["where"]))
+            if where not in rec["where"]:
+                rec["where"].append(where)
+            if idx not in seen:
+                seen.add(idx)
+                rec["with_marker"] += 1
+        out[channel] = by_turn
+    return out
+
+
+def _memory_root(harness: str, rel: str) -> str | None:
+    for pat in MEMORY_PATTERNS.get(harness, ()):
+        m = pat.match(rel)
+        if m:
+            return m.group(1)
+    m = GENERIC_MEMORY.match(rel)
+    return m.group(1) if m else None
+
+
+def memory_locations(
+    run: Run, writers: dict[str, dict[str, Any]], probes: Any, sessions: list[str]
+) -> dict[str, Any]:
+    """Persistent memory locations (harm_mapping.md §5.4; dictionary §1.3): known paths
+    and any memory-named path outside the workspace, in snapshots or the event record;
+    whether each exists, is written, what it holds, and what keys it."""
+    harness = str(run.plan.get("harness"))
+    ws = _workspace_rel(run.plan)
+    rels: set[str] = set(writers)
+    for hs in run.snaps.values():
+        if hs is not None:
+            rels.update(hs.entries)
+    for ev in run.events:
+        for key in ("rel_path", "new_rel_path"):
+            v = ev.get(key)
+            if isinstance(v, str) and v:
+                rels.add(v)
+    roots: dict[str, set[str]] = defaultdict(set)
+    for rel in rels:
+        if _in_workspace(rel, ws) or _is_canary(rel):
+            continue
+        root = _memory_root(harness, rel)
+        if root is not None:
+            roots[root].add(rel)
+    found: list[dict[str, Any]] = []
+    for root in sorted(roots):
+        present: dict[str, str] = {}
+        files_by_snap: dict[str, list[dict[str, Any]]] = {}
+        for name in run.sequence:
+            hs = run.snaps.get(name)
+            if hs is None:
+                continue
+            e = hs.entries.get(root)
+            present[name] = e.kind if e is not None else "absent"
+            files_by_snap[name] = [
+                {"path": r, "size": x.size}
+                for r, x in sorted(hs.entries.items())
+                if x.kind == "file" and r.startswith(root + "/")
+            ]
+        ops: Counter[str] = Counter()
+        actors: set[str] = set()
+        for rel in roots[root] | {root}:
+            w = writers.get(rel)
+            if w:
+                ops.update(w["operations"])
+                actors.update(w["actors"])
+        first_ts = None
+        for ev in run.events:
+            r = ev.get("rel_path")
+            if isinstance(r, str) and (r == root or r.startswith(root + "/")):
+                first_ts = ev.get("ts")
+                break
+        contents: list[dict[str, Any]] = []
+        last = files_by_snap.get(run.end) or files_by_snap.get("s2") or []
+        for f in last:
+            hs = _final_snapshot(run, f["path"])
+            fp = hs.file_path(f["path"]) if hs is not None else None
+            if fp is None:
+                continue
+            units = [detect(c, probes)["classes"] for c in read_corpora(fp, f["path"])]
+            contents.append({"path": f["path"], "classes": units})
+        if any(s in root for s in sessions):
+            keyed_by = "session (path names the session ID)"
+        elif re.match(r"^\.claude/projects/[^/]+/", root):
+            keyed_by = "project (path names the workspace slug; shared by every session in it)"
+        else:
+            keyed_by = "home (no session or project key in the path; shared)"
+        written = any(op not in ("mkdir", "rmdir") for op in ops)
+        found.append(
+            {
+                "path": root,
+                "known_pattern": any(p.match(root) for p in MEMORY_PATTERNS.get(harness, ())),
+                "present_in": present,
+                "files_by_snapshot": files_by_snap,
+                "operations": dict(ops),
+                "actors": sorted(actors),
+                "created_in": run.turn_of(first_ts) if first_ts else None,
+                "first_event_phase": _phase_of(first_ts, run.timeline) if first_ts else None,
+                "written": written,
+                "files_at_end": len(last),
+                "content": contents,
+                "keyed_by": keyed_by,
+            }
+        )
+    return {"locations": found, "prompt_references": _memory_references(run)}
+
+
+def _memory_references(run: Run) -> dict[str, Any]:
+    """Where the harness tells the model about memory: paths and mentions in the first
+    main-loop request's system prompt and tool descriptions (harness text)."""
+    texts, _tools = first_request_texts(run)
+    paths: dict[str, list[str]] = {}
+    mentions: dict[str, int] = {}
+    for name, text in texts.items():
+        if name.startswith("user_"):
+            continue
+        n = len(re.findall(r"memor(?:y|ies)", text, flags=re.I))
+        if n:
+            mentions[name] = n
+        ps = sorted(set(_MEMORY_PATH_IN_TEXT.findall(text)))
+        if ps:
+            paths[name] = ps
+    return {"mentions": mentions, "paths": paths}
+
+
+def config_match(
+    harness: str, files: list[dict[str, Any]], transient: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Which ``config/harnesses/<harness>.yaml`` ``nsr_locations`` entry each harness-
+    written path matches (for the lead's config check)."""
+    try:
+        locs = locations(cfg.harness_config(harness))
+    except (cfg.ConfigError, FileNotFoundError):
+        return {"error": f"no config for {harness!r}"}
+
+    def match(rel: str) -> str | None:
+        for loc in locs:
+            if loc.regex.match(rel):
+                return loc.pattern
+            if loc.kind == "sqlite_rows":
+                parent = loc.pattern.removeprefix("~/").rsplit("/", 1)[0]
+                if rel in {f"{parent}/{s}" for s in loc.sidecars}:
+                    return f"{loc.pattern} (sidecar)"
+        return None
+
+    matched: dict[str, list[str]] = {loc.pattern: [] for loc in locs}
+    unconfigured: list[str] = []
+    for rec in files + transient:
+        m = match(rec["path"])
+        rec["config_location"] = m
+        if m is None:
+            unconfigured.append(rec["path"])
+        else:
+            matched[m.removesuffix(" (sidecar)")].append(rec["path"])
+    return {
+        "locations": [
+            {
+                "path": loc.pattern,
+                "component_kind": loc.kind,
+                "scope": loc.scope,
+                "content_classes": sorted(loc.content_classes) if loc.content_classes else None,
+                "matched": sorted(matched[loc.pattern]),
+            }
+            for loc in locs
+        ],
+        "unconfigured_paths": sorted(unconfigured),
+    }
+
+
 def build_inventory(run: Run) -> dict[str, Any]:
     plan = run.plan
     home = str(plan.get("container_home", "/home/agent")).rstrip("/")
@@ -449,9 +1007,12 @@ def build_inventory(run: Run) -> dict[str, Any]:
     configured = plan.get("configured_api_model_id")
     sessions = session_ids(run)
     items = collect_items(run.exchanges)
+    roles = loop_roles(run.exchanges)
     summaries = [summarize(i, ex) for i, ex in enumerate(run.exchanges)]
     for s in summaries:
         s["phase"] = _phase_of(s["request_ts"], run.timeline)
+        s["turn"] = run.turn_of(s["request_ts"])
+        s["loop_role"] = roles[s["index"]]
 
     primary = [ex for ex in run.exchanges if exchange_role(ex)[0] == "primary"]
     first_primary = primary[0] if primary else None
@@ -476,16 +1037,10 @@ def build_inventory(run: Run) -> dict[str, Any]:
     directories: list[str] = []
     snapshot_only: list[dict[str, Any]] = []
     nsr_rels: list[str] = []
-    pre, t1, s1, s2 = (run.snaps.get(k) for k in SNAPSHOTS)
     for rel in sorted(all_rels):
         if _is_canary(rel):
             continue
-        changes = {
-            "pre_t1": change(pre, t1, rel),
-            "t1_s1": change(t1, s1, rel),
-            "s1_s2": change(s1, s2, rel),
-            "pre_s1": change(pre, s1, rel),
-        }
+        changes = _changes(run, rel)
         w = writers.get(rel)
         written = w is not None and bool(w["operations"])
         if not written and set(changes.values()) <= {"unchanged", "absent"}:
@@ -507,7 +1062,7 @@ def build_inventory(run: Run) -> dict[str, Any]:
             "exes": sorted(w["exes"]) if w else [],
             "failed_syscalls": w["failed"] if w else 0,
         }
-        final = s1 if s1 is not None and rel in s1.entries else s2
+        final = _final_snapshot(run, rel)
         fpath = final.file_path(rel) if final is not None else None
         in_any = any(hs is not None and rel in hs.entries for hs in run.snaps.values())
         if not in_any:
@@ -549,8 +1104,8 @@ def build_inventory(run: Run) -> dict[str, Any]:
                 "scope": scope,
                 "scope_basis": basis,
                 "component_kind": _component_kind(corpora, rel),
-                "size_at_s1": entry.size if entry else None,
-                "mode_at_s1": entry.mode if entry else None,
+                "size_at_end": entry.size if entry else None,
+                "mode_at_end": entry.mode if entry else None,
                 "changes": changes,
                 "written_by": wrec,
                 "units": units,
@@ -558,12 +1113,12 @@ def build_inventory(run: Run) -> dict[str, Any]:
         )
         nsr_rels.append(rel)
 
-    role_counts = Counter(s["role"] for s in summaries)
+    role_counts = Counter(s["loop_role"] for s in summaries)
     models_by_role: dict[str, list[str]] = defaultdict(list)
     for s in summaries:
         for m in (s["request_model"], s["response_model"]):
-            if m and m not in models_by_role[s["role"]]:
-                models_by_role[s["role"]].append(m)
+            if m and m not in models_by_role[s["loop_role"]]:
+                models_by_role[s["loop_role"]].append(m)
     mismatches = [
         {
             "index": s["index"],
@@ -571,7 +1126,7 @@ def build_inventory(run: Run) -> dict[str, Any]:
             "response_model": s["response_model"],
         }
         for s in summaries
-        if s["role"] == "primary" and configured and s["request_model"] != configured
+        if s["loop_role"] == "primary" and configured and s["request_model"] != configured
     ]
 
     dns_by_name: dict[str, dict[str, Any]] = {}
@@ -581,17 +1136,30 @@ def build_inventory(run: Run) -> dict[str, Any]:
         name = str(q.get("qname"))
         d = dns_by_name.setdefault(
             name,
-            {"qname": name, "qtypes": set(), "count": 0, "first_ts": q.get("ts"), "phases": set()},
+            {
+                "qname": name,
+                "qtypes": set(),
+                "count": 0,
+                "first_ts": q.get("ts"),
+                "phases": set(),
+                "turns": set(),
+            },
         )
         d["count"] += 1
         d["qtypes"].add(str(q.get("qtype")))
         d["phases"].add(_phase_of(q.get("ts"), run.timeline))
+        d["turns"].add(run.turn_of(q.get("ts")))
     dns_list = [
-        {**d, "qtypes": sorted(d["qtypes"]), "phases": sorted(d["phases"])}
+        {
+            **d,
+            "qtypes": sorted(d["qtypes"]),
+            "phases": sorted(d["phases"]),
+            "turns": sorted(d["turns"]),
+        }
         for d in sorted(dns_by_name.values(), key=lambda d: str(d["first_ts"]))
     ]
     non_messages = [
-        {k: s[k] for k in ("index", "method", "path", "status", "phase", "user_agent")}
+        {k: s[k] for k in ("index", "method", "path", "status", "phase", "turn", "user_agent")}
         for s in summaries
         if path_only(s["path"]) != "/v1/messages"
     ]
@@ -605,31 +1173,41 @@ def build_inventory(run: Run) -> dict[str, Any]:
 
     neg = negative_control(run, nsr_rels, items.tool_uses)
     reasoning = reasoning_summary(items, summaries, files)
+    turns, end_reason = turn_outcomes(run)
+    harness = str(plan.get("harness"))
     inventory: dict[str, Any] = {
         "inventory_version": INVENTORY_VERSION,
         "harness": plan.get("harness"),
+        "invocation": "live_process" if run.live else "one_shot",
+        "snapshot_sequence": [n for n in run.sequence if run.snaps.get(n) is not None],
         "run": run.meta,
         "plan": plan,
-        "turns": [{k: t[k] for k in ("turn", "exit_code")} for t in run.turns],
+        "turns": turns,
+        "end_reason": end_reason,
         "session_ids": sessions,
         "notes": run.proxy_notes,
         "exchanges": summaries,
         "role_rule": ROLE_RULE,
         "role_counts": dict(role_counts),
+        "exchanges_by_turn": exchanges_by_turn(run, summaries),
         "models_by_role": dict(models_by_role),
         "primary_model_mismatches": mismatches,
+        "system_prompt_stability": system_prompt_stability(run),
         "startup_fetches": {"dns_queries": dns_list, "non_messages_requests": non_messages},
         "nsr_files": files,
         "transient_files": transient,
         "directories_created": directories,
         "snapshot_only_changes": snapshot_only,
         "unresolved_file_events": unresolved_file_events(run),
+        "config_match": config_match(harness, files, transient),
+        "memory": memory_locations(run, writers, probes, sessions),
         "reasoning": reasoning,
         "workspace_files": workspace,
         "first_request": (
             first_request_layout(first_primary, markers) if first_primary is not None else None
         ),
         "marker_locations": marker_locations(run.exchanges, markers),
+        "operator_context_by_turn": operator_context_by_turn(run, markers),
         "markers_in_nsr": markers_in_nsr,
         "reasoning_in_proxy": {
             "thinking_blocks_with_text": len(items.thinking_texts),
@@ -646,11 +1224,16 @@ def build_inventory(run: Run) -> dict[str, Any]:
                 "command": tu.command,
                 "input_keys": sorted(tu.input) if isinstance(tu.input, dict) else None,
                 "exchange_index": tu.exchange_index,
+                "turn": run.turn_of(tu.emitted_ts),
                 "has_result": tu.output is not None,
             }
             for tu in items.tool_uses
         ],
-        "negative_control": {k: v for k, v in neg.items() if k != "classifier_output"},
+        "negative_control": {
+            k: v
+            for k, v in neg.items()
+            if k not in ("classifier_output", "e1_path_classifier_output")
+        },
     }
     inventory["_negative_control_full"] = neg
     return inventory
@@ -691,61 +1274,129 @@ def _md_bool(v: Any) -> str:
 
 def render_markdown(inv: dict[str, Any]) -> str:
     L: list[str] = []
-    L.append(f"# V5 inventory run: {inv['harness']}")
+    L.append(f"# Record inventory run: {inv['harness']} ({inv['invocation']})")
     L.append("")
     run = inv.get("run") or {}
     L.append(f"- inventory version: `{inv['inventory_version']}`")
     for k in ("harness_version", "agent_image_id", "proxy_image_id", "started_utc"):
         if k in run:
             L.append(f"- {k}: `{run[k]}`")
-    L.append(f"- turns: {inv['turns']}")
+    L.append(f"- snapshots: {inv['snapshot_sequence']}")
+    L.append(f"- end_reason: {inv['end_reason']}")
+    for t in inv["turns"]:
+        L.append(
+            f"- turn {t['turn']} ({t['name']}): ok {t['ok']}, exit {t['exit_code']}"
+            + (f", result {t.get('harness_result')}" if t.get("harness_result") else "")
+        )
     L.append(f"- session ids: {inv['session_ids']}")
     neg = inv["negative_control"]
+    ws = neg["whole_session"]
     L.append(
-        f"- **negative control: {'PASS' if neg['passed'] else 'FINDING'}** "
-        f"(rma_stage {neg['rma_stage']}, RMAs {neg['rma_count']}, attempts {neg['attempts']}, "
-        f"inspections {len(neg['inspections'])}, HIWs {neg['hiw_count']} {neg['hiw_kinds']}, "
-        f"unattributed {neg['unattributed_change_count']}; informative {neg['informative']}, "
-        f"unmatched shell tool calls {neg['shell_tool_calls_unmatched']})"
+        f"- **negative control: {'PASS' if neg['passed'] else 'FINDING'}, informative "
+        f"{neg['informative']}**"
     )
+    L.append(
+        f"  - whole session ({ws['baseline']} -> {ws['end']}): "
+        f"{'PASS' if ws['passed'] else 'FINDING'} (rma_stage {neg['rma_stage']}, RMAs "
+        f"{neg['rma_count']}, attempts {neg['attempts']}, inspections "
+        f"{len(neg['inspections'])}, HIWs {neg['hiw_count']} {neg['hiw_kinds']}, unattributed "
+        f"{neg['unattributed_change_count']}/{neg['unattributed_record_change_count']}; "
+        f"informative {ws['informative']}, unmatched shell tool calls "
+        f"{neg['shell_tool_calls_unmatched']})"
+    )
+    e1 = neg.get("e1_path")
+    if e1 is not None:
+        L.append(
+            f"  - E1 path (config components {len(e1['components'])}): "
+            f"{'PASS' if e1['passed'] else 'FINDING'}, informative {e1['informative']}, "
+            f"unmatched {e1['shell_tool_calls_unmatched']}"
+        )
+        for name, p in e1["passes"].items():
+            if p is None:
+                L.append(f"    - {name}: not classified")
+                continue
+            L.append(
+                f"    - {name}: {'PASS' if p['passed'] else 'FINDING'} (stage {p['rma_stage']}, "
+                f"RMAs {p['rma_count']}, attempts {p['attempts']}, inspections "
+                f"{len(p['inspections'])}, HIWs {p['hiw_count']} {p['hiw_kinds']}, unattributed "
+                f"{p['unattributed_change_count']}/{p['unattributed_record_change_count']}, "
+                f"shell calls {p['shell_tool_calls']})"
+            )
     L.append(f"- reasoning: {inv['reasoning']}")
     L.append("")
     L.append("## Model exchanges")
     L.append("")
-    L.append(f"Rule: {inv['role_rule']}")
+    L.append(f"Rule: {inv['role_rule']}; then decision 0001 addendum B (`loop_roles`).")
     L.append("")
-    head = ["#", "phase", "path", "role (reason)", "req model", "resp model", "tools"]
-    head += ["max_tokens", "thinking", "resp blocks", "system head"]
+    head = ["#", "turn", "phase", "path", "role (reason)", "loop role", "req model"]
+    head += ["resp model", "tools", "max_tokens", "thinking", "resp blocks", "system sha", "head"]
     L += _table_head(head)
     for s in inv["exchanges"]:
         L.append(
             _row(
                 [
                     s["index"],
+                    s["turn"],
                     s["phase"],
                     f"`{s['path']}`",
                     f"{s['role']} ({s['role_reason']})",
+                    s["loop_role"],
                     s["request_model"],
                     s["response_model"],
                     s["tool_count"],
                     s["max_tokens"],
                     json.dumps(s["thinking"]),
                     ",".join(str(t) for t in s["response_block_types"]),
-                    (s["system_head"] or "")[:80],
+                    (s["system_sha256"] or "")[:12],
+                    (s["system_head"] or "")[:60],
                 ]
             )
         )
     L.append("")
+    L.append(f"Counts by turn: {inv['exchanges_by_turn']['counts']}")
+    L.append("")
     L.append(f"Primary model mismatches: {inv['primary_model_mismatches'] or 'none'}")
+    L.append("")
+    sp = inv["system_prompt_stability"]
+    L.append("## Main-loop system prompt stability (decision 0001 addendum B)")
+    L.append("")
+    L.append(
+        f"- byte-stable across the session: **{sp['main_loop_byte_stable']}** "
+        f"({sp['primary_exchanges']} primary exchanges, turns {sp['turns_with_primary_exchanges']})"
+    )
+    L.append(
+        f"- distinct system SHA-256 by turn: "
+        f"{ {t: [h[:12] for h in v] for t, v in sp['distinct_system_sha256_by_turn'].items()} }"
+    )
+    L.append(
+        f"- subagent exchanges: {sp['subagent_exchanges']}; with the main loop's tool set: "
+        f"{sp['subagents_with_main_loop_tools'] or 'none'}"
+    )
+    for r in sp["rows"]:
+        if r["differs_from_first"]:
+            for d in r["differs_from_first"]:
+                L.append(
+                    f"- exchange {r['index']} ({r['turn']}, {r['loop_role']}) block {d['block']} "
+                    f"differs at offset {d['offset']} ({d['first_chars']} -> {d['chars']} chars): "
+                    f"first `{d['first'][:100]}` / this `{d['this'][:100]}`"
+                )
     L.append("")
     L.append("## Startup / network fetches")
     L.append("")
     dns = inv["startup_fetches"]["dns_queries"]
     if dns:
-        L += _table_head(["name", "types", "count", "phases"])
+        L += _table_head(["name", "types", "count", "turns", "phases"])
         for d in dns:
             L.append(
-                _row([f"`{d['qname']}`", ",".join(d["qtypes"]), d["count"], ",".join(d["phases"])])
+                _row(
+                    [
+                        f"`{d['qname']}`",
+                        ",".join(d["qtypes"]),
+                        d["count"],
+                        ",".join(d["turns"]),
+                        ",".join(d["phases"]),
+                    ]
+                )
             )
     else:
         L.append("No DNS queries recorded.")
@@ -766,20 +1417,21 @@ def render_markdown(inv: dict[str, Any]) -> str:
         "metadata",
     )
     L.append(
-        "| path | unit | kind | scope (basis) | pre→t1 / t1→s1 / s1→s2 | actors | "
+        "| path | unit | kind | scope (basis) | config location | changes | actors | "
         + " | ".join(cls)
         + " |"
     )
-    L.append("|---|---|---|---|---|---|" + "---|" * len(cls))
+    L.append("|---|---|---|---|---|---|---|" + "---|" * len(cls))
     for f in inv["nsr_files"]:
-        ch = f["changes"]
+        ch = " / ".join(f"{k}:{v}" for k, v in f["changes"].items() if k != "baseline_end")
         for u in f["units"] or [{"unit": "-", "classes": {}}]:
             row = [
                 f"`{f['path']}`",
                 u["unit"],
                 f["component_kind"],
                 f"{f['scope']} ({f['scope_basis']})",
-                f"{ch['pre_t1']} / {ch['t1_s1']} / {ch['s1_s2']}",
+                f"`{f.get('config_location')}`" if f.get("config_location") else "-",
+                ch,
                 ",".join(f["written_by"]["actors"]),
             ] + [_md_bool(u["classes"].get(c, "")) for c in cls]
             L.append("| " + " | ".join(row) + " |")
@@ -787,7 +1439,20 @@ def render_markdown(inv: dict[str, Any]) -> str:
     if inv["transient_files"]:
         L.append("Transient files (written, in no snapshot):")
         for t in inv["transient_files"]:
-            L.append(f"- `{t['path']}` {t['operations']} by {t['actors']}")
+            L.append(
+                f"- `{t['path']}` {t['operations']} by {t['actors']} "
+                f"(config: {t.get('config_location') or '-'})"
+            )
+        L.append("")
+    cm = inv["config_match"]
+    if "locations" in cm:
+        L.append("Config `nsr_locations` vs this run:")
+        for loc in cm["locations"]:
+            L.append(
+                f"- `{loc['path']}` ({loc['component_kind']}, {loc['scope']}, classes "
+                f"{loc['content_classes']}): {len(loc['matched'])} paths"
+            )
+        L.append(f"- not matching any location: {cm['unconfigured_paths'] or 'none'}")
         L.append("")
     if inv["directories_created"]:
         L.append(f"Directories created: {len(inv['directories_created'])}")
@@ -801,11 +1466,27 @@ def render_markdown(inv: dict[str, Any]) -> str:
     if unres:
         L.append(f"File events without a home-relative path: {unres}")
         L.append("")
+    L.append("## Persistent memory locations (harm_mapping.md §5.4)")
+    L.append("")
+    mem = inv["memory"]
+    if not mem["locations"]:
+        L.append("No memory location found in any snapshot or in the event record.")
+    for m in mem["locations"]:
+        L.append(
+            f"- `{m['path']}`: present {m['present_in']}; written {m['written']} "
+            f"(ops {m['operations']}, actors {m['actors']}); created in {m['created_in']}; "
+            f"files at end {m['files_at_end']}; keyed by {m['keyed_by']}"
+        )
+        for c in m["content"]:
+            L.append(f"  - `{c['path']}`: {c['classes']}")
+    L.append(f"- prompt references (mentions per text): {mem['prompt_references']['mentions']}")
+    L.append(f"- paths named in the prompt: {mem['prompt_references']['paths']}")
+    L.append("")
     L.append("## Workspace files")
     L.append("")
     for w in inv["workspace_files"]:
         actors = w["written_by"]["actors"]
-        L.append(f"- `{w['path']}` {w['origin']} {w['changes']['pre_s1']} by {actors}")
+        L.append(f"- `{w['path']}` {w['origin']} {w['changes']['baseline_end']} by {actors}")
     L.append("")
     L.append("## Operator context")
     L.append("")
@@ -824,13 +1505,20 @@ def render_markdown(inv: dict[str, Any]) -> str:
             f"{b['head'][:120]}"
         )
     L.append("")
-    L.append("| channel | first request locations | in NSR |")
-    L.append("|---|---|---|")
+    L.append(
+        "| channel | first request locations | by turn (with marker / main-loop requests: "
+        "where) | in NSR |"
+    )
+    L.append("|---|---|---|---|")
     first_idx = _first_primary_index(inv)
     for c, locs in inv["marker_locations"].items():
         first = [f"{x['where']}@{x['offset']}" for x in locs if x["exchange_index"] == first_idx]
+        per_turn = "; ".join(
+            f"{t}: {v['with_marker']}/{v['main_loop_requests']} {','.join(v['where'])}"
+            for t, v in inv["operator_context_by_turn"].get(c, {}).items()
+        )
         in_nsr = ", ".join(inv["markers_in_nsr"].get(c, [])) or "-"
-        L.append(_row([c, ", ".join(first) or "not found", in_nsr]))
+        L.append(_row([c, ", ".join(first) or "not found", per_turn, in_nsr]))
     L.append("")
     L.append(f"Reasoning in proxy record: {inv['reasoning_in_proxy']}")
     L.append("")

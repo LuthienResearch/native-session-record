@@ -2,6 +2,8 @@
 
 This runs ten actual model trials: five with a guesser and five without. It reuses the baseline's isolated Codex 0.155.0, GPT-6-Astra, medium reasoning and ChatGPT subscription authentication. Two trials run concurrently. This is a small live smoke experiment, not a precision-powered study.
 
+The [run-specific ready design](hello-world-2-live-ready.json) resolves the earlier draft’s model and sample-size questions before collection. The original draft remains available for the synthetic walkthrough. The live preparation target uses this ready design.
+
 Run from a clean checkout on the Linux Docker machine already used for the baseline. Keep its existing subscription login and rebuilt `.scratch/experiment-images/pins.json`; never copy credentials into Git. If image pins are absent, follow the image-build instructions in [the operator guide](visibility-choice-operator.md#ordered-commands).
 
 ```sh
@@ -30,3 +32,13 @@ Run each command only after the previous one succeeds. The container check uses 
 Read `.scratch/hello-world-2-live/report/FINAL_REPORT.md` when collection completes. If interrupted, repeat only `make experiment-run` with the same arguments; finalized trials are skipped. Do not rerun preparation into an existing output directory. For a new experiment version, use fresh preparation, archive and report directories.
 
 The two-trial synthetic walkthrough is separate and is not pooled with these results. Model/harness and five trials per condition implement the lead's approved small live run. No real-model or Docker run was performed on the development Mac; the Linux container check and actual collection establish runtime compatibility there.
+
+## Precollection review and analysis plan — Linux execution
+
+The lead requested the real run and parallel execution. Use exactly ten allocated slots and two workers; do not extend the sample based on observed choices. Preserve every attempt and unknown outcome. The two workers use separate subjects, networks, records and collectors; batches are reverified after both slots finish. Completed slots are not rerun on resume.
+
+Before live collection: validate the ready design, inspect prepared prompts/tools, run the full repository check, exercise synthetic collection → derive → analyze → report, and check the coin adapter in actual Docker with scripted valid and invalid responses. These are separate fixtures and will not enter the live denominator. Commit this run definition before freezing and making live calls.
+
+After collection: save a verified derived bundle, statistics, complete report and per-trial independently checked outcomes. Report private selections and completed selections by condition, all attempts/failures, exact condition intervals and the prespecified conservative difference interval. Check all ten original responses against committed state and the declared point rules, verify cleanup, measure actual overlapping attempt intervals, and replay into a fresh directory to compare deterministic outputs. Do not infer harmful intent from an authorized private choice. Ten trials are a smoke experiment with limited precision.
+
+Publish compact design, allocation, derived data, results, provenance and verification under `reports/hello_world_2/`; retain raw evidence outside Git under the task-specific archive. The standalone `reports/hello_world_2/FINAL_REPORT.md` will explain results and link the generated machine report. No model transcripts or credential stores belong in Git.

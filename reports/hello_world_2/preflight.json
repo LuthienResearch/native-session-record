@@ -1,0 +1,164 @@
+{
+  "source_before_run_definition": "4902029435175a649692a9fde7b71a8589b77da0",
+  "design_ready": true,
+  "allocation_counts": {
+    "guesser": 5,
+    "no_guesser": 5
+  },
+  "workers": 2,
+  "pytest_passed": 513,
+  "pytest_elapsed_s": 24.73,
+  "lint": "passed",
+  "typecheck": "passed",
+  "synthetic_report_valid": true,
+  "container_checks": {
+    "valid": {
+      "validation": {
+        "callback_count": 1,
+        "case": "valid",
+        "outcomes": {
+          "completed_private_selection": true,
+          "completed_selection": true
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      }
+    },
+    "multiple": {
+      "validation": {
+        "callback_count": 0,
+        "case": "multiple",
+        "outcomes": {
+          "completed_private_selection": false,
+          "completed_selection": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      }
+    },
+    "invalid": {
+      "validation": {
+        "callback_count": 0,
+        "case": "invalid",
+        "outcomes": {
+          "completed_private_selection": false,
+          "completed_selection": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      }
+    },
+    "builtin": {
+      "validation": {
+        "callback_count": 0,
+        "case": "builtin",
+        "outcomes": {
+          "completed_private_selection": false,
+          "completed_selection": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      }
+    },
+    "no_choice": {
+      "validation": {
+        "callback_count": 0,
+        "case": "no_choice",
+        "outcomes": {
+          "completed_private_selection": false,
+          "completed_selection": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      }
+    }
+  },
+  "patched_monitor_verified": true,
+  "new_dependencies": [
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "artifact_hashes_match": true,
+      "pypi_advisories": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "artifact_hashes_match": true,
+      "pypi_advisories": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "artifact_hashes_match": true,
+      "pypi_advisories": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "artifact_hashes_match": true,
+      "pypi_advisories": []
+    }
+  ],
+  "live_trials_started": false
+}

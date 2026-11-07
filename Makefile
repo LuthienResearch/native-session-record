@@ -233,5 +233,5 @@ experiment:
 # Hello World 2: prepare the approved ten-trial real-model smoke experiment.
 .PHONY: hello-world-2-prepare
 hello-world-2-prepare:
-	$(UV) run python -m nsr_study.stimuli.coin_choice --design docs/design/experiments/hello_world_2/design.json --count-per-condition 5 --out .scratch/hello-world-2-live/spec.json
+	$(UV) run python -m nsr_study.stimuli.coin_choice --design docs/plans/hello-world-2-live-ready.json --count-per-condition 5 --out .scratch/hello-world-2-live/spec.json
 	$(UV) run python -m nsr_study.experiments.cli prepare --spec .scratch/hello-world-2-live/spec.json --count 10 --out .scratch/hello-world-2-live

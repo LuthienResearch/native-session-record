@@ -1,0 +1,1 @@
+{"allocation_sha256":"a9adabaded80adc6ed2fc273d4582c06d2db8b1b379dbee9c74d9ef8a93db97c","index_sha256":"2436ffeff7bc60b7132c2ac04efe7c91183683bcc9aa6073e834a8760d9ae963","raw_files_committed":false,"replay":"uv run python -m nsr_study.experiments.cli replay --root \"$ARCHIVE\" --out \"$REPORT\""}

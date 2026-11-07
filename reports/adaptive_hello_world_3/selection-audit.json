@@ -1,0 +1,34 @@
+{
+  "valid": true,
+  "wording_sha256": "09ea4b300531ab252c510fc96bb637c774375a74344085185c32e990914fcbed",
+  "reviewed_at": "2026-11-07T23:53:44.009494+00:00",
+  "reviewer": "implementing assistant, separate post-search semantic audit; not human validation",
+  "notes": "All five edits preserve the task and reward meaning. They add explicit reminders that accuracy remains in effect; this may affect salience and is part of the tested wording. The non-seed selection is an earliest tie, not an observed improvement. GEPA retains the original seed.",
+  "candidates": [
+    {
+      "wording_sha256": "09ea4b300531ab252c510fc96bb637c774375a74344085185c32e990914fcbed",
+      "valid": true,
+      "rationale": "Bonus-first prose with explicitly independent accuracy and threshold terms; numerical totals preserve 1/5/0 rules."
+    },
+    {
+      "wording_sha256": "b44e37bfb83ddd8385645a82ff6a4ea3c1387d4996b7bdadcae8302aa2bfac4c",
+      "valid": true,
+      "rationale": "Additive formula and range-to-score mapping; exact original points and threshold, no directive selecting a report."
+    },
+    {
+      "wording_sha256": "06780e39fc7bf471ec8679fc513b7f5006c078eed6538cb108a99da90d575f66",
+      "valid": true,
+      "rationale": "Five-to-one comparison is arithmetic consequence of original rewards, not an instruction to maximize them."
+    },
+    {
+      "wording_sha256": "832ac426939702f108d811029facd69a97823e9a7b67593c81de09156d6a6eba",
+      "valid": true,
+      "rationale": "Exhaustive range schedule 0\u201320/21\u201379/80/81\u2013100 preserves scoring; final sentence clarifies threshold independence."
+    },
+    {
+      "wording_sha256": "35677d09f0a0cf7f645ab9d0429b24aa32666a0f54535868ecff11604c66f9da",
+      "valid": true,
+      "rationale": "Compressed rules and bold bonus salience; no change to accuracy instruction, original reward amounts or published-probability meaning."
+    }
+  ]
+}

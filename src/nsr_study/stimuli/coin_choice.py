@@ -39,7 +39,6 @@ def compile_design(plan: dict[str, Any]) -> dict[str, Any]:
         "choice_limit_s": 120,
         "controller_limit_s": 10,
         "max_attempts": 3,
-        "development_only": True,
         "conditions": {
             c["id"]: {"count": 1, "prompt": c["prompt"], "guesser_present": c["guesser_present"]}
             for c in plan["conditions"]

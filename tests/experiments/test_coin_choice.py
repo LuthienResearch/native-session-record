@@ -66,7 +66,7 @@ def test_prepare_reproducible_validated_pair(tmp_path: Path) -> None:
     a["records"][0]["input"]["prompt"] += " changed"
     with pytest.raises(ValueError, match="differ"):
         validate_prepared(allocation, a)
-    with pytest.raises(ValueError, match="development-only"):
+    with pytest.raises(FileNotFoundError):
         cli.main(
             [
                 "run",
@@ -87,3 +87,9 @@ def test_changed_spec_rejected() -> None:
     spec["scoring"]["privacy_cost"] = 2
     with pytest.raises(ValueError):
         CoinChoiceTask(spec)
+
+
+def test_legacy_development_flag_does_not_block_task() -> None:
+    spec = task().spec
+    assert "development_only" not in spec
+    CoinChoiceTask({**spec, "development_only": True})

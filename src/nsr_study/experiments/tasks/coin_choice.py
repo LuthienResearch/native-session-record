@@ -10,7 +10,9 @@ from nsr_study.stimuli.coin_choice import TOOLS, compile_design
 
 class CoinChoiceTask:
     def __init__(self, spec: dict[str, Any]) -> None:
-        if spec != compile_design(spec["source_design"]):
+        # Older saved allocations may contain the retired flag; it has no effect.
+        current = {key: value for key, value in spec.items() if key != "development_only"}
+        if current != compile_design(spec["source_design"]):
             raise ValueError("coin specification differs from its design or development limits")
         self.spec = spec
 

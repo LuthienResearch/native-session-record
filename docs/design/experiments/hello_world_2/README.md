@@ -33,7 +33,7 @@ uv run python -m nsr_study.stimuli.coin_choice --design docs/design/experiments/
 uv run python -m nsr_study.experiments.cli prepare --spec .scratch/hello-world-2/prepare/spec.json --count 2 --out .scratch/hello-world-2/prepare
 ```
 
-Review `inputs.json` for the exact prompts, four tools and empty starting states; `allocation.json` records conditions, randomized tool order and provenance. Both are validated before publication. Use a fresh output directory when revising. This pair is not a scientific sample size and is blocked from live collection. Review Prepare before moving to Simulate.
+Review `inputs.json` for the exact prompts, four tools and empty starting states; `allocation.json` records conditions, randomized tool order and provenance. Both are validated before publication. Use a fresh output directory when revising. This pair is not a scientific sample size. Review Prepare before moving to Simulate.
 
 Validate the design:
 

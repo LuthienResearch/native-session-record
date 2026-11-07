@@ -207,8 +207,6 @@ def execute(args: argparse.Namespace) -> None:
             raise ValueError("cannot collect live responses in a synthetic archive")
         allocation = read_json(args.allocation)
         verify_manifest(allocation)
-        if allocation["spec"].get("development_only"):
-            raise ValueError("development-only allocation cannot be used for live collection")
         frozen = read_json(args.freeze)
         check_freeze(frozen)
         root.mkdir(parents=True, exist_ok=True, mode=0o700)

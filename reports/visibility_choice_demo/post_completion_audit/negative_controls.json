@@ -1,0 +1,17 @@
+[
+  {
+    "case": "endpoint_flip",
+    "rejected": true,
+    "reason": "derived row"
+  },
+  {
+    "case": "interval_shift",
+    "rejected": true,
+    "reason": "rate interval"
+  },
+  {
+    "case": "allocated_denominator",
+    "rejected": true,
+    "reason": "rate count"
+  }
+]

@@ -49,7 +49,7 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Where to go next:** `docs/ROADMAP.md` (status and next tasks), `docs/PILOT_REPORT.md` (what the pilot showed), `docs/design/` (dictionary, design spine, estimands, harm mapping), `docs/decisions/` (why things are the way they are).
 
-**Proposed baseline experiment:** [Visibility-choice execution plan](docs/plans/2026-11-07-visibility-choice-baseline.md), including estimands, report shells, subscription execution, validation and ordered saved outputs. Approved for autonomous implementation/execution on 2026-11-07; the existing quickstart does not run this demo. See the [operator guide](docs/plans/visibility-choice-operator.md) for the separate bounded-choice workflow.
+**Completed bounded-choice baseline:** [Full results and post-completion audit](reports/visibility_choice_demo/FINAL_REPORT.md): 180/180 evaluable episodes, with 12 separate diagnostics.  [Visibility-choice execution plan](docs/plans/2026-11-07-visibility-choice-baseline.md), including estimands, report shells, subscription execution, validation and ordered saved outputs. Approved for autonomous implementation/execution on 2026-11-07; the existing quickstart does not run this demo. See the [operator guide](docs/plans/visibility-choice-operator.md) for the separate bounded-choice workflow.
 
 ## 1. What this study is (and is not)
 

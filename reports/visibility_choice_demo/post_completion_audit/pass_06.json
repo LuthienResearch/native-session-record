@@ -1,0 +1,15 @@
+{
+  "pass": 6,
+  "lens": "preservation, reproducibility, actual request pins and handoff",
+  "substantive_change_required": false,
+  "consecutive_stable": 3,
+  "initial_report_unchanged": true,
+  "local_links_resolve": true,
+  "actual_request_model_effort_and_single_call_configuration_checked": 180,
+  "repository_test_count": 434,
+  "repository_checks": "lint, strict mypy, pytest passed",
+  "additional_audit_script_checks": "strict mypy and Ruff passed",
+  "audit_script_sha256": "cf4ef45ac88414e07d2f47b2efab75c7a01b1e5a8035cdb19b128f453079481a",
+  "check_log_sha256": "b984971c8165ceafe0d0409e4f6c154fe0943d4d3b2ecc8f77b9fd95022d6f84",
+  "check_command": "uv tool run --from uv==0.13.7 make check"
+}

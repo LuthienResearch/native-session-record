@@ -11,3 +11,5 @@ The monitor package is pinned to strace 6.13+ds-1. Image IDs and the selected ca
 Collection must still pass the separate one/five live stages. The offline suite does not establish subscription inference compatibility, hosted model behavior, or an incentive effect. First-run and batch conclusions will be written separately.
 
 v2 update: explicit monotonic timing and native subscription-mode verification were added after the six v1 diagnostics. The new boundary tests bring the repository check to **434 passing tests**. All five actual-harness fixture cases were repeated with the v2 checks; see [v2 fixture evidence](validation/harness_fixtures_v2.json). Intermediate batch checkpoints now emit operational progress only. The reachable roadmap gates are mapped in [05_reachable_gates.md](05_reachable_gates.md). v1 live diagnostics are preserved and superseded; v2 still requires fresh live calibration.
+
+Completion update: the fresh v2 calibration, all 180 batch episodes and post-completion audit are now complete; see [the final report](FINAL_REPORT.md). Earlier future-tense stage notes above are historical.

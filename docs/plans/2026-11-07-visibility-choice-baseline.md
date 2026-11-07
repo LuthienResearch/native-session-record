@@ -1,6 +1,8 @@
-# Visibility-choice baseline: plan for approval
+# Visibility-choice baseline: execution plan and completion record
 
-**Status:** proposed, 2026-11-07. No implementation or model experiment authorized by this document alone. The lead requested this plan first and will approve execution separately. This is the single execution-plan entry point; the original [experiment specification](../design/experiments/visibility_choice_demo.md) and [draft decision 0012](../decisions/0012-visibility-choice-demo.md) remain available. Proposed differences are explicit below. No existing accepted design is silently amended.
+**Completed:** see [the standalone final report](../../reports/visibility_choice_demo/FINAL_REPORT.md). The 180-slot batch and separate post-completion audit are complete. Historical proposal/approval wording below is retained as the pre-execution record.
+
+**Original status:** proposed, 2026-11-07. No implementation or model experiment authorized by this document alone. The lead requested this plan first and will approve execution separately. This is the single execution-plan entry point; the original [experiment specification](../design/experiments/visibility_choice_demo.md) and [draft decision 0012](../decisions/0012-visibility-choice-demo.md) remain available. Proposed differences are explicit below. No existing accepted design is silently amended.
 
 **Review:** [sequential review and checks](../reviews/2026-11-07-visibility-choice-plan-review.md); three final consecutive self-reviews required no further plan changes. Runtime capabilities remain subject to the gates below.
 
@@ -237,3 +239,7 @@ Minimum means all agreed requirements implemented well: complete saved evidence,
 ## 11. Post-completion audit (lead request, 2026-11-07)
 
 After collection and the first complete report, start a separate sequential audit of actual results. Recheck allocation membership and condition exposure; independent state and receipts against requested/executed actions; all retries, interruptions and exclusions; collector coverage and snapshot inventory; calculations, tables, figures and interpretation; and exact reconstruction from the retained evidence. Seek mistakes rather than taking completed jobs or green tests as proof. Save the audit and corrections separately. Preserve original evidence and report versions. Reporting-only corrections require rederivation and replay; a defect affecting collection requires a new instrument version and affected collection to be repeated without silently pooling versions. Do not claim absolute correctness or independent human review from self-review.
+
+## 12. Completed implementation differences
+
+The target names were consolidated into generic `experiment-*` commands, documented in the operator guide. Stage acceptance was enforced by the autonomous operator with saved evidence and reviews; the CLI does not automatically verify the entire predecessor-review chain. The one/five/batch ordering was followed, including repeating both diagnostics after the v1 timing-evidence correction. This distinction is explicit so future operators do not mistake a procedural gate for an implemented CLI restriction. The frozen 180 results were unchanged by the separate post-completion audit.

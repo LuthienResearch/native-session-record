@@ -1,0 +1,11 @@
+{
+  "pass": 5,
+  "lens": "numerical tables, figure and interpretation",
+  "substantive_change_required": false,
+  "consecutive_stable": 2,
+  "all_reported_flow_and_rate_cells_independently_checked": true,
+  "both_contrast_rows_recomputed": true,
+  "five_evidence_rows_reconciled": true,
+  "inconclusive_primary_contrast_preserved": true,
+  "scope_and_generalization_limits_present": true
+}

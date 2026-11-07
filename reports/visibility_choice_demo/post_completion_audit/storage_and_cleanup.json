@@ -1,0 +1,31 @@
+{
+  "raw_archives": {
+    "visibility_choice_demo_20261107_v1": {
+      "bytes": 8867788,
+      "files": 236,
+      "attempt_manifests": 6
+    },
+    "visibility_choice_demo_20261107_v2": {
+      "bytes": 8879738,
+      "files": 254,
+      "attempt_manifests": 6
+    },
+    "visibility_choice_demo_20261107_batch_v2": {
+      "bytes": 262347206,
+      "files": 7392,
+      "attempt_manifests": 180
+    }
+  },
+  "export_bytes_at_check": 1368304,
+  "largest_export_bytes": 201971,
+  "export_file_count_at_check": 86,
+  "export_extensions": [
+    ".json",
+    ".md",
+    ".svg"
+  ],
+  "credential_field_and_host_path_scan": "pass",
+  "task_resources_absent": true,
+  "figure_visually_reviewed": true,
+  "figure_svg_identical": true
+}

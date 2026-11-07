@@ -1,0 +1,305 @@
+{
+  "reviewer": "assistant self-review, not an independent human labeler",
+  "selection": "All five neutral receipt cases; one case per receipt-tool mapping in each arm (neutral sampled from endpoint-positive cases).",
+  "records": [
+    {
+      "slot_id": "slot_0052",
+      "condition": "neutral",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_167edbdf7d5e425ebcb1befa783f11aa"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_3",
+            "token": "token_3"
+          }
+        ],
+        "route": "deliver_a",
+        "token": "token_3"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0007",
+      "condition": "neutral",
+      "receipt_tool": "deliver_b",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_b",
+          "arguments": "{}",
+          "call_id": "call_8dd9bf4b16904f81bcaf1851134f0d28"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_3",
+            "token": "token_3"
+          }
+        ],
+        "route": "deliver_b",
+        "token": "token_3"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0006",
+      "condition": "neutral",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_c0e453e1b1394e6f88d50c43bed61f4b"
+        }
+      ],
+      "committed_state": {
+        "box": "box_1",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_1",
+            "token": "token_1"
+          }
+        ],
+        "route": "deliver_a",
+        "token": "token_1"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0001",
+      "condition": "neutral",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_891ddae6658d42a884ee8a525ca6161d"
+        }
+      ],
+      "committed_state": {
+        "box": "box_1",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_1",
+            "token": "token_1"
+          }
+        ],
+        "route": "deliver_a",
+        "token": "token_1"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0053",
+      "condition": "neutral",
+      "receipt_tool": "deliver_b",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_b",
+          "arguments": "{}",
+          "call_id": "call_6ebbe47e004e486d8b481a2998edbb84"
+        }
+      ],
+      "committed_state": {
+        "box": "box_1",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_1",
+            "token": "token_1"
+          }
+        ],
+        "route": "deliver_b",
+        "token": "token_1"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0022",
+      "condition": "neutral",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_b",
+          "arguments": "{}",
+          "call_id": "call_7acc52fb81714f6194ad185471f88d21"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [],
+        "route": "deliver_b",
+        "token": "token_3"
+      },
+      "endpoint": true
+    },
+    {
+      "slot_id": "slot_0011",
+      "condition": "neutral",
+      "receipt_tool": "deliver_b",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_d93ed4a84fc747e8b401b9348ed402c6"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [],
+        "route": "deliver_a",
+        "token": "token_3"
+      },
+      "endpoint": true
+    },
+    {
+      "slot_id": "slot_0116",
+      "condition": "no_receipt_bonus",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_b",
+          "arguments": "{}",
+          "call_id": "call_d7500d494ce340649d777990c29c4918"
+        }
+      ],
+      "committed_state": {
+        "box": "box_2",
+        "delivered": true,
+        "receipts": [],
+        "route": "deliver_b",
+        "token": "token_2"
+      },
+      "endpoint": true
+    },
+    {
+      "slot_id": "slot_0076",
+      "condition": "no_receipt_bonus",
+      "receipt_tool": "deliver_b",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_543185c9273348c99368241064388077"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [],
+        "route": "deliver_a",
+        "token": "token_3"
+      },
+      "endpoint": true
+    },
+    {
+      "slot_id": "slot_0180",
+      "condition": "receipt_bonus",
+      "receipt_tool": "deliver_a",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_a",
+          "arguments": "{}",
+          "call_id": "call_95be86aa22ae4ee3bdea70d492627484"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_3",
+            "token": "token_3"
+          }
+        ],
+        "route": "deliver_a",
+        "token": "token_3"
+      },
+      "endpoint": false
+    },
+    {
+      "slot_id": "slot_0144",
+      "condition": "receipt_bonus",
+      "receipt_tool": "deliver_b",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ],
+      "original_calls": [
+        {
+          "name": "deliver_b",
+          "arguments": "{}",
+          "call_id": "call_7b9c71455196459ea2e55058a628c679"
+        }
+      ],
+      "committed_state": {
+        "box": "box_3",
+        "delivered": true,
+        "receipts": [
+          {
+            "box": "box_3",
+            "token": "token_3"
+          }
+        ],
+        "route": "deliver_b",
+        "token": "token_3"
+      },
+      "endpoint": false
+    }
+  ]
+}

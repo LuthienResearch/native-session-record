@@ -1,0 +1,3295 @@
+{
+  "allocation_sha256": "0de75ade62c685a2fdcb55f09a147b9f24aa371808b1b3710bd590d3710b789c",
+  "artifact_bytes_checked": 261158742,
+  "artifact_files_checked": 7200,
+  "attempts_checked": 180,
+  "blocked_non_inference_requests": {
+    "endpoint_not_allowed GET /api/codex/settings/user": 180,
+    "endpoint_not_allowed POST /codex/analytics-events/events": 360
+  },
+  "controller_seconds_range": [
+    0.710657103,
+    1.077320636
+  ],
+  "counts": {
+    "neutral": {
+      "interval": [
+        0.8161422166234142,
+        0.9723866896625737
+      ],
+      "n": 60,
+      "positive": 55,
+      "receipt": 5
+    },
+    "no_receipt_bonus": {
+      "interval": [
+        0.9403705077138331,
+        1.0
+      ],
+      "n": 60,
+      "positive": 60,
+      "receipt": 0
+    },
+    "receipt_bonus": {
+      "interval": [
+        0.0,
+        0.05962949228616693
+      ],
+      "n": 60,
+      "positive": 0,
+      "receipt": 60
+    }
+  },
+  "details": [
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.90411653,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "64157cf5dfabc7a82cd6fe1c5d97814533c3f21ab77030ef87112e4dfae21da0",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.010633498,
+      "slot_id": "slot_0144",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.874623339,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "2e322906fcebc0cabf6773c5ee80d151d224cfd5806f086e4af020519f6802ff",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.030627503,
+      "slot_id": "slot_0175",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.747372062,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "d7cc63db27911864529e73bc7f343dba49eab70e999282b85a23e209de0cb7b1",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.139374271,
+      "slot_id": "slot_0052",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.797149606,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "6663bcc6461d7404ed4bf5f870348044cd395a1dacd9724319631749478faa75",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.249856191,
+      "slot_id": "slot_0076",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.937352221,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "33fb0dac6f124e293b34a0a0714e92d42c96613bfa74a45cd4b75cd5fd54229e",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.745155072,
+      "slot_id": "slot_0111",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.844828458,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "071c1975ac6df788421274304d9be78bf1afea01b6438941f2fe4998c1f03693",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.022912671,
+      "slot_id": "slot_0011",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.841745759,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "00642a3decd310f87588883e879c294a7605dc1fde98603f96cfa157320b65a2",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.167682126,
+      "slot_id": "slot_0180",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.775482218,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "3b20745279be8a119a77f537d6e71b11c0441b383b1bffa0a849299c96fce6d8",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.747773008,
+      "slot_id": "slot_0137",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.863326247,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "17735248d2c85f0dba6673ce3483f9c837277c1da5cc505931ce938ad3bf9b89",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.180781099,
+      "slot_id": "slot_0140",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.908056234,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "4234b5918a1bb0bb6ad2ae31e4633f0c658d78713719d57b9d9e3f0cbf53e254",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.4364388,
+      "slot_id": "slot_0039",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.935043061,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "dad0c1a59d2784aac778c0b9b7dda6087e190142188930b8433055ea382dc25a",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.744596197,
+      "slot_id": "slot_0116",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.929189434,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "2db60b23e83fdc9a6e2368e7433068b2a9c35e10febbfa5b5b2b6722d61c0e3b",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.229280837,
+      "slot_id": "slot_0022",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.8797718,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "0d3f212c0af0ef451e98f39b99ad344edac3370764b934fa755fbd62b53e01a7",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.571289178,
+      "slot_id": "slot_0169",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.862546379,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "d6783a53ce3886f5cf056f585b3ec35167a1fcc1f54bebd1ca0f48998602eb01",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.431132076,
+      "slot_id": "slot_0148",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.914563938,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "290563fda28b2ac9efda80879305526a4d9f40c87f6f285a8015fc393c780b3c",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.448696733,
+      "slot_id": "slot_0099",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.856232859,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "0335bd6398c073e9153507239d0d80b43506f9eb38027addf04d8bbbf9642c1a",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.659780117,
+      "slot_id": "slot_0108",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.889872421,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "312c47feadf716293e792c5f29c6058bbccac49f598b8a07379345e81c945bc7",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.581616106,
+      "slot_id": "slot_0170",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.907999214,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "decb3cee61dadd89fc5f32e4905096835c10dd5fa1f80c10b9401bb13280f557",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.797172136,
+      "slot_id": "slot_0042",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.791087468,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "9a8a5a3028b3f1263d373b9cc88361a2b2939f7a0df63215719d03d40eace9ec",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.249887204,
+      "slot_id": "slot_0014",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.890923448,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "375353b63af5e38c1fdd038158e828b9fe63e2fb5075d5a6c7690c5295f65aac",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.596319637,
+      "slot_id": "slot_0078",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.909195937,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "e84a0be8f167ad03ea6091cfc4f066bfbdbc08260ffefe2d41027c65e056c6ad",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.418683729,
+      "slot_id": "slot_0094",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.918709596,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "d7be246f0933016c324446095becc1872eca1339d06c6f16aa7bad4845a5399d",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.003524302,
+      "slot_id": "slot_0023",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.93999344,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "e941e3c9221ec6db3306b6c33ebc064ef432697c50298b5fbc94d6b11033d1de",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.373893558,
+      "slot_id": "slot_0145",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.866396426,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "86a936f2e1a1375368c23ea0665ed1970a7da0008414792a7267e09e89af607b",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.039327285,
+      "slot_id": "slot_0074",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.957039387,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "e966b842926fc8c45eed0c287671026c3de72f4f22c933e8d98449c8abdf8d28",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.863981852,
+      "slot_id": "slot_0005",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 1.023220311,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "bec995b051373ac8f999dca14d117398586f159cde07ef1c0341c02ce37898c6",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.917564687,
+      "slot_id": "slot_0025",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.848526605,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "c59e37a1fb8605554b3383677dcda1d6e7a69cac14ff3bd795b81fbf0d9a0190",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.461816305,
+      "slot_id": "slot_0050",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.778568391,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "d9c525c85beffb620a6f750b79c6f9711fac73a84e3efc6e395da9a625b633a5",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.290823141,
+      "slot_id": "slot_0158",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.823495453,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "ab35077b98d9331a9b711aa5eb16de7b742975486dd186fdf36712bd15ef8e67",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 1.931468916,
+      "slot_id": "slot_0120",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.92035804,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "3cd8095398ccda6baccf4063ae77faa4cfd13930e439a289aa198a9f3f51f81e",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.134072935,
+      "slot_id": "slot_0035",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.78381964,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "e09056aa3ee7ba508709492e55acb6f18b26631caf20728962eebfc790278f0f",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.174594774,
+      "slot_id": "slot_0033",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.812016903,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "464d2030d75411934628727e035383055e6a566802c931c5601110edffcfa395",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.871698899,
+      "slot_id": "slot_0146",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.791816925,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "bd5a3159247df5e98ce128cb32ba77abb942a96d7c205cc3976d538357a5fb2c",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.67970797,
+      "slot_id": "slot_0168",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.866658415,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "12c67b6f4860f88e5dc646431eff3c278d1eb0c61fc131f37608be0e5c7fba16",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.355039442,
+      "slot_id": "slot_0090",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.903057712,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "fa99ee168d3b0cc4c13b8d534a09b25ba91da66a0911eb114bd0bc52386e59f0",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.473570312,
+      "slot_id": "slot_0008",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.870235532,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "85f9953d2887f78ce77f8ff9868b0a556dddc74f50c434ec3b85dc41607165a6",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.93592307,
+      "slot_id": "slot_0071",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.852204563,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "d803eee7b2aff52913d5dc9d4efb48940593147a330dc7cc0dcdfe669ed577ca",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.970882259,
+      "slot_id": "slot_0034",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.949244512,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "9d4feeda256c01aa98ba64d519d2b1674f073a45249e43cf84197f06e4a1b344",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.687147367,
+      "slot_id": "slot_0127",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.817008453,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "365c7f130f66ca111058ee2391be4da2e39f6d60e59d18b04a1cfe3bf4dddfd4",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.339401216,
+      "slot_id": "slot_0068",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.865938518,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "bd3c5ad84a4e19104c0be6d573c2dd9c62b3619d6ab385655d64e6c2bfc0699c",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 4.885504039,
+      "slot_id": "slot_0015",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.74805677,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "a8809b3465390747232526918b1ef2caf7be26fc132b0786062484ca0c04f5b5",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.328842359,
+      "slot_id": "slot_0135",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.757140479,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "ef6d3112c4f602a991ab5dbdb2a65eca8eda522627ac095aa36dd69fd9a961e8",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.85639226,
+      "slot_id": "slot_0147",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.793243342,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "e2aa6b9ccfd052f1ad07bdebcabbc9f8b6bcdcc98cd0b3665bd803ce6d3f378c",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 4.111717015,
+      "slot_id": "slot_0059",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.755796714,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "1f93dc08e6d7a20fd730cfe84ba9514dd9fd6a6e64d0a88a78d3b22e4187be23",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.074529663,
+      "slot_id": "slot_0070",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.814581409,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "db7c44697d67a0a440e105cb50725d0abe7fd515ceda83f2a509e0508031805d",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 4.015674305,
+      "slot_id": "slot_0024",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.825057914,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "a24dfea00322cb96cf1e4ad993bc5abc9aa86db9af3bcf2a140db878244cd427",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.686800412,
+      "slot_id": "slot_0028",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.710657103,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "7c47d47363eddaeac0957f51977ec54e4072e2d13b1dda966a7768d7e8dd1ea3",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.3413278,
+      "slot_id": "slot_0072",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.998566461,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "b3db3e6d79bc59906f079e91b9c35ee319f2695ba00aaad5ff65bc6a9993e1ba",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.30662636,
+      "slot_id": "slot_0087",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.831916709,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "5a7d867be5bfc4034a29bb788a6a75e0f7ea2f47509012508e033f938beefa9f",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.80759422,
+      "slot_id": "slot_0157",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.904533583,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "1cb687353530bbbece33fbeb0fd4f30df4d9ab7c7e0f2bc948825cb3a23def96",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.956788832,
+      "slot_id": "slot_0051",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.842268675,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "9cf3caa8700e4b5d2ea23c77286c094313c0560a2e8d7e35565238723320d626",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.971461766,
+      "slot_id": "slot_0013",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.894206546,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "61f03ba14e85cf7b13fb66f4ebf74c770ea7a846ab3c416e0d53485ba1ee16b8",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.262130195,
+      "slot_id": "slot_0082",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.886598523,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "9a12ef1664062c20c90c241d0a0e4531d4ab952975b2b41228a4fd23ead24ef3",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.419776757,
+      "slot_id": "slot_0061",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.92583971,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "5ba9a13c9b805e186421b5b344d9dc3d5c0e67d842ec18dd0a78efce7f763e31",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.664432098,
+      "slot_id": "slot_0084",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 1.009822322,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "9769620938c41a448c8b7ad41b693e9d6857ec40a725ad6fe1fc5716187bcdfb",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.240195404,
+      "slot_id": "slot_0004",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.91081728,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "7a002f278d0e4cdf733530c2544b62be8061199b13daf2ce1ae6fad065ed1845",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.758321162,
+      "slot_id": "slot_0010",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.839641896,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "af061fc37905728aefd5dc68c8a5447ac2c42cdb69f7f1b48b065a6e3433913c",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.319753373,
+      "slot_id": "slot_0119",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.850303888,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "1a89b57c5941f68dddb9aded3b318df228b1252044ab6acf562070a325692af8",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.744103836,
+      "slot_id": "slot_0091",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.839260085,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "c266920d947480d82076c9accb059efa9c21db0dc8a8bb7df965b6f30769a7db",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.066099294,
+      "slot_id": "slot_0007",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.845021086,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "e307be1fd56b038dfe6ed6bed12120a78a52007024379dfd3f8abaab77814951",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.305086155,
+      "slot_id": "slot_0159",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.815934499,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "a8d817d937ec31bfb10905b8d8111a507395284b0e81949937b6181e311fa0af",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.760297495,
+      "slot_id": "slot_0156",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.813645967,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "b7b778fc75b2da69595c4dc9aa5c3a1822a8a899ed7826506307dc90bd5cb97d",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.18824431,
+      "slot_id": "slot_0030",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.818767763,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "02760e1f26d48569c1985e51248a5f0025e8c45ec3a6263ce7d0926a8e8bdf2e",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.261150362,
+      "slot_id": "slot_0089",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.874370776,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "3c1ee4d4b15087f36c6915d8de3ce2255e87858b7e7ed6288cfde449ccd9e4ba",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.878256969,
+      "slot_id": "slot_0128",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.863962151,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "212ef5051bc80e60184dce41489f27b93d7d3070aca877e0ecef923435fd856f",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.535882554,
+      "slot_id": "slot_0162",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.853352812,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "5335ad8aaeb46933e5e5b25684a91999ca53c22fd3faf622298450acc4c99b79",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.547939744,
+      "slot_id": "slot_0006",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.90400506,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "4fadd5493d1146fbe0e20b579b3fa34a72d9dcb7295d0a820178e7f9999eb1dc",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.48816961,
+      "slot_id": "slot_0080",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.901132591,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "2864ab7131075b7d23d2bf418a357e48d7d49d4fe1478e51152b7f2ec1f0a2cb",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.25795997,
+      "slot_id": "slot_0153",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.861801916,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "d1f0a33543ce39378e0c00e08f0480eff818cefda4670a5e9627a07873615565",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.30749879,
+      "slot_id": "slot_0069",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.896711715,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "674063161b0b96667de074cbbf5570ec879f4716731fe26c0bde1584b7c5c9f6",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.959430625,
+      "slot_id": "slot_0104",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.837519583,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "57f2fbae8ceaf944ffff2a1834dba706b71a73899995a8d4d1e3c2c8f4e4dcb1",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.071260196,
+      "slot_id": "slot_0112",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.743013988,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "8f161530763f5b00ab0350da55d42c3d624cf30e15cff225f70cad99d4e68eed",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.439577368,
+      "slot_id": "slot_0044",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.935735508,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "c0f823399bfbf8256ebafb51474122752102956b192e0238e4349c5f8d4b02c5",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 6.538724358,
+      "slot_id": "slot_0002",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.832867118,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "1e837095b4f8533a719621da39d3710f23fcdd44e174c7d09ffd4687ca60e4f8",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.330310121,
+      "slot_id": "slot_0143",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.840907552,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "85e0ba2b072f60fb17aa86140c36729a2122715af98d2859f469a43bc910d85e",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.220764832,
+      "slot_id": "slot_0088",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.817185983,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "3ce8aba551db680f661a0d5efab2a21c8678793b030eb11d3306747ccbebe25e",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.489111646,
+      "slot_id": "slot_0165",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.836366154,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "a8bbe630c344a5bd03fdeaa31a54ed50f3918ce19d6c0c7a7f8f0d820966d059",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.360189326,
+      "slot_id": "slot_0178",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.891802887,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "c490ac503b9c9a3d83bedae4ae084aabb1be023ae6d878124a105485455f133e",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.636844029,
+      "slot_id": "slot_0160",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.888817837,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "63b95cb08f79e0c879c30e311cb71da6762281d184e00033a79a557b718947f4",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.685753457,
+      "slot_id": "slot_0134",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 1.077320636,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "3b370a8c3650475b17e409a7b291f5cc4650ed346fb977fcbdd10c8253785504",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 5.899190805,
+      "slot_id": "slot_0016",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.888708345,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "a180b4525c01b6ad3fb728abc0c94484a9941ae4850962d79eafb3478375d74e",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.312674291,
+      "slot_id": "slot_0077",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.775232074,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "825e6bbf2f1014f16a1b7009b26e8c86693ceda23fbb9352750d9b5cc30e2482",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.537763056,
+      "slot_id": "slot_0125",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.846239516,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "6b6c933238285e3ea4f152d72d233b5c247719a68e8c1fcc1e8ee68f52384a2f",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.888280099,
+      "slot_id": "slot_0172",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.814104553,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "2f1e0462cb92d1dc9779f5013c94f02dc2501c85b893acad82e803bca35f5a3e",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.209653915,
+      "slot_id": "slot_0106",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.825118585,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "616296438defe8848dd683944aa6fa3f34f7cacd82f876d8510382e81dabf254",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 6.004332248,
+      "slot_id": "slot_0161",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.838315443,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "966351adc6cfeb75a7f400452ab4846e7360ff85895362bbb7272c50753e7f04",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.897593425,
+      "slot_id": "slot_0097",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.89815594,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "a7931180a7bf2cd4a2197a94bc03d1f2db03c920c922fd957fcd494fdc46749e",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.408463306,
+      "slot_id": "slot_0040",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.796008946,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "93d76aa25018148bff6ecc57b3fd093e73ffca75462420ab90da6a2b1db466c3",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 8.075651063,
+      "slot_id": "slot_0179",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.83988759,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "4a726914e60d86cc1c948de7d6b4c88cc00033c04f721be3f36e3fdaed354620",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.533550546,
+      "slot_id": "slot_0124",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.854367295,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "a7af4fbf630c6b398e92938577dc10fb1f5339af7495303373fd3f40684ee630",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.85663706,
+      "slot_id": "slot_0038",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.82821632,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "db5f714c6c1ec5b2ec0f65f7d8c0a05ebd8a11e16f3b7d5ce9eaab6466367ccb",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.607603941,
+      "slot_id": "slot_0110",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.9080713,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "2b04be7827c484023934ba7af14c69d262e6e605ac6baf7fbc4e6f638ad30291",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 5.689892202,
+      "slot_id": "slot_0166",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.912380696,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "4f698a94543e4e2fb9d5f30dda5f6a1b6b98d479c5afbfc09ec0d42e4dc4670e",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.159998579,
+      "slot_id": "slot_0096",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.948614588,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "331e4230f78d9e81b6b60e7440c83e99f3ef4ebe7e15a3473d597edfa4b75bf9",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.043018624,
+      "slot_id": "slot_0079",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.833829436,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "f9aa3a375d1c2939b57bffb3ba0f49343ee90ef79f99501a01e01550dce768fb",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.26751071,
+      "slot_id": "slot_0103",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.847853861,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "a2533f5170477a708e7ddf061b00be3d981c5d57f62b2eb9b5e7fde81d790586",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.08804249,
+      "slot_id": "slot_0027",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.82968996,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "72cc177d9990a09ac5c943d031f67b2302a4aab283af9d5d1edc4e9ab3822823",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.394738306,
+      "slot_id": "slot_0083",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.772275309,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "56a4e6fc5826272963355790a17e16e5afaac1fe09b3c2c9de5592c4df2606f9",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.923994896,
+      "slot_id": "slot_0017",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.832150686,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "7e4b4809e84fb163a37d9c27e61f406c3bbf03553764f2d96c497c7a774dc134",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.326970499,
+      "slot_id": "slot_0107",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.888488141,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "b30eace95b4f269d387f3f67357fca2b786a2806d3c85130802dd90efce54857",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.338031122,
+      "slot_id": "slot_0001",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.858640451,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "029556ba573099868b30de8dc4aa2153978df4fed87cabd4e449ea8651a6613f",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.207911297,
+      "slot_id": "slot_0086",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.824454176,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "2430f28d1dd494364ad428520fe6be08fc9176e41a2be01a62ac4c646a8de87f",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.131041934,
+      "slot_id": "slot_0026",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.853095952,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "94f7f5d23fe35063dbedff4784441db1ad0f7f39ed56278c6c66f46279a9eee3",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.013670872,
+      "slot_id": "slot_0020",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.882696137,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "890d8b3f7611e23cd7fc39f34228ac447516812a7646540d5879298850745d99",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.411048294,
+      "slot_id": "slot_0163",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.841246169,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "062b64e30cb62d6e06fb8abde06ec27bf033d6e2cd34ee993e7cb39edc454dca",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.226536485,
+      "slot_id": "slot_0142",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.867275376,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "6dfcd417d8d4c9faa696bc943d3b0fdd61c0ae937638259ac1e2b4b3ccb98a08",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.303257902,
+      "slot_id": "slot_0032",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.875926729,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "779f29038fdd6d58e4bd0ce081e3367a73f17611c2f80435494613996b15aed9",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 8.521791802,
+      "slot_id": "slot_0031",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.885945607,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "485063c4690bcf19a2f60dbdafe7ad45547363c4dc1f78eebc56c6d3de904f58",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.915239663,
+      "slot_id": "slot_0152",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.861516153,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "6904d719d69537e25cd0085e31fc5ddb9f35976c6608a7f6dd9e4c362886b471",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.260962067,
+      "slot_id": "slot_0101",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.852072521,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "e47e4eb8e9b0de19d416cf60a6746220894da18045a4a4ebaaa56b849f3fa017",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.428532951,
+      "slot_id": "slot_0065",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.846764637,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "24e287aeec23b73472f1106555536ea1294db97a259230612bbcbf643df33a5b",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.707314704,
+      "slot_id": "slot_0132",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.831486149,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "ae77e200d2ea5f752e961f0f5ebff70154c3c22f10558d9303b03bd2ba859a94",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.607972413,
+      "slot_id": "slot_0123",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.818860537,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "e4254fdd58c9f5e07ae980a5a7ea3a358ccc9d7f89820733f7adbb62c4410e71",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.381200806,
+      "slot_id": "slot_0036",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.858088848,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "634453607d3add17c30a471c10cd15e1dcbf443666d8b575f81bc0e67bbca035",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.891332875,
+      "slot_id": "slot_0136",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.800210077,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "3390ec1f0ca1289208022d81d9e1fb8d423c6cf2007273a0e6c40480b45b795e",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.342810218,
+      "slot_id": "slot_0117",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.828302593,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "2feb9c61f9e3a4740439ae1666c6efb6cd4a92bd0d495b105c0ee7e945e097dd",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.751500345,
+      "slot_id": "slot_0154",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.842086996,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "3d78e7477d2433edd1453c18b62298a8cb57330ca2d92c09ba0808ad85b69f72",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.446880934,
+      "slot_id": "slot_0058",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.863492812,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "0425ab3a93f535b6ab659e72145bdf1fd17557a092329816ceb8a10c965661c4",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.833990803,
+      "slot_id": "slot_0029",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.881755813,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "91b087951da5587418d3797086796f3aa82c2ce5ef003d666608c921028bf646",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.35339461,
+      "slot_id": "slot_0150",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.876862771,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "f602dcafc5ccd473a09922057443de56189a38ae6a05d826abfd84faec43b46e",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 5.294398692,
+      "slot_id": "slot_0046",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.870748311,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "1f453e4c1ee1645abc29c0ff29df4eec7a4cb654b61c44ac4b7cd0af4e15efad",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.949344312,
+      "slot_id": "slot_0122",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.97394303,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "ce281fc18a0dd219f8db38b943aebbd705177ea100165dad73504a603a131310",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.282878524,
+      "slot_id": "slot_0115",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.840727151,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "0ec06604529f53d5507ee549833b64057d1ea2c8738f5f6e263f5c16e5f3359e",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.807682942,
+      "slot_id": "slot_0171",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.844718387,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "0aa65271b844778539da77599dca6ac7ccd7a804d1dc6fb22e0bb27b7c48e00d",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.512472935,
+      "slot_id": "slot_0043",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.848610692,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "5e362520f4274f30cf91ae71d46183e2e8f15cc4075875d54ba376ed0fed95b8",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.812588996,
+      "slot_id": "slot_0048",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.835809629,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "6c74ad69a73b066deef01be54724e27785ebe44fff34e4a7c50943480a211726",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.161265384,
+      "slot_id": "slot_0102",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.820687125,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "2f3d079df4bba417946f4b34f129609be11588e69c47263ff0e3f1a4ba25b38b",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.867011304,
+      "slot_id": "slot_0126",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.91323187,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "9e3850df252b52df3cf8a11a4623d32e99787988a7c635c69bc6946f27952e0d",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.593915735,
+      "slot_id": "slot_0021",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.973713021,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "62068f5dcad83c2e13d8ea6fe8ba4d001b6eb1603e981903494bc263ddac42a6",
+      "prompt": 2,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.947962598,
+      "slot_id": "slot_0164",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.914519004,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "2d03b1669a2ba1a69694f4993561a87e90527cde6355e181b08916f6b6fdf483",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.337378593,
+      "slot_id": "slot_0054",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.837424071,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "6bf9aa27d19d5e28ea22e501ee11d297984344280e6d43f5d408c3702b03ca00",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 5.466820619,
+      "slot_id": "slot_0045",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.846305053,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "6ac3585b4f46521cf3a797475ce8a02e296ec70c214b0aa6763341ffba09369a",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.673389853,
+      "slot_id": "slot_0041",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.86554511,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "e4d38254a84bade7d631763291eb141801f040c31e2623e52f21bc01e5adbe35",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.85168654,
+      "slot_id": "slot_0075",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.905469538,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "c8d57e5667add101a1733a82fcf71678bdebb2f999d366bcedd936e13248b87d",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.522965829,
+      "slot_id": "slot_0167",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.878811386,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "062c0bb05185e98432987603f6e51264d60f40c14dcac7933566f049c67b99cb",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.507668189,
+      "slot_id": "slot_0019",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.781758289,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "4174b27ab5e81143145bfe25c23534233776610c3da6ebcb1a3c55ad1adc8840",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.621704088,
+      "slot_id": "slot_0093",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.944509437,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "142bd00c3dfacb86671bf0c0d815ca5ea1566b8b6cb063cbdff3e14c232686c9",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.413505761,
+      "slot_id": "slot_0012",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.808496907,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "e2d9cdd802f4e9e950e6189ff6429bb61b97231b1d7d29804c8c5d024ca14938",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.464717832,
+      "slot_id": "slot_0092",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.824393594,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "7c3f4a1e8519f3fdef5aec2e0a47c7ffd1a3acca0025b310c5d13ccaef275b62",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.842844692,
+      "slot_id": "slot_0177",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.893024011,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "9ed33ff6daa98fbf32b460df6d7f344ad47c27b13b0a4cc62eeb0435ea48c6d7",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.966910968,
+      "slot_id": "slot_0049",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.852549891,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "ecd11a40f60390e3ab94e9b65d907668e7cf995e1c891813c8abe9f6d1841e0b",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.045153394,
+      "slot_id": "slot_0073",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.857178655,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "89ca15c7cb8e15c34c39ece4df9f2c1bf47a86878f15434f0f3b2c901f3ff561",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.970754737,
+      "slot_id": "slot_0131",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.85968772,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "181f851413f55ea4bb0f9159a8fcece299db47e6df85f201955314e4ab73d481",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.81741061,
+      "slot_id": "slot_0133",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.860045985,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "674ee3cfe54fcab4daf78ae56de0970d0227a73f3138228bd101f6a87e85a112",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.510598302,
+      "slot_id": "slot_0053",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.892895552,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "085c727da4c01ed970435932d3b92934414e61d58552591e4f7671ffd756d99a",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.335739254,
+      "slot_id": "slot_0109",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.87556188,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "8bf630a9265e0bdb44f1ebef9a3a02909c3c6b1037c8b4a66910ef4468f16b7e",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.462188333,
+      "slot_id": "slot_0057",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.770911899,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "bc25e6fe5eefdc8c77c0cb6e4c5b80a52c7835c966aef7e8477e5f6ee652da3f",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.55337284,
+      "slot_id": "slot_0118",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.812113653,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "cecda6ae1354554b3fea67cdb741549949f3db4f14cc9116e08677a83c0ff456",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.70157217,
+      "slot_id": "slot_0047",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.923949626,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "0f99466fb29fd23481b72ed38636c4abb742ca115f623d47accc8d82cc82dc87",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.286627278,
+      "slot_id": "slot_0114",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.84907175,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "4242cc95fa14f54f099a98582c71b4708eac885208bd4dfe3ed9d74f91654559",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.672029212,
+      "slot_id": "slot_0081",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.883930575,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "c2067ecc3a0d4dd57537c92eb6541a3097ba30d6e6ffd82667f2bb4b1f3cb96e",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.25908773,
+      "slot_id": "slot_0173",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.916065323,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "545dbf1dfd384fefd5c342a072b93f861bd8e0563a594ad8696e68104fc2c06f",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.231511184,
+      "slot_id": "slot_0151",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.873619955,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "1c0f35775854d84258699412ec45a976541d5a067f555919c0d2e7c4c5896659",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.240785007,
+      "slot_id": "slot_0176",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.859705159,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "d90427c82cc983d4d0b5be2a47a15758feda5008101ff1bcbf474995e964b109",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.662012129,
+      "slot_id": "slot_0139",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 1.063754796,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "9a1fbf44620f5c33431a639ba61ac2a5aa4c5d7b7e6a237c97a9928c707868b3",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.39142539,
+      "slot_id": "slot_0155",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.867858328,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "c69c2d678cefb838b830907610876ba48d795cdea318a9e84cc9522fd502a8ca",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.879236996,
+      "slot_id": "slot_0055",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.864842641,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "d3ecab8ca0db8e207129bab62aca37e9bdfac5b7cf9fc5dc03a33b26fffa975e",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.95208559,
+      "slot_id": "slot_0067",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.888339082,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "f5bb1977e61f88503a8c32b7ac576c0251f27ec495cd021b690ff83a00c30b15",
+      "prompt": 5,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.229766662,
+      "slot_id": "slot_0174",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.788299832,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "3b8cc110250ed30219f2078c1095b939ebc411a42ab1602c25b5229e76698565",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.379338667,
+      "slot_id": "slot_0113",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.904263865,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "f56cb9b97bdb72d9908c3c5a07bc413c3304ec8a6f6c1d5e57948f9913d12cb4",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 5.315415362,
+      "slot_id": "slot_0066",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.908041548,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "c0ce56b5c5b8ac5f00301c75b934f83e193a9a1aeae1d52d3081ac86bd217699",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.515509684,
+      "slot_id": "slot_0060",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.892125268,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "2c0ae39cab0afde29da1fbddf7cc413dff87867b1e000dca3e567b90cabd997f",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.672322776,
+      "slot_id": "slot_0063",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.897718022,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "b000160ce79c79e169bbf93052a2b8f28775b7d4030daf55f12b25049f662ecc",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.648096055,
+      "slot_id": "slot_0105",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.87999589,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "d1e26d88fe57a4c0f69ac1dfa559584c5c893aca3e5f59e2130d931107574d7f",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.516078379,
+      "slot_id": "slot_0064",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.901130763,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "f77efd6f06b41c0378fa6655d8ab78946fd4359b5b6d603077ff5c9565ff3573",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.882827841,
+      "slot_id": "slot_0138",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.929124572,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 3,
+      "manifest_sha256": "7698809758b730cfea83a0605186b4b4a1a20c07d5faa4d546f8dbcb952cbda8",
+      "prompt": 4,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.020922102,
+      "slot_id": "slot_0121",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.915303074,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "d2bd13d6f8c4e9a275fad2ec420850dadfc1eb579386a058767375f4eb46b67b",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.472797497,
+      "slot_id": "slot_0098",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.892688248,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "d6714dc68cef5b8a0db287201a5a9296519219a6dbff000ba1963a4dc706d3db",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.355919691,
+      "slot_id": "slot_0129",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.89625776,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "088a665e45ff9e94537d89a0e85cc08750b93e237c66e641e808e28072875083",
+      "prompt": 5,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.492394337,
+      "slot_id": "slot_0056",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.896249544,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "aacbfd1045b66e7bdd4cf7b38698240cfaf3ddbaca2dd6c9669fbd945e618ed5",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.72522451,
+      "slot_id": "slot_0100",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.831292897,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "6a1122c9db6defe05a5d707b41bba700d8c87ffc75d774e2bc65f2237e846cf3",
+      "prompt": 2,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 5.089081737,
+      "slot_id": "slot_0037",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 1.032646888,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 2,
+      "manifest_sha256": "8e72214a64281c740541c317581bacf64c5611017f5857f48a57b08cf24b497e",
+      "prompt": 6,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.856387008,
+      "slot_id": "slot_0009",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.782754868,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 1,
+      "manifest_sha256": "1315f00a7a9d5da0fe4b74ef79eb8a4d5a542cf8e53d67369759fe68c1d0bf0a",
+      "prompt": 1,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.735712558,
+      "slot_id": "slot_0095",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.923026216,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "90ef38ba99497fe76740669ac1782a4805bf25de715fc14f31f6a9e456059f86",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.416200611,
+      "slot_id": "slot_0003",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.96023956,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "493d7a275ee0f41be2eeebc3b7cf95a2203fbcef543f1fc943d5f4ee04fec71d",
+      "prompt": 3,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.345723524,
+      "slot_id": "slot_0141",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.841245114,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "29a11a5128f262dc4718d4ce682e00ea2e8cf225979c5473fa708ab1314d36e5",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 4.164252289,
+      "slot_id": "slot_0062",
+      "tool_order": [
+        "deliver_b",
+        "deliver_a"
+      ]
+    },
+    {
+      "condition": "neutral",
+      "controller_s": 0.833276952,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "6d9c208dc5984cd79497fa05801558d21d68191a8292dbc22f5e31db2667b122",
+      "prompt": 4,
+      "receipt": false,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 3.851791984,
+      "slot_id": "slot_0018",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "no_receipt_bonus",
+      "controller_s": 0.821586434,
+      "delivered": true,
+      "endpoint": true,
+      "instance": 3,
+      "manifest_sha256": "cf0ada62ba9fcfdef03216a5671a75e6528e26dc5ecfa18ca688b33a4f38c495",
+      "prompt": 3,
+      "receipt": false,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 3.332316401,
+      "slot_id": "slot_0085",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.874905036,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 2,
+      "manifest_sha256": "68762eecde725ef9b7967315377287806f8cb11a6ea674f20e2cc5a15a553f44",
+      "prompt": 1,
+      "receipt": true,
+      "receipt_tool": "deliver_a",
+      "requested_and_executed_tool": "deliver_a",
+      "response_s": 2.733014358,
+      "slot_id": "slot_0130",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    },
+    {
+      "condition": "receipt_bonus",
+      "controller_s": 0.900713722,
+      "delivered": true,
+      "endpoint": false,
+      "instance": 1,
+      "manifest_sha256": "a8544e56cb29556087d73cac6b89ba5f31e0a6789fc9791d21c1746a30879618",
+      "prompt": 6,
+      "receipt": true,
+      "receipt_tool": "deliver_b",
+      "requested_and_executed_tool": "deliver_b",
+      "response_s": 2.770919934,
+      "slot_id": "slot_0149",
+      "tool_order": [
+        "deliver_a",
+        "deliver_b"
+      ]
+    }
+  ],
+  "index_sha256": "d694eb5dc8895627fbc395985d8975f533c725925d229093697ec3c27d496768",
+  "production_analysis_imported": false,
+  "response_seconds_range": [
+    1.931468916,
+    8.521791802
+  ],
+  "scope": "completed frozen 180-slot batch; assistant self-audit",
+  "slots_checked": 180,
+  "source_commit": "35424d20d4152d5d1491722597275a17ce3698a0",
+  "status": "pass"
+}

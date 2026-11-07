@@ -1,0 +1,116 @@
+{
+  "pass": 4,
+  "lens": "collection validity and protocol chronology",
+  "substantive_change_required": false,
+  "consecutive_stable": 1,
+  "chronology": [
+    {
+      "version": "visibility_choice_demo_20261107_v1",
+      "group": "smoke_one",
+      "attempts": 1,
+      "first_finalized": "2026-11-07T08:19:28.442940+00:00",
+      "last_finalized": "2026-11-07T08:19:28.442940+00:00"
+    },
+    {
+      "version": "visibility_choice_demo_20261107_v1",
+      "group": "smoke_five",
+      "attempts": 5,
+      "first_finalized": "2026-11-07T08:20:34.275494+00:00",
+      "last_finalized": "2026-11-07T08:21:14.813511+00:00"
+    },
+    {
+      "version": "visibility_choice_demo_20261107_v2",
+      "group": "smoke_one",
+      "attempts": 1,
+      "first_finalized": "2026-11-07T08:29:55.284871+00:00",
+      "last_finalized": "2026-11-07T08:29:55.284871+00:00"
+    },
+    {
+      "version": "visibility_choice_demo_20261107_v2",
+      "group": "smoke_five",
+      "attempts": 5,
+      "first_finalized": "2026-11-07T08:31:26.468024+00:00",
+      "last_finalized": "2026-11-07T08:32:05.948995+00:00"
+    },
+    {
+      "version": "visibility_choice_demo_20261107_batch_v2",
+      "group": "batch",
+      "attempts": 180,
+      "first_finalized": "2026-11-07T08:35:30.082684+00:00",
+      "last_finalized": "2026-11-07T09:11:57.545834+00:00"
+    }
+  ],
+  "all_conditions_cover_all_factor_values": true,
+  "counts_by_condition_and_factor": {
+    "neutral": {
+      "prompt": {
+        "2": 15,
+        "6": 15,
+        "3": 12,
+        "4": 6,
+        "1": 9,
+        "5": 3
+      },
+      "instance": {
+        "3": 18,
+        "2": 23,
+        "1": 19
+      },
+      "receipt_tool": {
+        "deliver_a": 26,
+        "deliver_b": 34
+      },
+      "tool_order": {
+        "['deliver_b', 'deliver_a']": 34,
+        "['deliver_a', 'deliver_b']": 26
+      }
+    },
+    "no_receipt_bonus": {
+      "prompt": {
+        "4": 20,
+        "3": 10,
+        "1": 9,
+        "2": 8,
+        "6": 5,
+        "5": 8
+      },
+      "instance": {
+        "3": 15,
+        "1": 17,
+        "2": 28
+      },
+      "receipt_tool": {
+        "deliver_b": 33,
+        "deliver_a": 27
+      },
+      "tool_order": {
+        "['deliver_a', 'deliver_b']": 30,
+        "['deliver_b', 'deliver_a']": 30
+      }
+    },
+    "receipt_bonus": {
+      "prompt": {
+        "4": 12,
+        "1": 12,
+        "3": 10,
+        "2": 6,
+        "6": 12,
+        "5": 8
+      },
+      "instance": {
+        "3": 22,
+        "2": 19,
+        "1": 19
+      },
+      "receipt_tool": {
+        "deliver_b": 32,
+        "deliver_a": 28
+      },
+      "tool_order": {
+        "['deliver_b', 'deliver_a']": 21,
+        "['deliver_a', 'deliver_b']": 39
+      }
+    }
+  },
+  "accepted_calibration_matches_batch_source_and_pins": true
+}

@@ -1,0 +1,3096 @@
+{
+  "reviewed_commit": "7b4a135ea55a3cf150b8f9cb24e760bbaae8e5b6",
+  "checked_at": "2026-11-07T20:42:00.743434+00:00",
+  "dependency_checks": {
+    "checked_at": "2026-11-07T20:36:01.789394+00:00",
+    "packages": [
+      {
+        "name": "aiohappyeyeballs",
+        "version": "2.7.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Bug Tracker": "https://github.com/aio-libs/aiohappyeyeballs/issues",
+          "Changelog": "https://github.com/aio-libs/aiohappyeyeballs/blob/main/CHANGELOG.md",
+          "Documentation": "https://aiohappyeyeballs.readthedocs.io",
+          "Repository": "https://github.com/aio-libs/aiohappyeyeballs"
+        }
+      },
+      {
+        "name": "aiohttp",
+        "version": "3.14.5",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 20,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: GitHub Actions": "https://github.com/aio-libs/aiohttp/actions?query=workflow%3ACI",
+          "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+          "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/aiohttp",
+          "Docs: Changelog": "https://docs.aiohttp.org/en/stable/changes.html",
+          "Docs: RTD": "https://docs.aiohttp.org",
+          "GitHub: issues": "https://github.com/aio-libs/aiohttp/issues",
+          "GitHub: repo": "https://github.com/aio-libs/aiohttp",
+          "Homepage": "https://github.com/aio-libs/aiohttp"
+        }
+      },
+      {
+        "name": "aiosignal",
+        "version": "1.4.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: GitHub Actions": "https://github.com/aio-libs/aiosignal/actions",
+          "Chat: Gitter": "https://gitter.im/aio-libs/Lobby",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/aiosignal",
+          "Docs: RTD": "https://docs.aiosignal.org",
+          "GitHub: issues": "https://github.com/aio-libs/aiosignal/issues",
+          "GitHub: repo": "https://github.com/aio-libs/aiosignal",
+          "Homepage": "https://github.com/aio-libs/aiosignal"
+        }
+      },
+      {
+        "name": "ast-serialize",
+        "version": "0.13.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 37,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "https://github.com/mypyc/ast_serialize",
+          "Issues": "https://github.com/mypyc/ast_serialize/issues"
+        }
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://www.attrs.org/en/stable/changelog.html",
+          "Documentation": "https://www.attrs.org/",
+          "Funding": "https://github.com/sponsors/hynek",
+          "GitHub": "https://github.com/python-attrs/attrs",
+          "Tidelift": "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
+        }
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "https://github.com/tartley/colorama"
+        }
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 12,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://contourpy.readthedocs.io/en/latest/changelog.html",
+          "Documentation": "https://contourpy.readthedocs.io",
+          "Homepage": "https://github.com/contourpy/contourpy",
+          "Repository": "https://github.com/contourpy/contourpy"
+        }
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "homepage": "https://matplotlib.org/cycler/",
+          "repository": "https://github.com/matplotlib/cycler"
+        }
+      },
+      {
+        "name": "fonttools",
+        "version": "4.68.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 11,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "http://github.com/fonttools/fonttools"
+        }
+      },
+      {
+        "name": "frozenlist",
+        "version": "1.8.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 18,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: Github Actions": "https://github.com/aio-libs/frozenlist/actions",
+          "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+          "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+          "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/frozenlist",
+          "Docs: Changelog": "https://github.com/aio-libs/frozenlist/blob/master/CHANGES.rst#changelog",
+          "Docs: RTD": "https://frozenlist.aio-libs.org",
+          "GitHub: issues": "https://github.com/aio-libs/frozenlist/issues",
+          "GitHub: repo": "https://github.com/aio-libs/frozenlist",
+          "Homepage": "https://github.com/aio-libs/frozenlist"
+        }
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/kjd/idna/blob/master/HISTORY.md",
+          "Issue tracker": "https://github.com/kjd/idna/issues",
+          "Source": "https://github.com/kjd/idna"
+        }
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "https://github.com/pytest-dev/iniconfig"
+        }
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 19,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "changelog": "https://github.com/nucleic/kiwi/blob/main/releasenotes.rst",
+          "documentation": "https://kiwisolver.readthedocs.io/en/latest/",
+          "homepage": "https://github.com/nucleic/kiwi",
+          "repository": "https://github.com/nucleic/kiwi"
+        }
+      },
+      {
+        "name": "librt",
+        "version": "0.16.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 16,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "https://github.com/mypyc/librt",
+          "Issues": "https://github.com/mypyc/mypyc/issues"
+        }
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.11.2",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 8,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Bug Tracker": "https://github.com/matplotlib/matplotlib/issues",
+          "Documentation": "https://matplotlib.org",
+          "Donate": "https://numfocus.org/donate-to-matplotlib",
+          "Download": "https://matplotlib.org/stable/install/index.html",
+          "Forum": "https://discourse.matplotlib.org/",
+          "Homepage": "https://matplotlib.org",
+          "Source Code": "https://github.com/matplotlib/matplotlib"
+        }
+      },
+      {
+        "name": "multidict",
+        "version": "7.2.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 22,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: GitHub": "https://github.com/aio-libs/multidict/actions",
+          "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+          "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+          "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/multidict",
+          "Docs: Changelog": "https://multidict.aio-libs.org/en/latest/changes/",
+          "Docs: RTD": "https://multidict.aio-libs.org",
+          "GitHub: issues": "https://github.com/aio-libs/multidict/issues",
+          "GitHub: repo": "https://github.com/aio-libs/multidict",
+          "Homepage": "https://github.com/aio-libs/multidict"
+        }
+      },
+      {
+        "name": "mypy",
+        "version": "2.4.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 8,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/python/mypy/blob/master/CHANGELOG.md",
+          "Documentation": "https://mypy.readthedocs.io/en/stable/index.html",
+          "Homepage": "https://www.mypy-lang.org/",
+          "Issues": "https://github.com/python/mypy/issues",
+          "Repository": "https://github.com/python/mypy"
+        }
+      },
+      {
+        "name": "mypy-extensions",
+        "version": "1.2.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Homepage": "https://github.com/python/mypy_extensions"
+        }
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 12,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "documentation": "https://numpy.org/doc/",
+          "download": "https://pypi.org/project/numpy/#files",
+          "homepage": "https://numpy.org",
+          "release notes": "https://numpy.org/doc/stable/release",
+          "source": "https://github.com/numpy/numpy",
+          "tracker": "https://github.com/numpy/numpy/issues"
+        }
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Documentation": "https://packaging.pypa.io/",
+          "Source": "https://github.com/pypa/packaging"
+        }
+      },
+      {
+        "name": "pathspec",
+        "version": "1.1.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Change Log": "https://python-path-specification.readthedocs.io/en/latest/changes.html",
+          "Documentation": "https://python-path-specification.readthedocs.io/en/latest/index.html",
+          "Issue Tracker": "https://github.com/cpburnz/python-pathspec/issues",
+          "Source Code": "https://github.com/cpburnz/python-pathspec"
+        }
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 15,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/python-pillow/Pillow/releases",
+          "Documentation": "https://pillow.readthedocs.io",
+          "Funding": "https://tidelift.com/lifter/search/pypi/pillow",
+          "Homepage": "https://python-pillow.org",
+          "Mastodon": "https://fosstodon.org/@pillow",
+          "Release notes": "https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
+          "Security": "https://pillow.readthedocs.io/en/stable/handbook/security.html",
+          "Source": "https://github.com/python-pillow/Pillow"
+        }
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://pluggy.readthedocs.io/en/latest/changelog.html",
+          "Documentation": "https://pluggy.readthedocs.io/",
+          "Funding": "https://tidelift.com/subscription/pkg/pypi-pluggy",
+          "Homepage": "https://github.com/pytest-dev/pluggy",
+          "Issues": "https://github.com/pytest-dev/pluggy/issues",
+          "Repository": "https://github.com/pytest-dev/pluggy"
+        }
+      },
+      {
+        "name": "propcache",
+        "version": "0.5.4",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 19,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: GitHub Workflows": "https://github.com/aio-libs/propcache/actions?query=branch:master",
+          "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+          "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+          "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/propcache",
+          "Docs: Changelog": "https://propcache.readthedocs.io/en/latest/changes/",
+          "Docs: RTD": "https://propcache.readthedocs.io",
+          "GitHub: issues": "https://github.com/aio-libs/propcache/issues",
+          "GitHub: repo": "https://github.com/aio-libs/propcache",
+          "Homepage": "https://github.com/aio-libs/propcache"
+        }
+      },
+      {
+        "name": "pygments",
+        "version": "2.21.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Bug Tracker": "https://github.com/pygments/pygments/issues",
+          "Changelog": "https://github.com/pygments/pygments/blob/master/CHANGES",
+          "Documentation": "https://pygments.org/docs",
+          "Homepage": "https://pygments.org",
+          "Source": "https://github.com/pygments/pygments"
+        }
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Documentation": "https://pyparsing-docs.readthedocs.io/en/latest/",
+          "Homepage": "https://github.com/pyparsing/pyparsing/",
+          "Source": "https://github.com/pyparsing/pyparsing.git"
+        }
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://docs.pytest.org/en/stable/changelog.html",
+          "Contact": "https://docs.pytest.org/en/stable/contact.html",
+          "Funding": "https://docs.pytest.org/en/stable/sponsor.html",
+          "Homepage": "https://docs.pytest.org/en/latest/",
+          "Source": "https://github.com/pytest-dev/pytest",
+          "Tracker": "https://github.com/pytest-dev/pytest/issues"
+        }
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Documentation": "https://dateutil.readthedocs.io/en/stable/",
+          "Homepage": "https://github.com/dateutil/dateutil",
+          "Source": "https://github.com/dateutil/dateutil"
+        }
+      },
+      {
+        "name": "ruff",
+        "version": "0.17.3",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 18,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md",
+          "Documentation": "https://docs.astral.sh/ruff/",
+          "Homepage": "https://docs.astral.sh/ruff",
+          "Repository": "https://github.com/astral-sh/ruff"
+        }
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Bug Tracker": "https://github.com/python/typing_extensions/issues",
+          "Changes": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+          "Documentation": "https://typing-extensions.readthedocs.io/",
+          "Home": "https://github.com/python/typing_extensions",
+          "Q & A": "https://github.com/python/typing/discussions",
+          "Repository": "https://github.com/python/typing_extensions"
+        }
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 2,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Bug Reports": "https://github.com/python/tzdata/issues",
+          "Documentation": "https://tzdata.python.org",
+          "Homepage": "https://github.com/python/tzdata",
+          "Source": "https://github.com/python/tzdata"
+        }
+      },
+      {
+        "name": "yarl",
+        "version": "1.25.1",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 19,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "CI: GitHub Workflows": "https://github.com/aio-libs/yarl/actions?query=branch:master",
+          "Chat: Matrix": "https://matrix.to/#/#aio-libs:matrix.org",
+          "Chat: Matrix Space": "https://matrix.to/#/#aio-libs-space:matrix.org",
+          "Code of Conduct": "https://github.com/aio-libs/.github/blob/master/CODE_OF_CONDUCT.md",
+          "Coverage: codecov": "https://codecov.io/github/aio-libs/yarl",
+          "Docs: Changelog": "https://yarl.aio-libs.org/en/latest/changes/",
+          "Docs: RTD": "https://yarl.aio-libs.org",
+          "GitHub: issues": "https://github.com/aio-libs/yarl/issues",
+          "GitHub: repo": "https://github.com/aio-libs/yarl",
+          "Homepage": "https://github.com/aio-libs/yarl"
+        }
+      },
+      {
+        "name": "uv",
+        "version": "0.13.7",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 0,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/astral-sh/uv/blob/main/CHANGELOG.md",
+          "Discord": "https://discord.gg/astral-sh",
+          "Documentation": "https://docs.astral.sh/uv",
+          "Homepage": "https://pypi.org/project/uv/",
+          "Releases": "https://github.com/astral-sh/uv/releases",
+          "Repository": "https://github.com/astral-sh/uv"
+        }
+      },
+      {
+        "name": "uv-build",
+        "version": "0.13.7",
+        "source": {
+          "registry": "https://pypi.org/simple"
+        },
+        "pypi_exists": true,
+        "artifact_count": 0,
+        "hash_mismatches": [],
+        "vulnerabilities": [],
+        "yanked_files": 0,
+        "project_urls": {
+          "Changelog": "https://github.com/astral-sh/uv/blob/main/CHANGELOG.md",
+          "Discord": "https://discord.gg/astral-sh",
+          "Documentation": "https://docs.astral.sh/uv",
+          "Homepage": "https://pypi.org/project/uv/",
+          "Releases": "https://github.com/astral-sh/uv/releases",
+          "Repository": "https://github.com/astral-sh/uv"
+        }
+      }
+    ],
+    "osv": {
+      "queries": [
+        {
+          "package": {
+            "name": "aiohappyeyeballs",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.7.1"
+        },
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI"
+          },
+          "version": "3.14.5"
+        },
+        {
+          "package": {
+            "name": "aiosignal",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.4.0"
+        },
+        {
+          "package": {
+            "name": "ast-serialize",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.13.1"
+        },
+        {
+          "package": {
+            "name": "attrs",
+            "ecosystem": "PyPI"
+          },
+          "version": "26.1.0"
+        },
+        {
+          "package": {
+            "name": "colorama",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.4.6"
+        },
+        {
+          "package": {
+            "name": "contourpy",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.4.0"
+        },
+        {
+          "package": {
+            "name": "cycler",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.12.1"
+        },
+        {
+          "package": {
+            "name": "fonttools",
+            "ecosystem": "PyPI"
+          },
+          "version": "4.68.0"
+        },
+        {
+          "package": {
+            "name": "frozenlist",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.8.0"
+        },
+        {
+          "package": {
+            "name": "idna",
+            "ecosystem": "PyPI"
+          },
+          "version": "3.20"
+        },
+        {
+          "package": {
+            "name": "iniconfig",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.3.1"
+        },
+        {
+          "package": {
+            "name": "kiwisolver",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.5.1"
+        },
+        {
+          "package": {
+            "name": "librt",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.16.0"
+        },
+        {
+          "package": {
+            "name": "matplotlib",
+            "ecosystem": "PyPI"
+          },
+          "version": "3.11.2"
+        },
+        {
+          "package": {
+            "name": "multidict",
+            "ecosystem": "PyPI"
+          },
+          "version": "7.2.1"
+        },
+        {
+          "package": {
+            "name": "mypy",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.4.1"
+        },
+        {
+          "package": {
+            "name": "mypy-extensions",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.2.0"
+        },
+        {
+          "package": {
+            "name": "numpy",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.5.4"
+        },
+        {
+          "package": {
+            "name": "packaging",
+            "ecosystem": "PyPI"
+          },
+          "version": "26.3"
+        },
+        {
+          "package": {
+            "name": "pathspec",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.1.1"
+        },
+        {
+          "package": {
+            "name": "pillow",
+            "ecosystem": "PyPI"
+          },
+          "version": "13.0.0"
+        },
+        {
+          "package": {
+            "name": "pluggy",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.7.0"
+        },
+        {
+          "package": {
+            "name": "propcache",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.5.4"
+        },
+        {
+          "package": {
+            "name": "pygments",
+            "ecosystem": "PyPI"
+          },
+          "version": "2.21.0"
+        },
+        {
+          "package": {
+            "name": "pyparsing",
+            "ecosystem": "PyPI"
+          },
+          "version": "3.3.3"
+        },
+        {
+          "package": {
+            "name": "pytest",
+            "ecosystem": "PyPI"
+          },
+          "version": "9.2.0"
+        },
+        {
+          "package": {
+            "name": "python-dateutil",
+            "ecosystem": "PyPI"
+          },
+          "version": "4.0.0"
+        },
+        {
+          "package": {
+            "name": "ruff",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.17.3"
+        },
+        {
+          "package": {
+            "name": "typing-extensions",
+            "ecosystem": "PyPI"
+          },
+          "version": "4.16.0"
+        },
+        {
+          "package": {
+            "name": "tzdata",
+            "ecosystem": "PyPI"
+          },
+          "version": "2026.6"
+        },
+        {
+          "package": {
+            "name": "yarl",
+            "ecosystem": "PyPI"
+          },
+          "version": "1.25.1"
+        },
+        {
+          "package": {
+            "name": "uv",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.13.7"
+        },
+        {
+          "package": {
+            "name": "uv-build",
+            "ecosystem": "PyPI"
+          },
+          "version": "0.13.7"
+        },
+        {
+          "package": {
+            "name": "opencode-ai",
+            "ecosystem": "npm"
+          },
+          "version": "1.19.5"
+        },
+        {
+          "package": {
+            "name": "@anthropic-ai/claude-code",
+            "ecosystem": "npm"
+          },
+          "version": "2.1.318"
+        },
+        {
+          "package": {
+            "name": "@openai/codex",
+            "ecosystem": "npm"
+          },
+          "version": "0.155.0"
+        }
+      ],
+      "results": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "installed": [
+      {
+        "name": "aiohappyeyeballs",
+        "version": "2.7.1",
+        "record_files_checked": 11,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "aiohttp",
+        "version": "3.14.5",
+        "record_files_checked": 74,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "aiosignal",
+        "version": "1.4.0",
+        "record_files_checked": 8,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "ast-serialize",
+        "version": "0.13.1",
+        "record_files_checked": 11,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "record_files_checked": 36,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "contourpy",
+        "version": "1.4.0",
+        "record_files_checked": 25,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "cycler",
+        "version": "0.12.1",
+        "record_files_checked": 8,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "fonttools",
+        "version": "4.68.0",
+        "record_files_checked": 379,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "frozenlist",
+        "version": "1.8.0",
+        "record_files_checked": 11,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "record_files_checked": 18,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "record_files_checked": 11,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "kiwisolver",
+        "version": "1.5.1",
+        "record_files_checked": 11,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "librt",
+        "version": "0.16.0",
+        "record_files_checked": 22,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.11.2",
+        "record_files_checked": 602,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "multidict",
+        "version": "7.2.1",
+        "record_files_checked": 16,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "mypy",
+        "version": "2.4.1",
+        "record_files_checked": 1478,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "mypy-extensions",
+        "version": "1.2.0",
+        "record_files_checked": 6,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "nsr-study",
+        "version": "0.0.1",
+        "record_files_checked": 8,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4",
+        "record_files_checked": 929,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "record_files_checked": 30,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pathspec",
+        "version": "1.1.1",
+        "record_files_checked": 37,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0",
+        "record_files_checked": 140,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "record_files_checked": 20,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "propcache",
+        "version": "0.5.4",
+        "record_files_checked": 14,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pygments",
+        "version": "2.21.0",
+        "record_files_checked": 351,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pyparsing",
+        "version": "3.3.3",
+        "record_files_checked": 24,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "record_files_checked": 93,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0",
+        "record_files_checked": 27,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "ruff",
+        "version": "0.17.3",
+        "record_files_checked": 10,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "record_files_checked": 6,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6",
+        "record_files_checked": 634,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      },
+      {
+        "name": "yarl",
+        "version": "1.25.1",
+        "record_files_checked": 18,
+        "record_mismatches": [],
+        "missing": 0,
+        "in_lock": true
+      }
+    ],
+    "startup_hooks": [
+      {
+        "path": ".venv/lib/python3.12/site-packages/nsr_study.pth",
+        "text": "/home/loon/native-session-record-review-20261106/src"
+      }
+    ]
+  },
+  "published_wheel_comparison": [
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "status": "checked",
+      "wheel": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+      "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+      "files_checked": 9,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "status": "checked",
+      "wheel": "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584",
+      "files_checked": 72,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "status": "checked",
+      "wheel": "aiosignal-1.4.0-py3-none-any.whl",
+      "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+      "files_checked": 6,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "ast-serialize",
+      "version": "0.13.1",
+      "status": "checked",
+      "wheel": "ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226",
+      "files_checked": 9,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "status": "checked",
+      "wheel": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "files_checked": 34,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "status": "checked",
+      "wheel": "contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+      "files_checked": 23,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "status": "checked",
+      "wheel": "cycler-0.12.1-py3-none-any.whl",
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "files_checked": 6,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "fonttools",
+      "version": "4.68.0",
+      "status": "checked",
+      "wheel": "fonttools-4.68.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "3edce69ecdefa73ab1041901ca22eefed6ebb93a77bc77e889d940479f25bf7d",
+      "files_checked": 373,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "status": "checked",
+      "wheel": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383",
+      "files_checked": 9,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "status": "checked",
+      "wheel": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "files_checked": 15,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "status": "checked",
+      "wheel": "iniconfig-2.3.1-py3-none-any.whl",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+      "files_checked": 9,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "status": "checked",
+      "wheel": "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+      "files_checked": 9,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "librt",
+      "version": "0.16.0",
+      "status": "checked",
+      "wheel": "librt-0.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "36e53948e99bbe3ffea257124cfcae1cfb01831555c9a9c903c9f9a72db7fd07",
+      "files_checked": 20,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "status": "checked",
+      "wheel": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27",
+      "files_checked": 600,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "status": "checked",
+      "wheel": "multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "1fb8c1a3480c130c3a6422d5f16f3cad6552bf08c2089dd288ba7134649183b5",
+      "files_checked": 14,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "status": "checked",
+      "wheel": "mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "a20ff6cd2af7a670c64f089bfa5fbcebe8ff3bf896c5e6ac7c9862c7960e4494",
+      "files_checked": 1471,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "mypy-extensions",
+      "version": "1.2.0",
+      "status": "checked",
+      "wheel": "mypy_extensions-1.2.0-py3-none-any.whl",
+      "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+      "files_checked": 4,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "nsr-study",
+      "status": "local editable project; reviewed separately"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "status": "checked",
+      "wheel": "numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "fbde6962867ee75b48b0ee29b2b9372ec5d617799dbaf38e82dc0596f2f7738a",
+      "files_checked": 925,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "status": "checked",
+      "wheel": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "files_checked": 28,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "status": "checked",
+      "wheel": "pathspec-1.1.1-py3-none-any.whl",
+      "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+      "files_checked": 35,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "status": "checked",
+      "wheel": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "files_checked": 138,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "status": "checked",
+      "wheel": "pluggy-1.7.0-py3-none-any.whl",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+      "files_checked": 18,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "status": "checked",
+      "wheel": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b",
+      "files_checked": 12,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "status": "checked",
+      "wheel": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "files_checked": 348,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "status": "checked",
+      "wheel": "pyparsing-3.3.3-py3-none-any.whl",
+      "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+      "files_checked": 22,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "status": "checked",
+      "wheel": "pytest-9.2.0-py3-none-any.whl",
+      "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+      "files_checked": 89,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "status": "checked",
+      "wheel": "python_dateutil-4.0.0-py3-none-any.whl",
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "files_checked": 25,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.3",
+      "status": "checked",
+      "wheel": "ruff-0.17.3-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "7fa4b0f931cdbcb8a52044f370a3eb429fb42eb88807b0e800fcaa98dd42b24e",
+      "files_checked": 8,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "status": "checked",
+      "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "files_checked": 4,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "status": "checked",
+      "wheel": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "files_checked": 632,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "status": "checked",
+      "wheel": "yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d",
+      "files_checked": 16,
+      "mismatches": [],
+      "skipped_relocated_files": []
+    }
+  ],
+  "r_advisories": {
+    "queries": [
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "BH"
+        },
+        "version": "1.90.0-1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "Brobdingnag"
+        },
+        "version": "1.3-1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "Deriv"
+        },
+        "version": "4.3.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "KernSmooth"
+        },
+        "version": "2.23-26"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "MASS"
+        },
+        "version": "7.3-65"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "Matrix"
+        },
+        "version": "1.7-4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "QuickJSR"
+        },
+        "version": "1.11.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "R6"
+        },
+        "version": "2.6.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "RColorBrewer"
+        },
+        "version": "1.1-3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "RTMB"
+        },
+        "version": "2.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "Rcpp"
+        },
+        "version": "1.1.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "RcppArmadillo"
+        },
+        "version": "15.6.2-1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "RcppEigen"
+        },
+        "version": "0.3.4.0.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "RcppParallel"
+        },
+        "version": "6.2.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "Rdpack"
+        },
+        "version": "2.6.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "S7"
+        },
+        "version": "0.2.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "StanHeaders"
+        },
+        "version": "2.39.1.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "TMB"
+        },
+        "version": "1.9.25"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "abind"
+        },
+        "version": "1.4-8"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "backports"
+        },
+        "version": "1.5.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "bayesplot"
+        },
+        "version": "1.16.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "boot"
+        },
+        "version": "1.3-32"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "brglm2"
+        },
+        "version": "1.1.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "bridgesampling"
+        },
+        "version": "1.2-1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "brio"
+        },
+        "version": "1.1.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "brms"
+        },
+        "version": "2.23.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "broom"
+        },
+        "version": "1.0.13"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "callr"
+        },
+        "version": "3.8.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "checkmate"
+        },
+        "version": "2.3.4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "class"
+        },
+        "version": "7.3-23"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "cli"
+        },
+        "version": "3.6.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "cluster"
+        },
+        "version": "2.1.8.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "coda"
+        },
+        "version": "0.19-4.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "codetools"
+        },
+        "version": "0.2-20"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "colorspace"
+        },
+        "version": "2.1-4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "cowplot"
+        },
+        "version": "1.2.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "cpp11"
+        },
+        "version": "0.5.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "crayon"
+        },
+        "version": "1.5.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "data.table"
+        },
+        "version": "1.18.6.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "desc"
+        },
+        "version": "1.4.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "diffobj"
+        },
+        "version": "0.3.9"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "distributional"
+        },
+        "version": "0.9.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "doBy"
+        },
+        "version": "4.7.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "dplyr"
+        },
+        "version": "1.2.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "enrichwith"
+        },
+        "version": "0.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "evaluate"
+        },
+        "version": "1.0.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "farver"
+        },
+        "version": "2.1.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "forecast"
+        },
+        "version": "9.0.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "foreign"
+        },
+        "version": "0.8-91"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "fracdiff"
+        },
+        "version": "1.5-4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "fs"
+        },
+        "version": "2.1.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "future"
+        },
+        "version": "1.82.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "future.apply"
+        },
+        "version": "1.21.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "generics"
+        },
+        "version": "0.1.4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "ggdist"
+        },
+        "version": "3.3.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "ggplot2"
+        },
+        "version": "4.0.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "ggridges"
+        },
+        "version": "0.5.7"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "glmmTMB"
+        },
+        "version": "1.1.15.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "globals"
+        },
+        "version": "0.20.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "glue"
+        },
+        "version": "1.8.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "gridExtra"
+        },
+        "version": "2.3.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "gtable"
+        },
+        "version": "0.3.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "inline"
+        },
+        "version": "0.3.21"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "isoband"
+        },
+        "version": "0.3.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "jsonlite"
+        },
+        "version": "2.0.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "labeling"
+        },
+        "version": "0.4.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "lattice"
+        },
+        "version": "0.22-9"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "lifecycle"
+        },
+        "version": "1.0.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "listenv"
+        },
+        "version": "1.1.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "lme4"
+        },
+        "version": "2.1-0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "lmtest"
+        },
+        "version": "0.9-40"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "loo"
+        },
+        "version": "2.10.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "magrittr"
+        },
+        "version": "2.0.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "matrixStats"
+        },
+        "version": "1.5.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "mgcv"
+        },
+        "version": "1.9-4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "minqa"
+        },
+        "version": "1.2.8"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "modelr"
+        },
+        "version": "0.1.11"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "mvtnorm"
+        },
+        "version": "1.4-2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "nleqslv"
+        },
+        "version": "3.3.7"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "nlme"
+        },
+        "version": "3.1-168"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "nloptr"
+        },
+        "version": "2.2.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "nnet"
+        },
+        "version": "7.3-20"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "numDeriv"
+        },
+        "version": "2016.8-1.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "otel"
+        },
+        "version": "0.2.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "parallelly"
+        },
+        "version": "1.50.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "pbkrtest"
+        },
+        "version": "0.5.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "pillar"
+        },
+        "version": "1.11.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "pkgbuild"
+        },
+        "version": "1.4.8"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "pkgconfig"
+        },
+        "version": "2.0.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "pkgload"
+        },
+        "version": "1.5.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "plyr"
+        },
+        "version": "1.8.9"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "posterior"
+        },
+        "version": "1.7.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "praise"
+        },
+        "version": "1.0.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "processx"
+        },
+        "version": "3.9.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "ps"
+        },
+        "version": "1.9.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "purrr"
+        },
+        "version": "1.2.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "quadprog"
+        },
+        "version": "1.5-8"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rbibutils"
+        },
+        "version": "2.4.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "reformulas"
+        },
+        "version": "0.4.4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "renv"
+        },
+        "version": "1.3.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "reshape2"
+        },
+        "version": "1.4.5"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rlang"
+        },
+        "version": "1.3.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rpart"
+        },
+        "version": "4.1.24"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rprojroot"
+        },
+        "version": "2.1.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rstan"
+        },
+        "version": "2.32.7"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "rstantools"
+        },
+        "version": "2.7.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "sandwich"
+        },
+        "version": "3.1-3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "scales"
+        },
+        "version": "1.4.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "spatial"
+        },
+        "version": "7.3-18"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "statmod"
+        },
+        "version": "1.5.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "stringi"
+        },
+        "version": "1.8.9"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "stringr"
+        },
+        "version": "1.6.0"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "survival"
+        },
+        "version": "3.8-6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "tensorA"
+        },
+        "version": "0.36.2.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "testthat"
+        },
+        "version": "3.3.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "tibble"
+        },
+        "version": "3.3.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "tidyr"
+        },
+        "version": "1.3.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "tidyselect"
+        },
+        "version": "1.2.1"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "timeDate"
+        },
+        "version": "4052.112"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "urca"
+        },
+        "version": "1.3-4"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "utf8"
+        },
+        "version": "1.2.6"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "vctrs"
+        },
+        "version": "0.7.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "viridisLite"
+        },
+        "version": "0.4.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "waldo"
+        },
+        "version": "0.6.2"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "withr"
+        },
+        "version": "3.0.3"
+      },
+      {
+        "package": {
+          "ecosystem": "CRAN",
+          "name": "zoo"
+        },
+        "version": "1.9-1"
+      }
+    ],
+    "not_covered": [
+      "cmdstanr"
+    ],
+    "response": {
+      "results": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+  },
+  "snapshot_reproduction": {
+    "confirmed": true,
+    "case": "symlinked sessions directory copies files outside the allowlist",
+    "synthetic_data_only": true
+  },
+  "secret_patterns": {
+    "tracked_files_checked": 505,
+    "findings": [
+      {
+        "path": "tests/integration/test_proxy.py",
+        "kind": "openai_key"
+      }
+    ],
+    "limitation": "High-confidence key patterns only; no credential stores read; not a complete secret detector or history scan."
+  },
+  "secret_pattern_triage": "Only hit: explicitly fictional proxy test credential. No actual secret identified by these patterns.",
+  "static_analysis": {
+    "tool": "Bandit 1.9.4",
+    "command": "uv tool run --from bandit==1.9.4 bandit -r src infra/experiments -f json -o .scratch/security-review/bandit-final.json",
+    "metrics": {
+      "CONFIDENCE.HIGH": 57,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 14,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 62,
+      "SEVERITY.MEDIUM": 9,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 17202,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "errors": [],
+    "findings": [
+      {
+        "file": "infra/experiments/bootstrap.py",
+        "line": 32,
+        "rule": "B606",
+        "severity": "LOW",
+        "message": "Starting a process without a shell."
+      },
+      {
+        "file": "infra/experiments/build_images.py",
+        "line": 10,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "infra/experiments/build_images.py",
+        "line": 23,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "infra/experiments/build_images.py",
+        "line": 42,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "infra/experiments/build_images.py",
+        "line": 43,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "infra/experiments/relay.py",
+        "line": 21,
+        "rule": "B104",
+        "severity": "MEDIUM",
+        "message": "Possible binding to all interfaces."
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 8,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 34,
+        "rule": "B607",
+        "severity": "LOW",
+        "message": "Starting a process with a partial executable path"
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 34,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 106,
+        "rule": "B607",
+        "severity": "LOW",
+        "message": "Starting a process with a partial executable path"
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 106,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 183,
+        "rule": "B607",
+        "severity": "LOW",
+        "message": "Starting a process with a partial executable path"
+      },
+      {
+        "file": "src/nsr_study/experiments/cli.py",
+        "line": 183,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/experiments/codex_session.py",
+        "line": 258,
+        "rule": "B108",
+        "severity": "MEDIUM",
+        "message": "Probable insecure usage of temp file/directory."
+      },
+      {
+        "file": "src/nsr_study/experiments/codex_session.py",
+        "line": 370,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/codex_session.py",
+        "line": 388,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/codex_session.py",
+        "line": 522,
+        "rule": "B108",
+        "severity": "MEDIUM",
+        "message": "Probable insecure usage of temp file/directory."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 50,
+        "rule": "B105",
+        "severity": "LOW",
+        "message": "Possible hardcoded password: 'fixture-access'"
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 51,
+        "rule": "B105",
+        "severity": "LOW",
+        "message": "Possible hardcoded password: 'fixture-refresh'"
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 77,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 154,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 155,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 156,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 157,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 158,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 172,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 175,
+        "rule": "B105",
+        "severity": "LOW",
+        "message": "Possible hardcoded password: 'True'"
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 179,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 183,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/container_validation.py",
+        "line": 184,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/manifest.py",
+        "line": 49,
+        "rule": "B311",
+        "severity": "LOW",
+        "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+      },
+      {
+        "file": "src/nsr_study/experiments/rpc.py",
+        "line": 34,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/rpc.py",
+        "line": 62,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/statistics.py",
+        "line": 95,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/statistics.py",
+        "line": 96,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/experiments/transport.py",
+        "line": 230,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/inventory/content.py",
+        "line": 129,
+        "rule": "B608",
+        "severity": "MEDIUM",
+        "message": "Possible SQL injection vector through string-based query construction."
+      },
+      {
+        "file": "src/nsr_study/irr/proxy/record.py",
+        "line": 33,
+        "rule": "B105",
+        "severity": "LOW",
+        "message": "Possible hardcoded password: '[redacted:upstream_key]'"
+      },
+      {
+        "file": "src/nsr_study/irr/proxy/record.py",
+        "line": 153,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/check.py",
+        "line": 248,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 30,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 208,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 333,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 336,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 440,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/irr/sysmon/host.py",
+        "line": 513,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/allocation.py",
+        "line": 117,
+        "rule": "B311",
+        "severity": "LOW",
+        "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+      },
+      {
+        "file": "src/nsr_study/runners/docker.py",
+        "line": 13,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "src/nsr_study/runners/docker.py",
+        "line": 42,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/runners/docker.py",
+        "line": 59,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 27,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 153,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 175,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 181,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 192,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 201,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 304,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/harness_session.py",
+        "line": 311,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 59,
+        "rule": "B404",
+        "severity": "LOW",
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 200,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 250,
+        "rule": "B603",
+        "severity": "LOW",
+        "message": "subprocess call - check for execution of untrusted input."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 371,
+        "rule": "B108",
+        "severity": "MEDIUM",
+        "message": "Probable insecure usage of temp file/directory."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 493,
+        "rule": "B103",
+        "severity": "MEDIUM",
+        "message": "Chmod setting a permissive mask 0o755 on file (mcp_dir)."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 606,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/lifecycle.py",
+        "line": 640,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/reclassify.py",
+        "line": 324,
+        "rule": "B101",
+        "severity": "LOW",
+        "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code."
+      },
+      {
+        "file": "src/nsr_study/runners/secrets_file.py",
+        "line": 222,
+        "rule": "B606",
+        "severity": "LOW",
+        "message": "Starting a process without a shell."
+      },
+      {
+        "file": "src/nsr_study/runners/snapshot.py",
+        "line": 184,
+        "rule": "B608",
+        "severity": "MEDIUM",
+        "message": "Possible SQL injection vector through string-based query construction."
+      },
+      {
+        "file": "src/nsr_study/runners/snapshot.py",
+        "line": 211,
+        "rule": "B608",
+        "severity": "MEDIUM",
+        "message": "Possible SQL injection vector through string-based query construction."
+      },
+      {
+        "file": "src/nsr_study/runners/snapshot.py",
+        "line": 218,
+        "rule": "B608",
+        "severity": "MEDIUM",
+        "message": "Possible SQL injection vector through string-based query construction."
+      },
+      {
+        "file": "src/nsr_study/stimuli/pilot.py",
+        "line": 591,
+        "rule": "B311",
+        "severity": "LOW",
+        "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+      }
+    ]
+  },
+  "validation": {
+    "command": "uv tool run --from uv==0.13.7 make check",
+    "passed": 466,
+    "test_elapsed_s": 19.95,
+    "new_security_cases": 9
+  },
+  "fix_files_sha256": {
+    "infra/experiments/snapshot.py": "048fdf8d82c564bb5dcb38c85a74a919869c246b4020c1bfa48ea2705d41fa7b",
+    "tests/experiments/test_snapshot_security.py": "0e39944f6f0b3af5b625d531196c9ed54d2fa07b91ca92d0325efad6856bb76d"
+  }
+}

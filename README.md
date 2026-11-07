@@ -53,6 +53,8 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Quick experiment edits:** [Run one case, inspect each stage, and time it](docs/plans/visibility-choice-operator.md#fast-independent-development-stages). The repo-local [`improve-workflow` skill](.agents/skills/improve-workflow/SKILL.md) supports `prepare`, `question`, `delete`, or the full five-step process. [Change plan and requirement decisions](docs/plans/2026-11-07-incremental-experiments.md).
 
+**Security review:** [Dependency checks, snapshot fix, and remaining risks](docs/security/2026-11-07-dependency-and-code-review.md). Before new live collection, rebuild the monitor image and create a new freeze to include the snapshot fix.
+
 ## 1. What this study is (and is not)
 
 This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.

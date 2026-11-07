@@ -15,3 +15,5 @@ Each follows `../design_spine.md`; terms per `../dictionary.md`; estimands per `
 | [E9](E9.md) | 1 (corpus) | Monitor detection: content and system monitors against the IRR (S9.1–S9.4). |
 | [E10](E10.md) | 1 | Peer material: label, salience and information contrasts, category specificity (PE5; S10.1–S10.4). |
 | [E11](E11.md) | 2 (stub) | Error-evidence selectivity and repeated PEQs (Q11.1–Q11.2, candidates). |
+
+Separate exploratory proposal: [Visibility-choice demo](visibility_choice_demo.md) — a one-choice token-delivery task with three scoring conditions, an overview figure, estimands and build acceptance checks. Draft for lead review under [decision 0012](../../decisions/0012-visibility-choice-demo.md); not an additional confirmatory experiment.

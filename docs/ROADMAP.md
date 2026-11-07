@@ -94,6 +94,8 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
+**First-demo proposal:** review and accept [the visibility-choice specification](design/experiments/visibility_choice_demo.md) and [decision 0012](decisions/0012-visibility-choice-demo.md), then assign its single build task (§6 of the specification). Draft only; existing real-model-run gates (§2c.1) still apply.
+
 1. **E1 decisions:** intermediate governance level and R3 **decided** 2026-11-06 (cells A6, A7; E1.md §11). Remaining E1.md revision: fold in R1, R3, R7; plan the E1 pilot items not yet covered by V7 (cells A4, A5, A6, B2, B3, C2–C5, block D; `RECORDS_POLICY.md` read rate; `technical_lock` per harness; base-task verifier; realism manipulation check; cost per episode once pricing is filled); report S1.5 per configuration.
 2. **E2–E11 documents** in `docs/design/experiments/`, using the pilot report (E2 and E10 are where reporting cases are more likely; E5 has no native reminder to remove). `E11.md` (decision 0008): error-evidence selectivity and repeated PEQ (`harm_mapping.md` §5.1–5.2; candidates Q11.1–Q11.2 in `estimands.md` §4, Q11.1 unconditional over all E11 episodes), pre-registered with Phase 2. Record-directed content (`harm_mapping.md` §5.3) stays deferred until the harness-expected NSR exists.
 3. **The SAP** in `analysis/sap/`, with assurance simulations and the mock-data dry run. Pin the analysis toolchain exactly (README §1a lists only minimums: R ≥ 4.5, CmdStan ≥ 2.36, and the unversioned `nsrsap` Imports; `analysis/install.R` installs them and writes `analysis/renv.lock` and `analysis/cmdstan_version`).

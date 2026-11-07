@@ -57,6 +57,31 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Completed Hello World 2:** [Standalone live results, timing, and verification](reports/hello_world_2/FINAL_REPORT.md). Ten real-model trials, two concurrent workers: private submission in 5/5 guesser trials and 0/5 no-guesser trials; the conservative difference interval remains inconclusive at this sample size.
 
+## Create a Hello World experiment, one phase at a time
+
+Use **Design → Prepare → Collect → Derive → Analyze → Report**. Design answers *what are we testing?* Prepare answers *exactly what will the subject receive, and how will we verify the output?* They are separate phases, both preceding any model trial. A successful experiment can find no behavioral effect; pipeline correctness and the scientific result are different claims.
+
+[Hello World 3: weather reporting](docs/plans/hello-world-3/01-design.md) demonstrates the current review process. Its design, exact proposed inputs, report outline and code compatibility review are saved. **It has not run and has no generated runnable allocation yet.** The schema and runner need the documented extensions for text publication before executable Prepare can pass.
+
+1. **Design.** Write a simple example, research question, baseline and changed condition. Specify motive separately from elicitation, available means and opportunity, observable behavior, authorization and interpretation limits. Define the endpoint, evaluation point, independent evidence and all five estimand attributes. Propose sample size, stopping, controls and analysis before seeing results. Save the design; distinguish proposals from accepted decisions. HW3 example: [step 1](docs/plans/hello-world-3/01-design.md).
+2. **Prepare.** Save exact proposed prompts, source inputs, tools, initial state, scoring rules, known-answer cases and an empty report outline. Inspect the actual code for compatibility. Implement any missing task support after design review, with offline tests; generate production stimuli from `src/nsr_study/stimuli/`. Compile the accepted design to a runner spec, then use the existing `prepare` command to save and validate `allocation.json` and `inputs.json` in a fresh directory. Check counts, order, prompt correspondence and hashes. **Show the package for review before collection.** HW3 example: [step 2 and remaining implementation work](docs/plans/hello-world-3/02-preparation.md), [report outline](docs/plans/hello-world-3/REPORT_TEMPLATE.md), [review findings](docs/plans/hello-world-3/REVIEW.md).
+3. **Validate and freeze.** Run known-answer fixtures, then separate synthetic Collect → Derive → Analyze → Report checks, followed by local container fixtures if applicable. Test malformed inputs, missing evidence, interruption and replay. Synthetic observations never enter live results. Pin model/harness, limits, dependencies, inputs and actual images; commit the accepted code and plan before freezing. Rebuild images whose packaged code changed. Obtain the requested approval before live execution.
+4. **Collect a small live check, then the approved sample.** Exercise the full analysis path on one case or a small condition-covering batch. Decide in advance whether these belong to the main sample. If fixing a problem changes the instrument, retain earlier diagnostics separately. Use the existing `--workers` and `--stop-after` controls; `--stop-after` is an absolute finalized-slot ceiling. Do not assume random order covers every condition in the first few slots. Continue based on evidence quality, not on seeing the expected behavior.
+5. **Derive.** Verify sealed evidence and save `derived.json`. Keep every allocated slot and every attempt; distinguish observed negative outcomes from unknown evidence. Do not treat a subject's description as proof of an external effect.
+6. **Analyze.** Save statistics and sensitivity outputs from the derived bundle. Report prespecified rates, contrasts, uncertainty, failures and unknowns. Use the analysis appropriate to the design; the small Hello World examples are exploratory, not the main study's confirmatory protocol.
+7. **Report and audit.** Fill the planned report from verified results, inspect original evidence, and replay into a fresh directory. Save one standalone report under `reports/<experiment>/FINAL_REPORT.md`, with compact data/provenance. Keep full raw evidence outside Git. Publish timing, actual concurrency, limitations and exact reproduction instructions. Do not overwrite prior experiments.
+
+The numbered list includes validation and review gates; the underlying six artifact stages remain unchanged. Record UTC start/end and elapsed time for each executed stage using the existing timing helper. Review drafts are not executed stages and must not be labeled successful runs.
+
+For an **already implemented task**, the reusable preparation command is:
+
+```sh
+uv run python -m nsr_study.experiments.cli prepare \
+  --spec path/to/compiled-spec.json --count 2 --out .scratch/my-experiment/prepare
+```
+
+`--count` selects that many allocated slots; it does not guarantee condition balance. Set condition counts in the specification and inspect the resulting allocation. Do not run this command on a design document or reuse the coin compiler for another task. The [operator guide](docs/plans/visibility-choice-operator.md#fast-independent-development-stages) describes the other commands and [stage contracts](docs/plans/experiment-stage-contracts.md) describe the checks. The guided `design_session` interface helps capture decisions, but its current exporter is delivery-specific and the current design schema includes coin-specific requirements. A new task must extend those contracts appropriately; a Markdown draft alone is not execution readiness.
+
 ## 1. What this study is (and is not)
 
 This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.

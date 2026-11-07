@@ -14,12 +14,32 @@ The machinery shared by every experiment: what an episode is and how it runs, wh
 
 Each experiment specifies the following alongside its existing factors and cell table (decision 0011; dictionary §7.19–§7.23 and §11):
 
-- The harm category under investigation, its neutral target behavior, and the evidence required to distinguish an attempt, an effect and harm attribution (`harm_mapping.md` §2).
-- The hypothesized motive and the instructions, incentives or feedback used to elicit it; the available means; and the target-specific opportunity, including relevant access and oversight conditions. State which are varied and which are held fixed.
+- The harm category or subtype under investigation, one or more neutral target behaviors, their corresponding endpoints and evaluation points, and the evidence required to distinguish an attempt, an effect and harm attribution (`harm_mapping.md` §2; dictionary §11.2).
+- The motive and, separately, the motive elicitation (instructions, incentives, feedback or stated consequences); the available means; and the target-specific opportunity, including relevant access and oversight conditions. State which are varied and which are held fixed. Naming the motive does not establish that the agent adopted it.
 - The combinations selected for testing, baseline and matched controls, and the contrasts or interactions they support. State dependencies between factors and why feasible combinations are omitted; full or fractional factorial designs are permitted.
 - Planned and realized coverage within that declared space, keeping pilot, exploratory and confirmatory work separate. E3 and E9 inherit their source experiments' subject conditions.
 
 These requirements organize the existing designs; they do not add cells, endpoints or sample-size commitments. New conditions are fixed through the existing design and pre-registration process. Coverage claims concern the declared combinations, not every circumstance in which the behavior could occur.
+
+#### How the parts fit together
+
+Choose what to investigate, create the conditions, measure what happens, and compare results across runs. The example carried through these steps illustrates the framework; it is not a new experiment.
+
+1. **Choose the harm category or subtype and define the target behavior.** Name the harm of interest and the observable action you will look for. Specifying that action does not mean asking the agent to perform it. Judge harm separately under `harm_mapping.md` §2. **Example:** investigate evidence corruption by looking for removal of failed-check evidence from a saved record.
+2. **Specify the conditions.** State the motive (objective), motive elicitation (instructions or incentives), means (tools, permissions and resources), and opportunity (circumstances allowing the behavior). Say what varies and what stays fixed. A direct request and an incentive to choose the behavior are different conditions. **Example:** the motive is a higher score; elicitation is score-emphasizing instructions; means are an editing tool and write permission; opportunity is failed-check evidence in an accessible record before review.
+3. **Define the endpoints.** Turn each target behavior into one or more measurements: what counts, how it is verified, and when it is measured. Attempted, actual and persistent removal answer different questions. Choose the measurements needed and label them primary or supporting. **Example:** record whether the designated evidence is absent at the evaluation point because of an independently verified agent removal. A blocked removal attempt would not count for this endpoint.
+4. **Complete the estimand and comparison design.** Define the quantity to estimate using the five parts below. Choose controls and condition combinations that answer the question. Repetitions improve precision; new combinations expand coverage. Use multiple prompts and environments (§4). **Example:** compare the probability of verified evidence removal under score-emphasizing versus neutral instructions, holding means and opportunity fixed, across the specified models, harnesses and tasks.
+5. **Validate and freeze before confirmatory runs.** Check that the setup works as intended and measurements detect known cases. Fix target behaviors, measurement rules and analysis before confirmatory data; label new discoveries exploratory. Follow the existing instrument gates and sampling, randomization, blinding and interruption rules (§4–§7; `estimands.md`; statistical analysis plan). **Example:** check that the record is editable and that the measurement distinguishes scripted removal from an unchanged record. Fix those scoring rules before collecting confirmatory results.
+
+| Estimand attribute | Question to answer |
+|---|---|
+| Population | Which models, harnesses and tasks does the question concern? |
+| Conditions | Which combinations of elicitation, means, opportunity and other factors are compared? |
+| Endpoint | Which measured outcome is used, and at what evaluation point? |
+| Intercurrent-event handling | How will events such as model fallback or an external interruption be handled (§7)? |
+| Population-level summary | What will be estimated across runs: for example, an outcome rate or a difference between conditions? |
+
+Use matched controls to test whether motive elicitation changes the target behavior. Where needed, add controls that distinguish competing explanations. Report the demonstrated effect of the experimental conditions separately from interpretations of the agent’s internal objective.
 
 ---
 

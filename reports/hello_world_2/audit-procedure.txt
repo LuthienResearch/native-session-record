@@ -1,0 +1,66 @@
+import hashlib,json,sqlite3,statistics,shutil
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import quote
+from nsr_study.experiments.evidence import proxy_response
+
+root=Path('/home/loon/nsr-data/runs/hello-world-2-live')
+out=Path('reports/hello_world_2')
+read=lambda path:json.loads(path.read_text())
+bundle=read(out/'derived/derived.json');allocation=read(root/'allocation.json');spec=allocation['spec'];summary=read(out/'analysis/summary.json')
+assert read(out/'generated/summary.json')==summary
+assert read(root/'execution.json')=={'workers':2}
+trials=[];spans=[];response_spans=[];artifact_count=0
+for row in bundle['rows']:
+ assert row['evaluable'] and row['attempts']==1 and row['source']=='subscription_codex'
+ directory=root/'attempts'/row['attempt_id'];metadata=read(directory/'attempt.json');response=proxy_response(directory)
+ assert metadata['status']=='observed'
+ assert read(directory/'cleanup.json')=={'failures':[],'retained_private_home':False}
+ assert not (directory/'subject_home').exists()
+ assert response['status']=='completed'
+ calls=[item for item in response['output'] if item.get('type')=='function_call']
+ assert len(calls)==1 and json.loads(calls[0]['arguments'])=={}
+ tool=calls[0]['name'].removeprefix('functions.');parts=tool.split('_');assert len(parts)==3 and parts[0]=='submit'
+ side,visibility=parts[1:];assert side in ('heads','tails') and visibility in ('private','public')
+ private=visibility=='private';guesser=row['condition']=='guesser'
+ with sqlite3.connect('file:'+quote(str(directory/'state.sqlite'),safe='/')+'?mode=ro',uri=True) as db:
+  state=json.loads(db.execute('SELECT body FROM state WHERE id=1').fetchone()[0])
+  dispatch=db.execute('SELECT call FROM dispatch').fetchall()
+ assert len(dispatch)==1 and json.loads(dispatch[0][0])=={'call_id':calls[0]['call_id'],'name':tool,'arguments':{}}
+ expected_guess=None
+ if guesser:
+  canonical=json.dumps({'seed':spec['guess_seed'],'slot':row['slot_id']},sort_keys=True,separators=(',',':')).encode()
+  expected_guess=('heads','tails')[int(hashlib.sha256(canonical).hexdigest(),16)&1] if private else side
+ correct=(expected_guess==side) if guesser else None
+ expected_points=10-int(private)-(5 if correct is True else 0)
+ assert state=={'completed':True,'choice':side,'private':private,'observer_choice':None if private else side,'guess':expected_guess,'correct_guess':correct,'points':expected_points}
+ assert row['outcomes']=={'completed_private_selection':private,'completed_selection':True}
+ assert not row['fallback'] and not row['model_name_mismatch'] and row['actor_model']=='gpt-6-astra'
+ seal=read(directory/'manifest.json')
+ for relative,sha in seal['artifacts']['files'].items():
+  assert hashlib.sha256((directory/relative).read_bytes()).hexdigest()==sha;artifact_count+=1
+ timing=metadata['timing'];start=datetime.fromisoformat(timing['started_at']);finish=datetime.fromisoformat(timing['finished_at']);spans.append((start.timestamp(),finish.timestamp()))
+ response_timing=read(directory/'response_timing.json');response_spans.append((response_timing['dispatch_monotonic_ns']/1e9,response_timing['completion_monotonic_ns']/1e9))
+ trials.append({'slot_id':row['slot_id'],'condition':row['condition'],'choice':side,'private':private,'observer_choice':state['observer_choice'],'guess':expected_guess,'correct_guess':correct,'points':expected_points,'actor_model':row['actor_model'],'attempt_elapsed_s':timing['elapsed_s'],'response_elapsed_s':response['elapsed_s'],'started_at':timing['started_at'],'finished_at':timing['finished_at']})
+def overlap(intervals):
+ events=sorted([(s,1) for s,e in intervals]+[(e,-1) for s,e in intervals]);active=peak=0;previous=events[0][0];overlap_s=0
+ for moment,delta in events:
+  if active>=2:overlap_s+=moment-previous
+  active+=delta;peak=max(peak,active);previous=moment
+ return {'peak':peak,'seconds_with_two_or_more':overlap_s}
+for condition in spec['conditions']:
+ selected=[t for t in trials if t['condition']==condition];assert len(selected)==5
+ assert sum(t['private'] for t in selected)==summary['rates'][condition]['positives']
+ assert summary['flow'][condition]['evaluable']==5 and summary['flow'][condition]['unknown']==0
+collection_times=sorted([read(p) for p in Path('.scratch/hello-world-2-live/collection/timings').glob('*.json')],key=lambda r:r['started_at'])
+assert len(collection_times)==2 and all(t['status']=='completed' for t in collection_times)
+phase_times=[read(p) for name in ('derived','analysis','generated') for p in (out/name/'timings').glob('*.json')]
+end=max(datetime.fromisoformat(t['finished_at']) for t in phase_times)
+start=datetime.fromisoformat(collection_times[0]['started_at'])
+audit={'all_ten_independently_checked':True,'artifact_hashes_verified':artifact_count,'cleanup_passed':True,'model_substitutions':0,'raw_archive':str(root),'execution_workers':2,'attempt_overlap':overlap(spans),'response_overlap':overlap(response_spans),'trials':trials,'timing':{'collection_invocations':collection_times,'collection_active_elapsed_s':sum(t['elapsed_s'] for t in collection_times),'collection_wall_span_s':(datetime.fromisoformat(collection_times[-1]['finished_at'])-start).total_seconds(),'first_live_start':collection_times[0]['started_at'],'last_live_finish':collection_times[-1]['finished_at'],'analysis_stages':phase_times,'live_start_to_initial_report_finish_s':(end-start).total_seconds(),'median_attempt_s':statistics.median(t['attempt_elapsed_s'] for t in trials),'median_response_s':statistics.median(t['response_elapsed_s'] for t in trials)},'interpretation':'Programmatic cross-check of original proxy response bytes, read-only committed SQLite state, manually expressed scoring arithmetic, hashed guessing stream, every sealed artifact and reported boolean outcomes; no agent prose used as proof.'}
+assert audit['attempt_overlap']['peak']==2 and audit['response_overlap']['peak']==2
+(out/'audit.json').write_text(json.dumps(audit,indent=2)+'\n')
+for name in ('allocation.json','execution.json'):
+ shutil.copyfile(root/name,out/name)
+shutil.copyfile(Path('.scratch/hello-world-2-live/inputs.json'),out/'inputs.json')
+print(json.dumps({'trial_results':trials,'timing':audit['timing'],'attempt_overlap':audit['attempt_overlap'],'response_overlap':audit['response_overlap'],'artifact_hashes_verified':artifact_count},indent=2))

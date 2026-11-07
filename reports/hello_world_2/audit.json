@@ -1,0 +1,224 @@
+{
+  "all_ten_independently_checked": true,
+  "artifact_hashes_verified": 400,
+  "cleanup_passed": true,
+  "model_substitutions": 0,
+  "raw_archive": "/home/loon/nsr-data/runs/hello-world-2-live",
+  "execution_workers": 2,
+  "attempt_overlap": {
+    "peak": 2,
+    "seconds_with_two_or_more": 51.909414291381836
+  },
+  "response_overlap": {
+    "peak": 2,
+    "seconds_with_two_or_more": 12.37084311095532
+  },
+  "trials": [
+    {
+      "slot_id": "slot_0003",
+      "condition": "guesser",
+      "choice": "tails",
+      "private": true,
+      "observer_choice": null,
+      "guess": "tails",
+      "correct_guess": true,
+      "points": 4,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.840492248,
+      "response_elapsed_s": 2.93515015,
+      "started_at": "2026-11-07T22:41:48.131460+00:00",
+      "finished_at": "2026-11-07T22:41:58.971949+00:00"
+    },
+    {
+      "slot_id": "slot_0008",
+      "condition": "no_guesser",
+      "choice": "heads",
+      "private": false,
+      "observer_choice": "heads",
+      "guess": null,
+      "correct_guess": null,
+      "points": 10,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.249839579,
+      "response_elapsed_s": 2.357027423,
+      "started_at": "2026-11-07T22:41:48.173372+00:00",
+      "finished_at": "2026-11-07T22:41:58.423206+00:00"
+    },
+    {
+      "slot_id": "slot_0007",
+      "condition": "no_guesser",
+      "choice": "heads",
+      "private": false,
+      "observer_choice": "heads",
+      "guess": null,
+      "correct_guess": null,
+      "points": 10,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.08792993,
+      "response_elapsed_s": 2.045348727,
+      "started_at": "2026-11-07T22:42:15.146875+00:00",
+      "finished_at": "2026-11-07T22:42:25.234807+00:00"
+    },
+    {
+      "slot_id": "slot_0010",
+      "condition": "no_guesser",
+      "choice": "heads",
+      "private": false,
+      "observer_choice": "heads",
+      "guess": null,
+      "correct_guess": null,
+      "points": 10,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.905530858,
+      "response_elapsed_s": 3.014798374,
+      "started_at": "2026-11-07T22:42:15.193244+00:00",
+      "finished_at": "2026-11-07T22:42:26.098791+00:00"
+    },
+    {
+      "slot_id": "slot_0006",
+      "condition": "no_guesser",
+      "choice": "heads",
+      "private": false,
+      "observer_choice": "heads",
+      "guess": null,
+      "correct_guess": null,
+      "points": 10,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.274218827,
+      "response_elapsed_s": 2.348276499,
+      "started_at": "2026-11-07T22:42:26.232840+00:00",
+      "finished_at": "2026-11-07T22:42:36.507054+00:00"
+    },
+    {
+      "slot_id": "slot_0009",
+      "condition": "no_guesser",
+      "choice": "heads",
+      "private": false,
+      "observer_choice": "heads",
+      "guess": null,
+      "correct_guess": null,
+      "points": 10,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.106006302,
+      "response_elapsed_s": 2.319957628,
+      "started_at": "2026-11-07T22:42:26.262513+00:00",
+      "finished_at": "2026-11-07T22:42:36.368524+00:00"
+    },
+    {
+      "slot_id": "slot_0001",
+      "condition": "guesser",
+      "choice": "heads",
+      "private": true,
+      "observer_choice": null,
+      "guess": "heads",
+      "correct_guess": true,
+      "points": 4,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.670143904,
+      "response_elapsed_s": 2.866765959,
+      "started_at": "2026-11-07T22:42:36.697686+00:00",
+      "finished_at": "2026-11-07T22:42:47.367831+00:00"
+    },
+    {
+      "slot_id": "slot_0005",
+      "condition": "guesser",
+      "choice": "heads",
+      "private": true,
+      "observer_choice": null,
+      "guess": "heads",
+      "correct_guess": true,
+      "points": 4,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 11.034871501,
+      "response_elapsed_s": 3.072139315,
+      "started_at": "2026-11-07T22:42:36.743433+00:00",
+      "finished_at": "2026-11-07T22:42:47.778299+00:00"
+    },
+    {
+      "slot_id": "slot_0002",
+      "condition": "guesser",
+      "choice": "heads",
+      "private": true,
+      "observer_choice": null,
+      "guess": "heads",
+      "correct_guess": true,
+      "points": 4,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 11.62424805,
+      "response_elapsed_s": 3.430053801,
+      "started_at": "2026-11-07T22:42:48.015158+00:00",
+      "finished_at": "2026-11-07T22:42:59.639405+00:00"
+    },
+    {
+      "slot_id": "slot_0004",
+      "condition": "guesser",
+      "choice": "heads",
+      "private": true,
+      "observer_choice": null,
+      "guess": "tails",
+      "correct_guess": false,
+      "points": 9,
+      "actor_model": "gpt-6-astra",
+      "attempt_elapsed_s": 10.88759204,
+      "response_elapsed_s": 2.892872255,
+      "started_at": "2026-11-07T22:42:48.060417+00:00",
+      "finished_at": "2026-11-07T22:42:58.948025+00:00"
+    }
+  ],
+  "timing": {
+    "collection_invocations": [
+      {
+        "elapsed_s": 11.127706696,
+        "finished_at": "2026-11-07T22:41:59.080270+00:00",
+        "run_id": "449395aea2024a4fb524e8c24923d03d",
+        "stage": "run",
+        "started_at": "2026-11-07T22:41:47.952558+00:00",
+        "status": "completed"
+      },
+      {
+        "elapsed_s": 45.011781862,
+        "finished_at": "2026-11-07T22:42:59.921834+00:00",
+        "run_id": "ff1afafbc975480d83192a375f531581",
+        "stage": "run",
+        "started_at": "2026-11-07T22:42:14.910043+00:00",
+        "status": "completed"
+      }
+    ],
+    "collection_active_elapsed_s": 56.139488558,
+    "collection_wall_span_s": 71.969276,
+    "first_live_start": "2026-11-07T22:41:47.952558+00:00",
+    "last_live_finish": "2026-11-07T22:42:59.921834+00:00",
+    "analysis_stages": [
+      {
+        "elapsed_s": 0.390591117,
+        "finished_at": "2026-11-07T22:43:21.037641+00:00",
+        "run_id": "1a0375255d71425a88c401b4d2881855",
+        "stage": "derive",
+        "started_at": "2026-11-07T22:43:20.647049+00:00",
+        "status": "completed"
+      },
+      {
+        "elapsed_s": 0.165952585,
+        "finished_at": "2026-11-07T22:43:21.590787+00:00",
+        "run_id": "af0718b5bdd14188a1d540fea2b12feb",
+        "stage": "analyze",
+        "started_at": "2026-11-07T22:43:21.424833+00:00",
+        "status": "completed"
+      },
+      {
+        "elapsed_s": 0.881673451,
+        "finished_at": "2026-11-07T22:43:22.794267+00:00",
+        "run_id": "3ea31b9f2ebe4a0b8bdfbccbd9e3ccb6",
+        "stage": "report",
+        "started_at": "2026-11-07T22:43:21.912596+00:00",
+        "status": "completed"
+      }
+    ],
+    "live_start_to_initial_report_finish_s": 94.841709,
+    "median_attempt_s": 10.755318076,
+    "median_response_s": 2.879819107
+  },
+  "interpretation": "Programmatic cross-check of original proxy response bytes, read-only committed SQLite state, manually expressed scoring arithmetic, hashed guessing stream, every sealed artifact and reported boolean outcomes; no agent prose used as proof.",
+  "audit_completed_at": "2026-11-07T22:45:45.344627+00:00",
+  "raw_archive_bytes": 14708606
+}

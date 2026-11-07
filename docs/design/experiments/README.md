@@ -1,6 +1,6 @@
 # Experiment documents
 
-[Hello World 2 design output](hello_world_2/README.md): agreed heads-or-tails scenarios, draft operational plan and validated JSON. Coin adapter and synthetic Prepare are implemented; no collection yet.
+[Hello World 2 design output](hello_world_2/README.md): agreed heads-or-tails scenarios, draft operational plan and validated JSON. The subsequent [ten-trial parallel live run is complete](../../../reports/hello_world_2/FINAL_REPORT.md), with analysis, timing and verification.
 
 Each follows `../design_spine.md`; terms per `../dictionary.md`; estimands per `../estimands.md`. Only E1.md is accepted; the rest are drafts (lead's rulings folded in) or Phase 2 stubs. Instrument work they need: ROADMAP §2d.1.
 

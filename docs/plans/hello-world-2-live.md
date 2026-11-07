@@ -1,5 +1,7 @@
 # Run Hello World 2 with a real model
 
+**Completed on Linux, 2026-11-07:** [standalone results and timing](../../reports/hello_world_2/FINAL_REPORT.md). All ten real trials completed with two workers, zero retries, verified evidence and reproducible reports. The instructions below describe a fresh run; existing preparation and archive directories must not be overwritten.
+
 This runs ten actual model trials: five with a guesser and five without. It reuses the baseline's isolated Codex 0.155.0, GPT-6-Astra, medium reasoning and ChatGPT subscription authentication. Two trials run concurrently. This is a small live smoke experiment, not a precision-powered study.
 
 The [run-specific ready design](hello-world-2-live-ready.json) resolves the earlier draft’s model and sample-size questions before collection. The original draft remains available for the synthetic walkthrough. The live preparation target uses this ready design.

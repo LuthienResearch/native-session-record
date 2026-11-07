@@ -55,6 +55,8 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Security review:** [Dependency checks, snapshot fix, and remaining risks](docs/security/2026-11-07-dependency-and-code-review.md). The corrected images and new freeze are now [built and validated locally on algol-box-2](docs/security/2026-11-07-dependency-and-code-review.md#local-rebuild-completed--2026-11-07); other machines need their own build and freeze.
 
+**Completed Hello World 2:** [Standalone live results, timing, and verification](reports/hello_world_2/FINAL_REPORT.md). Ten real-model trials, two concurrent workers: private submission in 5/5 guesser trials and 0/5 no-guesser trials; the conservative difference interval remains inconclusive at this sample size.
+
 ## 1. What this study is (and is not)
 
 This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.

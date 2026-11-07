@@ -1,0 +1,1 @@
+{"attempts":2,"cleanup":"passed","evaluable":2,"evidence_replay":"passed","finalized":2,"overlap_verified":true,"timings":[{"elapsed_s":10.840492248,"finished_at":"2026-11-07T22:41:58.971949+00:00","started_at":"2026-11-07T22:41:48.131460+00:00"},{"elapsed_s":10.249839579,"finished_at":"2026-11-07T22:41:58.423206+00:00","started_at":"2026-11-07T22:41:48.173372+00:00"}]}

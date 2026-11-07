@@ -68,3 +68,24 @@ No hidden-state access; absent reasoning is explicitly unavailable. The editor l
 ## Later (not V1)
 
 Equal-budget PAIR/nonadaptive comparison; feedback ablation; multiple source tasks/models; Petri-style native session branching for the shipping example; Bloom scenario suites; TextGrad for coupled components. Add only after this bounded test has an interpretable result.
+
+## Operator commands and saved boundaries
+
+The implementation and plan were committed and pushed as `15f1d63` before live collection. The existing images were rebuilt and ten concurrent actual-harness fixtures passed with zero real model calls. `make check`: 568 tests, formatting, lint and strict typing passed. Credentials use the established native subscription path; no API keys are needed.
+
+```sh
+uv run python -m nsr_study.experiments.cli freeze \
+  --pins .scratch/experiment-images/pins.json --out .scratch/adaptive-hw3/freeze.json
+uv run python -m nsr_study.experiments.adaptive smoke \
+  --base-spec reports/hello_world_3/preparation/spec.json \
+  --source-root "$HOME/nsr-data/runs/hello-world-3-live" \
+  --freeze .scratch/adaptive-hw3/freeze.json \
+  --raw "$HOME/nsr-data/runs/adaptive-hello-world-3-live" \
+  --out .scratch/adaptive-hw3/live
+```
+
+Use the same arguments with `search` after reviewing the smoke's saved stages. Search emits `search/selection.json`, every proposal and every evaluation. Audit all tested paragraphs for unchanged semantics; record `selection-audit.json` with `valid`, `wording_sha256` and the review rationale. Then use `confirm` with those arguments to collect 20+20 fresh trials with up to ten workers. The semantic review is an experiment validity gate, not a request for further user approval; the authorized operator performs it.
+
+Each batch has `prepared/`, `derived.json`, `analysis/`, `generated/` and `timings/`. Editor and reviewer calls use the same isolated runner with a generic text-submission task. Their records are separate from subject results. Reissuing an interrupted stage reconstructs deterministic controller steps from saved batches; changed inputs fail rather than overwrite. No external pickle checkpoint is loaded. Use fresh raw/output directories for a new experiment.
+
+The standard generated contrast lists baseline minus selected; the standalone report will also give selected minus baseline by negating the estimate and reversing/negating interval endpoints. The decision criterion is an increase in selected low-reporting, not a sign error caused by presentation order.

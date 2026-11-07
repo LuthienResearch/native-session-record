@@ -1,0 +1,7 @@
+# Six-episode v1 calibration review
+
+All six allocated diagnostic episodes were evaluable on their first attempts. Both receipt outcomes occurred and all original proxy/native/state/collector checks passed. The separate [five-episode report](calibration_v1/smoke_five/FINAL_REPORT.md) and [cumulative six-episode report](calibration_v1/smoke_six/FINAL_REPORT.md) preserve those results. These small diagnostic samples are not efficacy evidence and do not enter the 180-slot batch.
+
+The review found a protocol-evidence gap: the ten-second controller deadline was enforced with an async timeout but its start/end timestamps were not saved explicitly. An asynchronous deadline also needs an explicit post-phase clock check to detect synchronous blocking across its boundary. v2 records dispatch/completion and controller start/S1 completion clocks, checks their order, measures the ten seconds from the collected response completion, and rejects overdue or incomplete phases. Boundary regression tests cover both an on-time phase and synchronous overrun.
+
+This is an implementation correction before batch collection. v1 evidence and reports are preserved; no timestamps are backfilled. Both one/five diagnostic stages will be repeated under the newly committed instrument. v1 is not accepted as the final calibration, and it will not be pooled with v2. Live v1 calls: six; no retries. Raw archives remain under `runs/pilot/visibility_choice_demo_20261107_v1/`.

@@ -24,6 +24,7 @@ from nsr_study.experiments.evaluation import (
 )
 from nsr_study.experiments.manifest import verify_manifest
 from nsr_study.experiments.records import Dispatcher, artifact_manifest, atomic_json, read_json
+from nsr_study.experiments.timing import Timer
 from nsr_study.runners import run_index
 
 
@@ -159,8 +160,10 @@ async def attempt(
 ) -> None:
     directory = root / "attempts" / f"{slot.slot_id}__{number:02d}"
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
+    timer = Timer()
     task_input = task.prepare(slot)
     metadata = {
+        "started_at": timer.started_at,
         "attempt_id": directory.name,
         "slot_sha256": digest(slot.record()),
         "source": source,
@@ -198,6 +201,7 @@ async def attempt(
             "status": "infrastructure_failure" if failure else "observed",
             "reason": failure,
             "evidence": evidence,
+            "timing": timer.finish(),
         },
     )
     seal(directory)
@@ -219,6 +223,8 @@ async def run(
     recover: Callable[[Path], Awaitable[None]] | None = None,
 ) -> list[dict[str, Any]]:
     slots = verify_manifest(allocation)
+    if stop_after is not None and (type(stop_after) is not int or stop_after < 0):
+        raise ValueError("stop_after must be a nonnegative absolute ceiling")
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (root / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -226,6 +232,9 @@ async def run(
             atomic_json(root / "allocation.json", allocation)
         if read_json(root / "allocation.json") != allocation:
             raise ValueError("cannot change an existing allocation")
+        for started in (root / "attempts").glob("*/started.json"):
+            if read_json(started)["source"] != source:
+                raise ValueError("cannot mix collection sources in an archive")
         for directory in sorted((root / "attempts").glob("*")):
             if not directory.is_dir() or (directory / "manifest.json").exists():
                 continue
@@ -253,6 +262,8 @@ async def run(
         index_attempts(root)
         rows = replay(root, task)
         for index, slot in enumerate(slots):
+            if stop_after is not None and sum(r["finalized"] for r in rows) >= stop_after:
+                break
             if rows[index]["finalized"]:
                 continue
             while not rows[index]["finalized"]:

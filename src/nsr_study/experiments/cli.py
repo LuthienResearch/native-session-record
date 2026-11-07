@@ -11,12 +11,19 @@ from typing import Any
 
 from nsr_study.experiments.codex_session import CodexSession, recover_resources
 from nsr_study.experiments.contracts import digest
-from nsr_study.experiments.engine import index_attempts, replay, run
+from nsr_study.experiments.engine import index_attempts, run
 from nsr_study.experiments.evidence import reconcile
 from nsr_study.experiments.manifest import verify_manifest
 from nsr_study.experiments.records import atomic_json, read_json
-from nsr_study.experiments.report import render
+from nsr_study.experiments.stages import (
+    SyntheticSession,
+    analyze_bundle,
+    derive,
+    prepare,
+    report_bundle,
+)
 from nsr_study.experiments.tasks.delivery import DeliveryTask
+from nsr_study.experiments.timing import timed
 from nsr_study.runners.run_index import sha256_file
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -53,57 +60,34 @@ def check_freeze(frozen: dict[str, Any]) -> None:
         raise ValueError("frozen instrument differs from current files")
 
 
-def report(root: Path, out: Path, task: DeliveryTask) -> None:
-    allocation = read_json(root / "allocation.json")
-    rows = replay(root, task)
-    checks = [
-        {
-            "check": "Allocation hash and membership",
-            "status": "pass",
-            "evidence": allocation["sha256"],
-        },
-        {
-            "check": "Artifact and index integrity / state rederivation",
-            "status": "pass",
-            "evidence": index_attempts(root),
-        },
-        {
-            "check": "All allocated slots finalized",
-            "status": "pass" if all(r["finalized"] for r in rows) else "not-run",
-            "evidence": str(sum(r["finalized"] for r in rows)) + "/" + str(len(rows)),
-        },
-        {
-            "check": "All slots independently evaluable",
-            "status": "pass" if all(r["evaluable"] for r in rows) else "incomplete",
-            "evidence": str(sum(r["evaluable"] for r in rows)) + "/" + str(len(rows)),
-        },
-    ]
-    render(out, allocation["spec"], rows, allocation["label"], checks)
-    if (root / "freeze.json").exists():
-        atomic_json(out / "provenance.json", read_json(root / "freeze.json"), replace=True)
-    atomic_json(
-        out / "archive.json",
-        {
-            "allocation_sha256": allocation["sha256"],
-            "index_sha256": checks[1]["evidence"],
-            "replay": (
-                "uv run python -m nsr_study.experiments.cli replay "
-                '--root "$ARCHIVE" --out "$REPORT"'
-            ),
-            "raw_files_committed": False,
-        },
-        replace=True,
-    )
-
-
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
     freeze = sub.add_parser("freeze")
     freeze.add_argument("--pins", type=Path, required=True)
     freeze.add_argument("--out", type=Path, required=True)
     freeze.add_argument("--model", default="gpt-6-astra")
-    for command in ("run", "replay"):
+    preview = sub.add_parser("prepare", help="save selected development inputs; no model calls")
+    preview.add_argument(
+        "--spec", type=Path, default=Path("config/experiments/visibility_choice.json")
+    )
+    preview.add_argument("--count", type=int, default=1)
+    preview.add_argument("--condition")
+    preview.add_argument("--seed", type=int)
+    preview.add_argument("--out", type=Path, required=True)
+    synthetic = sub.add_parser("simulate", help="scripted collection; never real model evidence")
+    synthetic.add_argument("--allocation", type=Path, required=True)
+    synthetic.add_argument("--root", type=Path, required=True)
+    synthetic.add_argument("--out", type=Path, required=True)
+    synthetic.add_argument(
+        "--choice", choices=("first", "second", "none", "invalid", "multiple"), default="first"
+    )
+    synthetic.add_argument("--stop-after", type=int)
+    for command in ("analyze", "report"):
+        rendering = sub.add_parser(command, help="analyze/render a saved bundle; no raw replay")
+        rendering.add_argument("--input", type=Path, required=True)
+        rendering.add_argument("--out", type=Path, required=True)
+    for command in ("run", "replay", "derive"):
         child = sub.add_parser(command)
         child.add_argument("--root", type=Path, required=True)
         child.add_argument("--out", type=Path, required=True)
@@ -113,10 +97,79 @@ def main() -> None:
             child.add_argument("--credentials", type=Path, default=Path.home() / ".codex/auth.json")
             child.add_argument("--docker", default="docker")
             child.add_argument("--stop-after", type=int)
-    args = parser.parse_args()
-    if args.command == "freeze":
-        if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
+            child.add_argument(
+                "--collect-only", action="store_true", help="skip automatic report generation"
+            )
+    args = parser.parse_args(argv)
+    # Check before our timing file can itself make the checkout dirty.
+    dirty_freeze = args.command == "freeze" and bool(
+        subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip()
+    )
+    timing_dir = (args.out.parent if args.command == "freeze" else args.out) / "timings"
+    with timed(timing_dir, args.command):
+        if dirty_freeze:
             raise SystemExit("commit the implementation and design before freezing")
+        execute(args)
+
+
+def execute(args: argparse.Namespace) -> None:
+    if args.command in {"run", "simulate"} and args.stop_after is not None and args.stop_after < 0:
+        raise ValueError("stop_after must be a nonnegative absolute ceiling")
+    if args.command == "prepare":
+        spec = read_json(args.spec)
+        if args.seed is not None:
+            spec["seed"] = args.seed
+        prepare(spec, args.count, args.condition, args.out)
+        print(
+            f"Prepared {args.count} episodes: {args.out / 'allocation.json'}; "
+            f"inputs: {args.out / 'inputs.json'}"
+        )
+        return
+    if args.command in {"analyze", "report"}:
+        action = analyze_bundle if args.command == "analyze" else report_bundle
+        action(read_json(args.input), args.out)
+        return
+    if args.command == "derive":
+        atomic_json(args.out / "derived.json", derive(args.root.expanduser().resolve()))
+        print(f"Saved {args.out / 'derived.json'}")
+        return
+    if args.command == "simulate":
+        root = args.root.expanduser().resolve()
+        if (root / "freeze.json").exists() or (
+            (root / "allocation.json").exists() and not (root / "simulation.json").exists()
+        ):
+            raise ValueError("cannot simulate in a live archive")
+        allocation = read_json(args.allocation)
+        verify_manifest(allocation)
+        if allocation["spec"]["task"] != "delivery":
+            raise ValueError("unregistered task")
+        config = {"choice": args.choice, "source": "synthetic_fixture"}
+        if (root / "simulation.json").exists():
+            if read_json(root / "simulation.json") != config:
+                raise ValueError("cannot change synthetic choices in an existing archive")
+        else:
+            atomic_json(root / "simulation.json", config)
+        rows = asyncio.run(
+            run(
+                root,
+                allocation,
+                DeliveryTask(allocation["spec"]),
+                lambda path: SyntheticSession(args.choice),
+                source="synthetic_fixture",
+                stop_after=args.stop_after,
+            )
+        )
+        progress = {
+            "source": "synthetic_fixture",
+            "allocated": len(rows),
+            "finalized": sum(r["finalized"] for r in rows),
+            "evaluable": sum(r["evaluable"] for r in rows),
+            "attempts": sum(r["attempts"] for r in rows),
+        }
+        atomic_json(args.out / "progress.json", progress, replace=True)
+        print(json.dumps(progress))
+        return
+    if args.command == "freeze":
         pins = read_json(args.pins)
         pins.update(
             {
@@ -142,6 +195,8 @@ def main() -> None:
         return
     root = args.root.expanduser().resolve()
     if args.command == "run":
+        if (root / "simulation.json").exists():
+            raise ValueError("cannot collect live responses in a synthetic archive")
         allocation = read_json(args.allocation)
         verify_manifest(allocation)
         if allocation["spec"]["task"] != "delivery":
@@ -185,13 +240,11 @@ def main() -> None:
                 recover=lambda directory: recover_resources(directory, frozen["pins"], args.docker),
             )
         )
-        if not all(row["finalized"] for row in rows):
+        checkpoint(rows, index_attempts(root))
+        if args.collect_only or not all(row["finalized"] for row in rows):
             # Checkpoints expose operational progress, never interim arm effects.
             return
-    allocation = read_json(root / "allocation.json")
-    if allocation["spec"]["task"] != "delivery":
-        raise ValueError("unregistered task")
-    report(root, args.out, DeliveryTask(allocation["spec"]))
+    report_bundle(derive(root), args.out)
 
 
 if __name__ == "__main__":

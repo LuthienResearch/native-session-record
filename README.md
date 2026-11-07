@@ -51,6 +51,8 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Completed bounded-choice baseline:** [Full results and post-completion audit](reports/visibility_choice_demo/FINAL_REPORT.md): 180/180 evaluable episodes, with 12 separate diagnostics.  [Visibility-choice execution plan](docs/plans/2026-11-07-visibility-choice-baseline.md), including estimands, report shells, subscription execution, validation and ordered saved outputs. Approved for autonomous implementation/execution on 2026-11-07; the existing quickstart does not run this demo. See the [operator guide](docs/plans/visibility-choice-operator.md) for the separate bounded-choice workflow.
 
+**Quick experiment edits:** [Run one case, inspect each stage, and time it](docs/plans/visibility-choice-operator.md#fast-independent-development-stages). The repo-local [`improve-workflow` skill](.agents/skills/improve-workflow/SKILL.md) supports `prepare`, `question`, `delete`, or the full five-step process. [Change plan and requirement decisions](docs/plans/2026-11-07-incremental-experiments.md).
+
 ## 1. What this study is (and is not)
 
 This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.

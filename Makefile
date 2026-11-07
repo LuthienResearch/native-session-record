@@ -220,7 +220,12 @@ experiment-freeze:
 	$(UV) run python -m nsr_study.experiments.cli freeze --pins .scratch/experiment-images/pins.json --out "$(FREEZE)"
 
 experiment-run:
-	$(UV) run python -m nsr_study.experiments.cli run --allocation "$(ALLOCATION)" --freeze "$(FREEZE)" --docker "$(DOCKER)" --root "$(ARCHIVE)" --out "$(REPORT)" $(if $(STOP_AFTER),--stop-after $(STOP_AFTER),)
+	$(UV) run python -m nsr_study.experiments.cli run --allocation "$(ALLOCATION)" --freeze "$(FREEZE)" --docker "$(DOCKER)" --root "$(ARCHIVE)" --out "$(REPORT)" $(if $(STOP_AFTER),--stop-after $(STOP_AFTER),) $(if $(COLLECT_ONLY),--collect-only,)
 
 experiment-replay:
 	$(UV) run python -m nsr_study.experiments.cli replay --root "$(ARCHIVE)" --out "$(REPORT)"
+
+# One small entry point for prepare/simulate/derive/analyze/report and existing live commands.
+.PHONY: experiment
+experiment:
+	$(UV) run python -m nsr_study.experiments.cli $(ARGS)

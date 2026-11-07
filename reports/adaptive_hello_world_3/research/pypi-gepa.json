@@ -1,0 +1,92 @@
+{
+  "version": "0.1.4",
+  "requires_dist": [
+    "litellm<1.92,>=1.83.0; extra == \"full\"",
+    "tqdm>=4.66.1; extra == \"full\"",
+    "cloudpickle>=3.0.0; extra == \"full\"",
+    "datasets>=2.14.6; python_version < \"3.14\" and extra == \"full\"",
+    "mlflow>=3.11.1; python_version < \"3.14\" and extra == \"full\"",
+    "wandb; python_version < \"3.14\" and extra == \"full\"",
+    "datasets>=4.5.0; python_version >= \"3.14\" and extra == \"full\"",
+    "pandas>=2.3.3; python_version >= \"3.14\" and extra == \"full\"",
+    "mlflow-skinny>=3.11.1; python_version >= \"3.14\" and extra == \"full\"",
+    "wandb>=0.23.0; python_version >= \"3.14\" and extra == \"full\"",
+    "pyarrow>=22.0.0; python_version >= \"3.14\" and extra == \"full\"",
+    "pydantic>=2.12.0; python_version >= \"3.14\" and extra == \"full\"",
+    "tiktoken>=0.12.0; python_version >= \"3.14\" and extra == \"full\"",
+    "llm-structured-confidence>=0.4.5; extra == \"confidence\"",
+    "litellm<1.92,>=1.64.0; python_version < \"3.14\" and extra == \"confidence\"",
+    "litellm<1.92,>=1.81.0; python_version >= \"3.14\" and extra == \"confidence\"",
+    "gepa[full]; extra == \"test\"",
+    "pytest; extra == \"test\"",
+    "pyright; extra == \"test\"",
+    "setuptools>=77.0.1; extra == \"build\"",
+    "wheel; extra == \"build\"",
+    "build; extra == \"build\"",
+    "twine; extra == \"build\"",
+    "semver; extra == \"build\"",
+    "packaging; extra == \"build\"",
+    "requests>=2.33.0; extra == \"build\"",
+    "gepa[test]; extra == \"dev\"",
+    "gepa[build]; extra == \"dev\"",
+    "pre-commit; extra == \"dev\"",
+    "build>=1.0.3; extra == \"dev\"",
+    "ruff>=0.3.0; extra == \"dev\"",
+    "gepa[full]; extra == \"gskill\"",
+    "swesmith; extra == \"gskill\"",
+    "docker; extra == \"gskill\"",
+    "python-dotenv; extra == \"gskill\"",
+    "pyyaml; extra == \"gskill\"",
+    "langchain>=1.0; extra == \"langchain\"",
+    "langchain-core>=1.0; extra == \"langchain\"",
+    "tqdm>=4.66; extra == \"langchain\""
+  ],
+  "files": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "aa4b0a523f88df5e65384b6d781f68cd2c4cbf9291b5a166b73742fbcf01b96f"
+      },
+      "digests": {
+        "blake2b_256": "fd775b3a281cfd9caaa9e68349b434cf27f1ca448003ee0067a1ae2184dc52d1",
+        "md5": "ece49f31fba61a292e35e6f62f638a79",
+        "sha256": "12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532"
+      },
+      "downloads": -1,
+      "filename": "gepa-0.1.4-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "ece49f31fba61a292e35e6f62f638a79",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": "<3.15,>=3.10",
+      "size": 290167,
+      "upload_time": "2026-07-15T14:53:58",
+      "upload_time_iso_8601": "2026-07-15T14:53:58.422522Z",
+      "url": "https://files.pythonhosted.org/packages/fd/77/5b3a281cfd9caaa9e68349b434cf27f1ca448003ee0067a1ae2184dc52d1/gepa-0.1.4-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "9556925779e5690971f1b022f7d107caf015c33ec09560261273ec137e23a8f2",
+        "md5": "7dca8377fdddb0c3825beea488f67b4a",
+        "sha256": "6dd153a676ae5481764860d19286a9c0e8ddb5ef70d7f13044faf24978bdb6b8"
+      },
+      "downloads": -1,
+      "filename": "gepa-0.1.4.tar.gz",
+      "has_sig": false,
+      "md5_digest": "7dca8377fdddb0c3825beea488f67b4a",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": "<3.15,>=3.10",
+      "size": 351343,
+      "upload_time": "2026-07-15T14:53:59",
+      "upload_time_iso_8601": "2026-07-15T14:53:59.929283Z",
+      "url": "https://files.pythonhosted.org/packages/95/56/925779e5690971f1b022f7d107caf015c33ec09560261273ec137e23a8f2/gepa-0.1.4.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ]
+}

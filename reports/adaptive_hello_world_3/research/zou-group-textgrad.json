@@ -1,0 +1,14 @@
+{
+  "full_name": "zou-group/textgrad",
+  "created_at": "2024-06-11T00:34:56Z",
+  "updated_at": "2026-11-07T17:34:06Z",
+  "stargazers_count": 3786,
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "default_branch": "main"
+}

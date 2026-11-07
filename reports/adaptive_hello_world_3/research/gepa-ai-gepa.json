@@ -1,0 +1,14 @@
+{
+  "full_name": "gepa-ai/gepa",
+  "created_at": "2025-08-05T09:26:27Z",
+  "updated_at": "2026-11-07T23:13:18Z",
+  "stargazers_count": 7332,
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "default_branch": "main"
+}

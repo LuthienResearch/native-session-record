@@ -53,7 +53,7 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 
 **Quick experiment edits:** [Run one case, inspect each stage, and time it](docs/plans/visibility-choice-operator.md#fast-independent-development-stages). The repo-local [`improve-workflow` skill](.agents/skills/improve-workflow/SKILL.md) supports `prepare`, `question`, `delete`, or the full five-step process. [Change plan and requirement decisions](docs/plans/2026-11-07-incremental-experiments.md).
 
-**Security review:** [Dependency checks, snapshot fix, and remaining risks](docs/security/2026-11-07-dependency-and-code-review.md). Before new live collection, rebuild the monitor image and create a new freeze to include the snapshot fix.
+**Security review:** [Dependency checks, snapshot fix, and remaining risks](docs/security/2026-11-07-dependency-and-code-review.md). The corrected images and new freeze are now [built and validated locally on algol-box-2](docs/security/2026-11-07-dependency-and-code-review.md#local-rebuild-completed--2026-11-07); other machines need their own build and freeze.
 
 ## 1. What this study is (and is not)
 

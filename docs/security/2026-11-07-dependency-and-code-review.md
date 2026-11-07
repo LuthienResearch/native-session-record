@@ -57,3 +57,11 @@ These residuals mean the repository should not be described as “all libraries 
 - [pip-audit security model](https://github.com/pypa/pip-audit#security-model): known-vulnerability scanning is not a guarantee against malicious packages. This review queried advisory services directly; it did not claim to run pip-audit.
 - [Bandit](https://github.com/PyCQA/bandit): `uv tool run --from bandit==1.9.4 bandit -r src infra/experiments -f json -o .scratch/security-review/bandit-final.json`. A nonzero exit is expected for the retained findings above.
 - Regression and full validation: `uv tool run --from uv==0.13.7 make check`. The nine boundary cases are in `tests/experiments/test_snapshot_security.py`.
+
+## Local rebuild completed — 2026-11-07
+
+The follow-up rebuild is now complete on **algol-box-2**, using committed source `2150e5bfc47de1badf51880652060080c112afec`. All four experiment images were built through the existing Make target. The current local monitor tag `nsr-monitor:baseline-v1` resolves to `sha256:4400adf2ef0185181aa4ca2e5a24decf98d7b9091e05c281900e2214b6132d28`.
+
+The packaged `/opt/nsr/snapshot.py` matched the corrected source byte for byte. All nine boundary/normal-operation cases passed inside that image with networking disabled. All five actual-harness scripted checks (`valid`, `multiple`, `invalid`, `builtin`, `no_choice`) passed, including reconciliation and cleanup; no private task homes were retained. Zero real model calls were made.
+
+A new freeze was created and checked against the current source files at `.scratch/security-rebuild-2150e5b/freeze.json`. Use that freeze with a fresh archive for the next local live run. The images are local Docker artifacts and were not published to a registry. Another machine needs its own image build and freeze. Historical images/freezes remain unchanged; existing tags now identify the rebuilt images. [Saved rebuild evidence](2026-11-07-image-rebuild.json) records the image IDs, source hash check, nine security cases, five integration outcomes, cleanup and freeze hash.

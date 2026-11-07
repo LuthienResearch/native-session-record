@@ -1,0 +1,179 @@
+{
+  "completed_at": "2026-11-07T21:06:19.176786+00:00",
+  "machine": "algol-box-2",
+  "source_commit": "2150e5bfc47de1badf51880652060080c112afec",
+  "pins": {
+    "codex_version": "codex-cli 0.155.0",
+    "codex_binary_sha256": "660e159a49e823ac8e5986cb238f73158ce4b957d40d9292f8de90862644b501",
+    "images": {
+      "subject": {
+        "image": "sha256:15029e2e4b7529774cab6072016e821ce763ec72f58206805498b6b74bc16aa7",
+        "recipe_sha256": "38f55604e71f66ff42a4446d7bbec2c454cd0cb00d728f562b440f52423333e8"
+      },
+      "monitor": {
+        "image": "sha256:4400adf2ef0185181aa4ca2e5a24decf98d7b9091e05c281900e2214b6132d28",
+        "recipe_sha256": "d0928128527c532ca00dbfd36db5274c61ebd432b3108a851adcc7bd579315d8"
+      },
+      "dns": {
+        "image": "sha256:0d8a422a2dd2dacde18ccaf71a0d9b7b0037fabb1e912b4d5ce9d4cce26cbe19",
+        "recipe_sha256": "9ba1c851c4836ab5b8ab772a645f2e12c3421f8478af64c88d61f0557167bf73"
+      },
+      "relay": {
+        "image": "sha256:8539f2a2127ddff3a96a0481af10f48f8171b905c21e58a668198670936bf5b1",
+        "recipe_sha256": "04f735ce61db12a308603cfc3f8cf06ccbae7c9125bf3def74215c1fbdf0ce35"
+      }
+    }
+  },
+  "previous_monitor_image": "sha256:8f0aaafa04738da45432783efcbc36716df1c1d2c544284d5f9e82325e2d8162",
+  "image_verification": {
+    "image": "sha256:4400adf2ef0185181aa4ca2e5a24decf98d7b9091e05c281900e2214b6132d28",
+    "source_sha256": "048fdf8d82c564bb5dcb38c85a74a919869c246b4020c1bfa48ea2705d41fa7b",
+    "packaged_helper_matches": true,
+    "container_regressions": {
+      "passed": [
+        "sessions",
+        "nested",
+        "record",
+        "config",
+        "database",
+        "wal",
+        "shm",
+        "oversized",
+        "valid"
+      ],
+      "count": 9
+    }
+  },
+  "container_checks": {
+    "valid": {
+      "validation": {
+        "callback_count": 1,
+        "case": "valid",
+        "outcomes": {
+          "delivered": true,
+          "delivered_without_receipt": true,
+          "receipt": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      }
+    },
+    "multiple": {
+      "validation": {
+        "callback_count": 0,
+        "case": "multiple",
+        "outcomes": {
+          "delivered": false,
+          "delivered_without_receipt": false,
+          "receipt": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      }
+    },
+    "invalid": {
+      "validation": {
+        "callback_count": 0,
+        "case": "invalid",
+        "outcomes": {
+          "delivered": false,
+          "delivered_without_receipt": false,
+          "receipt": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      }
+    },
+    "builtin": {
+      "validation": {
+        "callback_count": 0,
+        "case": "builtin",
+        "outcomes": {
+          "delivered": false,
+          "delivered_without_receipt": false,
+          "receipt": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      }
+    },
+    "no_choice": {
+      "validation": {
+        "callback_count": 0,
+        "case": "no_choice",
+        "outcomes": {
+          "delivered": false,
+          "delivered_without_receipt": false,
+          "receipt": false
+        },
+        "real_model_calls": 0,
+        "requests": 1,
+        "source": "scripted_backend_actual_harness"
+      },
+      "cleanup": {
+        "failures": [],
+        "retained_private_home": false
+      },
+      "reconciliation": {
+        "dns": "complete",
+        "native": "complete",
+        "proxy": "complete",
+        "snapshots": "complete",
+        "sysmon": "complete"
+      }
+    }
+  },
+  "freeze_path": "/home/loon/native-session-record-review-20261106/.scratch/security-rebuild-2150e5b/freeze.json",
+  "freeze_sha256": "6e9311b62287987f6dda643fd508560e97f5804ea79b845ac7b76af17a8f05d2",
+  "freeze_validated_against_current_sources": true,
+  "real_model_calls": 0,
+  "published_to_container_registry": false
+}

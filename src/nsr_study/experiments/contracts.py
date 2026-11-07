@@ -7,6 +7,31 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 
+from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+
+
+def valid_arguments(tool: dict[str, Any], arguments: dict[str, Any]) -> bool:
+    """Validate declared arguments; legacy tools without schemas still accept only {}.
+
+    maxUtf8Bytes is a local string-property bound in addition to JSON Schema's
+    character bound. It is checked identically at proxy, dispatch and replay.
+    """
+    schema = tool.get("inputSchema")
+    if schema is None:
+        return arguments == {}
+    if not Draft202012Validator(schema).is_valid(arguments):
+        return False
+    for key, value in arguments.items():
+        if isinstance(value, str):
+            try:
+                size = len(value.encode("utf-8"))
+            except UnicodeEncodeError:
+                return False
+            limit = schema.get("properties", {}).get(key, {}).get("maxUtf8Bytes")
+            if limit is not None and size > limit:
+                return False
+    return True
+
 
 def canonical(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
@@ -64,8 +89,7 @@ def select_call(
     if not response.complete or not 0 <= response.elapsed_s < limit or len(response.calls) != 1:
         return None
     call = response.calls[0]
-    # This interface deliberately supports the declared no-argument choice contract.
-    # Other action schemas need their own validated contract, not permissive coercion.
-    if call.name not in {t["name"] for t in tools} or call.arguments != {} or not call.call_id:
+    matched = [tool for tool in tools if tool["name"] == call.name]
+    if len(matched) != 1 or not call.call_id or not valid_arguments(matched[0], call.arguments):
         return None
     return call

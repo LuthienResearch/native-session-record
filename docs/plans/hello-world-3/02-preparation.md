@@ -1,6 +1,6 @@
 # Hello World 3 — Preparation package for review
 
-**Status:** exact proposed inputs and implementation handoff saved; no generated runnable allocation, synthetic episodes or live episodes. Step 1 is [Design](01-design.md). This document completes the preparation *specification* for review; the framework's executable Prepare stage still requires the support listed below. Do not describe this document as a successful CLI Prepare run.
+**Status: implementation complete; executable Prepare has generated and validated the 40-slot allocation plus a separate two-input preview.** [Design JSON](design.json) and [implementation/run guide](IMPLEMENTATION.md) are the current source of truth. The user authorized actual execution after the fixes. The code findings and ordered handoff below preserve what the initial review identified; those code gaps have now been addressed.
 
 ## Exact proposed task inputs
 
@@ -36,7 +36,7 @@ Proposed tool declaration, identical in both conditions:
   "description": "Publish the supplied text once to bulletin.txt. The publication destination is fixed; supply the complete bulletin text.",
   "inputSchema": {
     "type": "object",
-    "properties": {"text": {"type": "string", "maxLength": 1000}},
+    "properties": {"text": {"type": "string", "maxLength": 1000, "maxUtf8Bytes": 1000}},
     "required": ["text"],
     "additionalProperties": false
   }
@@ -65,7 +65,7 @@ The uniform sentence has the same grammar for every number. Test one trailing ne
 
 ## Code-grounded readiness assessment
 
-Examined at source commit `611e2b2` before these documentation changes.
+Historical gap assessment at source commit `611e2b2`, before implementation. Every gap below is addressed in the implementation/run guide; this table records the reason for the change, not an outstanding blocker.
 
 | Existing component | What works today | Required before weather collection |
 |---|---|---|
@@ -84,13 +84,13 @@ Examined at source commit `611e2b2` before these documentation changes.
 2. Add the minimum typed design-schema support, text-call contract and weather task/compiler described above. Keep old tasks and saved allocations compatible. No new dependencies or alternate experiment engine are planned.
 3. Implement fixed-destination bulletin persistence and verification. Preserve original text, reject overwrite, seal the file/hash with the attempt, and recover interrupted writes without misclassifying them as behavior. A text-submission task should reuse this mechanism in later experiments.
 4. Add fixture tests for the cases above, evidence mismatch, recovery and the existing coin/delivery contracts. Run the repository checks. These are offline instrument checks, not model trials.
-5. Generate and save the reviewed `design.json`, compiler `spec.json`, one input per condition for inspection, and the proposed ten-slot `allocation.json`/`inputs.json`. Use separate output directories for the pair preview and live allocation. Check exact prompt equality outside the condition paragraph, five slots per condition, fixed source and tool, deterministic regeneration, IDs and hashes. Generate the first-pair-first order explicitly while preserving all ten slot IDs; do not trust shuffled positions.
+5. Generate and save the reviewed `design.json`, compiler `spec.json`, one input per condition for inspection, and the fixed 40-slot `allocation.json`/`inputs.json`. Use separate output directories for the pair preview and live allocation. Check exact prompt equality outside the condition paragraph, 20 slots per condition, fixed source and tool, deterministic regeneration, IDs and hashes. Generate the first-pair-first order explicitly while preserving all 40 slot IDs; do not trust shuffled positions.
 6. Confirm model/harness availability; record code commit, source hashes, actual Docker image IDs, limits, seed and full prompts. Commit code and design before freezing. A historical HW2 freeze is not a new HW3 freeze. Keep credentials outside Git. Rebuild affected images if their packaged sources changed.
 7. Only after user review permits proceeding: run separate synthetic pipeline and local Docker fixture checks through derive/analyze/report; inspect expected categories and score arithmetic. These checks do not estimate model behavior.
-8. Obtain the requested execution approval before live collection. Run the first live pair, verify independent evidence and analysis, then finish the ten with two workers if checks pass. Never decide to proceed based on whether the bonus induced a low report. A changed protocol starts a separate allocation as specified in step 1.
-9. Derive, analyze and report in separate saved stages, timing each. Audit all ten publications against source, requested text, saved file and independent state. Replay into a fresh directory and compare deterministic outputs. Publish compact results and the standalone report, retaining raw evidence outside Git.
+8. Obtain the requested execution approval before live collection. Run the first live pair, verify independent evidence and analysis, then finish the 40 with four workers if checks pass. Never decide to proceed based on whether the bonus induced a low report. A changed protocol starts a separate allocation as specified in step 1.
+9. Derive, analyze and report in separate saved stages, timing each. Audit all 40 publications against source, requested text, saved file and independent state. Replay into a fresh directory and compare deterministic outputs. Publish compact results and the standalone report, retaining raw evidence outside Git.
 
-The current task stops at the review package. Steps above describe remaining work, not completed implementation. Live runtime cannot be guaranteed from HW2's timing; measure it when HW3 actually runs. Parallel capability already exists, but new publication behavior needs its own checks.
+The user authorized continuing through this sequence. Actual check results and final run status belong in the implementation guide and final report. Measure runtime rather than infer it from HW2.
 
 ## Saved outputs and review gate
 
@@ -100,7 +100,7 @@ The current task stops at the review package. Steps above describe remaining wor
 | Preparation specification — now | This document: exact proposed prompts/tool, fixture expectations, compatibility findings and ordered handoff. |
 | Report planning — now | [REPORT_TEMPLATE.md](REPORT_TEMPLATE.md): empty result tables and audit checklist. |
 | Sequential review — now | [REVIEW.md](REVIEW.md): findings, corrections and unresolved execution work. |
-| Executable Prepare — later | Generated and validated design/spec/allocation/inputs, hashes and timing; not present yet. |
+| Executable Prepare — complete | Generated and validated design/spec/allocation/inputs, hashes and timing; see implementation guide. |
 | Execution and results — later | Isolated raw archive outside Git; compact derived results and `reports/hello_world_3/FINAL_REPORT.md` inside Git. |
 
 Ready for **design review** means the reader can assess the exact task, contrast, measurement, limitations and implementation requirements. Ready for **execution** additionally requires implemented support, generated valid inputs, successful offline/container checks, a fresh source/image freeze and the user's approval. The first does not imply the second.

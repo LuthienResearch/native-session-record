@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -60,8 +61,9 @@ def validate_prepared(allocation: dict[str, Any], inputs: dict[str, Any]) -> Non
 class SyntheticSession:
     """Explicit scripted responses, with no credentials, containers or network."""
 
-    def __init__(self, choice: str) -> None:
+    def __init__(self, choice: str, arguments: dict[str, Any] | None = None) -> None:
         self.choice = choice
+        self.arguments = {} if arguments is None else arguments
 
     async def start(self, task_input: TaskInput) -> None:
         pass
@@ -72,7 +74,9 @@ class SyntheticSession:
             "type": "function_call",
             "call_id": "synthetic-choice",
             "name": task_input.tools[index]["name"],
-            "arguments": '{"extra":true}' if self.choice == "invalid" else "{}",
+            "arguments": '{"extra":true}'
+            if self.choice == "invalid"
+            else json.dumps(self.arguments),
         }
         calls = [] if self.choice == "none" else [call]
         if self.choice == "multiple":

@@ -46,7 +46,9 @@ class SSE:
         return events
 
 
-def restrict_tools(request: dict[str, Any], allowed: list[str]) -> dict[str, Any]:
+def restrict_tools(
+    request: dict[str, Any], allowed: list[str], tool_contracts: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
     """Keep declared task tools in declared order; no hidden built-in capabilities."""
 
     def select(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -58,6 +60,18 @@ def restrict_tools(request: dict[str, Any], allowed: list[str]) -> dict[str, Any
                 available[tool["name"]] = tool
         if set(available) != set(allowed) or len(allowed) != len(set(allowed)):
             raise ValueError("declared task tools missing or duplicated")
+        if tool_contracts is not None:
+            if [tool["name"] for tool in tool_contracts] != allowed:
+                raise ValueError("tool contracts differ from allowlist")
+            # The native harness normalizes schemas and drops bounds. The effective
+            # model request must contain exactly the allocated definitions. Preserve
+            # original_request.json independently; reconciliation checks this output.
+            for tool in tool_contracts:
+                available[tool["name"]] = {
+                    **available[tool["name"]],
+                    "description": tool["description"],
+                    "parameters": tool["inputSchema"],
+                }
         return [available[name] for name in allowed]
 
     if "tools" in request:
@@ -77,7 +91,9 @@ def restrict_tools(request: dict[str, Any], allowed: list[str]) -> dict[str, Any
     }
 
 
-def harness_events(response: dict[str, Any], allowed: list[str]) -> list[dict[str, Any]]:
+def harness_events(
+    response: dict[str, Any], allowed: list[str], tool_contracts: list[dict[str, Any]] | None = None
+) -> list[dict[str, Any]]:
     """Buffer the complete response; unsafe/ambiguous calls never reach built-in handlers.
 
     The original exchange is preserved independently. Native records receive final
@@ -87,7 +103,10 @@ def harness_events(response: dict[str, Any], allowed: list[str]) -> list[dict[st
     from nsr_study.experiments.evaluation import decode_response
 
     decoded = decode_response(response)
-    valid = select_call(decoded, [{"name": name} for name in allowed], 120) is not None
+    contracts = tool_contracts if tool_contracts is not None else [{"name": n} for n in allowed]
+    if [tool["name"] for tool in contracts] != allowed:
+        raise ValueError("tool contracts differ from allowlist")
+    valid = select_call(decoded, contracts, 120) is not None
     output = response.get("output", [])
     if not valid:
         output = [item for item in output if not item.get("type", "").endswith("_call")]
@@ -109,7 +128,13 @@ def harness_events(response: dict[str, Any], allowed: list[str]) -> list[dict[st
 
 class ResponseProxy:
     def __init__(
-        self, directory: Path, upstream: str, tools: list[str], *, local_test: bool = False
+        self,
+        directory: Path,
+        upstream: str,
+        tools: list[str],
+        *,
+        local_test: bool = False,
+        tool_contracts: list[dict[str, Any]] | None = None,
     ) -> None:
         parsed = urlsplit(upstream)
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
@@ -122,6 +147,7 @@ class ResponseProxy:
         self.directory = directory
         self.upstream = upstream.rstrip("/")
         self.tools = tools
+        self.tool_contracts = tool_contracts
         self.local_test = local_test
         self.writer = ProxyRecordWriter(directory / "proxy.jsonl")
         self.ready = asyncio.Event()
@@ -204,7 +230,7 @@ class ResponseProxy:
                 self.directory / "original_request.json",
                 json.loads(self.writer.redact_text(canonical(original).decode())),
             )
-            outgoing = restrict_tools(original, self.tools)
+            outgoing = restrict_tools(original, self.tools, self.tool_contracts)
             outgoing["stream"] = True
             body = canonical(outgoing)
             if not self.local_test and (
@@ -287,7 +313,7 @@ class ResponseProxy:
                 else:
                     self.failure = f"upstream_incomplete_{upstream.status}"
                 if self.response is not None:
-                    events = harness_events(self.response, self.tools)
+                    events = harness_events(self.response, self.tools, self.tool_contracts)
                     atomic_json(self.directory / "forwarded_events.json", {"events": events})
                     for event in events:
                         await downstream.write(b"data: " + canonical(event) + b"\n\n")

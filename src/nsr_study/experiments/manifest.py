@@ -72,6 +72,12 @@ def allocate(spec: dict[str, Any]) -> list[Slot]:
             factors = {name: rng.choice(values) for name, values in spec["factors"].items()}
             slots.append(Slot(f"slot_{len(slots) + 1:04d}", condition, factors))
     rng.shuffle(slots)
+    if spec.get("first_pair_by_condition"):
+        if len(conditions := spec["conditions"]) != 2:
+            raise ValueError("first_pair_by_condition requires exactly two conditions")
+        first = [next(slot for slot in slots if slot.condition == name) for name in conditions]
+        rng.shuffle(first)
+        slots = first + [slot for slot in slots if slot not in first]
     return slots
 
 

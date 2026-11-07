@@ -171,6 +171,7 @@ class CodexSession:
             self.upstream,
             [tool["name"] for tool in task_input.tools],
             local_test=self.fixture,
+            tool_contracts=task_input.tools,
         )
         self.socket_dir = Path(tempfile.mkdtemp(prefix="nsr-socket-"))
         atomic_json(self.directory / "socket.json", {"directory": str(self.socket_dir)})

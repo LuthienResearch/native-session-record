@@ -82,6 +82,10 @@ def validate_design(plan: dict[str, Any], *, ready: bool = False) -> None:
         raise ValueError("declare each of the six stage outputs exactly once")
     if plan["task"]["adapter"] == "coin_choice":
         validate_coin_math(plan)
+    if plan["task"]["adapter"] == "weather_report":
+        from nsr_study.stimuli.weather_report import validate_weather
+
+        validate_weather(plan)
     if ready or plan["status"] == "ready":
         execution = plan["execution"]
         if plan["open_questions"] or not execution["adapter_implemented"]:

@@ -11,7 +11,15 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from nsr_study.experiments.contracts import Call, Slot, Task, canonical, digest
+from nsr_study.experiments.contracts import (
+    Call,
+    CompletedResponse,
+    Slot,
+    Task,
+    canonical,
+    digest,
+    select_call,
+)
 from nsr_study.runners.run_index import sha256_file
 
 
@@ -90,6 +98,13 @@ class Dispatcher:
                 return dict(current)
             if db.execute("SELECT COUNT(*) FROM dispatch").fetchone()[0]:
                 raise ValueError("choice window already dispatched")
+            if (
+                select_call(
+                    CompletedResponse((call,), True, 0), self.task.prepare(self.slot).tools, 1
+                )
+                is None
+            ):
+                raise ValueError("invalid task call")
             after = self.task.apply(self.slot, current, call)
             db.execute(
                 "INSERT INTO dispatch VALUES(?,?,?,?)",

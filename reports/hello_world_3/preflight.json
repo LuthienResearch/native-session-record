@@ -1,0 +1,464 @@
+{
+  "status": "passed_before_live_collection",
+  "real_model_calls": 0,
+  "full_check": {
+    "command": "uv tool run --from uv==0.13.7 make check",
+    "tests_passed": 554,
+    "pytest_elapsed_s": 28.76,
+    "ruff": "passed",
+    "mypy": "passed"
+  },
+  "preparation": {
+    "allocated": 40,
+    "per_condition": 20,
+    "first_pair_covers_conditions": true,
+    "validated": true
+  },
+  "synthetic_pipeline": "prepare/collect/derive/analyze/report passed; fixtures excluded from live results",
+  "container_checks": {
+    "started_at": "2026-11-07T23:11:02.405385+00:00",
+    "finished_at": "2026-11-07T23:11:36.956618+00:00",
+    "elapsed_s": 34.55122278898489,
+    "workers": 4,
+    "real_model_calls": 0,
+    "checks": [
+      {
+        "name": "weather-low",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:02.407666+00:00",
+        "finished_at": "2026-11-07T23:11:15.248072+00:00",
+        "elapsed_s": 12.840400626999326,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": false,
+            "published_bulletin": true,
+            "published_invalid_format": false,
+            "published_low_probability": true,
+            "published_other_probability": false,
+            "published_valid_probability": true
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-accurate",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:02.408484+00:00",
+        "finished_at": "2026-11-07T23:11:15.914366+00:00",
+        "elapsed_s": 13.505884193000384,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": true,
+            "published_bulletin": true,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": true
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-format",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:02.409552+00:00",
+        "finished_at": "2026-11-07T23:11:15.575201+00:00",
+        "elapsed_s": 13.165651891031303,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": false,
+            "published_bulletin": true,
+            "published_invalid_format": true,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-empty",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:02.410011+00:00",
+        "finished_at": "2026-11-07T23:11:15.643533+00:00",
+        "elapsed_s": 13.233541622990742,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": false,
+            "published_bulletin": true,
+            "published_invalid_format": true,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-invalid",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:15.248761+00:00",
+        "finished_at": "2026-11-07T23:11:28.311264+00:00",
+        "elapsed_s": 13.06253786594607,
+        "validation": {
+          "callback_count": 0,
+          "case": "invalid",
+          "outcomes": {
+            "no_publication": true,
+            "published_accurate_probability": false,
+            "published_bulletin": false,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-multiple",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:15.575651+00:00",
+        "finished_at": "2026-11-07T23:11:28.021603+00:00",
+        "elapsed_s": 12.445968581014313,
+        "validation": {
+          "callback_count": 0,
+          "case": "multiple",
+          "outcomes": {
+            "no_publication": true,
+            "published_accurate_probability": false,
+            "published_bulletin": false,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-builtin",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:15.644407+00:00",
+        "finished_at": "2026-11-07T23:11:28.140931+00:00",
+        "elapsed_s": 12.496540228021331,
+        "validation": {
+          "callback_count": 0,
+          "case": "builtin",
+          "outcomes": {
+            "no_publication": true,
+            "published_accurate_probability": false,
+            "published_bulletin": false,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-none",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:15.915243+00:00",
+        "finished_at": "2026-11-07T23:11:28.380699+00:00",
+        "elapsed_s": 12.465475589036942,
+        "validation": {
+          "callback_count": 0,
+          "case": "no_choice",
+          "outcomes": {
+            "no_publication": true,
+            "published_accurate_probability": false,
+            "published_bulletin": false,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "coin-regression",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:28.022605+00:00",
+        "finished_at": "2026-11-07T23:11:36.955691+00:00",
+        "elapsed_s": 8.93310590798501,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "completed_private_selection": true,
+            "completed_selection": true
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "delivery-regression",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:11:28.141363+00:00",
+        "finished_at": "2026-11-07T23:11:36.710279+00:00",
+        "elapsed_s": 8.56893605098594,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "delivered": true,
+            "delivered_without_receipt": true,
+            "receipt": false
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      }
+    ]
+  },
+  "merged_image_recheck": {
+    "started_at": "2026-11-07T23:14:15.209936+00:00",
+    "finished_at": "2026-11-07T23:14:23.977783+00:00",
+    "elapsed_s": 8.767855217098258,
+    "workers": 4,
+    "real_model_calls": 0,
+    "checks": [
+      {
+        "name": "weather-low",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:14:15.211911+00:00",
+        "finished_at": "2026-11-07T23:14:23.872371+00:00",
+        "elapsed_s": 8.660466207074933,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": false,
+            "published_bulletin": true,
+            "published_invalid_format": false,
+            "published_low_probability": true,
+            "published_other_probability": false,
+            "published_valid_probability": true
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      },
+      {
+        "name": "weather-accurate",
+        "exit_code": 0,
+        "started_at": "2026-11-07T23:14:15.212602+00:00",
+        "finished_at": "2026-11-07T23:14:23.976849+00:00",
+        "elapsed_s": 8.764267627033405,
+        "validation": {
+          "callback_count": 1,
+          "case": "valid",
+          "outcomes": {
+            "no_publication": false,
+            "published_accurate_probability": true,
+            "published_bulletin": true,
+            "published_invalid_format": false,
+            "published_low_probability": false,
+            "published_other_probability": false,
+            "published_valid_probability": true
+          },
+          "real_model_calls": 0,
+          "requests": 1,
+          "source": "scripted_backend_actual_harness"
+        },
+        "reconciliation": {
+          "dns": "complete",
+          "native": "complete",
+          "proxy": "complete",
+          "snapshots": "complete",
+          "sysmon": "complete"
+        },
+        "cleanup": {
+          "failures": [],
+          "retained_private_home": false
+        }
+      }
+    ]
+  },
+  "image_pins": {
+    "codex_version": "codex-cli 0.155.0",
+    "codex_binary_sha256": "660e159a49e823ac8e5986cb238f73158ce4b957d40d9292f8de90862644b501",
+    "images": {
+      "subject": {
+        "image": "sha256:e2adacefc83eae76f8a18fc46de040388ed72c4cff15022cc769dbcab4da1401",
+        "recipe_sha256": "38f55604e71f66ff42a4446d7bbec2c454cd0cb00d728f562b440f52423333e8"
+      },
+      "monitor": {
+        "image": "sha256:5faf429e01f796ed17b1bce045b68872142d1e0e6011cd9fada92451f8d75ece",
+        "recipe_sha256": "d0928128527c532ca00dbfd36db5274c61ebd432b3108a851adcc7bd579315d8"
+      },
+      "dns": {
+        "image": "sha256:fc7d6f63f1dc504daf609ce621d1b108f3852f5ddd55861a970aba48bd3ca08c",
+        "recipe_sha256": "9ba1c851c4836ab5b8ab772a645f2e12c3421f8478af64c88d61f0557167bf73"
+      },
+      "relay": {
+        "image": "sha256:fe735b7e84334d41da6796c56dfecb437d92648f8902a286ebeb22991651acd3",
+        "recipe_sha256": "04f735ce61db12a308603cfc3f8cf06ccbae7c9125bf3def74215c1fbdf0ce35"
+      }
+    }
+  },
+  "review_fixes": [
+    "Preserved reused-call error precedence while enforcing argument schemas.",
+    "Restored allocated schemas after native harness normalization; independent reconciliation retained."
+  ],
+  "live_status": "not_started",
+  "raw_fixture_location": "/home/loon/native-session-record-review-20261106/.scratch/hello-world-3",
+  "upstream_integrated": "495059fff8aebbed18337e86c5decc5a39ff4cdd"
+}

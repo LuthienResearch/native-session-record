@@ -87,6 +87,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     synthetic.add_argument("--stop-after", type=int)
     synthetic.add_argument("--workers", type=int, default=1)
+    synthetic.add_argument(
+        "--arguments", type=json.loads, help="JSON object for a scripted tool call"
+    )
     for command in ("analyze", "report"):
         rendering = sub.add_parser(command, help="analyze/render a saved bundle; no raw replay")
         rendering.add_argument("--input", type=Path, required=True)
@@ -159,6 +162,10 @@ def execute(args: argparse.Namespace) -> None:
         allocation = read_json(args.allocation)
         verify_manifest(allocation)
         config = {"choice": args.choice, "source": "synthetic_fixture"}
+        if args.arguments is not None:
+            if not isinstance(args.arguments, dict):
+                raise ValueError("synthetic arguments must be a JSON object")
+            config["arguments"] = args.arguments
         if (root / "simulation.json").exists():
             if read_json(root / "simulation.json") != config:
                 raise ValueError("cannot change synthetic choices in an existing archive")
@@ -169,7 +176,7 @@ def execute(args: argparse.Namespace) -> None:
                 root,
                 allocation,
                 task_from_spec(allocation["spec"]),
-                lambda path: SyntheticSession(args.choice),
+                lambda path: SyntheticSession(args.choice, args.arguments),
                 source="synthetic_fixture",
                 stop_after=args.stop_after,
                 workers=args.workers,

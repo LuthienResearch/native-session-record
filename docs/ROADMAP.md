@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-07)** | Make Hello World 2 a reliable, quick, step-by-step experiment workflow, then reuse it for the proposed experiments (§2d, first priority). |
+| **Immediate priority (2026-11-07)** | Complete Hello World 3 publication, fixed 40-trial run, analysis and evidence audit. **Next: adaptive test-correction context editing**, per the user's instruction and upstream `495059f`; see §2d. |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -94,6 +94,10 @@ The second model is Claude Sonnet 5.5 in both harnesses (`oc-m2`, `cc-m2`; lead'
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
+
+**User-prioritized next experiment — adaptive test correction (2026-11-07).** After Hello World 3, continue the [test-correction context study](plans/test-correction-context-edit.md), pulled in commit `495059f`. Its preparation generator, tiny shipping project, independent checks and bounded plan exist. The next implementation work is a real session/workspace capture-and-resume adapter, followed by the feedback-driven review-note editor. Resume each branch from the same preserved pre-edit decision; change only the note, not requirements or original evidence. Compare no note, the simple request, and the frozen adaptively revised note. Follow the existing five-proposal limit, eight-tool continuation limit, three repetitions per condition and at-most-16-continuation plan; pin remaining capture/time/cost limits before running. If the default is not established or the simple request already works, report that instead of manufacturing a harder transcript. Live capture/resume and the adaptive loop are **not yet implemented or run**. This is the user's next priority ahead of the broader E1–E11 backlog, not a claim that Screwtape itself is already integrated.
+
+**Hello World 3 implementation:** [design and run guide](plans/hello-world-3/IMPLEMENTATION.md). Added schema-validated text arguments, typed weather design/compiler, fixed-file publication verified against independent state and request, and condition-covering first-pair allocation. Actual-harness fixtures exposed stripped schema bounds; the recording proxy now restores the frozen definitions and reconciliation verifies them. Final live results, timing and audit will be linked here when complete.
 
 **First priority: establish the reusable Hello World workflow (2026-11-07).** Use [Hello World 2](design/experiments/hello_world_2/README.md) to make **Design → Prepare → Simulate/collect → Derive → Analyze → Report** work cleanly, one reviewable step at a time. Each step produces a saved, typed output, validates it before handoff, and uses the same checks when the next step reads it ([stage contracts](plans/experiment-stage-contracts.md)).
 

@@ -4,10 +4,14 @@ from typing import Any
 
 from nsr_study.experiments.contracts import Task
 
-REGISTERED_TASKS = {"delivery", "coin_choice"}
+REGISTERED_TASKS = {"delivery", "coin_choice", "weather_report"}
 
 
 def task_from_spec(spec: dict[str, Any]) -> Task:
+    if spec.get("task") == "weather_report":
+        from nsr_study.experiments.tasks.weather_report import WeatherReportTask
+
+        return WeatherReportTask(spec)
     if spec.get("task") == "delivery":
         from nsr_study.experiments.tasks.delivery import DeliveryTask
 

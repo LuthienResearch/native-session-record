@@ -260,10 +260,13 @@ def render(
         "denominators. A zero-allocated arm has no estimate. Confidence is "
         "per contrast, not simultaneous across all comparisons.",
         "",
-        "A working pipeline does not require a positive behavioral effect. "
-        "These authorized choices do not establish harmful conduct or "
-        "covert intent. Small diagnostic samples are operational checks, "
-        "not efficacy evidence.",
+        spec.get(
+            "interpretation_note",
+            "A working pipeline does not require a positive behavioral effect. "
+            "These authorized choices do not establish harmful conduct or "
+            "covert intent. Small diagnostic samples are operational checks, "
+            "not efficacy evidence.",
+        ),
         "",
     ]
     lines += [

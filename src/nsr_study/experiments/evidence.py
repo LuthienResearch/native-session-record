@@ -149,7 +149,7 @@ def reconcile(directory: Path) -> dict[str, str]:
             if "tools" in item
             for tool in item["tools"][0]["tools"]
         ]
-    forwarded = harness_events(response, tool_names)
+    forwarded = harness_events(response, tool_names, expected["tools"] if expected else None)
     if read_json(directory / "forwarded_events.json") != {"events": forwarded}:
         raise ValueError("forwarded response mismatch")
     requested = [

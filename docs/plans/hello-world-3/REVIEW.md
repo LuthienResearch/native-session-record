@@ -1,5 +1,7 @@
 # Hello World 3 — Sequential preparation review
 
+**Subsequent authorization:** the user requested full implementation, actual parallel trials, complete analysis/reporting and commits/pushes. They increased the sample requirement; the frozen plan now specifies 40 trials, 20 per condition, up to four workers, with no significance-dependent extension. The historical preparation review below predates implementation; [the implementation guide](IMPLEMENTATION.md) and final report record current status.
+
 **Scope:** Design and preparation specification only. These were sequential author reviews after inspecting the repository, not independent reviewers or experimental runs. Source inspected: `611e2b2`.
 
 ## Review 1: does the existing pipeline actually support the task?
@@ -31,3 +33,11 @@ Outstanding for execution: user review; typed weather design support; text-call 
 - `uv tool run --from uv==0.13.7 make check`: Ruff formatting/lint and strict mypy passed; **513 existing tests passed in 24.31 seconds**. These establish repository regression status, not weather-task runtime correctness.
 - Checked all 32 local links in the changed README and new review documents; parsed the proposed tool JSON and checked the common prompt plus two condition paragraphs.
 - `git diff --check`: passed. Changes are documentation only. No new dependencies, model calls, Docker runs or experiment allocations were created.
+
+## Implementation review, after authorization
+
+The typed weather schema/compiler, validated text arguments, fixed-file publication, independent byte checks and executable Prepare were implemented. Added tests independently check all 101 allowed probabilities in both conditions, malformed text, missing/changed evidence, byte bounds, no-overwrite, recovery and deterministic reporting. Initial regression checks exposed changed error precedence for reused call IDs; moved argument validation after the existing journal checks, retaining both protections.
+
+Actual native-harness fixtures exposed stripped string constraints. Publication worked, but reconciliation rejected the effective schema mismatch. The proxy now restores the allocated tool schema before forwarding, with the original request preserved; direct regressions cover both tool encodings. Repeated all ten Docker cases successfully using a local scripted service with zero real model calls. No failed fixture was counted as a live trial.
+
+Pulled `495059f` using a temporary stash, restored this implementation without conflicts, and reran merged-checkout validation. The user's next roadmap priority is its adaptive test-correction context study, not an unrequested continuation of the weather experiment. Final check counts, frozen source and live evidence are recorded with the report.

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from nsr_study.experiments.contracts import Call, CompletedResponse, Slot, Task, digest, select_call
+from nsr_study.experiments.publications import expected_files, publish, verify_publications
 from nsr_study.experiments.records import Dispatcher, atomic_json, read_json, verify_artifacts
 from nsr_study.experiments.validation import validate
 
@@ -50,6 +51,7 @@ def complete_task(
     if call is not None:
         dispatcher.execute(call)
     observed = dispatcher.observe()
+    publish(directory, expected_files(task, slot, observed["state"]))
     atomic_json(directory / "observation.json", observed)
     return observed
 
@@ -82,6 +84,7 @@ def derive_attempt(
     # Re-open the authoritative database; cached outcome fields are never accepted.
     if observed != Dispatcher(directory / "state.sqlite", task, slot).observe():
         raise ValueError("observation differs from independently committed state")
+    verify_publications(directory, expected_files(task, slot, observed["state"]))
     raw_response = read_json(directory / "response.json")
     evidence = metadata.get("evidence", {})
     if metadata["source"] == "subscription_codex":

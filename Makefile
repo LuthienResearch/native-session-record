@@ -17,7 +17,7 @@ experiment-images:
 
 .PHONY: experiment-container-check
 experiment-container-check:
-	$(UV) run python -m nsr_study.experiments.container_validation --docker "$(DOCKER)" --pins .scratch/experiment-images/pins.json --out "$(OUT)" --case "$(or $(CASE),valid)" $(if $(SPEC),--spec "$(SPEC)",)
+	$(UV) run python -m nsr_study.experiments.container_validation --docker "$(DOCKER)" --pins .scratch/experiment-images/pins.json --out "$(OUT)" --case "$(or $(CASE),valid)" $(if $(SPEC),--spec "$(SPEC)",) $(FIXTURE_ARGS)
 
 # The real API key (human only). Targets that need it (proxy-run, inventory-run,
 # e1-episode, e1-pilot) run their command through nsr_study.runners.secrets_file: if

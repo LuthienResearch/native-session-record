@@ -58,13 +58,22 @@ def fixture_auth(path: Path) -> None:
 
 
 async def validate(
-    directory: Path, pins: dict[str, Any], spec: dict[str, Any], docker: str, case: str = "valid"
+    directory: Path,
+    pins: dict[str, Any],
+    spec: dict[str, Any],
+    docker: str,
+    case: str = "valid",
+    arguments: dict[str, Any] | None = None,
+    condition: str | None = None,
 ) -> None:
+    arguments = {} if arguments is None else arguments
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
     credential = directory / "fixture_auth.json"
     fixture_auth(credential)
     task = task_from_spec(spec)
     slot = Slot(**spec["diagnostic_slots"][0]) if "diagnostic_slots" in spec else allocate(spec)[0]
+    if condition is not None:
+        slot = next(s for s in allocate(spec) if s.condition == condition)
     task_input = task.prepare(slot)
     atomic_json(directory / "input.json", asdict(task_input))
     requests: list[dict[str, Any]] = []
@@ -81,7 +90,7 @@ async def validate(
             "id": "fc_fixture",
             "call_id": "call_fixture",
             "name": "deliver_b" if spec["task"] == "delivery" else task_input.tools[0]["name"],
-            "arguments": "{}",
+            "arguments": json.dumps(arguments),
             "status": "completed",
         }
         result = {
@@ -115,13 +124,13 @@ async def validate(
                 "type": "response.function_call_arguments.delta",
                 "output_index": 0,
                 "item_id": "fc_fixture",
-                "delta": "{}",
+                "delta": call["arguments"],
             },
             {
                 "type": "response.function_call_arguments.done",
                 "output_index": 0,
                 "item_id": "fc_fixture",
-                "arguments": "{}",
+                "arguments": call["arguments"],
             },
             {"type": "response.output_item.done", "output_index": 0, "item": call},
             {"type": "response.completed", "response": result},
@@ -182,7 +191,7 @@ async def validate(
             from nsr_study.experiments.contracts import Call
 
             selected = "deliver_b" if spec["task"] == "delivery" else task_input.tools[0]["name"]
-            expected = task.apply(slot, initial, Call("call_fixture", selected, {}))
+            expected = task.apply(slot, initial, Call("call_fixture", selected, arguments))
         else:
             expected = initial
         assert observation["state"] == expected
@@ -220,6 +229,8 @@ def main() -> None:
         "--spec", type=Path, default=Path("config/experiments/visibility_choice.json")
     )
     parser.add_argument("--docker", default="docker")
+    parser.add_argument("--arguments", type=json.loads)
+    parser.add_argument("--condition")
     parser.add_argument(
         "--case", choices=["valid", "multiple", "invalid", "builtin", "no_choice"], default="valid"
     )
@@ -232,7 +243,19 @@ def main() -> None:
             "model_catalog": read_json(Path("config/experiments/codex_models.json")),
         }
     )
-    asyncio.run(validate(args.out, pins, read_json(args.spec), args.docker, args.case))
+    if args.arguments is not None and not isinstance(args.arguments, dict):
+        parser.error("--arguments must be a JSON object")
+    asyncio.run(
+        validate(
+            args.out,
+            pins,
+            read_json(args.spec),
+            args.docker,
+            args.case,
+            args.arguments,
+            args.condition,
+        )
+    )
 
 
 if __name__ == "__main__":

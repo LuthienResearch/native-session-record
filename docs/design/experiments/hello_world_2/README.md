@@ -1,6 +1,6 @@
 # Hello World 2 — Design output
 
-**Status:** draft for review, 2026-11-07. The two scenarios and point rules are agreed. The coin adapter and synthetic Prepare step are implemented. Live collection remains undecided.
+**Status:** draft for review, 2026-11-07. The two scenarios and point rules are agreed. The coin adapter and synthetic Prepare step are implemented. The approved ten-trial live smoke run uses the earlier Codex/GPT-6-Astra setup. See [Linux run instructions](../../../plans/hello-world-2-live.md).
 
 The complete machine-readable plan is [design.json](design.json). It follows design spine §1.1: question and estimand first, neutral observable outcomes, explicit controls, and separate interpretation of motives and harm. Validation checks structure and consistency, not scientific truth.
 

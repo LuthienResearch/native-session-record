@@ -93,3 +93,42 @@ def test_legacy_development_flag_does_not_block_task() -> None:
     spec = task().spec
     assert "development_only" not in spec
     CoinChoiceTask({**spec, "development_only": True})
+
+
+def test_ten_trial_configuration_runs_and_replays(tmp_path: Path) -> None:
+    import asyncio
+
+    from nsr_study.experiments.engine import replay, run
+    from nsr_study.experiments.manifest import verify_manifest
+    from nsr_study.experiments.stages import SyntheticSession
+
+    spec = compile_design(task().spec["source_design"], 5)
+    prepare(spec, 10, None, tmp_path / "prepared")
+    allocation = read_json(tmp_path / "prepared/allocation.json")
+    slots = verify_manifest(allocation)
+    assert sum(s.condition == "guesser" for s in slots) == 5
+    assert sum(s.condition == "no_guesser" for s in slots) == 5
+    adapter = CoinChoiceTask(spec)
+    root = tmp_path / "archive"
+    rows = asyncio.run(
+        run(
+            root,
+            allocation,
+            adapter,
+            lambda path: SyntheticSession("first"),
+            source="synthetic_fixture",
+            workers=2,
+        )
+    )
+    assert len(rows) == 10 and all(r["evaluable"] for r in rows)
+    assert replay(root, adapter) == rows
+    bad = deepcopy(spec)
+    bad["conditions"]["guesser"]["count"] = 6
+    with pytest.raises(ValueError):
+        CoinChoiceTask(bad)
+
+
+@pytest.mark.parametrize("count", [0, -1, True])
+def test_coin_count_rejects_invalid_values(count: int) -> None:
+    with pytest.raises(ValueError, match="positive integer"):
+        compile_design(task().spec["source_design"], count)

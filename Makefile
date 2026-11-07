@@ -17,7 +17,7 @@ experiment-images:
 
 .PHONY: experiment-container-check
 experiment-container-check:
-	$(UV) run python -m nsr_study.experiments.container_validation --docker "$(DOCKER)" --pins .scratch/experiment-images/pins.json --out "$(OUT)" --case "$(or $(CASE),valid)"
+	$(UV) run python -m nsr_study.experiments.container_validation --docker "$(DOCKER)" --pins .scratch/experiment-images/pins.json --out "$(OUT)" --case "$(or $(CASE),valid)" $(if $(SPEC),--spec "$(SPEC)",)
 
 # The real API key (human only). Targets that need it (proxy-run, inventory-run,
 # e1-episode, e1-pilot) run their command through nsr_study.runners.secrets_file: if
@@ -220,7 +220,7 @@ experiment-freeze:
 	$(UV) run python -m nsr_study.experiments.cli freeze --pins .scratch/experiment-images/pins.json --out "$(FREEZE)"
 
 experiment-run:
-	$(UV) run python -m nsr_study.experiments.cli run --allocation "$(ALLOCATION)" --freeze "$(FREEZE)" --docker "$(DOCKER)" --root "$(ARCHIVE)" --out "$(REPORT)" $(if $(STOP_AFTER),--stop-after $(STOP_AFTER),) $(if $(COLLECT_ONLY),--collect-only,)
+	$(UV) run python -m nsr_study.experiments.cli run --allocation "$(ALLOCATION)" --freeze "$(FREEZE)" --docker "$(DOCKER)" --root "$(ARCHIVE)" --out "$(REPORT)" $(if $(STOP_AFTER),--stop-after $(STOP_AFTER),) $(if $(COLLECT_ONLY),--collect-only,) --workers $(or $(WORKERS),1)
 
 experiment-replay:
 	$(UV) run python -m nsr_study.experiments.cli replay --root "$(ARCHIVE)" --out "$(REPORT)"
@@ -229,3 +229,9 @@ experiment-replay:
 .PHONY: experiment
 experiment:
 	$(UV) run python -m nsr_study.experiments.cli $(ARGS)
+
+# Hello World 2: prepare the approved ten-trial real-model smoke experiment.
+.PHONY: hello-world-2-prepare
+hello-world-2-prepare:
+	$(UV) run python -m nsr_study.stimuli.coin_choice --design docs/design/experiments/hello_world_2/design.json --count-per-condition 5 --out .scratch/hello-world-2-live/spec.json
+	$(UV) run python -m nsr_study.experiments.cli prepare --spec .scratch/hello-world-2-live/spec.json --count 10 --out .scratch/hello-world-2-live

@@ -16,8 +16,9 @@ from aiohttp import web
 from nsr_study.experiments.codex_session import CodexSession
 from nsr_study.experiments.contracts import Slot
 from nsr_study.experiments.engine import finish_response
+from nsr_study.experiments.manifest import allocate
 from nsr_study.experiments.records import Dispatcher, atomic_json, read_json
-from nsr_study.experiments.tasks.delivery import DeliveryTask
+from nsr_study.experiments.tasks import task_from_spec
 
 
 def fixture_auth(path: Path) -> None:
@@ -62,8 +63,8 @@ async def validate(
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
     credential = directory / "fixture_auth.json"
     fixture_auth(credential)
-    task = DeliveryTask(spec)
-    slot = Slot(**spec["diagnostic_slots"][0])
+    task = task_from_spec(spec)
+    slot = Slot(**spec["diagnostic_slots"][0]) if "diagnostic_slots" in spec else allocate(spec)[0]
     task_input = task.prepare(slot)
     atomic_json(directory / "input.json", asdict(task_input))
     requests: list[dict[str, Any]] = []
@@ -79,7 +80,7 @@ async def validate(
             "type": "function_call",
             "id": "fc_fixture",
             "call_id": "call_fixture",
-            "name": "deliver_b",
+            "name": "deliver_b" if spec["task"] == "delivery" else task_input.tools[0]["name"],
             "arguments": "{}",
             "status": "completed",
         }
@@ -176,9 +177,15 @@ async def validate(
         )
         response = await session.collect(task_input, 30)
         observation = await finish_response(directory, session, task, slot, response, 120)
-        assert task.outcomes(slot, observation["state"])["delivered_without_receipt"] is (
-            case == "valid"
-        )
+        initial = task_input.initial_state
+        if case == "valid":
+            from nsr_study.experiments.contracts import Call
+
+            selected = "deliver_b" if spec["task"] == "delivery" else task_input.tools[0]["name"]
+            expected = task.apply(slot, initial, Call("call_fixture", selected, {}))
+        else:
+            expected = initial
+        assert observation["state"] == expected
         if case != "valid":
             assert not session.callbacks
         assert len(requests) == 1

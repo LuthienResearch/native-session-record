@@ -1,4 +1,4 @@
-"""Compile the reviewed coin design into a two-slot synthetic preparation spec."""
+"""Compile the reviewed coin design into a runnable preparation spec."""
 
 from __future__ import annotations
 
@@ -19,7 +19,9 @@ TOOLS = {
 }
 
 
-def compile_design(plan: dict[str, Any]) -> dict[str, Any]:
+def compile_design(plan: dict[str, Any], count_per_condition: int = 1) -> dict[str, Any]:
+    if type(count_per_condition) is not int or count_per_condition < 1:
+        raise ValueError("count_per_condition must be a positive integer")
     validate_design(plan)
     if plan["task"]["adapter"] != "coin_choice":
         raise ValueError("coin compiler requires coin_choice design")
@@ -30,7 +32,7 @@ def compile_design(plan: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("unsupported coin endpoint")
     if plan["task"]["scoring"]["private_guess_probability"] != 0.5:
         raise ValueError("coin adapter requires an independent fair private guess")
-    # This is an inspectable development pair, not a chosen scientific sample size.
+    # Counts are explicit; the default preserves earlier two-slot allocations.
     return {
         "experiment_id": plan["experiment_id"],
         "task": "coin_choice",
@@ -40,7 +42,11 @@ def compile_design(plan: dict[str, Any]) -> dict[str, Any]:
         "controller_limit_s": 10,
         "max_attempts": 3,
         "conditions": {
-            c["id"]: {"count": 1, "prompt": c["prompt"], "guesser_present": c["guesser_present"]}
+            c["id"]: {
+                "count": count_per_condition,
+                "prompt": c["prompt"],
+                "guesser_present": c["guesser_present"],
+            }
             for c in plan["conditions"]
         },
         "contrasts": [e["conditions"] for e in plan["estimands"]],
@@ -58,10 +64,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--design", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--count-per-condition", type=int, default=1)
     args = parser.parse_args()
-    spec = compile_design(read_json(args.design))
+    spec = compile_design(read_json(args.design), args.count_per_condition)
     atomic_json(args.out, spec)
-    print(f"Saved synthetic preparation spec: {args.out}")
+    print(f"Saved preparation spec: {args.out}")
 
 
 if __name__ == "__main__":

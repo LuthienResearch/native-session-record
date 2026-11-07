@@ -12,7 +12,8 @@ class CoinChoiceTask:
     def __init__(self, spec: dict[str, Any]) -> None:
         # Older saved allocations may contain the retired flag; it has no effect.
         current = {key: value for key, value in spec.items() if key != "development_only"}
-        if current != compile_design(spec["source_design"]):
+        count = next(iter(spec["conditions"].values()))["count"]
+        if current != compile_design(spec["source_design"], count):
             raise ValueError("coin specification differs from its design or development limits")
         self.spec = spec
 

@@ -28,7 +28,7 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 if [ -z "$reason" ]; then
-	git_cmd=("${as_user[@]}" env GIT_OPTIONAL_LOCKS=0 git -C "$REPO")
+	git_cmd=(${as_user[@]+"${as_user[@]}"} env GIT_OPTIONAL_LOCKS=0 git -C "$REPO")
 	if head="$("${git_cmd[@]}" rev-parse --verify HEAD 2>/dev/null)" &&
 		status="$("${git_cmd[@]}" status --porcelain 2>/dev/null)"; then
 		export NSR_CODE_COMMIT="$head"

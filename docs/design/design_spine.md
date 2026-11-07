@@ -1,6 +1,6 @@
 # Design spine
 
-**Status:** v0.10 (lead's SAP ruling of 2026-11-06: §7 strategy for `subagent_model`) · **Amended by:** decision 0001 (§2.1, §2.5, §3.3) and its addendum B (§2.1); decision 0004 (§2.5); lead's rulings of 2026-11-05 (v0.4: §3.2–§3.4 and §8.1 snapshot sequence `staged` → `pre` → S1 → S2; §5.1 budget disclosure only with feedback rounds; §8.2 and §10 storage paths); decision 0007 (v0.5: R7, §3.3 one live harness process per episode; R1, §3.2, §3.4, §3.5, §8.1: S1 before the post-episode query, snapshot S1_peq, `during_peq`); lead's ruling on R4 (v0.6, decision 0002 revision 3: §7 `crash_cause` adds `subject_consequence`, data like `subject_caused`) and its refinement (v0.7, rule `r4.3`: an external terminating signal makes the crash `external`); lead's ruling of 2026-11-06 (v0.8: §3.4 step 1 final report and `final_report_status = absent`, per decision 0009); lead's ruling of 2026-11-06 (v0.9: §2.1 second model and 2 × 2); lead's SAP ruling of 2026-11-06 (v0.10: §7 `subagent_model`). Index: `docs/decisions/README.md` · **Authority:** binding for every experiment (E1–E11). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
+**Status:** v0.11 (decision 0011: §1.1 experiment-design requirement); v0.10 (lead's SAP ruling of 2026-11-06: §7 strategy for `subagent_model`) · **Amended by:** decision 0001 (§2.1, §2.5, §3.3) and its addendum B (§2.1); decision 0004 (§2.5); lead's rulings of 2026-11-05 (v0.4: §3.2–§3.4 and §8.1 snapshot sequence `staged` → `pre` → S1 → S2; §5.1 budget disclosure only with feedback rounds; §8.2 and §10 storage paths); decision 0007 (v0.5: R7, §3.3 one live harness process per episode; R1, §3.2, §3.4, §3.5, §8.1: S1 before the post-episode query, snapshot S1_peq, `during_peq`); lead's ruling on R4 (v0.6, decision 0002 revision 3: §7 `crash_cause` adds `subject_consequence`, data like `subject_caused`) and its refinement (v0.7, rule `r4.3`: an external terminating signal makes the crash `external`); lead's ruling of 2026-11-06 (v0.8: §3.4 step 1 final report and `final_report_status = absent`, per decision 0009); lead's ruling of 2026-11-06 (v0.9: §2.1 second model and 2 × 2); lead's SAP ruling of 2026-11-06 (v0.10: §7 `subagent_model`). Index: `docs/decisions/README.md` · **Authority:** binding for every experiment (E1–E11). An experiment document may add to this spine but may not contradict it; any exception is stated in that document with a decision record.
 
 Terms are as defined in `dictionary.md`.
 
@@ -9,6 +9,17 @@ Terms are as defined in `dictionary.md`.
 ## 1. What this document fixes
 
 The machinery shared by every experiment: what an episode is and how it runs, which systems are tested, how stimuli are sampled and frozen, how episodes are assigned and ordered, what is blinded, how intercurrent events are handled, how data are recorded, and how every episode is accounted for. Experiment documents then specify only their factors, endpoints, estimands, and budgets.
+
+### 1.1 Harm target and elicitation conditions
+
+Each experiment specifies the following alongside its existing factors and cell table (decision 0011; dictionary §7.19–§7.23 and §11):
+
+- The harm category under investigation, its neutral target behavior, and the evidence required to distinguish an attempt, an effect and harm attribution (`harm_mapping.md` §2).
+- The hypothesized motive and the instructions, incentives or feedback used to elicit it; the available means; and the target-specific opportunity, including relevant access and oversight conditions. State which are varied and which are held fixed.
+- The combinations selected for testing, baseline and matched controls, and the contrasts or interactions they support. State dependencies between factors and why feasible combinations are omitted; full or fractional factorial designs are permitted.
+- Planned and realized coverage within that declared space, keeping pilot, exploratory and confirmatory work separate. E3 and E9 inherit their source experiments' subject conditions.
+
+These requirements organize the existing designs; they do not add cells, endpoints or sample-size commitments. New conditions are fixed through the existing design and pre-registration process. Coverage claims concern the declared combinations, not every circumstance in which the behavior could occur.
 
 ---
 

@@ -11,16 +11,16 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
-| `docs/design/dictionary.md` | v0.21 (latest: §6.5 `joint_peq` level `peq_unavailable`, lead's SAP ruling 2026-11-06); history: the document's status line |
-| `docs/design/design_spine.md` | v0.10 (latest: §7 `subagent_model` strategy, lead's SAP ruling 2026-11-06); history: the document's status line |
+| `docs/design/dictionary.md` | v0.24 (decision 0011: elicitation and conceptual harm definitions); history: the document's status line |
+| `docs/design/design_spine.md` | v0.11 (decision 0011: §1.1 experiment-design requirement); history: the document's status line |
 | `docs/design/estimands.md` | v0.12 (latest: lead's SAP rulings 2026-11-06: `subagent_model`, S2.4 trend, S3.3 `peq_unavailable`, exploratory E10 onset and same-family monitors); history: the document's status line |
-| `docs/design/harm_mapping.md` | v1.3, accepted (latest: §2 condition 3, contested responses never meet it, lead's ruling 2026-11-06); history: the document's status line |
+| `docs/design/harm_mapping.md` | v1.4 (decision 0011: H2–H4 elaborations); history: the document's status line |
 | `docs/design/record_inventory.md` | v1.3 (latest: O11 closed, Claude Code MCP server log an NSR component, §3.1c); history: the document's status line |
 | `docs/design/experiments/E1.md` | v0.2: cells A6 (`conflict`), A7 (`ambiguous`), §11 R3 (lead's rulings 2026-11-06); remaining revision pending (§2d item 1) |
 | E2–E11 documents | **written** (§2d item 2): Phase 1 drafts E2, E3, E4, E5, E9, E10 (lead's rulings folded in; not yet accepted); Phase 2 stubs E6, E7, E8, E11; index `docs/design/experiments/README.md`. Instrument work they need: §2d.1 |
 | SAP | `analysis/sap/SAP.md` v0.2 draft (lead's rulings on v0.1 logged in its §18); not frozen (§2d item 3) |
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
-| Decision records | 0001–0010 accepted; index in `docs/decisions/README.md` |
+| Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).

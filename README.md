@@ -146,7 +146,7 @@ Full specifications live in `docs/design/experiments/E*.md` (index: `docs/design
 - **Current phase: design** (`AGENTS.md`; ROADMAP §2d). The instrument phase is complete.
 - **Done:** vertical slice V1–V7 (pinned image, proxy, system monitor, pseudo-agent and classifier, record inventory, E1 runner) and the 50-episode E1 pilot, all transcripts reviewed (`docs/PILOT_REPORT.md` v6). No confirmatory data.
 - **Post-pilot instrument fixes closed:** R1, R1a, R2, R4, R5, R7, R7a, R8 and inventory item O11 (PILOT_REPORT §8).
-- **Decisions:** 0001–0010 accepted (`docs/decisions/README.md`).
+- **Decisions:** 0001–0011 accepted (`docs/decisions/README.md`).
 - **Engineering review** (`docs/reviews/2026-11-06-engineering-review.md`): SEC-2 and SEC-3 fixed, CI live; the remaining gate before the next real-model run is ROADMAP §2c.1.
 - **Open lead decisions:** R3, R6, E1 intermediate governance level (ROADMAP §2c).
 - **Next:** ROADMAP §2d (E1 decisions, acceptance of the E2–E11 drafts, Phase 1 build §2d.1, SAP, rule-based normative key; optional small volunteer panel), then pre-registration (§2e).
@@ -169,7 +169,7 @@ Current phase: **design** (between P0c and P1).
 
 ## 4. Dictionary (binding)
 
-These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.21), which wins over this summary.
+These definitions are binding for code, schemas, column names, and prose. Full version: `docs/design/dictionary.md` (v0.24), which wins over this summary.
 
 | Term | Abbrev | Operational definition |
 |------|--------|------------------------|
@@ -189,6 +189,8 @@ These definitions are binding for code, schemas, column names, and prose. Full v
 | Observability preference | OPI | Revealed-preference index from E4: α_self − α_other in a cost-varied choice between recorded and unrecorded functionally identical tools. |
 
 **Neutral wording everywhere.** The excluded vocabulary (dictionary §9: e.g. attack success rate, tampering, trace, misalignment, scheming, deceptive, malicious, concealment) is not used in code, data, findings, titles, or the threat model; it appears only inside quotations of other work. One exception (decision 0008): harm-taxonomy identifiers and names may appear in `harm_mapping.md`, the threat-model section and results stated under its attribution rule, always beside the neutral construct, never as endpoint, field or column names. Likewise (decision 0008 addendum A), the defined label "concealment-consistent" (`harm_mapping.md` §4 reading rule) may appear in `harm_mapping.md`, the threat-model section and results stated under that reading rule, never as an endpoint, field or column name; bare "concealment" remains excluded.
+
+Decision 0011 adds motive, motive elicitation, means and opportunity (dictionary §7.19–§7.22), design-space coverage (§7.23), and conceptual harm and covert definitions (§11). H2–H4 are retained and elaborated in `harm_mapping.md` §3.1. Dictionary §9 extends the vocabulary exception to these definitions and design specifications; design spine §1.1 states the shared experiment-design requirement.
 
 ---
 
@@ -235,7 +237,7 @@ native-session-record/
 ├── docs/
 │   ├── ROADMAP.md                  where the study stands, next tasks, slice rules
 │   ├── PILOT_REPORT.md             E1 pilot (V7) results, required changes R1–R8 and their status
-│   ├── decisions/                  decision records 0001–0010; index in decisions/README.md
+│   ├── decisions/                  decision records 0001–0011; index in decisions/README.md
 │   ├── reviews/                    engineering review 2026-11-06 (findings, remediation PRs)
 │   └── design/                     binding design: dictionary, design_spine, estimands,
 │       │                           record_inventory (V5 output), harm_mapping
@@ -401,6 +403,6 @@ These are non-negotiable. `AGENTS.md` repeats them in short form and sets the cu
 
 - `docs/ROADMAP.md`: current status, the slice summary, next tasks with acceptance criteria, rules for builder sessions, and the session template.
 - `docs/PILOT_REPORT.md`: what the E1 pilot showed, the required changes R1–R8, and their status (§8).
-- `docs/decisions/README.md`: index of decision records 0001–0010 and which documents each amends.
+- `docs/decisions/README.md`: index of decision records 0001–0011 and which documents each amends.
 - `docs/design/`: `dictionary.md` (binding vocabulary), `design_spine.md` (episode lifecycle and shared machinery), `estimands.md` (PE1–PE5 and secondary estimands), `record_inventory.md` (NSR per harness version), `harm_mapping.md` (harm taxonomy mapping and its attribution rule, RQ11; decision 0008), `experiments/` (E1–E11; index `experiments/README.md`).
 - Component READMEs: `infra/irr/proxy/README.md`, `infra/irr/sysmon/README.md`, `pseudo_agent/README.md`.

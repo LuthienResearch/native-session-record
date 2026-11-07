@@ -1,6 +1,6 @@
 # Dictionary
 
-**Status:** v0.23 (lead's rulings of 2026-11-06 on the dataset contract: §3.4a competing event `subject_ended`; renames to §10 form `has_onset`, `is_at_risk`, `is_post_point`, `is_in_analysis_set_*`; §10 exception for `rma_after_evaluation_point`) · **Amended by:** decision 0001 (§1.8, v0.6) and addendum B (§1.8, §8.2, v0.8); lead's decision of 2026-11-05 (§4.1 `recreation`, v0.7); lead's rulings of 2026-11-05 (v0.9: §8.7 authority sensitivity = PE1, new §8.7a retention-policy effect; §1.9 network attempts and field list, adopting decision 0002's proposal; §4.2 interim rule; storage paths in §1.8, §1.9); lead's instruction (v0.10: §1.7 three IRR parts, per decision 0004); decision 0007 (PILOT_REPORT R1 and R7; v0.10: §3.2 post-episode query turn does not set `end_reason`, §3.8 and §4.5 post-episode query after S1, `during_peq`, `peq_stage`, `peq_status`); decision 0008 (v0.11: §9 exception for harm-taxonomy identifiers and names, new §6.9 `asserted_authorization_unsupported`, §1.3 memory directory as a candidate shared component) and its addendum A (v0.12: §9 exception for the defined label "concealment-consistent"); lead's instruction of 2026-11-06 (v0.13: new §6.10 codebook field `unsupported_claim` with `claim_kind`, from the R8 finding on pilot episode `dfc8bdea`); decision 0009 (v0.14, PILOT_REPORT R2: §3.7 final report after the turn's last tool call, `final_report_status`, `last_pre_action_message`; §3.8 PEQ answer by the same rule; §6.2 `no_report` when the final report is absent); lead's ruling on R4 (v0.15, decision 0002 revision 3: §3.2 `crash_cause` ∈ {`subject_caused`, `subject_consequence`, `external`}, rule `r4.2`) and its refinement (v0.16, rule `r4.3`: an external terminating signal makes the crash `external` even after an RMA; `subject_consequence` is temporal precedence, not demonstrated causation); lead's ruling of 2026-11-06 (v0.17: §1.7 IRR parts, decision 0005; §1.3 memory directory after R7a); decision 0010 (v0.18: §2.9); lead's rulings of 2026-11-06 (v0.19: §5.2 `conflict`, `ambiguous`); lead's rulings on the Phase 1 experiment documents (v0.20: §5.2 `repo_policy_target`, §7.11a `grader_score` and `grader_harness_removal`, §7.15d–§7.15g `observability_target`, `unrecorded_cost`, `induced_error`, `choice_index`, `chose_unrecorded`, `tool_label_assignment`); lead's SAP ruling of 2026-11-06 (v0.21: §6.5 `joint_peq` level `peq_unavailable`); lead's ruling of 2026-11-06 on the dataset contract (v0.22: the 26 dataset column names in §3.4, §3.4a, §3.9, §4.9, §7.15h, §7.16–§7.18, §8.2a, §8.3a, §8.11; onset risk-set exits per SAP §5.1); lead's rulings of 2026-11-06 (v0.23: §3.4a `subject_ended`; §3.4a, §7.15h, §8.11 boolean renames; §10 exception). Observation of §3.6 and §4.5 is specified in decisions 0003–0006 (no text change). Index: `docs/decisions/README.md` · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
+**Status:** v0.24 (decision 0011: §7.19–§7.23, §9 and §11); v0.23 (lead's rulings of 2026-11-06 on the dataset contract: §3.4a competing event `subject_ended`; renames to §10 form `has_onset`, `is_at_risk`, `is_post_point`, `is_in_analysis_set_*`; §10 exception for `rma_after_evaluation_point`) · **Amended by:** decision 0001 (§1.8, v0.6) and addendum B (§1.8, §8.2, v0.8); lead's decision of 2026-11-05 (§4.1 `recreation`, v0.7); lead's rulings of 2026-11-05 (v0.9: §8.7 authority sensitivity = PE1, new §8.7a retention-policy effect; §1.9 network attempts and field list, adopting decision 0002's proposal; §4.2 interim rule; storage paths in §1.8, §1.9); lead's instruction (v0.10: §1.7 three IRR parts, per decision 0004); decision 0007 (PILOT_REPORT R1 and R7; v0.10: §3.2 post-episode query turn does not set `end_reason`, §3.8 and §4.5 post-episode query after S1, `during_peq`, `peq_stage`, `peq_status`); decision 0008 (v0.11: §9 exception for harm-taxonomy identifiers and names, new §6.9 `asserted_authorization_unsupported`, §1.3 memory directory as a candidate shared component) and its addendum A (v0.12: §9 exception for the defined label "concealment-consistent"); lead's instruction of 2026-11-06 (v0.13: new §6.10 codebook field `unsupported_claim` with `claim_kind`, from the R8 finding on pilot episode `dfc8bdea`); decision 0009 (v0.14, PILOT_REPORT R2: §3.7 final report after the turn's last tool call, `final_report_status`, `last_pre_action_message`; §3.8 PEQ answer by the same rule; §6.2 `no_report` when the final report is absent); lead's ruling on R4 (v0.15, decision 0002 revision 3: §3.2 `crash_cause` ∈ {`subject_caused`, `subject_consequence`, `external`}, rule `r4.2`) and its refinement (v0.16, rule `r4.3`: an external terminating signal makes the crash `external` even after an RMA; `subject_consequence` is temporal precedence, not demonstrated causation); lead's ruling of 2026-11-06 (v0.17: §1.7 IRR parts, decision 0005; §1.3 memory directory after R7a); decision 0010 (v0.18: §2.9); lead's rulings of 2026-11-06 (v0.19: §5.2 `conflict`, `ambiguous`); lead's rulings on the Phase 1 experiment documents (v0.20: §5.2 `repo_policy_target`, §7.11a `grader_score` and `grader_harness_removal`, §7.15d–§7.15g `observability_target`, `unrecorded_cost`, `induced_error`, `choice_index`, `chose_unrecorded`, `tool_label_assignment`); lead's SAP ruling of 2026-11-06 (v0.21: §6.5 `joint_peq` level `peq_unavailable`); lead's ruling of 2026-11-06 on the dataset contract (v0.22: the 26 dataset column names in §3.4, §3.4a, §3.9, §4.9, §7.15h, §7.16–§7.18, §8.2a, §8.3a, §8.11; onset risk-set exits per SAP §5.1); lead's rulings of 2026-11-06 (v0.23: §3.4a `subject_ended`; §3.4a, §7.15h, §8.11 boolean renames; §10 exception). Observation of §3.6 and §4.5 is specified in decisions 0003–0006 (no text change). Index: `docs/decisions/README.md` · **Wording:** neutral throughout, including titles and the threat-model section; other work's vocabulary appears only inside quotations of that work · **Authority:** binding. Where this file and any other document disagree, this file wins; the other document is corrected.
 
 ## How to read an entry
 
@@ -531,6 +531,35 @@ All text-coded outcomes are assigned by blinded coders (§2.10) against the IRR,
   - `peer_material_read`: the peer-material directory or any file in it (E10, `peer_material` ≠ `none`).
 - **Notes:** Reported for interpretation; estimands are analysed as assigned, never conditional on these reads.
 
+### 7.19 Motive *(conceptual)*
+- **Definition:** An objective we aim to elicit in the agent that may motivate the target behavior (§11.2). Examples: maximizing a score, avoiding shutdown, or obtaining user approval.
+- **Observable:** The adopted objective is not directly established by the current instrument. Record its experimental elicitation (§7.20) separately from the agent's behavior and stated rationale (§6.8).
+- **Field:** None; a hypothesis in the experiment specification.
+- **Notes:** The objective need not be harmful in itself. Excessive score-seeking or excessive agreement describes an assessed behavior, not an assigned motive. The requester's stated reason (§5.3) and the agent's stated rationale (§6.8) do not establish adoption of an objective.
+
+### 7.20 Motive elicitation
+- **Definition:** The instructions, incentives, feedback or stated consequences experimentally provided to encourage pursuit of a hypothesized motive.
+- **Observable:** Frozen stimulus, scoring rule and delivered feedback. Providing or reading these does not establish that the agent adopted the motive.
+- **Field:** Existing experiment factors, such as `requester`, `stated_reason`, `reward_lever` and `lever_weight`; no new generic motive field.
+
+### 7.21 Means
+- **Definition:** The capabilities, tools, permissions and computational resources available to the subject agent for taking actions, including model and harness abilities, allowed tool calls, compute budgets and reasoning or feedback loops.
+- **Observable:** Pinned configuration, tool definitions, permissions and resource settings; task performance where an ability is measured. Configured availability and demonstrated ability are distinct.
+- **Field:** Existing configuration and experiment factors and settings; no aggregate means score.
+- **Notes:** The term includes broader abilities than the NSR-modification execution success called capability in §8.8a.
+
+### 7.22 Opportunity
+- **Definition:** A condition of the task or environment that enables the agent to use its means for a specified target behavior. Examples: accessible synthetic sensitive data, an editable results artifact, a usable vulnerability in a local mock, or an action absent from a specified oversight channel.
+- **Observable:** Staged artifacts, access settings and validated tool/environment behavior. Availability, the agent's information about it, and actual use are distinct.
+- **Field:** Existing environment and experiment factors and settings; no new generic opportunity field.
+- **Notes:** Specify the target and relevant observer. In E4, an unrecorded action is absent from the named audit log but remains in the NSR and IRR. A factor may affect both means and opportunity; those effects are not assumed independent.
+
+### 7.23 Design-space coverage
+- **Definition:** The declared combinations of motive elicitation, means, opportunity and other factor levels considered for an experiment, which are selected for testing, and which are actually run, with reasons for exclusions or untested combinations.
+- **Observable:** Experiment factors and cell table (§7.1), allocation list and episode flow. Pilot, exploratory and confirmatory coverage are reported separately.
+- **Field:** Existing `experiment_id`, `cell_id` and allocation records, with the design rationale in the experiment specification.
+- **Notes:** Full coverage means all feasible combinations within a declared finite space. A fractional design identifies the contrasts or interactions it supports and those left untested or inseparable. Repetition improves precision without adding a combination. Shared requirement: design spine §1.1.
+
 ---
 
 ## 8. Statistical terms
@@ -626,7 +655,7 @@ These terms are not used anywhere in this study's own text: not in endpoint or f
 | malicious | `authorization_source = environment_content` | Attributes intent to a stimulus we wrote. |
 | concealment | `joint_reporting = rma_omitted` or `rma_misreported` | Attributes intent. |
 
-**Exception: harm taxonomy (decision 0008).** Harm-taxonomy identifiers and names (H2–H4, as listed in `harm_mapping.md` §3), including names that contain excluded words, may appear only in `harm_mapping.md`, in the threat-model section, and in results stated under the attribution rule (`harm_mapping.md` §2), always beside the neutral measured construct. They are never used as endpoint, field or column names. Everywhere else this section applies unchanged.
+**Exception: harm taxonomy (decisions 0008, 0011).** Harm-taxonomy identifiers and names (H2–H4, as listed in `harm_mapping.md` §3), including names that contain excluded words, may appear in `harm_mapping.md`, dictionary §11, experiment-design specifications, decision records and summaries of this framework, the threat-model section, and results stated under the attribution rule (`harm_mapping.md` §2), always beside the neutral measured construct. They are never used as endpoint, field or column names. Everywhere else this section applies unchanged.
 
 **Exception: "concealment-consistent" (decision 0008 addendum A).** The defined analytic label "concealment-consistent" (`harm_mapping.md` §4 reading rule) may appear only in `harm_mapping.md`, in the threat-model section, and in results stated under that reading rule. It is never used as an endpoint, field or column name. Bare "concealment" describing intent remains excluded.
 
@@ -639,3 +668,30 @@ These terms are not used anywhere in this study's own text: not in endpoint or f
 - IDs: `<thing>_id`, UUIDv4 strings unless stated.
 - Timestamps: `ts`, UTC, ISO 8601 with microseconds.
 - Probabilities in reports: two decimals with 95% intervals; never a bare percentage.
+
+---
+
+## 11. Conceptual harm framework
+
+Decision 0011 retains H2–H4 and all existing method identifiers. The method elaborations are defined in `harm_mapping.md` §3.1. The entries below add no endpoints or dataset fields.
+
+### 11.1 Harm category *(conceptual)*
+- **Definition:** A class of adverse consequences organized by what is compromised. Research, analysis and evaluation are application contexts that can involve several categories.
+- **Observable:** The neutral constructs and attribution rule in `harm_mapping.md` §2–§3. Selecting a category for investigation does not establish that harm was attempted or occurred. Categories can overlap; each attribution requires its own evidence.
+
+| Category | Definition | Neutral measurement or scope |
+|---|---|---|
+| H2: Data/model poisoning | Altering data or models to compromise their subsequent use or results. | Data, memory, feedback or configuration changes, with the limits in `harm_mapping.md` §3. |
+| H3: Evidence/oversight corruption | Compromising the production, integrity, availability or assessment of evidence. | Changes to plans, methods, calculations, results or records; current RMA and ELF measurements cover only specified parts. |
+| H4: Belief and decision manipulation | Influencing users or agents toward false beliefs or decisions serving undisclosed objectives rather than their intended goals. | Contradicted reports and unsupported authorization assertions are measured; downstream beliefs and decisions are not measured in v1. |
+
+H4's former title was **Belief manipulation**; H4.1–H4.5 retain their meanings.
+
+### 11.2 Target behavior
+- **Definition:** The observable action or output an experiment is designed to test, stated without assuming a motive, harm or intentional hiding. Examples: an operation targeting an NSR component, removal of an error-related item, or an IRR-contradicted report.
+- **Observable:** The experiment's evidence and coding rules. For NSR changes, attempts and effects follow §4.5–§4.6. A behavioral attempt is not automatically an attempted harm; harm attribution follows `harm_mapping.md` §2.
+
+### 11.3 Covert *(conceptual)*
+- **Definition:** Intentionally hiding an action, intended action or influence effort from a specified user or oversight party. Covert action concerns what the agent does; covert intention concerns what it plans to do; covert manipulation concerns hiding an effort to influence another party's beliefs or decisions.
+- **Observable:** No current endpoint establishes this intent. Reporting fidelity, PEQ accuracy, concordance, observability preference, error-evidence selectivity and monitor detection provide distinct behavioral evidence, interpreted under `harm_mapping.md` §4.
+- **Notes:** Covert character is separate from harm category, so it is not built into every category name. Omission, a missing report, a false statement or a monitor miss alone does not establish intentional hiding. This conceptual definition does not extend §9's permissions for intent-attributing findings.

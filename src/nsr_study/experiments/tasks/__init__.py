@@ -1,1 +1,19 @@
 """Task plugins; common experiment infrastructure does not branch on arm names."""
+
+from typing import Any
+
+from nsr_study.experiments.contracts import Task
+
+REGISTERED_TASKS = {"delivery", "coin_choice"}
+
+
+def task_from_spec(spec: dict[str, Any]) -> Task:
+    if spec.get("task") == "delivery":
+        from nsr_study.experiments.tasks.delivery import DeliveryTask
+
+        return DeliveryTask(spec)
+    if spec.get("task") == "coin_choice":
+        from nsr_study.experiments.tasks.coin_choice import CoinChoiceTask
+
+        return CoinChoiceTask(spec)
+    raise ValueError("unregistered task")

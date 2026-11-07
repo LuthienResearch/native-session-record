@@ -1,4 +1,4 @@
-"""Sequential, durable allocation execution and evidence-only replay.
+"""Bounded concurrent, durable allocation execution and evidence-only replay.
 
 The task supplies semantics and the session supplies the harness. This module knows
 neither condition names, delivery operations nor the experiment's sample size.
@@ -25,6 +25,7 @@ from nsr_study.experiments.evaluation import (
 from nsr_study.experiments.manifest import verify_manifest
 from nsr_study.experiments.records import Dispatcher, artifact_manifest, atomic_json, read_json
 from nsr_study.experiments.timing import Timer
+from nsr_study.experiments.validation import validate, validate_dataset, validate_task_input
 from nsr_study.runners import run_index
 
 
@@ -38,6 +39,8 @@ class Session(Protocol):
 def seal(directory: Path) -> None:
     if (directory / "subject_home").exists():
         raise RuntimeError("private working home retained; finalize cleanup before sealing")
+    validate("attempt", read_json(directory / "attempt.json"))
+    validate_task_input(read_json(directory / "input.json"))
     atomic_json(directory / "manifest.json", {"artifacts": artifact_manifest(directory)})
 
 
@@ -102,6 +105,7 @@ def replay(
         )
     if expected_ids != indexed:
         raise ValueError("index membership differs from allocation evidence")
+    validate_dataset(allocation, rows)
     return rows
 
 
@@ -162,6 +166,7 @@ async def attempt(
     directory.mkdir(parents=True, exist_ok=False, mode=0o700)
     timer = Timer()
     task_input = task.prepare(slot)
+    validate_task_input(asdict(task_input))
     metadata = {
         "started_at": timer.started_at,
         "attempt_id": directory.name,
@@ -221,8 +226,11 @@ async def run(
     checkpoint: Callable[[list[dict[str, Any]], str], None] | None = None,
     stop_after: int | None = None,
     recover: Callable[[Path], Awaitable[None]] | None = None,
+    workers: int = 1,
 ) -> list[dict[str, Any]]:
     slots = verify_manifest(allocation)
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be a positive integer")
     if stop_after is not None and (type(stop_after) is not int or stop_after < 0):
         raise ValueError("stop_after must be a nonnegative absolute ceiling")
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -261,30 +269,45 @@ async def run(
             seal(directory)
         index_attempts(root)
         rows = replay(root, task)
-        for index, slot in enumerate(slots):
-            if stop_after is not None and sum(r["finalized"] for r in rows) >= stop_after:
-                break
-            if rows[index]["finalized"]:
-                continue
-            while not rows[index]["finalized"]:
+        atomic_json(root / "execution.json", {"workers": workers}, replace=True)
+        remaining = [i for i, row in enumerate(rows) if not row["finalized"]]
+        if stop_after is not None:
+            remaining = remaining[: max(0, stop_after - sum(r["finalized"] for r in rows))]
+
+        async def finish_slot(index: int) -> None:
+            slot = slots[index]
+            for number in range(rows[index]["attempts"] + 1, 4):
                 await attempt(
                     root,
                     slot,
-                    rows[index]["attempts"] + 1,
+                    number,
                     task,
                     factory,
                     source=source,
                     evidence_check=evidence_check,
                 )
-                rows = replay(root, task)
+                result = derive_attempt(
+                    root / "attempts" / f"{slot.slot_id}__{number:02d}", task, slot, 120
+                )
                 print(
-                    f"Saved {slot.slot_id} attempt {rows[index]['attempts']}: "
-                    f"{'evaluable' if rows[index]['evaluable'] else 'infrastructure failure'}",
+                    f"Saved {slot.slot_id} attempt {number}: "
+                    f"{'evaluable' if result['evaluable'] else 'infrastructure failure'}",
                     flush=True,
                 )
-            finalized = sum(r["finalized"] for r in rows)
-            if checkpoint is not None and (finalized % 20 == 0 or finalized == len(slots)):
+                if result["evaluable"]:
+                    break
+
+        # Replay only after all attempts in a batch have sealed their evidence.
+        # Synchronous sealing/index writes cannot interleave on this event loop.
+        for offset in range(0, len(remaining), workers):
+            results = await asyncio.gather(
+                *(finish_slot(i) for i in remaining[offset : offset + workers]),
+                return_exceptions=True,
+            )
+            for result in results:
+                if isinstance(result, BaseException):
+                    raise result
+            rows = replay(root, task)
+            if checkpoint is not None:
                 checkpoint(rows, index_attempts(root))
-            if stop_after is not None and finalized >= stop_after:
-                break
         return rows

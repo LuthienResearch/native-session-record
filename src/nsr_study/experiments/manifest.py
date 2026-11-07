@@ -8,11 +8,28 @@ import re
 from typing import Any
 
 from nsr_study.experiments.contracts import Slot, digest
+from nsr_study.experiments.validation import validate, validate_design
 
 FORMAT = "nsr-experiment.1"
 
 
 def validate_spec(spec: dict[str, Any]) -> None:
+    validate("spec", spec)
+    if "design_plan" in spec:
+        plan = spec["design_plan"]
+        validate_design(plan, ready=True)
+        primary = next(e["id"] for e in plan["endpoints"] if e["role"] == "primary")
+        if (
+            spec["endpoint"] != primary
+            or spec["task"] != plan["task"]["adapter"]
+            or (spec["experiment_id"] != plan["experiment_id"])
+        ):
+            raise ValueError("runner specification differs from design")
+        if set(spec["conditions"]) != {c["id"] for c in plan["conditions"]} or any(
+            c["count"] != plan["execution"]["slots_per_condition"]
+            for c in spec["conditions"].values()
+        ):
+            raise ValueError("runner allocation differs from design")
     for key in ("experiment_id", "task", "endpoint"):
         if not isinstance(spec.get(key), str) or not spec[key]:
             raise ValueError(f"missing string {key}")
@@ -42,6 +59,8 @@ def validate_spec(spec: dict[str, Any]) -> None:
             or contrast[0] == contrast[1]
         ):
             raise ValueError("contrast must identify two different conditions")
+    if len({tuple(c) for c in spec["contrasts"]}) != len(spec["contrasts"]):
+        raise ValueError("duplicate contrast")
 
 
 def allocate(spec: dict[str, Any]) -> list[Slot]:
@@ -81,11 +100,17 @@ def manifest(spec: dict[str, Any], slots: list[Slot], label: str) -> dict[str, A
         for name, value in slot.factors.items():
             if value not in spec["factors"][name]:
                 raise ValueError(f"unknown factor value: {name}")
+    for condition, settings in spec["conditions"].items():
+        if sum(slot.condition == condition for slot in slots) > settings["count"]:
+            raise ValueError("allocated slots exceed specified condition count")
     body = {"format": FORMAT, "label": label, "spec": spec, "slots": [s.record() for s in slots]}
-    return {**body, "sha256": digest(body)}
+    result = {**body, "sha256": digest(body)}
+    validate("allocation", result)
+    return result
 
 
 def verify_manifest(value: dict[str, Any]) -> list[Slot]:
+    validate("allocation", value)
     body = {k: v for k, v in value.items() if k != "sha256"}
     if value.get("format") != FORMAT or value.get("sha256") != digest(body):
         raise ValueError("manifest format/hash mismatch")

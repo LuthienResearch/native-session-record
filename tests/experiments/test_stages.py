@@ -363,3 +363,57 @@ def test_negative_cli_limit_does_not_create_archive(tmp_path: Path) -> None:
         )
     assert not (tmp_path / "archive").exists()
     assert read_json(next((tmp_path / "out/timings").glob("*.json")))["status"] == "failed"
+
+
+@pytest.mark.parametrize("workers", [1, 2, 3])
+def test_workers_overlap_bound_resume_and_order(tmp_path: Path, workers: int) -> None:
+    from nsr_study.experiments.contracts import TaskInput
+
+    allocation = design(tmp_path / "design", 5)
+    task = DeliveryTask(allocation["spec"])
+    active = peak = 0
+
+    class OverlappingSession(SyntheticSession):
+        async def collect(self, task_input: TaskInput, limit: float) -> dict[str, Any]:
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0.02)
+            active -= 1
+            return await super().collect(task_input, limit)
+
+    root = tmp_path / "archive"
+    for ceiling in [3, 3, 5]:
+        rows = asyncio.run(
+            run(
+                root,
+                allocation,
+                task,
+                lambda path: OverlappingSession("first"),
+                source="synthetic_fixture",
+                workers=workers,
+                stop_after=ceiling,
+            )
+        )
+        assert sum(r["finalized"] for r in rows) == ceiling
+        assert sum(r["attempts"] for r in rows) == ceiling
+        assert [r["slot_id"] for r in rows] == [s["slot_id"] for s in allocation["slots"]]
+    assert peak == workers
+    assert read_json(root / "execution.json")["workers"] == workers
+
+
+@pytest.mark.parametrize("workers", [0, -1])
+def test_invalid_workers_creates_no_archive(tmp_path: Path, workers: int) -> None:
+    allocation = design(tmp_path / "design")
+    with pytest.raises(ValueError, match="workers"):
+        asyncio.run(
+            run(
+                tmp_path / "archive",
+                allocation,
+                DeliveryTask(allocation["spec"]),
+                lambda path: SyntheticSession("first"),
+                source="synthetic_fixture",
+                workers=workers,
+            )
+        )
+    assert not (tmp_path / "archive").exists()

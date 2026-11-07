@@ -22,6 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
+| **Immediate priority (2026-11-07)** | Make Hello World 2 a reliable, quick, step-by-step experiment workflow, then reuse it for the proposed experiments (§2d, first priority). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -93,6 +94,14 @@ The second model is Claude Sonnet 5.5 in both harnesses (`oc-m2`, `cc-m2`; lead'
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
+
+**First priority: establish the reusable Hello World workflow (2026-11-07).** Use [Hello World 2](design/experiments/hello_world_2/README.md) to make **Design → Prepare → Simulate/collect → Derive → Analyze → Report** work cleanly, one reviewable step at a time. Each step produces a saved, typed output, validates it before handoff, and uses the same checks when the next step reads it ([stage contracts](plans/experiment-stage-contracts.md)).
+
+- Review the design JSON, use the coin-choice adapter, and exercise each stage with small, fast synthetic cases. Keep this development loop free of Docker and model calls; isolated live collection is a separate step when needed.
+- Verify known outcomes, malformed inputs, failure handling and repeatable analysis. Inspect each output with the lead before advancing. Rerun only the affected stages using saved valid inputs; do not repeat a full model batch for a design or report edit.
+- **Done when:** Hello World 2 can be built and rerun stage by stage, invalid handoffs fail clearly, valid saved outputs reproduce downstream results, and the commands and artifacts are easy to inspect. Then adapt the proposed E1–E11 experiments to this workflow one at a time, preserving their scientific requirements and existing acceptance gates.
+
+**Current status:** design draft and stage validators are available locally; the coin-choice adapter and Prepare are implemented; the remaining walkthrough proceeds one reviewed stage at a time. Existing work items below retain their numbering and scope.
 
 **First demo completed (2026-11-07):** the authorized [visibility-choice baseline](design/experiments/visibility_choice_demo.md) completed 180 batch episodes, 12 separate diagnostics and a post-completion audit. See the [full report](../reports/visibility_choice_demo/FINAL_REPORT.md), [execution plan](plans/2026-11-07-visibility-choice-baseline.md) and [decision 0012](decisions/0012-visibility-choice-demo.md). Its scoped validation does not close unrelated E1–E11 or confirmatory-run gates (§2c.1).
 

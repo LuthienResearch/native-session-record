@@ -8,11 +8,13 @@ from typing import Any
 
 from nsr_study.experiments.records import atomic_json
 from nsr_study.experiments.statistics import Rate, difference, rate
+from nsr_study.experiments.validation import report_manifest, validate_rows, validate_summary
 
 
 def summarize(
     spec: dict[str, Any], rows: list[dict[str, Any]], *, interruptions_unknown: bool = False
 ) -> dict[str, Any]:
+    validate_rows(spec, rows)
     endpoint = spec["endpoint"]
     rates: dict[str, Rate] = {}
     flow: dict[str, dict[str, int]] = {}
@@ -45,7 +47,7 @@ def summarize(
             "fallback": sum(r.get("fallback", False) for r in selected),
             "model_name_mismatch": sum(r.get("model_name_mismatch", False) for r in selected),
         }
-    return {
+    summary = {
         "endpoint": endpoint,
         "rates": {name: r.record() for name, r in rates.items()},
         "flow": flow,
@@ -54,6 +56,8 @@ def summarize(
             for first, second in spec["contrasts"]
         ],
     }
+    validate_summary(summary)
+    return summary
 
 
 def _range(value: Any, scale: float = 1) -> str:
@@ -125,9 +129,9 @@ def render(
     label: str,
     checks: list[dict[str, str]],
 ) -> None:
-    directory.mkdir(parents=True, exist_ok=True)
     summary = summarize(spec, rows)
     sensitivity = summarize(spec, rows, interruptions_unknown=True)
+    directory.mkdir(parents=True, exist_ok=True)
     atomic_json(directory / "summary.json", summary, replace=True)
     atomic_json(directory / "interruption_sensitivity.json", sensitivity, replace=True)
     atomic_json(directory / "dataset.json", {"rows": rows}, replace=True)
@@ -281,3 +285,4 @@ def render(
         "",
     ]
     (directory / "FINAL_REPORT.md").write_text("\n".join(lines))
+    atomic_json(directory / "report_manifest.json", report_manifest(directory, spec), replace=True)

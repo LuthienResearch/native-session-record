@@ -8,6 +8,7 @@ from typing import Any
 
 from nsr_study.experiments.contracts import Call, CompletedResponse, Slot, Task, digest, select_call
 from nsr_study.experiments.records import Dispatcher, atomic_json, read_json, verify_artifacts
+from nsr_study.experiments.validation import validate
 
 
 def decode_response(value: dict[str, Any]) -> CompletedResponse:
@@ -60,6 +61,7 @@ def derive_attempt(
         sealed = read_json(directory / "manifest.json")
         verify_artifacts(directory, sealed["artifacts"])
     metadata = read_json(directory / "attempt.json")
+    validate("attempt", metadata)
     if metadata["slot_sha256"] != digest(slot.record()):
         raise ValueError("attempt belongs to different slot")
     expected_input = asdict(task.prepare(slot))

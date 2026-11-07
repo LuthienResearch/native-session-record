@@ -12,13 +12,12 @@ from nsr_study.experiments.engine import replay
 from nsr_study.experiments.manifest import allocate, manifest, verify_manifest
 from nsr_study.experiments.records import atomic_json, read_json
 from nsr_study.experiments.report import render, summarize
-from nsr_study.experiments.tasks.delivery import DeliveryTask
+from nsr_study.experiments.tasks import task_from_spec
+from nsr_study.experiments.validation import validate, validate_dataset, validate_task_input
 from nsr_study.runners.run_index import GENESIS
 
 
 def prepare(spec: dict[str, Any], count: int, condition: str | None, out: Path) -> None:
-    if spec.get("task") != "delivery":
-        raise ValueError("unregistered task")
     if type(count) is not int or count < 1:
         raise ValueError("count must be a positive integer")
     if condition is not None and condition not in spec["conditions"]:
@@ -30,18 +29,32 @@ def prepare(spec: dict[str, Any], count: int, condition: str | None, out: Path) 
         )
     selected = slots[:count]
     design = manifest(spec, selected, f"DEVELOPMENT: {count} selected episodes")
-    task = DeliveryTask(spec)
+    task = task_from_spec(spec)
     # Check both names before creating either file. Never overwrite an old design.
     if any((out / name).exists() for name in ("allocation.json", "inputs.json")):
         raise FileExistsError("use a fresh output directory for a revised design")
+    inputs = {
+        "allocation_sha256": design["sha256"],
+        "records": [{"slot": s.record(), "input": asdict(task.prepare(s))} for s in selected],
+    }
+    validate_prepared(design, inputs)
     atomic_json(out / "allocation.json", design)
-    atomic_json(
-        out / "inputs.json",
-        {
-            "allocation_sha256": design["sha256"],
-            "records": [{"slot": s.record(), "input": asdict(task.prepare(s))} for s in selected],
-        },
-    )
+    atomic_json(out / "inputs.json", inputs)
+
+
+def validate_prepared(allocation: dict[str, Any], inputs: dict[str, Any]) -> None:
+    slots = verify_manifest(allocation)
+    validate("prepared", inputs)
+    if (
+        inputs["allocation_sha256"] != allocation["sha256"]
+        or [r["slot"] for r in inputs["records"]] != allocation["slots"]
+    ):
+        raise ValueError("prepared inputs differ from allocation")
+    task = task_from_spec(allocation["spec"])
+    for slot, record in zip(slots, inputs["records"], strict=True):
+        validate_task_input(record["input"])
+        if record["input"] != asdict(task.prepare(slot)):
+            raise ValueError("prepared prompt/tools/state differ from specification")
 
 
 class SyntheticSession:
@@ -80,9 +93,7 @@ class SyntheticSession:
 
 def derive(root: Path) -> dict[str, Any]:
     allocation = read_json(root / "allocation.json")
-    if allocation["spec"]["task"] != "delivery":
-        raise ValueError("unregistered task")
-    rows = replay(root, DeliveryTask(allocation["spec"]))
+    rows = replay(root, task_from_spec(allocation["spec"]))
     # replay already verifies index membership and hashes; analysis never repairs it.
     index = root / "index.jsonl"
     lines = index.read_bytes().splitlines() if index.exists() else []
@@ -121,10 +132,13 @@ def derive(root: Path) -> dict[str, Any]:
         "provenance": read_json(root / "freeze.json") if (root / "freeze.json").exists() else None,
         "index_sha256": index_hash,
     }
-    return {**body, "sha256": digest(body)}
+    bundle = {**body, "sha256": digest(body)}
+    validate_bundle(bundle)
+    return bundle
 
 
 def validate_bundle(bundle: dict[str, Any]) -> None:
+    validate("derived", bundle)
     body = {k: v for k, v in bundle.items() if k != "sha256"}
     if bundle.get("format") != "nsr-derived.1" or digest(body) != bundle.get("sha256"):
         raise ValueError("derived bundle format/hash mismatch; derive again from the archive")
@@ -132,6 +146,7 @@ def validate_bundle(bundle: dict[str, Any]) -> None:
     slots = verify_manifest(allocation)
     if [r["slot_id"] for r in bundle["rows"]] != [s.slot_id for s in slots]:
         raise ValueError("derived rows differ from allocation")
+    validate_dataset(allocation, bundle["rows"])
 
 
 def analyze_bundle(bundle: dict[str, Any], out: Path) -> None:

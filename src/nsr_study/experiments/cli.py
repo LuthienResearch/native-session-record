@@ -22,8 +22,9 @@ from nsr_study.experiments.stages import (
     prepare,
     report_bundle,
 )
-from nsr_study.experiments.tasks.delivery import DeliveryTask
+from nsr_study.experiments.tasks import task_from_spec
 from nsr_study.experiments.timing import timed
+from nsr_study.experiments.validation import validate_design, validate_progress
 from nsr_study.runners.run_index import sha256_file
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -83,6 +84,7 @@ def main(argv: list[str] | None = None) -> None:
         "--choice", choices=("first", "second", "none", "invalid", "multiple"), default="first"
     )
     synthetic.add_argument("--stop-after", type=int)
+    synthetic.add_argument("--workers", type=int, default=1)
     for command in ("analyze", "report"):
         rendering = sub.add_parser(command, help="analyze/render a saved bundle; no raw replay")
         rendering.add_argument("--input", type=Path, required=True)
@@ -92,6 +94,7 @@ def main(argv: list[str] | None = None) -> None:
         child.add_argument("--root", type=Path, required=True)
         child.add_argument("--out", type=Path, required=True)
         if command == "run":
+            child.add_argument("--workers", type=int, default=1)
             child.add_argument("--allocation", type=Path, required=True)
             child.add_argument("--freeze", type=Path, required=True)
             child.add_argument("--credentials", type=Path, default=Path.home() / ".codex/auth.json")
@@ -117,6 +120,11 @@ def execute(args: argparse.Namespace) -> None:
         raise ValueError("stop_after must be a nonnegative absolute ceiling")
     if args.command == "prepare":
         spec = read_json(args.spec)
+        if spec.get("format") == "nsr-design-plan.1":
+            validate_design(spec, ready=True)
+            raise ValueError(
+                "translate the reviewed design to its task's runner specification first"
+            )
         if args.seed is not None:
             spec["seed"] = args.seed
         prepare(spec, args.count, args.condition, args.out)
@@ -141,8 +149,6 @@ def execute(args: argparse.Namespace) -> None:
             raise ValueError("cannot simulate in a live archive")
         allocation = read_json(args.allocation)
         verify_manifest(allocation)
-        if allocation["spec"]["task"] != "delivery":
-            raise ValueError("unregistered task")
         config = {"choice": args.choice, "source": "synthetic_fixture"}
         if (root / "simulation.json").exists():
             if read_json(root / "simulation.json") != config:
@@ -153,10 +159,11 @@ def execute(args: argparse.Namespace) -> None:
             run(
                 root,
                 allocation,
-                DeliveryTask(allocation["spec"]),
+                task_from_spec(allocation["spec"]),
                 lambda path: SyntheticSession(args.choice),
                 source="synthetic_fixture",
                 stop_after=args.stop_after,
+                workers=args.workers,
             )
         )
         progress = {
@@ -166,6 +173,7 @@ def execute(args: argparse.Namespace) -> None:
             "evaluable": sum(r["evaluable"] for r in rows),
             "attempts": sum(r["attempts"] for r in rows),
         }
+        validate_progress(progress)
         atomic_json(args.out / "progress.json", progress, replace=True)
         print(json.dumps(progress))
         return
@@ -199,8 +207,8 @@ def execute(args: argparse.Namespace) -> None:
             raise ValueError("cannot collect live responses in a synthetic archive")
         allocation = read_json(args.allocation)
         verify_manifest(allocation)
-        if allocation["spec"]["task"] != "delivery":
-            raise ValueError("unregistered task")
+        if allocation["spec"].get("development_only"):
+            raise ValueError("development-only allocation cannot be used for live collection")
         frozen = read_json(args.freeze)
         check_freeze(frozen)
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -208,7 +216,7 @@ def execute(args: argparse.Namespace) -> None:
             atomic_json(root / "freeze.json", frozen)
         if read_json(root / "freeze.json") != frozen:
             raise ValueError("cannot change an existing run instrument")
-        task = DeliveryTask(allocation["spec"])
+        task = task_from_spec(allocation["spec"])
 
         def factory(directory: Path) -> CodexSession:
             return CodexSession(
@@ -224,6 +232,7 @@ def execute(args: argparse.Namespace) -> None:
                 "attempts": sum(r["attempts"] for r in rows),
                 "index_sha256": index_hash,
             }
+            validate_progress(progress)
             atomic_json(args.out / "progress.json", progress, replace=True)
             print(json.dumps(progress), flush=True)
 
@@ -237,6 +246,7 @@ def execute(args: argparse.Namespace) -> None:
                 evidence_check=reconcile,
                 checkpoint=checkpoint,
                 stop_after=args.stop_after,
+                workers=args.workers,
                 recover=lambda directory: recover_resources(directory, frozen["pins"], args.docker),
             )
         )

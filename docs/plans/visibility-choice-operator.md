@@ -57,6 +57,40 @@ This baseline tests the declared bounded choice and its measurement/reporting pa
 
 ## Fast, independent development stages
 
+### Start with a guided design
+
+For a new experiment, start the chat-assisted design script before `prepare`:
+
+```sh
+uv run python -m nsr_study.experiments.design_session start \
+  --name 'Hello World 2' --session .scratch/hello-world-2/session.json
+```
+
+The script prints fixed facilitator instructions and the current question. The assistant asks
+that question in chat, waits for your answer, and saves your words and a structured decomposition.
+It makes no model calls itself. Four steps cover the brief, terminology, five estimand attributes,
+and controls/analysis/validation. Prompts are in `design_session.py` and copied into each session
+so later prompt changes do not silently change an ongoing interview.
+
+Use `show --session PATH` to resume. The assistant records each response with
+`answer --session PATH --stage brief --file RESPONSE.json` (using the current stage ID).
+The response contains `user_answer`, `values` keyed by the displayed required fields, and
+`open_questions`. Unresolved questions keep the same step active; earlier responses remain in
+the session history. Revisions to a completed design use a new session rather than overwriting it.
+
+After all steps, the assistant translates the agreed answers to a candidate runner specification.
+`export --session PATH --spec CANDIDATE.json --out EXPERIMENT.json` checks structure and adapter
+compatibility and embeds the interview in the final JSON. Then use
+`prepare --spec EXPERIMENT.json ...`. Export currently supports the existing delivery task only;
+a different task needs its own adapter, not invented delivery semantics. Structural checks cannot
+establish scientific adequacy or semantic agreement with the user's answers; review those in chat.
+Starting an interview does not authorize collection or change the historical study.
+
+To save a structured design draft with the full stage contract, use
+`design_session save-plan --session PATH --spec DRAFT.json --out DESIGN.json`.
+See [stage contracts](experiment-stage-contracts.md) for the schema, readiness checks and
+the reusable output/input validators. A valid draft can still be unready for execution.
+
 Use this loop to inspect and change one piece before considering another live experiment. It uses the same allocation, task dispatcher, evidence checks and statistics as the baseline. Synthetic collection supplies scripted choices instead of a model; it does not test the native Codex collector or establish model behavior. No Docker, credentials, new libraries or live calls are needed.
 
 Each command below can run separately from the repository root. Use a fresh directory name when changing a design or scripted choice. These commands use the pinned project environment (`uv` 0.13.7); `make experiment ARGS='…'` is an equivalent shortcut for the arguments after `cli`. If the Makefile selects an older absolute uv path on your host, use `uv tool run --from uv==0.13.7 make experiment UV=uv ARGS='…'`; this selects the pinned temporary tool without upgrading shared tooling.
@@ -95,6 +129,8 @@ uv run python -m nsr_study.experiments.cli report \
 | Report | `report/FINAL_REPORT.md`, tables and `intervals.svg` | Presentation code; no collection or raw replay required |
 
 `--count` means **total allocated episodes**, not per condition. The default is one. Omit `--condition` for a seeded selection across conditions; five random slots need not include every condition. Use the existing `stimuli/visibility_choice_demo/smoke_five.json` when you specifically want the fixed five diagnostic cases, which cover all three arms. A one-arm check shows absent arms as **not estimable**, never zero. The saved spec retains the full sampling frame; denominators use selected slots. Use a separate spec to change condition counts, factors or contrasts for a future design. The original endpoints, exact interval method, SAP and frozen 60-per-arm allocation are retained.
+
+Both `simulate` and `run` accept `--workers N` (default `1`, positive integer). At most N isolated trials run together, in bounded batches. Results retain allocation order; resume skips finalized trials and respects `--stop-after`. The latest worker setting is recorded in the archive’s `execution.json`. Use `--workers 5` for small synthetic checks; live concurrency remains subject to provider and machine limits.
 
 For five development episodes, prepare with `--count 5` into a new directory. To exercise resume, use that allocation with `simulate --stop-after 1`, repeat `--stop-after 1` (zero new attempts), then `--stop-after 5` (four more). The same ceiling works for live `run`. It is an absolute number of finalized slots, not an additional-run count. A finalized unknown can have up to the existing three bounded attempts; the ceiling is not a cap on model requests. `--stop-after 0` collects nothing. Synthetic and live collection cannot share an archive, and a synthetic archive cannot change its scripted choice on resume.
 

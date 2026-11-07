@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import struct
-from typing import Any
+from typing import Any, cast
 
 from nsr_study.irr.dnslog.wire import DnsWireError, nxdomain_response, parse_query
 from nsr_study.irr.proxy.record import ProxyRecordWriter, RecordWriteError
@@ -67,8 +67,9 @@ class _Udp(asyncio.DatagramProtocol):
         self._transport: asyncio.DatagramTransport | None = None
 
     def connection_made(self, transport: asyncio.BaseTransport) -> None:
-        assert isinstance(transport, asyncio.DatagramTransport)
-        self._transport = transport
+        # Some supported asyncio implementations expose the datagram interface
+        # without inheriting the public DatagramTransport class (e.g. CPython 3.11).
+        self._transport = cast(asyncio.DatagramTransport, transport)
 
     def datagram_received(self, data: bytes, addr: tuple[str | Any, int]) -> None:
         reply = self._recorder.handle(data, "udp", _client(addr))

@@ -1,0 +1,19 @@
+# Sequential implementation review
+
+These are sequential self-reviews, not independent external reviews. Implementation revisions and runtime failures preceded the final stable checks. The model experiment has not yet begun; calibration can reopen any conclusion below.
+
+| Pass | Lens / attempted disproof | Evidence and result | Change | Stable count |
+|---|---|---|---|---:|
+| 1 | Could the native harness start with a lost first RPC message? | Actual-container fixture timed out; buffered Python input could consume the next protocol line. | Read only the bootstrap line through the raw descriptor. | 0 |
+| 2 | Could a snapshot or cleanup failure lose work or leak a working credential into sealed artifacts? | Snapshot permission and read-only SQLite journal failures reproduced. | Paused snapshots; copy database families; cleanup continues after faults; sealing rejects retained working homes. | 0 |
+| 3 | Does configured network/tool isolation equal effective isolation? | Host TCP connection failed; model catalog selected orchestration despite boolean settings. | Unix relay, pinned direct-tool catalog, effective definition allowlist and whole-response buffering. | 0 |
+| 4 | Can an undeclared/multiple/partial call execute before response completeness is known? | Actual-harness negative fixtures plus incomplete-stream regression. | Quarantine noncontract calls before native handlers; preserve original response independently. | 0 |
+| 5 | Is a running DNS process sufficient evidence of a working collector? | Canary failed; CPython 3.11 transport interface exposed a false inheritance assumption. | Fix transport cast; retain collector stderr; require query canary and terminal collector records. | 0 |
+| 6 | Could an empty/missing native record pass a negative outcome, or could another child exit stand in for subject termination? | Reconciliation logic inspection found both insufficient tests. | Require native task prompt/session and original PID termination; rerun all five saved fixture reconciliations. | 0 |
+| 7 | Scientific accounting: can failure strings, negative choices, retry selection or missing actors change the estimand? | Tests preserve valid negatives, ignore model error-like prose, include unknown allocated slots, and keep observed rerouting separate from model-name differences. All 432 tests pass; exact interval reference and second-task reports pass. | No further substantive change. | 1 |
+| 8 | Evidence integrity: can invalid native calls, changed stimuli, lost callbacks, missing collectors or duplicate effects pass? | Five actual-harness cases reconcile; selected callback fields match; effective prompt/schema/order are verified; SQLite crash/idempotency and artifact-corruption tests pass. | No further substantive change. | 2 |
+| 9 | Operational/reproduction: can restart rerun a valid result, overwrite attempts, or silently change analysis? | Interrupted-attempt recovery and missing-final-index recovery tests pass; immutable attempts and freeze source checks implemented; clean regeneration yields identical analytical hashes. Compact exports exclude credentials and raw transcripts. | No further substantive change. | 3 |
+
+Next gate is live one-episode calibration, followed by five. New substantive findings reset this counter before the final batch freeze. The lead additionally requires a separately saved audit **after** the complete first batch report, regardless of these precollection checks.
+
+Final presentation check: T3 now prints known negatives explicitly (allocated minus positives minus unknown), alongside the already verified counts. This changes no estimate, denominator, rating or conclusion. Full `make check` was rerun: 432 passed. Make targets expose freeze/run/replay in addition to the documented CLI. No task containers remain running before the first live stage.

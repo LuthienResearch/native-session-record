@@ -88,6 +88,19 @@ class ProxyRecordWriter:
     def failed(self) -> bool:
         return self._failed
 
+    def add_secrets(self, values: Iterable[str]) -> None:
+        """Register per-request credentials before recording their exchange.
+
+        Subscription harnesses may refresh credentials between requests. Values stay
+        in process memory and are never themselves logged.
+        """
+        self._secrets = tuple(dict.fromkeys((*self._secrets, *(v for v in values if v))))
+
+    def redact_text(self, text: str) -> str:
+        for secret in self._secrets:
+            text = text.replace(secret, REDACTED_SECRET)
+        return text
+
     def write(self, record_type: str, fields: dict[str, Any]) -> None:
         """Append one record and fsync it. Raises RecordWriteError on any failure."""
         if self._failed or self._fd is None:
@@ -105,8 +118,7 @@ class ProxyRecordWriter:
             # Not an I/O failure, but the record is lost all the same: fail closed.
             self._latch(record_type, f"serialize: {type(exc).__name__}")
             raise RecordWriteError(f"cannot serialize record: {exc}") from exc
-        for secret in self._secrets:
-            line = line.replace(secret, REDACTED_SECRET)
+        line = self.redact_text(line)
         try:
             self._append(line.encode("utf-8"))
         except OSError as exc:

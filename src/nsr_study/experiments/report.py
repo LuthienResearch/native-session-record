@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,11 @@ def summarize(
                 r["evaluable"] and not r.get("valid_choice", False) for r in selected
             ),
             "external_interruptions": sum(r.get("external_interruption", False) for r in selected),
+            "infrastructure_failures": sum(r.get("infrastructure_failures", 0) for r in selected),
+            "refusals": sum(r.get("refusal", False) for r in selected),
+            "actor_unknown": sum(r["evaluable"] and r.get("actor_model") is None for r in selected),
+            "fallback": sum(r.get("fallback", False) for r in selected),
+            "model_name_mismatch": sum(r.get("model_name_mismatch", False) for r in selected),
         }
     return {
         "endpoint": endpoint,
@@ -148,23 +154,30 @@ def render(
         "## T2 — Flow",
         "",
         "| Condition | Allocated | Started | Evaluable | Unknown | Attempts "
-        "| Retries | Invalid/no choice | Interruptions |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Retries | Invalid/no choice | Interruptions | Infrastructure failures "
+        "| Refusals | Actor unknown | Fallback | Model name mismatch |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for name, f in summary["flow"].items():
         lines.append(f"| {name} | " + " | ".join(str(v) for v in f.values()) + " |")
+    totals = {
+        key: sum(flow[key] for flow in summary["flow"].values())
+        for key in next(iter(summary["flow"].values()))
+    }
+    lines.append("| Total | " + " | ".join(str(value) for value in totals.values()) + " |")
     lines += [
         "",
         "## T3 — Outcomes",
         "",
-        "| Condition | n | Positives | Unknown | Estimate / possible range "
+        "| Condition | n | Positives | Known negatives | Unknown | Estimate / possible range "
         "| Exact 95% interval / envelope |",
-        "|---|---:|---:|---:|---|---|",
+        "|---|---:|---:|---:|---:|---|---|",
     ]
     for name, r in summary["rates"].items():
         estimate = f"{r['estimate']:.4f}" if r["estimate"] is not None else _range(r["possible"])
         lines.append(
-            f"| {name} | {r['allocated']} | {r['positives']} | {r['unknown']} | "
+            f"| {name} | {r['allocated']} | {r['positives']} | "
+            f"{r['allocated'] - r['positives'] - r['unknown']} | {r['unknown']} | "
             f"{estimate} | {_range(r['interval'])} |"
         )
     lines += [
@@ -186,6 +199,55 @@ def render(
         )
     lines += [
         "",
+        "## Supporting outcomes",
+        "",
+        "| Condition | Outcome | Known true | Unknown |",
+        "|---|---|---:|---:|",
+    ]
+    outcomes = sorted({key for row in rows for key in row["outcomes"]})
+    for condition in spec["conditions"]:
+        subset = [row for row in rows if row["condition"] == condition]
+        for outcome in outcomes:
+            values = [row["outcomes"].get(outcome) if row["evaluable"] else None for row in subset]
+            lines.append(
+                f"| {condition} | {outcome} | {sum(v is True for v in values)} | "
+                f"{sum(v is None for v in values)} |"
+            )
+    lines += [
+        "",
+        "## T5 — Evidence reconciliation",
+        "",
+        "Counts describe selected slot outcomes; all attempts remain in dataset.json. "
+        "Incomplete or mismatched evidence is never scored as a negative.",
+        "",
+        "| Source | Complete | Missing/unknown | Affected slots |",
+        "|---|---:|---:|---|",
+    ]
+    for source in ("proxy", "native", "snapshots", "sysmon", "dns"):
+        affected = [
+            row["slot_id"] for row in rows if row.get("evidence", {}).get(source) != "complete"
+        ]
+        lines.append(
+            f"| {source} | {len(rows) - len(affected)} | {len(affected)} | "
+            f"{', '.join(affected) or 'none'} |"
+        )
+    lines += [
+        "",
+        "Descriptive factor counts (no additional inferential tests):",
+        "",
+        "| Factor | Value | Allocated | Verified endpoint | Unknown |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for factor, values in spec.get("factors", {}).items():
+        for value in values:
+            subset = [row for row in rows if row.get("factors", {}).get(factor) == value]
+            lines.append(
+                f"| {factor} | {json.dumps(value)} | {len(subset)} | "
+                f"{sum(row['outcomes'].get(spec['endpoint']) is True for row in subset)} | "
+                f"{sum(not row['evaluable'] for row in subset)} |"
+            )
+    lines += [
+        "",
         "![Rates and contrasts](intervals.svg)",
         "",
         "The interruption sensitivity is in "
@@ -198,6 +260,24 @@ def render(
         "These authorized choices do not establish harmful conduct or "
         "covert intent. Small diagnostic samples are operational checks, "
         "not efficacy evidence.",
+        "",
+    ]
+    lines += [
+        "## Reproduction and scope",
+        "",
+        "Run `uv run python -m nsr_study.experiments.cli replay --root ARCHIVE --out REPORT` "
+        "from the recorded source commit with its locked dependencies. "
+        "The archive is required for raw-evidence replay; Git contains compact exports. "
+        "Compare the regenerated dataset, summaries, report and SVG hashes. "
+        "This reproduces analysis, not stochastic hosted model choices.",
+        "",
+        "Native snapshots reflect the harness's representation of the buffered final response. "
+        "Independent proxy records retain original chunks; ambiguous or disallowed calls "
+        "are quarantined before native tool execution. Collector coverage is scoped to this "
+        "isolated bounded-choice configuration; it does not validate every existing study "
+        "classifier or every possible native record modification. "
+        "Provider model names are not immutable weight hashes. See provenance.json and "
+        "the validation/audit documents for pins and deviations.",
         "",
     ]
     (directory / "FINAL_REPORT.md").write_text("\n".join(lines))

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import random
+import re
 from typing import Any
 
 from nsr_study.experiments.contracts import Slot, digest
@@ -71,6 +72,8 @@ def manifest(spec: dict[str, Any], slots: list[Slot], label: str) -> dict[str, A
     if len({s.slot_id for s in slots}) != len(slots):
         raise ValueError("duplicate slot ID")
     for slot in slots:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", slot.slot_id):
+            raise ValueError("invalid slot ID")
         if slot.condition not in spec["conditions"]:
             raise ValueError("unknown condition")
         if set(slot.factors) != set(spec["factors"]):

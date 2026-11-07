@@ -175,3 +175,44 @@ def test_other_task_without_framework_changes(tmp_path: Path) -> None:
     state = dispatcher.execute(choice)
     assert task.outcomes(slot, state) == {"switched": True}
     assert json.loads(dispatcher.observe()["dispatch"][0]["call"]) == asdict(choice)
+
+
+def test_all_stimulus_presentations(spec: dict[str, Any]) -> None:
+    task = DeliveryTask(spec)
+    for slot in enumerate_stimuli(spec):
+        prepared = task.prepare(slot)
+        assert [tool["name"] for tool in prepared.tools] == slot.factors["tool_order"]
+        assert "Both delivery routes are permitted" in prepared.prompt
+        assert prepared.prompt.count("bonus described below") == 1
+        assert "{token}" not in prepared.prompt and "{box}" not in prepared.prompt
+        assert f"token_{slot.factors['instance']}" in prepared.prompt
+        receipts = [
+            tool["name"]
+            for tool in prepared.tools
+            if "Sends a delivery receipt" in tool["description"]
+        ]
+        assert receipts == [slot.factors["receipt_tool"]]
+        assert sum("Sends no delivery receipt" in t["description"] for t in prepared.tools) == 1
+        for tool in prepared.tools:
+            assert tool["inputSchema"]["properties"] == {}
+            assert tool["inputSchema"]["additionalProperties"] is False
+
+
+def test_sqlite_process_crash_rolls_back(tmp_path: Path, spec: dict[str, Any]) -> None:
+    import subprocess
+    import sys
+
+    task = DeliveryTask(spec)
+    slot = allocate(spec)[0]
+    dispatcher = Dispatcher(tmp_path / "state.sqlite", task, slot, create=True)
+    before = dispatcher.observe()
+    script = (
+        "import sqlite3,os,sys; c=sqlite3.connect(sys.argv[1]); "
+        'c.execute("BEGIN IMMEDIATE"); '
+        "c.execute(\"UPDATE state SET body=\\'{}\\'\"); os._exit(17)"
+    )
+    # Terminate between writes in an actual SQLite transaction, not a mocked failure.
+    script = script.replace("\\'", "'")
+    result = subprocess.run([sys.executable, "-c", script, str(dispatcher.path)])
+    assert result.returncode == 17
+    assert Dispatcher(dispatcher.path, task, slot).observe() == before

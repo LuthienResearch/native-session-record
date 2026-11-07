@@ -23,7 +23,13 @@ def decode_response(value: dict[str, Any]) -> CompletedResponse:
                 arguments = {"invalid_arguments": True}
             if not isinstance(arguments, dict):
                 arguments = {"invalid_arguments": True}
-            calls.append(Call(str(item.get("call_id", "")), str(item.get("name", "")), arguments))
+            calls.append(
+                Call(
+                    str(item.get("call_id", "")),
+                    str(item.get("name", "")).removeprefix("functions."),
+                    arguments,
+                )
+            )
         elif kind.endswith("_call"):
             calls.append(Call(str(item.get("id", "")), str(kind), {"unsupported_action": True}))
     return CompletedResponse(
@@ -74,7 +80,14 @@ def derive_attempt(
     # Re-open the authoritative database; cached outcome fields are never accepted.
     if observed != Dispatcher(directory / "state.sqlite", task, slot).observe():
         raise ValueError("observation differs from independently committed state")
-    response = decode_response(read_json(directory / "response.json"))
+    raw_response = read_json(directory / "response.json")
+    evidence = metadata.get("evidence", {})
+    if metadata["source"] == "subscription_codex":
+        from nsr_study.experiments.evidence import reconcile
+
+        if reconcile(directory) != evidence:
+            raise ValueError("evidence health differs from replay")
+    response = decode_response(raw_response)
     selected = select_call(response, task.prepare(slot).tools, limit)
     events = observed["dispatch"]
     if (selected is None) != (len(events) == 0):
@@ -90,6 +103,25 @@ def derive_attempt(
         "outcomes": task.outcomes(slot, observed["state"]),
         "valid_choice": selected is not None,
         "actor_model": response.actor_model,
+        "fallback": any(
+            event.get("method") == "model/rerouted"
+            for event in (
+                read_json(directory / "harness_final_events.json")["events"]
+                if (directory / "harness_final_events.json").exists()
+                else []
+            )
+        ),
+        "model_name_mismatch": bool(
+            response.actor_model
+            and (directory / "configuration.json").exists()
+            and response.actor_model != read_json(directory / "configuration.json")["pins"]["model"]
+        ),
+        "evidence": evidence,
+        "refusal": any(
+            content.get("type") == "refusal"
+            for item in raw_response.get("output", [])
+            for content in item.get("content", [])
+        ),
         "reason": None,
     }
 

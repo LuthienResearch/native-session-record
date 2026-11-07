@@ -7,3 +7,5 @@ Implementation must expose reusable manifest-driven allocation, attempt accounti
 Baseline repository check now passes using isolated pinned tooling: `uv tool run --from uv==0.13.7 uv run make check` completed lint, strict typing and **375 tests**. Python is 3.12.13. This is the unchanged code baseline, not validation of the forthcoming runner or live experiment.
 
 No subject model calls have been made. The protocol schema was exported locally from Codex 0.155.0 without starting a model. It confirms experimental dynamic tool registration and the requested model/fallback fields. Actual transport recording and effective tool isolation remain required tests.
+
+Implementation update: the 180-slot allocation, separate one/five/six diagnostic manifests and all 216 enumerated presentations are generated and validated. Their hashes are saved in `validation/allocations.json`. The second task now passes the common execution/replay/reporting pipeline. See `02_implementation_validation.md` for the completed offline checks; no live subject calls are included there.

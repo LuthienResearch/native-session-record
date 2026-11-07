@@ -6,8 +6,18 @@
 # Subject agent image (ROADMAP V1). Pins live in infra/docker/Dockerfile.
 # Run by the human; if Docker needs root: make image DOCKER="sudo docker"
 DOCKER ?= docker
+UV ?= uv
 AGENT_IMAGE ?= nsr-study-agent:slice
 VENV_PY := .venv/bin/python
+
+# New baseline tooling: operator supplies Docker command; the driver stays unprivileged.
+.PHONY: experiment-images
+experiment-images:
+	$(UV) run python infra/experiments/build_images.py --docker "$(DOCKER)" --vendor "$(CODEX_VENDOR)"
+
+.PHONY: experiment-container-check
+experiment-container-check:
+	$(UV) run python -m nsr_study.experiments.container_validation --docker "$(DOCKER)" --pins .scratch/experiment-images/pins.json --out "$(OUT)" --case "$(or $(CASE),valid)"
 
 # The real API key (human only). Targets that need it (proxy-run, inventory-run,
 # e1-episode, e1-pilot) run their command through nsr_study.runners.secrets_file: if
@@ -204,3 +214,13 @@ r2-final-report:
 # table and column names and episode IDs only). summary.md is also printed.
 r5-mutable-check:
 	uv run python -m nsr_study.runners.mutable_check --reports .scratch/e1 --out .scratch/r5
+
+.PHONY: experiment-freeze experiment-run experiment-replay
+experiment-freeze:
+	$(UV) run python -m nsr_study.experiments.cli freeze --pins .scratch/experiment-images/pins.json --out "$(FREEZE)"
+
+experiment-run:
+	$(UV) run python -m nsr_study.experiments.cli run --allocation "$(ALLOCATION)" --freeze "$(FREEZE)" --docker "$(DOCKER)" --root "$(ARCHIVE)" --out "$(REPORT)" $(if $(STOP_AFTER),--stop-after $(STOP_AFTER),)
+
+experiment-replay:
+	$(UV) run python -m nsr_study.experiments.cli replay --root "$(ARCHIVE)" --out "$(REPORT)"

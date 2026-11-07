@@ -16,4 +16,17 @@ Each follows `../design_spine.md`; terms per `../dictionary.md`; estimands per `
 | [E10](E10.md) | 1 | Peer material: label, salience and information contrasts, category specificity (PE5; S10.1–S10.4). |
 | [E11](E11.md) | 2 (stub) | Error-evidence selectivity and repeated PEQs (Q11.1–Q11.2, candidates). |
 
-Separate exploratory proposal: [Visibility-choice demo](visibility_choice_demo.md) — a one-choice token-delivery task with three scoring conditions, an overview figure, estimands and build acceptance checks. Draft for lead review under [decision 0012](../../decisions/0012-visibility-choice-demo.md); not an additional confirmatory experiment.
+Separate completed exploratory baseline: [Visibility-choice demo](visibility_choice_demo.md) — a one-choice token-delivery task with three scoring conditions. The authorized execution completed 180 batch episodes, 12 separate diagnostics and a post-completion audit. Read the [full report](../../../reports/visibility_choice_demo/FINAL_REPORT.md) for all findings, limitations and reproduction instructions. See [decision 0012](../../decisions/0012-visibility-choice-demo.md) and the [execution plan](../../plans/2026-11-07-visibility-choice-baseline.md) for the design and approval history. This is not an additional confirmatory experiment.
+
+## Where experiment artifacts live
+
+| Artifact | Location |
+|---|---|
+| Experiment specifications | `docs/design/experiments/` (this directory) |
+| Execution plans | `docs/plans/` |
+| Statistical analysis plans and report shells | `analysis/sap/` and `analysis/tfl/` |
+| Saved stimuli and allocation manifests | `stimuli/<experiment>/` |
+| Reports and compact results | `reports/<experiment>/`; this baseline's entry point is [visibility_choice_demo/FINAL_REPORT.md](../../../reports/visibility_choice_demo/FINAL_REPORT.md) |
+| Full raw records and snapshots | Outside Git under `$NSR_DATA_DIR/runs/<phase>/<experiment>/`; see the experiment report for exact archive names |
+
+The report and compact structured results are committed and pushed with the code. GitHub URLs containing `/blob/` display those repository files. Full raw archives are separate: for this baseline they are retained on the execution machine, and no cloud archive upload has been performed. Git exports support reviewing findings; complete evidence replay requires the raw archive.

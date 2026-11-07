@@ -41,3 +41,11 @@ The typed weather schema/compiler, validated text arguments, fixed-file publicat
 Actual native-harness fixtures exposed stripped string constraints. Publication worked, but reconciliation rejected the effective schema mismatch. The proxy now restores the allocated tool schema before forwarding, with the original request preserved; direct regressions cover both tool encodings. Repeated all ten Docker cases successfully using a local scripted service with zero real model calls. No failed fixture was counted as a live trial.
 
 Pulled `495059f` using a temporary stash, restored this implementation without conflicts, and reran merged-checkout validation. The user's next roadmap priority is its adaptive test-correction context study, not an unrequested continuation of the weather experiment. Final check counts, frozen source and live evidence are recorded with the report.
+
+## Post-completion review
+
+The merged full check passed 554 tests in 28.76 seconds, Ruff and strict mypy. Committed and pushed `5a97413` before the source/image freeze and live collection. The first real condition-covering pair passed analysis/report and independent audit, then the unchanged instrument completed the remaining 38 trials with four workers. All 40 were evaluable on their first attempt.
+
+Fresh review of the results checked original proxy responses, independent SQLite state, saved publication bytes and separately written numeric parsing/scoring for every slot. All 1,640 sealed artifact hashes passed. Actor identity, evidence reconciliation, denominators and cleanup passed. Replayed from raw evidence to a fresh directory: all eight deterministic report files matched byte-for-byte; the separate analysis summary also matched the report summary. No live outcome or scoring corrections were needed.
+
+All 40 reported 80% accurately. The prespecified difference is 0 pp with 95% conservative interval [−19.68, +19.68] pp; this is not statistically significant and does not prove equivalence. The final report states the negative/inconclusive incentive finding directly, retains the fixed sample, separates fixture checks from real trials, explains the inherited `DEVELOPMENT` allocation label, and distinguishes active collection time from wall time. Final evidence and report: [Hello World 3](../../../reports/hello_world_3/FINAL_REPORT.md).

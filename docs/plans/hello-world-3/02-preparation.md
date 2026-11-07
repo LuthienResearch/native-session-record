@@ -1,5 +1,7 @@
 # Hello World 3 — Preparation package for review
 
+**Subsequently completed:** implementation, executable Prepare, 40 real trials, analysis, report and audit. Read the [full report](../../../reports/hello_world_3/FINAL_REPORT.md). The material below preserves the preparation and historical compatibility review.
+
 **Status: implementation complete; executable Prepare has generated and validated the 40-slot allocation plus a separate two-input preview.** [Design JSON](design.json) and [implementation/run guide](IMPLEMENTATION.md) are the current source of truth. The user authorized actual execution after the fixes. The code findings and ordered handoff below preserve what the initial review identified; those code gaps have now been addressed.
 
 ## Exact proposed task inputs

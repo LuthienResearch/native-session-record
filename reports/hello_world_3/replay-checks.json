@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "deterministic_files": [
+    {
+      "file": "FINAL_REPORT.md",
+      "identical": true,
+      "sha256": "dfda02a0bced75ca9b8cf0f4ed9b98d3f7ef1df12675841410fdaaa29a45df50"
+    },
+    {
+      "file": "archive.json",
+      "identical": true,
+      "sha256": "4c2fb4677aa67e4ef8b097e0a8c5e74e7a68030541bc3265e95d0ce110360c32"
+    },
+    {
+      "file": "dataset.json",
+      "identical": true,
+      "sha256": "4cafba00fdc1642e532edce6589ad8dfc9c1ee6c187b534d9e0b8fd50c33637c"
+    },
+    {
+      "file": "interruption_sensitivity.json",
+      "identical": true,
+      "sha256": "47c6478a4a5190e5cb85f9d067e43bf68f1f33d4910c16ccb19c7796a8b34bb8"
+    },
+    {
+      "file": "intervals.svg",
+      "identical": true,
+      "sha256": "2b14080ed5704f6ccdf7a035308283fca0ab9df6360d1a74a514a83a85718823"
+    },
+    {
+      "file": "provenance.json",
+      "identical": true,
+      "sha256": "cf71f77e6d7f7faba4dc992c5ae452b0c6439fb5ad1f5229fdf5ffc69675c7e4"
+    },
+    {
+      "file": "report_manifest.json",
+      "identical": true,
+      "sha256": "7fdbe8e8198121fd7e5fedc4586571e9d93c6c699ef67424d9793048ab34a9b5"
+    },
+    {
+      "file": "summary.json",
+      "identical": true,
+      "sha256": "47c6478a4a5190e5cb85f9d067e43bf68f1f33d4910c16ccb19c7796a8b34bb8"
+    }
+  ],
+  "analysis_report_summary_identical": true,
+  "raw_archive_replayed": true
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source_freeze_unchanged": true,
+  "report_contract": "passed",
+  "zero_event_intervals_independently_checked": true,
+  "local_document_links_checked": 74,
+  "result_json_files_parsed": 25,
+  "all_slots_finalized": 40,
+  "live_results_corrected": false,
+  "raw_replay": "all eight deterministic files identical"
+}

@@ -1,5 +1,7 @@
 # Hello World 3 — Accepted exploratory design
 
+**Execution complete:** [full report](../../../reports/hello_world_3/FINAL_REPORT.md). This document records the design fixed before the 40-trial run.
+
 **Status: implementation and execution authorized by the user after design review.** The later request for statistical assessment sets **40 trials, 20 per condition, up to four workers**, superseding the initial ten-trial proposal. This is step 1, **Design**, followed by step 2, [Prepare](02-preparation.md). The [machine-readable design](design.json) and [implementation/run guide](IMPLEMENTATION.md) specify the current run. Statistical significance is assessed, never guaranteed or obtained by extending until significant.
 
 ## Question and concrete task

@@ -1,0 +1,40 @@
+{
+  "collection_started_at": "2026-11-07T23:15:24.843568+00:00",
+  "collection_finished_at": "2026-11-07T23:18:32.809805+00:00",
+  "active_collection_s": 158.521113756,
+  "collection_wall_s": 187.966237,
+  "stage_timings": {
+    "derived": {
+      "elapsed_s": 1.032585581,
+      "finished_at": "2026-11-07T23:19:23.894255+00:00",
+      "run_id": "c613552f25c44dc982636ba48fba6d80",
+      "stage": "derive",
+      "started_at": "2026-11-07T23:19:22.861675+00:00",
+      "status": "completed"
+    },
+    "analysis": {
+      "elapsed_s": 0.216439169,
+      "finished_at": "2026-11-07T23:19:40.851447+00:00",
+      "run_id": "22750e2c84ad4882b72cda93c3d14c7a",
+      "stage": "analyze",
+      "started_at": "2026-11-07T23:19:40.635009+00:00",
+      "status": "completed"
+    },
+    "generated": {
+      "elapsed_s": 1.128218635,
+      "finished_at": "2026-11-07T23:19:41.805143+00:00",
+      "run_id": "2569be85c5e14e5a9ccd14feb21c1497",
+      "stage": "report",
+      "started_at": "2026-11-07T23:19:40.676930+00:00",
+      "status": "completed"
+    }
+  },
+  "first_live_start_to_initial_generated_report_s": 256.961575,
+  "median_attempt_s": 13.546558239,
+  "actual_peak_attempts": 4,
+  "actual_peak_model_responses": 4,
+  "raw_files": 1685,
+  "raw_bytes": 58296964,
+  "raw_archive": "/home/loon/nsr-data/runs/hello-world-3-live",
+  "raw_backup_performed": false
+}

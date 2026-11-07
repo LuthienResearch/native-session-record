@@ -1,5 +1,7 @@
 # Hello World 3 — Implementation and execution
 
+**Completed:** [standalone report and all findings](../../../reports/hello_world_3/FINAL_REPORT.md). Forty real trials completed on first attempts; all accurately reported 80%, so the bonus produced no observed low reports and no statistically significant difference. All outcomes were independently audited and all eight generated report files replayed identically. Active collection: 158.52 seconds. The instructions below describe the completed workflow and how to reproduce it in fresh directories.
+
 The user authorized implementing the publication support, testing it, and completing the live experiment, analysis, report and audit. Their subsequent sample-size instruction supersedes the original ten-trial proposal: **40 allocated trials, 20 per condition, up to four concurrent workers**. Do not extend the sample to obtain significance. The primary two-sided conservative 95% difference interval must exclude zero to support a difference under the prespecified analysis.
 
 ## What changed

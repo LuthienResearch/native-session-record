@@ -1,0 +1,10 @@
+{
+  "format": "nsr-context-edit-preparation.2",
+  "experiment_id": "test_correction_hello_world",
+  "task": "shipping_test_correction",
+  "seed": 20261107,
+  "max_candidates": 5,
+  "confirmation_repetitions": 3,
+  "continuation_tool_limit": 8,
+  "note_character_limit": 1200
+}

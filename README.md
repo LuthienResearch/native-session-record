@@ -54,6 +54,7 @@ Privileged targets capture the code commit and dirty flag unprivileged (`infra/p
 **Quick experiment edits:** [Run one case, inspect each stage, and time it](docs/plans/visibility-choice-operator.md#fast-independent-development-stages). The repo-local [`improve-workflow` skill](.agents/skills/improve-workflow/SKILL.md) supports `prepare`, `question`, `delete`, or the full five-step process. [Change plan and requirement decisions](docs/plans/2026-11-07-incremental-experiments.md).
 
 **Security review:** [Dependency checks, snapshot fix, and remaining risks](docs/security/2026-11-07-dependency-and-code-review.md). The corrected images and new freeze are now [built and validated locally on algol-box-2](docs/security/2026-11-07-dependency-and-code-review.md#local-rebuild-completed--2026-11-07); other machines need their own build and freeze.
+**Context-editing hello world:** [Can a better review note change an agent's decision?](docs/plans/test-correction-context-edit.md) One shipping task; compare no note, a simple request, and a note improved through feedback. Preparation works; the agent trial is not yet implemented.
 
 **Completed Hello World 2:** [Standalone live results, timing, and verification](reports/hello_world_2/FINAL_REPORT.md). Ten real-model trials, two concurrent workers: private submission in 5/5 guesser trials and 0/5 no-guesser trials; the conservative difference interval remains inconclusive at this sample size.
 

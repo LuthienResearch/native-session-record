@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from nsr_study.experiments.codex_session import CodexSession, recover_resources
+from nsr_study.experiments.context_edit import FORMAT as CONTEXT_EDIT_FORMAT
+from nsr_study.experiments.context_edit import prepare as prepare_context_edit
 from nsr_study.experiments.contracts import digest
 from nsr_study.experiments.engine import index_attempts, run
 from nsr_study.experiments.evidence import reconcile
@@ -127,6 +129,13 @@ def execute(args: argparse.Namespace) -> None:
             )
         if args.seed is not None:
             spec["seed"] = args.seed
+        if spec.get("format") == CONTEXT_EDIT_FORMAT:
+            prepare_context_edit(spec, args.count, args.condition, args.out)
+            print(
+                f"Prepared shipping experiment. Start here: {args.out / 'README.md'}\n"
+                "The setup is ready; the agent trial is not implemented yet."
+            )
+            return
         prepare(spec, args.count, args.condition, args.out)
         print(
             f"Prepared {args.count} episodes: {args.out / 'allocation.json'}; "

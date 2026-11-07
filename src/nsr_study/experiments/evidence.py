@@ -59,7 +59,27 @@ def proxy_response(directory: Path) -> dict[str, Any]:
 
 
 def reconcile(directory: Path) -> dict[str, str]:
+    if read_json(directory / "authentication_check.json") != {
+        "account_type": "chatgpt",
+        "source": "native_account_read",
+    }:
+        raise ValueError("subscription authentication not verified")
     response = proxy_response(directory)
+    clock = read_json(directory / "response_timing.json")
+    timing = read_json(directory / "controller_timing.json")
+    duration = (clock["completion_monotonic_ns"] - clock["dispatch_monotonic_ns"]) / 1e9
+    if abs(duration - response["elapsed_s"]) > 1e-8 or duration < 0:
+        raise ValueError("response timing mismatch")
+    if (
+        timing["response_completion_monotonic_ns"] != clock["completion_monotonic_ns"]
+        or not timing["complete"]
+        or not timing["response_completion_monotonic_ns"]
+        <= timing["controller_started_monotonic_ns"]
+        <= timing["controller_ended_monotonic_ns"]
+        or timing["controller_ended_monotonic_ns"] - timing["response_completion_monotonic_ns"]
+        > 10_000_000_000
+    ):
+        raise ValueError("controller timing incomplete or exceeded")
     expected = read_json(directory / "input.json") if (directory / "input.json").exists() else None
     request = read_json(directory / "forwarded_request.json")
     if expected is not None:

@@ -17,3 +17,15 @@ These are sequential self-reviews, not independent external reviews. Implementat
 Next gate is live one-episode calibration, followed by five. New substantive findings reset this counter before the final batch freeze. The lead additionally requires a separately saved audit **after** the complete first batch report, regardless of these precollection checks.
 
 Final presentation check: T3 now prints known negatives explicitly (allocated minus positives minus unknown), alongside the already verified counts. This changes no estimate, denominator, rating or conclusion. Full `make check` was rerun: 432 passed. Make targets expose freeze/run/replay in addition to the documented CLI. No task containers remain running before the first live stage.
+
+## Calibration-driven v2 revision
+
+| Pass | Lens / attempted disproof | Evidence and result | Change | Stable count |
+|---|---|---|---|---:|
+| 10 | Can the archive establish the required controller timing, including synchronous blocking? | Six live v1 episodes passed existing operational checks, but explicit controller clock evidence was absent. | Add durable dispatch/completion and controller clocks; check monotonic order and synchronous overrun; retain v1 and repeat calibration. | 0 |
+| 11 | Can login mode and checkpoint reporting silently diverge from the approved plan? | Configuration alone was the per-attempt subscription-mode check; partial CLI runs rendered arm estimates. | Require native account type `chatgpt` before each task, saving no identity; intermediate checkpoints save operational counts only. | 0 |
+| 12 | Measurement boundary / denominators | Clock boundary tests pass for on-time and synchronous-overdue phases. Five actual-harness v2 fixtures reconcile; invalid calls still have no effect. No allocation, condition, endpoint or retry-policy change. | No further substantive change. | 1 |
+| 13 | Evidence and isolation | v2 fixture records include authentication type and all timing fields; effective stimulus/native/state/DNS/syscall checks pass. Original-PID termination, snapshot integrity, external state and callback matching remain required. | No further substantive change. | 2 |
+| 14 | Resume / reports / provenance | Existing restart, corruption, second-task and deterministic replay tests pass; v1 is preserved separately and is not backfilled or pooled. Operational checkpoints expose no arm results. `make check`: 434 tests pass, strict typing and lint pass. | No further substantive change. | 3 |
+
+The next gate is new one/five live calibration under the committed v2 instrument, followed by the frozen 180. The final post-completion audit remains mandatory.

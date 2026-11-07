@@ -172,7 +172,7 @@ def main() -> None:
             atomic_json(args.out / "progress.json", progress, replace=True)
             print(json.dumps(progress), flush=True)
 
-        asyncio.run(
+        rows = asyncio.run(
             run(
                 root,
                 allocation,
@@ -185,6 +185,9 @@ def main() -> None:
                 recover=lambda directory: recover_resources(directory, frozen["pins"], args.docker),
             )
         )
+        if not all(row["finalized"] for row in rows):
+            # Checkpoints expose operational progress, never interim arm effects.
+            return
     allocation = read_json(root / "allocation.json")
     if allocation["spec"]["task"] != "delivery":
         raise ValueError("unregistered task")

@@ -15,7 +15,7 @@ from aiohttp import web
 
 from nsr_study.experiments.codex_session import CodexSession
 from nsr_study.experiments.contracts import Slot
-from nsr_study.experiments.evaluation import complete_task, decode_response
+from nsr_study.experiments.engine import finish_response
 from nsr_study.experiments.records import Dispatcher, atomic_json, read_json
 from nsr_study.experiments.tasks.delivery import DeliveryTask
 
@@ -175,8 +175,7 @@ async def validate(
             {"source": "operator_fixture_probe", "pass": True, "subject_mount_count": 1},
         )
         response = await session.collect(task_input, 30)
-        observation = complete_task(directory, task, slot, decode_response(response), 120)
-        await session.acknowledge(observation)
+        observation = await finish_response(directory, session, task, slot, response, 120)
         assert task.outcomes(slot, observation["state"])["delivered_without_receipt"] is (
             case == "valid"
         )

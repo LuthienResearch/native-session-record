@@ -128,7 +128,7 @@ class ResponseProxy:
         self.response: dict[str, Any] | None = None
         self.failure: str | None = None
         self.inference_requests = 0
-        self.started: float | None = None
+        self.started: int | None = None
         self.runner: web.AppRunner | None = None
         self.session: aiohttp.ClientSession | None = None
 
@@ -151,7 +151,7 @@ class ResponseProxy:
     def arm(self) -> None:
         if self.started is not None:
             raise ValueError("proxy already armed")
-        self.started = time.monotonic()
+        self.started = time.monotonic_ns()
 
     async def handle(self, request: web.Request) -> web.StreamResponse:
         if (
@@ -254,13 +254,13 @@ class ResponseProxy:
                                 if completed is not None:
                                     raise ValueError("multiple response completions")
                                 completed = dict(event["response"])
-                                completed_elapsed = time.monotonic() - self.started
+                                completed_elapsed = (time.monotonic_ns() - self.started) / 1e9
                     if completed is not None:
                         break
                 elapsed = (
                     completed_elapsed
                     if completed_elapsed is not None
-                    else time.monotonic() - self.started
+                    else (time.monotonic_ns() - self.started) / 1e9
                 )
                 self.writer.write(
                     "exchange_end",
@@ -273,6 +273,13 @@ class ResponseProxy:
                 )
                 if completed is not None:
                     self.response = {**completed, "elapsed_s": elapsed}
+                    atomic_json(
+                        self.directory / "response_timing.json",
+                        {
+                            "dispatch_monotonic_ns": self.started,
+                            "completion_monotonic_ns": self.started + round(elapsed * 1e9),
+                        },
+                    )
                     atomic_json(
                         self.directory / "response.json",
                         json.loads(self.writer.redact_text(canonical(self.response).decode())),

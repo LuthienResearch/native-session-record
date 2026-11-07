@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import fcntl
 import hashlib
+import time
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from pathlib import Path
@@ -103,6 +104,48 @@ def replay(
     return rows
 
 
+async def finish_response(
+    directory: Path,
+    session: Session,
+    task: Task,
+    slot: Slot,
+    response: dict[str, Any],
+    limit: float,
+) -> dict[str, Any]:
+    """Measure and enforce the phase from collected completion through durable S1."""
+    started = time.monotonic_ns()
+    clock = directory / "response_timing.json"
+    completed = read_json(clock)["completion_monotonic_ns"] if clock.exists() else started
+    deadline = completed + 10_000_000_000
+    passed = False
+    ended: int | None = None
+    try:
+        remaining = max(0, (deadline - time.monotonic_ns()) / 1e9)
+        if remaining <= 0:
+            raise TimeoutError("controller deadline already elapsed")
+        async with asyncio.timeout(remaining):
+            observation = complete_task(directory, task, slot, decode_response(response), limit)
+            await session.acknowledge(observation)
+        ended = time.monotonic_ns()
+        if ended > deadline:
+            raise TimeoutError("controller phase exceeded deadline")
+        passed = True
+        return observation
+    finally:
+        atomic_json(
+            directory / "controller_timing.json",
+            {
+                "response_completion_monotonic_ns": completed,
+                "controller_started_monotonic_ns": started,
+                "controller_ended_monotonic_ns": ended
+                if ended is not None
+                else time.monotonic_ns(),
+                "limit_ns": 10_000_000_000,
+                "complete": passed,
+            },
+        )
+
+
 async def attempt(
     root: Path,
     slot: Slot,
@@ -133,9 +176,7 @@ async def attempt(
         response = await session.collect(task_input, limit)
         if not (directory / "response.json").exists():
             atomic_json(directory / "response.json", response)
-        async with asyncio.timeout(10):
-            observation = complete_task(directory, task, slot, decode_response(response), limit)
-            await session.acknowledge(observation)
+        await finish_response(directory, session, task, slot, response, limit)
     except Exception as exc:
         failure = type(exc).__name__
         metadata["external_interruption"] = isinstance(exc, TimeoutError)

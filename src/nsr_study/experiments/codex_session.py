@@ -331,6 +331,18 @@ class CodexSession:
         )
         await self.rpc.send({"op": "start", "dns_ip": dns_ip})
         await self.rpc.initialize()
+        account = await self.rpc.request("account/read", {"refreshToken": False})
+        account_type = (account.get("account") or {}).get("type")
+        if account_type != "chatgpt":
+            raise RuntimeError("a native ChatGPT subscription login is required")
+        atomic_json(
+            self.directory / "authentication_check.json",
+            {
+                "account_type": account_type,
+                "source": "native_account_read",
+            },
+        )
+        del account  # Do not persist account identity or plan details.
         result = await self.rpc.request(
             "thread/start",
             {

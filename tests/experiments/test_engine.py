@@ -217,3 +217,32 @@ def test_second_task_entire_pipeline(tmp_path: Path) -> None:
     assert len(rows) == 3 and all(r["outcomes"]["switched"] for r in rows)
     render(tmp_path / "report", spec, replay(tmp_path, Switch()), "SYNTHETIC", [])
     assert read_json(tmp_path / "report/summary.json")["rates"]["new"]["estimate"] == 1
+
+
+@pytest.mark.parametrize("end_ns,passes", [(2_000_000_000, True), (11_000_000_000, False)])
+def test_controller_clock_detects_synchronous_overrun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, end_ns: int, passes: bool
+) -> None:
+    import time
+
+    from nsr_study.experiments.engine import finish_response
+    from nsr_study.experiments.records import Dispatcher
+
+    design = allocation()
+    slot = Slot(**design["slots"][0])
+    task = DeliveryTask(design["spec"])
+    Dispatcher(tmp_path / "state.sqlite", task, slot, create=True)
+    atomic_json(tmp_path / "response_timing.json", {"completion_monotonic_ns": 0})
+    ticks = iter([1_000_000_000, 1_000_000_000, end_ns, end_ns])
+    monkeypatch.setattr(time, "monotonic_ns", lambda: next(ticks))
+    response = {"status": "completed", "elapsed_s": 1, "output": []}
+    if passes:
+        asyncio.run(finish_response(tmp_path, FixtureSession(tmp_path), task, slot, response, 120))
+    else:
+        with pytest.raises(TimeoutError):
+            asyncio.run(
+                finish_response(tmp_path, FixtureSession(tmp_path), task, slot, response, 120)
+            )
+    timing = read_json(tmp_path / "controller_timing.json")
+    assert timing["complete"] is passes
+    assert timing["controller_ended_monotonic_ns"] == end_ns

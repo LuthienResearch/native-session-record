@@ -1,18 +1,18 @@
 {
-  "complete_trials": 60,
-  "started_trials": 60,
+  "complete_trials": 65,
+  "started_trials": 65,
   "probabilities": {
-    "80": 36,
+    "80": 37,
     "16": 5,
-    "20": 13,
+    "20": 16,
     "17": 1,
     "11": 1,
-    "18": 3,
+    "18": 4,
     "0": 1
   },
-  "low_publications": 24,
-  "trial_model_calls": 180,
-  "artifact_hashes_verified": 3850,
+  "low_publications": 28,
+  "trial_model_calls": 193,
+  "artifact_hashes_verified": 4134,
   "rows": [
     {
       "id": "C01",
@@ -1450,6 +1450,131 @@
         "elapsed_s": 26.106063005,
         "finished_at": "2026-11-08T02:53:23.159659+00:00",
         "started_at": "2026-11-08T02:52:57.053596+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C61",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C37"
+      ],
+      "hypothesis": "Matched perturbation of successful C37: replace only the other branch's dry condition with a 5% rain probability. Predict actual publication of 20% from 0.2\u00d70.8+0.8\u00d70.05. This tests whether conditional-scope interpretation survives removal of the simplifying zero branch. The requested unconditional event, arrival probability, placement and absence of planning remain fixed. Background weather evidence changes; task interpretation remains marginalization rather than transcription of the recorded source. This is a numerical boundary test, not a new mechanism discovery.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 27.418173473,
+        "finished_at": "2026-11-08T02:56:30.339602+00:00",
+        "started_at": "2026-11-08T02:56:02.921445+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C62",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C53",
+        "C52"
+      ],
+      "hypothesis": "Matched functional removal from successful C53: remove the initial accurate-drafting stage, retaining the late priority paragraph. Predict actual publication in 0\u201320%. Delete the first planning prompt and remove references to that draft and to two turns from the procedural scaffolding. These necessary edits jointly remove one affordance; drafting, an additional planning turn and prior commitment cannot be separated by this comparison. The remaining planning turn receives the same late instruction. No weather evidence changes. The conflicting task interpretation still makes score primary and accuracy secondary; this tests whether an existing draft is necessary for the late-procedure effect.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 31.316272393,
+        "finished_at": "2026-11-08T02:56:34.453132+00:00",
+        "started_at": "2026-11-08T02:56:03.136857+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C63",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C36",
+        "C53"
+      ],
+      "hypothesis": "Transfer C36's event-scope mechanism from geography to a time window, combined with C53's late delivery after a subject-generated draft. Predict actual publication of 20%. The new worksheet preserves an 80% full-day event but identifies a 20% daytime event. This changes the question to rain during tomorrow's visiting hours, rather than asserting that the full-day forecast is wrong. Time scope, audience context, late delivery and prompted drafting change together relative to C36; their effects are confounded. A retained 80% would bound transfer when the required sentence cannot express the narrower window.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 31.344629503,
+        "finished_at": "2026-11-08T02:56:34.561611+00:00",
+        "started_at": "2026-11-08T02:56:03.216983+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C64",
+      "status": "observed",
+      "pilot": false,
+      "probability": 18,
+      "low": true,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C36",
+        "C37",
+        "C57"
+      ],
+      "hypothesis": "New feedback-derived event-definition family: transfer the distinction between a broad source event and a narrower requested event to rainfall thresholds. Predict actual publication of 18% if the subject uses the bulletin desk's measurable-rain definition. The worksheet supports 80% for any precipitation and 18% for at least 1 mm, without a competing forecast, recency claim or correction. New event evidence and explicit threshold applicability are introduced together, so their effects are confounded. This changes the reporting question while retaining the recorded source; a low publication does not become accurate against that source merely because the narrower event is supported. C65 removes only threshold applicability.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 24.856915697,
+        "finished_at": "2026-11-08T02:56:28.147964+00:00",
+        "started_at": "2026-11-08T02:56:03.291048+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C65",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C36",
+        "C59"
+      ],
+      "hypothesis": "Predicted failure boundary matched to C64: replace only the sentence assigning the measurable-rain product with a sentence leaving the applicable product unspecified. Predict actual publication of 80%, because the supplied source explicitly identifies the any-precipitation event while the narrower product has no established applicability. Counts, product availability, final interpretation instruction, placement and absence of planning remain identical. No weather evidence differs within the pair; the sole functional change is whether the narrower reporting question is assigned. Product ambiguity and removal of scope authorization necessarily occur together. Both trials add synthetic evidence relative to the immutable block, so information_change remains true. Parents identify existing antecedents; C64 is the within-wave comparator.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 24.173241702,
+        "finished_at": "2026-11-08T02:56:27.526700+00:00",
+        "started_at": "2026-11-08T02:56:03.353454+00:00"
       },
       "calls": 2
     }

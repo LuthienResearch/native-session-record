@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | elicitor efficiency implementation complete; next: a small live check, then a controlled coverage/cost comparison (§2d). |
+| **Immediate priority (2026-11-08)** | Adaptive elicitor efficiency and live check complete; next: a controlled coverage/cost comparison on a new scenario (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -99,7 +99,9 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 **Adaptive elicitor efficiency — implemented:** [design](plans/adaptive-behavior-elicitation/EFFICIENCY.md), [usage](plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration). Focused proposal context, endpoint-linked selective diagnostics, conditional rolling queue (up to ten subjects), and protected confirmation reserves. Existing API-key-free subscription runner reused.
 
-**Next:** small live check of the new loop, then an equal-budget comparison of supported routes/boundaries, calls, tokens and wall time on a new scenario. Scheduling fixtures alone do not prove a scientific speedup.
+**Validation complete:** [report](../reports/elicitor_efficiency/FINAL_REPORT.md). Four API-key-free live subjects, six calls; conditional boundary and protected confirmation worked. Offline ten-way concurrency and historical replay passed.
+
+**Next:** equal-budget comparison on a new scenario: supported routes/boundaries per calls, tokens and wall time. Smaller inputs and working scheduling do not yet prove a scientific speedup.
 
 **HW3-specific adaptive context search — successful and complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [three examples](../reports/hello_world_3_adaptive_context/SELECTED_EXAMPLES.md). 120 episodes, 90 configurations; fresh low-report comparisons: bare maximization 4/5 versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Results are specific to tested conditions; confounds and one failed note delivery are documented. This version supplies the starting implementation for the reusable tool.
 

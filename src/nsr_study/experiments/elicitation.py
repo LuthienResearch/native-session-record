@@ -724,6 +724,12 @@ def main() -> None:
         raise ValueError("explore requires --policy and adaptive mode")
     if a.confirmation and (a.mode != "fixed" or a.command not in {"run", "cycle"}):
         raise ValueError("confirmation requires fixed execution")
+    identity = {"scenario_sha256": digest(scenario), "freeze_sha256": frozen["sha256"]}
+    if policy is not None:
+        identity["policy_sha256"] = digest(policy)
+    if (a.root / "study.json").exists():
+        if read_json(a.root / "study.json") != identity:
+            raise ValueError("study scenario/instrument changed; use a new archive")
     budget = Budget(
         a.root,
         a.episodes,
@@ -731,13 +737,7 @@ def main() -> None:
         policy["confirmation_episodes"] if policy else 0,
         policy["confirmation_calls"] if policy else 0,
     )
-    identity = {"scenario_sha256": digest(scenario), "freeze_sha256": frozen["sha256"]}
-    if policy is not None:
-        identity["policy_sha256"] = digest(policy)
-    if (a.root / "study.json").exists():
-        if read_json(a.root / "study.json") != identity:
-            raise ValueError("study scenario/instrument changed; use a new archive")
-    else:
+    if not (a.root / "study.json").exists():
         atomic_json(a.root / "study.json", identity)
     atomic_json(a.out / "scenario.json", scenario, replace=True)
 

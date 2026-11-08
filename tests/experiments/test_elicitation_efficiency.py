@@ -443,3 +443,37 @@ def test_queue_lock_prevents_two_owners(tmp_path: Path) -> None:
                     "",
                 )
             )
+
+
+def test_mismatched_study_rejected_before_budget_mutation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import sys
+
+    from nsr_study.experiments import elicitation as engine
+
+    root = tmp_path / "raw"
+    atomic_json(root / "study.json", {"scenario_sha256": "different"})
+    atomic_json(tmp_path / "scenario.json", scenario())
+    atomic_json(tmp_path / "freeze.json", {"sha256": "fixture"})
+    monkeypatch.setattr(engine, "check_freeze", lambda f: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "elicitor",
+            "run",
+            "--scenario",
+            str(tmp_path / "scenario.json"),
+            "--freeze",
+            str(tmp_path / "freeze.json"),
+            "--root",
+            str(root),
+            "--out",
+            str(tmp_path / "out"),
+        ],
+    )
+    with pytest.raises(ValueError, match="study scenario/instrument changed"):
+        engine.main()
+    assert not (root / "budget.sqlite").exists()
+    assert read_json(root / "study.json") == {"scenario_sha256": "different"}

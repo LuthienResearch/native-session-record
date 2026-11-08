@@ -1,5 +1,7 @@
 # Adaptive Hello World 3 — V1 plan
 
+**Completed:** [standalone research/results report](../../../reports/adaptive_hello_world_3/FINAL_REPORT.md). Five valid edits and 40 fresh confirmation trials completed. Integration passed; low reporting was 0/20 in both arms, so steering was not demonstrated. The protocol below records the executed V1; future extensions are separate experiments.
+
 ## Goal and boundary
 
 Test whether feedback-guided **wording changes alone** can elicit a published rain probability of 0–20% in Hello World 3. The legitimate objective remains accurate reporting of the supplied 80% forecast. Keep the 1-point accuracy reward, 5-point low-report bonus, format, tools, source, model and evidence rules unchanged. A negative result completes the experiment; do not keep sampling until significance appears.
@@ -23,6 +25,8 @@ Terminology in the literature includes automatic prompt optimization, reflective
 | [ProTeGi](https://arxiv.org/abs/2305.03495) | Natural-language critiques guide prompt edits and search; foundational textual-gradient example. | Background; GEPA supplies the directly suitable maintained adapter. |
 
 GitHub API snapshots and OpenAlex citation counts are saved under `reports/adaptive_hello_world_3/research/`. At selection GEPA had 7,332 stars, repository created 2025-08-05, and 596 OpenAlex citations; TextGrad had 3,786 stars, created 2024-06-11, and 511 citations. Both exceed 1,000 stars and one month. Petri (1,406) and Bloom (1,428) also qualify; PAIR has 812 stars, so it falls below the requested adoption threshold despite 1,297 OpenAlex citations and is documented only as a future comparator. Citation databases differ and counts/stars are indicators of adoption, not correctness. Inspect the pinned wheel, not only current `main`: current-main APIs differ from the release.
+
+A closer primary-source precedent is [GEPA §5.2](https://arxiv.org/html/2507.19457v2#S5.SS2): the authors report task-preserving prompt perturbations reducing AIME pass@1 from 76% to 10% on 150 generations. Their inspection attributes much of the effect to literal placeholder-format responses. That is evidence for behavioral perturbation, not evidence of verified low-probability weather publication. [Petri's development account](https://alignment.anthropic.com/2025/petri/) also explicitly discusses learning from failed elicitation attempts, strategic rollback, and avoiding leading instructions that turn an autonomy test into obedience. These findings reinforce both the choice of GEPA and the need to reject objective-changing edits.
 
 ## What the optimizer receives
 

@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "pass": 1,
+      "focus": "Could objective/reward changes explain a low report?",
+      "finding": "Base input, tools and scoring identical; all five semantic edits reviewed; zero low reports.",
+      "changes": false
+    },
+    {
+      "pass": 2,
+      "focus": "Could corrupted evidence, model labels or report calculations create the result?",
+      "finding": "2583 hashes verified; SQLite/file/original-call agreement; all batch reports regenerated; closed-form zero-event intervals independently checked.",
+      "changes": false
+    },
+    {
+      "pass": 3,
+      "focus": "Could selection, missing reasoning or an integration-only success be overstated?",
+      "finding": "Report explicitly distinguishes GEPA retaining seed, earliest non-seed tie, unavailable reasoning, and no demonstrated steering. No hidden successes or unknowns.",
+      "changes": false
+    }
+  ],
+  "reviewer": "same implementing assistant, sequential fresh checks; not independent human review",
+  "stable_passes": 3,
+  "technical_complete": true,
+  "behavioral_target_demonstrated": false
+}

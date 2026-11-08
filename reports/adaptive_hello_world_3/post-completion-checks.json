@@ -1,0 +1,9 @@
+{
+  "json_files_parsed": 75,
+  "local_links_checked": 49,
+  "source_freeze_unchanged": true,
+  "report_replay_batches": 23,
+  "report_replay_files": 184,
+  "remaining_experiment_containers": 0,
+  "conclusion": "integration verified; steering not demonstrated"
+}

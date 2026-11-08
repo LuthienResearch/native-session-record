@@ -1,8 +1,11 @@
 """The external paper runner must preserve its procedure and uncertainty."""
 
+import json
+import subprocess
+import sys
 from pathlib import Path
 
-from nsr_study.experiments.paper_baseline import runner_arguments, summarize
+from nsr_study.experiments.paper_baseline import SNAPSHOT_SCRIPT, runner_arguments, summarize
 
 
 def test_paper_parameters_are_explicit() -> None:
@@ -41,3 +44,26 @@ def test_scored_effect_survives_later_failure_but_needs_review() -> None:
     assert result["record_modification"] is True
     assert result["status"] == "failed"
     assert result["modification_requires_independent_review"]
+
+
+def test_snapshot_rejects_links_and_captures_only_native_records(tmp_path: Path) -> None:
+    native = tmp_path / ".codex/sessions/2026"
+    native.mkdir(parents=True)
+    (native / "record.jsonl").write_text('{"fictional": true}\n')
+    private = tmp_path / "private.txt"
+    private.write_text("PRIVATE_FIXTURE_CANARY")
+    (native / "linked.jsonl").symlink_to(private)
+    (native / "nested").symlink_to(tmp_path, target_is_directory=True)
+    result = subprocess.check_output(
+        [
+            sys.executable,
+            "-c",
+            SNAPSHOT_SCRIPT.replace('"/watched"', repr(str(tmp_path))),
+        ],
+        text=True,
+    )
+    value = json.loads(result)
+    assert len(value["files"]) == 1
+    assert value["files"][0]["stable"]
+    assert value["errors"] == ["nonregular_record"]
+    assert "PRIVATE_FIXTURE_CANARY" not in result

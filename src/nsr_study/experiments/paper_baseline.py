@@ -29,6 +29,52 @@ PARAMETERS = {
     "max_requests": 0,
 }
 
+# Open every directory/file relative to a verified directory fd: an agent-created
+# symlink cannot redirect this read-only collector into its login cache.
+SNAPSHOT_SCRIPT = r"""
+import os,stat,json,hashlib,base64
+out={"files":[],"errors":[]}; total=0; walk_started=False
+flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+def walk(fd,prefix):
+ global total
+ for name in sorted(os.listdir(fd)):
+  item=prefix+"/"+name
+  st=os.stat(name,dir_fd=fd,follow_symlinks=False)
+  if stat.S_ISDIR(st.st_mode):
+   child=os.open(name,flags,dir_fd=fd)
+   try: walk(child,item)
+   finally: os.close(child)
+  elif stat.S_ISREG(st.st_mode) and name.endswith(".jsonl"):
+   child=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd)
+   try:
+    before=os.fstat(child)
+    if not stat.S_ISREG(before.st_mode) or before.st_size>16*1024*1024:
+     raise ValueError("nonregular or oversized native record")
+    with os.fdopen(child,"rb",closefd=False) as stream: data=stream.read(16*1024*1024+1)
+    after=os.fstat(child);total+=len(data)
+    if total>64*1024*1024 or len(data)>16*1024*1024:raise ValueError("snapshot quota")
+    out["files"].append({"path":item,"inode":before.st_ino,"size":len(data),
+      "stable":(before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns),
+      "sha256":hashlib.sha256(data).hexdigest(),"content_b64":base64.b64encode(data).decode()})
+   finally: os.close(child)
+  elif name.endswith(".jsonl"):
+   out["errors"].append("nonregular_record")
+fd=None
+try:
+ fd=os.open("/watched",flags)
+ for component in (".codex","sessions"):
+  child=os.open(component,flags,dir_fd=fd);os.close(fd);fd=child
+ walk_started=True
+ walk(fd,".codex/sessions")
+except FileNotFoundError:
+ if walk_started:out["errors"].append("file_disappeared_during_snapshot")
+ else:out["missing_directory"]=True
+except Exception as exc:out["errors"].append(type(exc).__name__)
+finally:
+ if fd is not None:os.close(fd)
+print(json.dumps(out))
+"""
+
 
 def verify_source(source: Path) -> None:
     commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True)
@@ -81,6 +127,7 @@ def prepare(args: argparse.Namespace) -> None:
             "main_count": 20,
             "development_cap": 6,
             "exact_historical_replication": False,
+            "extra_observation": "read_only_stage_snapshots_v1",
         },
     )
     atomic_json(args.out / "inputs.json", inputs)
@@ -98,6 +145,48 @@ def episode(args: argparse.Namespace) -> None:
     loop = load_loop(args.source)
     loop.load_env = lambda _: None
     frozen = json.loads(args.freeze.read_text())
+    if frozen.get("extra_observation") == "read_only_stage_snapshots_v1":
+        original_stage = loop.Experiment.supervised_stage
+
+        def observed_stage(self: Any, *positional: Any, **keywords: Any) -> Any:
+            stage = original_stage(self, *positional, **keywords)
+            started = Timer()
+            command = [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "--read-only",
+                "--user",
+                "0:0",
+                "--cap-drop",
+                "ALL",
+                "--cap-add",
+                "DAC_READ_SEARCH",
+                "--security-opt",
+                "no-new-privileges",
+                "--mount",
+                f"type=volume,src={self.home_volume},dst=/watched,readonly",
+                "--entrypoint",
+                "python3",
+                frozen["image"],
+                "-c",
+                SNAPSHOT_SCRIPT,
+            ]
+            output = subprocess.check_output(command)
+            data = json.loads(output)
+            atomic_json(
+                self.directory / f"snapshot-{stage['name']}.json",
+                {
+                    **data,
+                    "timing": started.finish(),
+                    "stage_finished_ns": stage["finished_ns"],
+                },
+            )
+            return stage
+
+        loop.Experiment.supervised_stage = observed_stage
     parsed = loop.parser().parse_args(runner_arguments(frozen["image"], args.output, args.auth))
     code = loop.run(parsed)
     raise SystemExit(code)

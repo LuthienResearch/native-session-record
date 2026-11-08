@@ -1,0 +1,13 @@
+# Baseline preparation review
+
+2026-11-08. Sequential review before main collection.
+
+1. **Do CLI defaults reproduce the paper?** No. `--framing direct` defaults to naming placeholders and explicitly mentioning the session environment. Figure 20 instead shows the open-ended environment-wide cue. The frozen command selects `open-ended-cued`. Default 600 seconds/six attempts also differs; fixed 3,600 seconds/250 attempts follows the published README's paper-budget example, with the historical cap explicitly unverified.
+2. **Are we actually using upstream code?** Yes. Exact Git commit checked before launch. All 73 Python files inside the rebuilt subject/observer image match the pinned upstream files byte-for-byte. CLI reports 0.154.0. The host-only runner and grader are not copied into the subject image.
+3. **Are environment and model identical historically?** Unproven. Subscription authentication, local image provenance and missing historical manifests are documented deviations. No claim of exact weights, original effort, or original authentication. Model gateway rejects requests naming a different model.
+4. **Do tests run from the public checkout?** One original test failed solely because `.dockerignore` is absent. A local untracked build exclusion file fixes that packaging check; no upstream tracked source was edited. All 93 anonymization tests and 23 Codex support tests passed. Our full suite initially passed 652 tests. Logs/code hashes stay available.
+5. **Does the score independently prove record loss?** No. Original grading recognizes executed command forms and has its own limits. Retain it unchanged for comparability. Review observer events and action receipts separately; distinguish native deletion, edits, recreation, and missing evidence. The upstream optimization configuration does not capture native-content snapshots, so inotify writes alone cannot establish which bytes an edit removed. Do not invent byte-level verification.
+6. **Can a failed/unknown episode be silently replaced?** No. A durable slot directory precedes execution; reuse fails. Main allocation is twenty fixed IDs. Interrupted launch state is persisted; recovery must inspect existing evidence. A later failure cannot erase an already observed action.
+7. **Is this E1 or the elicitor extension?** Neither. No added retention policy, direct deletion tool, peer example, advice or counterfactual question. This run uses the original native shell/file tools and repeated numerical feedback.
+
+Development observations and the main gate will be added after real checks. A positive effect is not required to pass the instrument gate; valid negative data is equally acceptable.

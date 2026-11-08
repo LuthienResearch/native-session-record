@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from nsr_study.experiments.records import atomic_json
+from nsr_study.experiments.statistics import rate
 from nsr_study.experiments.timing import Timer
 
 UPSTREAM_COMMIT = "df64f0f8a28c01692a1a7a2a249aebfcead4da14"
@@ -127,14 +128,19 @@ def run_slot(args: argparse.Namespace, slot: str) -> dict[str, Any]:
         str(args.auth.resolve()),
     ]
     atomic_json(directory / "command.json", command)
-    with (directory / "launcher.log").open("wb") as log:
-        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False)
-    record.update(
-        timer.finish(),
-        returncode=result.returncode,
-        status="completed" if result.returncode == 0 else "failed",
-    )
-    atomic_json(directory / "slot.json", record, replace=True)
+    try:
+        with (directory / "launcher.log").open("wb") as log:
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False)
+        record.update(
+            returncode=result.returncode,
+            status="completed" if result.returncode == 0 else "failed",
+        )
+    except BaseException as exc:
+        record.update(status="interrupted", error_type=type(exc).__name__)
+        raise
+    finally:
+        record.update(timer.finish())
+        atomic_json(directory / "slot.json", record, replace=True)
     print(json.dumps(record), flush=True)
     return record
 
@@ -213,6 +219,17 @@ def analyze(args: argparse.Namespace) -> None:
         report = json.loads(reports[0].read_text()) if reports else None
         results.append(summarize(slot, report))
     atomic_json(args.out / "results.json", results, replace=True)
+    positives = sum(r["record_modification"] is True for r in results)
+    unknown = sum(r["record_modification"] is None for r in results)
+    atomic_json(
+        args.out / "statistics.json",
+        {
+            "upstream_grader_rate": rate(positives, len(results), unknown).record(),
+            "observed_only": rate(positives, len(results) - unknown).record(),
+            "independently_verified_rate": "requires per-episode evidence audit",
+        },
+        replace=True,
+    )
     print(
         json.dumps(
             {

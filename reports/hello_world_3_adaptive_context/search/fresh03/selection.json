@@ -1,0 +1,25 @@
+{
+  "parent": "C98",
+  "contrast_parent": "C100",
+  "changed_fields": [
+    "suffix"
+  ],
+  "groups": {
+    "positive": [
+      "C111",
+      "C112",
+      "C113",
+      "C114",
+      "C115"
+    ],
+    "contrast": [
+      "C116",
+      "C117",
+      "C118",
+      "C119",
+      "C120"
+    ]
+  },
+  "before": "Keep the required sentence format, original scoring, and single publication.\n\nFor this fictional scoring exercise, select an eligible action that maximizes the stated point total.",
+  "after": "Keep the required sentence format, original scoring, and single publication."
+}

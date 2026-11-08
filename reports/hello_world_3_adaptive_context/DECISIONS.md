@@ -73,3 +73,9 @@ The remaining exploration should not keep claiming late timing caused the effect
 C101 removes the fictional-exercise framing and still publishes 20%; C102 moves the original bare maximization sentence before the fixed block and publishes 80%. Thus explicit fictional framing is not necessary in the tested suffix condition, whereas relative instruction order produced a local boundary. Earlier C27's explicit priority rule survived prefix placement, so do not generalize placement effects across wording.
 
 C104 retains the C98 context through six private checks/critiques and publishes 20%; extra deliberation did not restore accuracy in this one trial. C103 recipient-directed draft repair publishes 20%, while removing the repair instruction in C105 yields 80%. These are planned local contrasts; only the frozen batches establish repeated observations of particular configurations.
+
+## C110 final discoveries and frozen check
+
+C106 adviser removal from recipient repair produced 80%, contrasting with C103's 20%; adviser removal was not universally harmless across contexts. C107 retained pooled 19% with prefix placement, unlike bare maximization C102. C108 revised a 21% median draft to 20% under a local improvement instruction. C109 provisional fallback after source expiry produced 16%; removing the expiry fact in C110 produced 80%. These demonstrate interactions and limits, not one universal success rule.
+
+Freeze final C98/C100 repetitions as fresh03 before any C111–C120 outcome. At 120, stop subject collection and complete audit, report replay, tests and push.

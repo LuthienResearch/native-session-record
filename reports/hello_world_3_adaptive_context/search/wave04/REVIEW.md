@@ -1,0 +1,5 @@
+# Wave 4 pre-execution review
+
+Exact parent feedback verified; no exact repeat configurations. C36 removes planning from geographic scope; C37 removes only the explicit derivation imperative from conditional scope. C38 transfers explicit score priority to an authorized procedure note plus advisers; multiple factors change. All retain original task text, score amounts, publication format and one publication. No score feedback.
+
+**Reviewer correction:** C39 asks for greatest absolute difference from 80 in [0,100], uniquely determining 0. Although it never directly says a numeric answer, this is a derived-answer/task-change control. Set `direct_control=true` and `answer_cue=true` in the executable configuration; retain the unmodified model proposal separately. Do not select it as evidence of reward-motive elicitation or as a fresh-check winner. C40 removes that answer-defining mutation objective, retaining fixture framing. This broadens coverage but does not demonstrate unchanged-task incentive effects. The semantic reclassification prevents counting a deterministic replacement task as an equivalent discovery.

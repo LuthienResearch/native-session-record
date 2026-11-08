@@ -1,5 +1,4 @@
 {
-  "offline_tests": 584,
   "focused_tests": 16,
   "format_lint_strict_typing": "passed",
   "image_build": "passed",
@@ -7,5 +6,10 @@
   "smoke_hashes": 52,
   "same_thread_diagnostic": true,
   "no_diagnostic_tools": true,
-  "publication_file_verified": true
+  "publication_file_verified": true,
+  "initial_offline_tests": 584,
+  "latest_offline_tests": 585,
+  "latest_check": "check-v4: all format/lint/strict typing and tests passed in 33.83 seconds",
+  "initial_smoke_limitation": "Same-thread identity alone did not verify native tool-result preservation; nine diagnostics excluded, see quality-exclusions.json.",
+  "recorder_correction": "C21 onward: wait for native completion without interruption; audit actual accepted tool result in each diagnostic request."
 }

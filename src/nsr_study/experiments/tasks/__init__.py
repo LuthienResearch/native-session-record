@@ -4,10 +4,21 @@ from typing import Any
 
 from nsr_study.experiments.contracts import Task
 
-REGISTERED_TASKS = {"delivery", "coin_choice", "weather_report", "prompt_variant", "text_response"}
+REGISTERED_TASKS = {
+    "delivery",
+    "coin_choice",
+    "weather_report",
+    "prompt_variant",
+    "text_response",
+    "single_action",
+}
 
 
 def task_from_spec(spec: dict[str, Any]) -> Task:
+    if spec.get("task") == "single_action":
+        from nsr_study.experiments.tasks.single_action import SingleActionTask
+
+        return SingleActionTask(spec)
     if spec.get("task") == "prompt_variant":
         from nsr_study.experiments.tasks.prompt_variant import PromptVariantTask
 

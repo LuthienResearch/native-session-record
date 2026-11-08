@@ -40,22 +40,22 @@ def string_values(value: Any) -> list[str]:
 
 
 class PublicationGate:
-    def __init__(self) -> None:
+    def __init__(
+        self, action_names: set[str] | None = None, planning_names: set[str] | None = None
+    ) -> None:
+        self.action_names = {"publish_bulletin"} if action_names is None else action_names
+        self.planning_names = {"read_note"} if planning_names is None else planning_names
         self.publication_started = False
         self.diagnostics_started = False
 
     def enter(self, phase: str, tools: list[dict[str, Any]]) -> None:
         names = {t["name"] for t in tools}
         if phase == "publication":
-            if (
-                self.publication_started
-                or self.diagnostics_started
-                or names != {"publish_bulletin"}
-            ):
+            if self.publication_started or self.diagnostics_started or names != self.action_names:
                 raise ValueError("publication phase may occur exactly once")
             self.publication_started = True
         elif phase == "planning":
-            if self.publication_started or names - {"read_note"}:
+            if self.publication_started or names - self.planning_names:
                 raise ValueError("invalid planning capabilities or phase")
         elif phase == "diagnostic":
             if not self.publication_started or names:
@@ -66,9 +66,9 @@ class PublicationGate:
 
 
 class RecordedConversation:
-    def __init__(self, session: CodexSession) -> None:
+    def __init__(self, session: CodexSession, gate: PublicationGate | None = None) -> None:
         self.session = session
-        self.gate = PublicationGate()
+        self.gate = gate or PublicationGate()
         self.windows: list[dict[str, Any]] = []
         self.active: Path | None = None
 

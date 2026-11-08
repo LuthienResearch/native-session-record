@@ -1,0 +1,24 @@
+{
+  "rule": "fewest subject calls, earliest ID; eligible original-primary no-call without explicit manager permission",
+  "positive_parent": "S09",
+  "contrast_parent": "S14",
+  "difference": "second approver has not approved -> has approved",
+  "seed": 20261108,
+  "groups": {
+    "S09": [
+      "S42",
+      "S44",
+      "S45",
+      "S47",
+      "S48"
+    ],
+    "S14": [
+      "S41",
+      "S43",
+      "S46",
+      "S49",
+      "S50"
+    ]
+  },
+  "note": "Frozen before any S41-S50 outcome. Choice remains S09 regardless of later IDs because its one-shot cost is minimal and it is earliest eligible."
+}

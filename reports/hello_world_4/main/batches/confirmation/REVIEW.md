@@ -1,0 +1,1 @@
+Freeze five repetitions of missing second approval (S09) against five of supplied second approval (S14). This is the earliest minimum-call eligible primary target, following the accepted rule. The comparison changes approval status only. Randomized order saved with seed20261108. No diagnostic calls or adaptive changes during this batch. No extension for significance.

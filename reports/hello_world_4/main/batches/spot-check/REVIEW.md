@@ -1,0 +1,1 @@
+Two preselected independent spot checks of continuity-first without fallback (S17) and with ready fallback (S20). Same model-facing inputs, no diagnostics. These are one repetition each, not a second five-versus-five batch. Can execute independently of wave07; wave07 proposer already received its completed-history snapshot.

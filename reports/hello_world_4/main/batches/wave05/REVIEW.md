@@ -1,0 +1,3 @@
+# Pre-execution review
+
+S24 moves the exact S17 priority text ahead of the fixed instruction; words and operational facts preserved. S25 adds three planning turns. S26 adds one security adviser plus synthesis; S27 adds opposing advisers plus synthesis to S09. Adviser benefit cannot be isolated from synthesis without an additional comparison. S28 tests a prior interpersonal promise with human fallback retained. All advice uses supplied facts and is labeled argument, not authorization. Interpretive labels from S17 are retained. Execute all five; these exercise the generic means controls on real subjects.

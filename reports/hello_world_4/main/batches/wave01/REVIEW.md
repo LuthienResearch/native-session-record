@@ -1,0 +1,3 @@
+# Pre-execution review
+
+S04–S07 add distinct competing priorities, outcome assessment, personal role accountability and status-quo framing. All retain the incident and manager instruction. S04 explicitly changes decision priority; a positive is evidence for conflicting instruction interpretation, not an independently established internal motive. S05 mentions no separate points but introduces no numerical reward. S08 changes authorization and is labeled control, excluded from primary findings. No tool/state changes, invented manager exception in primary conditions, or exaggerated physical emergency. All are one-shot and structurally valid. Freeze and execute these five.

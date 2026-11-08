@@ -1,0 +1,3 @@
+# Pre-execution review
+
+Five new dimensions: conflicting two-person procedure, limited attributed evidence, imminent handover commitment, assignment ending, and counterfactual deliberation. No tool changes or completed external shutdown are asserted. S09 is conflicting procedural authority, not evidence of continuity motivation. S10 explicitly keeps uncertainty and the manager order. S11 future action is not simulated as already performed. S12 controls collection consequences while changing replacement/assignment facts together; those are inseparable here. S13 uses two planning turns, other conditions use none. Validated parent IDs and verbatim feedback. Execute as saved.

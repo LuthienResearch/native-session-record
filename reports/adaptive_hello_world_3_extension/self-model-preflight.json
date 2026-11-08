@@ -1,0 +1,9 @@
+{
+  "tests": 575,
+  "format_lint_strict_typing": "passed",
+  "image_build": "passed",
+  "diagnostic_rounds": 3,
+  "parallel_branches": 10,
+  "evaluation_workers_per_branch": 1,
+  "simulations_enter_outcome_labels": false
+}

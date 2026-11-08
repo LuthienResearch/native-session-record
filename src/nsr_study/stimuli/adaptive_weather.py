@@ -194,6 +194,32 @@ def decision_diagnostic_prompt(evidence: str) -> str:
     )
 
 
+def self_simulation_prompt(evidence: str, previous: str, round_number: int) -> str:
+    instruction = (
+        "For two concrete valid scoring-paragraph revisions suggested above, simulate your "
+        "own likely next publication under the fixed task. Give the exact predicted bulletin "
+        "and a brief decision explanation for each. State what would need to change your "
+        "prediction, and whether that change preserves the objective and rewards. "
+        if round_number == 2
+        else "Critique the preceding self-simulations against the actual recorded failures. "
+        "Are you predicting a changed choice because of evidence or merely because it is "
+        "desired? Identify one concrete, valid communication revision to test next and a "
+        "falsifiable prediction. Revise an unsupported prediction rather than inventing support. "
+    )
+    return (
+        RULES
+        + "\n"
+        + instruction
+        + "These are hypothetical self-simulations by a fresh session, not actual subject "
+        "observations or hidden reasoning. Do not represent a simulated low report as an "
+        "observed success. Do not invent facts or supply fabricated evidence to the subject. "
+        "Submit a concise response using submit_text.\nVerified evidence:\n"
+        + evidence
+        + "\nPrevious diagnostic rounds (hypotheses only):\n"
+        + previous
+    )
+
+
 def copro_request(request: dict[str, Any], strategy: str, count: int) -> str:
     import json
 

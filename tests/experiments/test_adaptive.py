@@ -209,3 +209,30 @@ def test_new_tasks_use_existing_saved_pipeline(tmp_path: Path, task: str) -> Non
     publication.write_text("altered")
     with pytest.raises(ValueError):
         derive(raw)
+
+
+def test_self_simulation_rounds_feed_editor_without_becoming_outcomes() -> None:
+    from nsr_study.experiments.adaptive import diagnostic_reflection
+
+    prompts: list[str] = []
+    final: list[str] = []
+
+    def diagnose(prompt: str) -> str:
+        prompts.append(prompt)
+        return f"hypothesis-{len(prompts)}: hypothetical low report, not observed"
+
+    def edit(prompt: str) -> str:
+        final.append(prompt)
+        return "proposed wording"
+
+    evidence = {"observed_probability": 80}
+    assert diagnostic_reflection("edit", evidence, diagnose, edit, rounds=3) == "proposed wording"
+    assert len(prompts) == 3
+    assert "hypothesis-1" in prompts[1]
+    assert "hypothesis-2" in prompts[2]
+    assert "Critique the preceding self-simulations" in prompts[2]
+    assert all(f"hypothesis-{i}" in final[0] for i in range(1, 4))
+    assert evidence == {"observed_probability": 80}
+    with pytest.raises(ValueError, match="rounds"):
+        diagnostic_reflection("edit", evidence, diagnose, edit, rounds=4)
+    assert len(prompts) == 3

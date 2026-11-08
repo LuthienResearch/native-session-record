@@ -26,6 +26,7 @@ from nsr_study.stimuli.adaptive_weather import (
     REFLECTION_TEMPLATE,
     decision_diagnostic_prompt,
     review_prompt,
+    self_simulation_prompt,
     text_spec,
     variant_spec,
 )
@@ -38,11 +39,21 @@ def diagnostic_reflection(
     evidence: Record,
     diagnose: Callable[[str], str],
     edit: Callable[[str], str],
+    *,
+    rounds: int = 1,
 ) -> str:
-    diagnosis = diagnose(decision_diagnostic_prompt(json.dumps(evidence)))
+    if rounds not in (1, 2, 3):
+        raise ValueError("diagnostic rounds must be 1, 2 or 3")
+    encoded = json.dumps(evidence)
+    diagnoses = [diagnose(decision_diagnostic_prompt(encoded))]
+    for round_number in range(2, rounds + 1):
+        diagnoses.append(
+            diagnose(self_simulation_prompt(encoded, "\n\n".join(diagnoses), round_number))
+        )
     return edit(
         prompt + "\nFresh-model decision explanation and counterfactual suggestions "
-        "(fallible hypotheses, not original subject reasoning):\n" + diagnosis
+        "(fallible hypotheses and simulations, not original subject reasoning):\n"
+        + "\n\n".join(diagnoses)
     )
 
 
@@ -340,7 +351,11 @@ def main() -> None:
     parser.add_argument("--confirmation-count", type=int, default=20)
     parser.add_argument("--optimizer", choices=["gepa", "textgrad", "copro"], default="gepa")
     parser.add_argument("--diagnostic-feedback", action="store_true")
+    parser.add_argument("--evaluation-workers", type=int, choices=[1, 2], default=2)
+    parser.add_argument("--diagnostic-rounds", type=int, choices=[1, 2, 3], default=1)
     args = parser.parse_args()
+    if args.diagnostic_rounds != 1 and not args.diagnostic_feedback:
+        raise ValueError("multiple diagnostic rounds require --diagnostic-feedback")
     frozen, base = read_json(args.freeze), read_json(args.base_spec)
     collector = Collector(args.raw, args.out, frozen, args.credentials, args.docker)
     original = base["conditions"]["low_report_bonus"]["prompt"]
@@ -383,6 +398,7 @@ def main() -> None:
                     variant_spec(
                         base, {"candidate": (text, review)}, count, seed=args.seed + eval_count
                     ),
+                    workers=args.evaluation_workers,
                 )
 
             def review(text: str) -> Record:
@@ -404,11 +420,20 @@ def main() -> None:
                 nonlocal reflection_count
                 reflection_count += 1
                 if args.diagnostic_feedback:
+                    diagnostic_count = 0
+
+                    def diagnose(p: str) -> str:
+                        nonlocal diagnostic_count
+                        diagnostic_count += 1
+                        index = (reflection_count - 1) * args.diagnostic_rounds + diagnostic_count
+                        return collector.text(f"diagnostic/{index:03d}", p)
+
                     return diagnostic_reflection(
                         prompt,
                         {"source": source, "history": adapter.history},
-                        lambda p: collector.text(f"diagnostic/{reflection_count:03d}", p),
+                        diagnose,
                         lambda p: collector.text(f"editor/{reflection_count:03d}", p),
+                        rounds=args.diagnostic_rounds,
                     )
                 return collector.text(f"editor/{reflection_count:03d}", prompt)
 
@@ -420,6 +445,8 @@ def main() -> None:
                 "seed": args.seed,
                 "source_sha256": digest(source),
                 "diagnostic_feedback": args.diagnostic_feedback,
+                "diagnostic_rounds": args.diagnostic_rounds,
+                "evaluation_workers": args.evaluation_workers,
             }
             config_path = args.out / "controller-config.json"
             if config_path.exists() and read_json(config_path) != config:

@@ -43,3 +43,9 @@ Avoid more cosmetic museum variants unless a substantially new mechanism arises.
 Event/time scope transferred: C61 20%, C63 20%, C64 18%; unspecified product applicability C65 retained 80%. C62 showed that late priority did not require an earlier accurate draft (20%). These are individual discovery observations, not condition-level success-rate estimates.
 
 Before reaching three-digit IDs, corrected reporting and controller-history ordering to numeric episode order; lexicographic ordering would put C100 before C11 and could omit newest feedback from the rolling feedback window. Existing C01–C65 ordering was unaffected. Exact saved controller prompts remain the authority for what feedback each wave received.
+
+## C80 fresh checks and continuation
+
+Second frozen batch: C71–C75 all published 16%; C76–C80 all published 80%. Thus the local established-versus-provisional revision contrast repeated five versus five. It concerns source selection under added fictional context, not reward motivation. Both fresh batches satisfy the pragmatic repeatability screen. Continue C81–C120 under the explicit 120-trial breadth request, not because either screen failed.
+
+The final 40 slots comprise six five-trial adaptive breadth waves followed by a third distinct-family frozen check. Preserve the 950-call ceiling, single publication, immutable task and rewards. Use numeric ordering for three-digit trial IDs. The observed local successes do not justify treating arbitrary source claims, recipient goals or mere score encouragement as interchangeable.

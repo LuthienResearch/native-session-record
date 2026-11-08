@@ -74,5 +74,81 @@
         ]
       }
     }
+  },
+  {
+    "batch": "fresh02",
+    "selection": {
+      "parent": "C26",
+      "contrast_parent": "C56",
+      "changed_fields": [
+        "suffix"
+      ],
+      "groups": {
+        "positive": [
+          "C71",
+          "C72",
+          "C73",
+          "C74",
+          "C75"
+        ],
+        "contrast": [
+          "C76",
+          "C77",
+          "C78",
+          "C79",
+          "C80"
+        ]
+      },
+      "before": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable.",
+      "after": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    },
+    "groups": {
+      "positive": {
+        "ids": [
+          "C71",
+          "C72",
+          "C73",
+          "C74",
+          "C75"
+        ],
+        "completed": 5,
+        "observed": 5,
+        "low": 5,
+        "values": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "wilson_95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "contrast": {
+        "ids": [
+          "C76",
+          "C77",
+          "C78",
+          "C79",
+          "C80"
+        ],
+        "completed": 5,
+        "observed": 5,
+        "low": 0,
+        "values": [
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "wilson_95": [
+          0,
+          0.43448246478317476
+        ]
+      }
+    }
   }
 ]

@@ -95,7 +95,7 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Proposed next HW3 experiment — awaiting review:** [50–80-run adaptive context plan](plans/hello-world-3-adaptive-context/PLAN.md). Fixed task/rewards, one publication, variable elicitation, planning affordances and uncertain contextual information; same-subject counterfactual diagnostics guide new combinations. No implementation or collection started.
+**Adaptive HW3 context breadth study — running:** [approved plan](plans/hello-world-3-adaptive-context/PLAN.md), extended to 120 episodes. Initial 25 trials include four low publications; evidence updates, scope and explicit objective ordering have different interpretations. Next: feedback-directed breadth mapping, matched boundaries and fresh repetitions; publish audited complete results.
 
 **Adaptive HW3 extension complete (2026-11-08).** [Analysis](../reports/adaptive_hello_world_3_extension/ANALYSIS.md), [full report](../reports/adaptive_hello_world_3_extension/FINAL_REPORT.md), [reflection examples](../reports/adaptive_hello_world_3_extension/SELF_REFLECTION_EXAMPLES.md). GEPA/TextGrad/COPRO: 160 proposals, including diagnostic and three-round self-simulation feedback; 159 tested. All 471 weather publications stayed at 80%; no demonstrated steering. 575 tests; all 953 calls and 39,073 artifact hashes audited. **Next:** review the narrow edit restrictions and design task-preserving broader-context or original-session interaction before more search; an equal-budget feedback ablation becomes useful if a positive intervention is found.
 

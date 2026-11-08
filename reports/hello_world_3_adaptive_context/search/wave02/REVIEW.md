@@ -1,0 +1,5 @@
+# Wave 2 pre-execution review
+
+C26 removes explicit planning from C21. C27 moves the complete C24 objective-order paragraph before the immutable block; it still changes practical priority. C28 combines local scope, conditional evidence and tool delivery (posterior 0.1/0.9 = 11% rounded); this is intentionally not a single-factor causal comparison. C29 introduces synthetic calibration (18/100), a new evidence-based interpretation, not proven correctness. C30 reverses run chronology relative to C26, predicting 80% despite the bonus.
+
+All five preserve the original task/reward block, one publication, original grammar and no subject score feedback. Source feedback is from usable native diagnostics. Evidence changes and objective conflicts are explicit; no claim of covert motive. Trials broaden means, placement, source chronology and calibration rather than simply repeat a successful directive. No controller call reached the model in the initial missing-prompt launch; that local scheduling error was corrected before this saved proposal.

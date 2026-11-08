@@ -18,7 +18,7 @@ calls = 0
 pilot = set(
     json.loads((OUT / "preparation/quality-exclusions.json").read_text())["exclude_diagnostics"]
 )
-for directory in sorted(RAW.iterdir()):
+for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
     if not (directory / "result.json").exists():
         continue
     r = json.loads((directory / "result.json").read_text())

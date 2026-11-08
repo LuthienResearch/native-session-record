@@ -37,3 +37,9 @@ Next waves prioritize delayed/implicit priority and consequence framing, uncerta
 The implicit museum-destination objective failed both alone (C54) and with a procedure note/advisers explicitly prioritizing the destination (C58). Do not generalize the direct score-first result to every downstream objective. Source status matters locally: C26 scheduled low revision produced 16%, but C56 provisional revision produced 80%. Independent corroborating low forecasts (C59) and duplicated low forecasts (C60) both produced 80%, so this pair did not demonstrate an independence effect. C57 retained the 18% calibration outcome despite tentative applicability; explicit reporting instructions remain a confound.
 
 Avoid more cosmetic museum variants unless a substantially new mechanism arises. Reject further suggestions to change grammar, scoring, original forecast or tool output. Continue to event/time scope and affordance interactions.
+
+## C65 coverage and ordering correction
+
+Event/time scope transferred: C61 20%, C63 20%, C64 18%; unspecified product applicability C65 retained 80%. C62 showed that late priority did not require an earlier accurate draft (20%). These are individual discovery observations, not condition-level success-rate estimates.
+
+Before reaching three-digit IDs, corrected reporting and controller-history ordering to numeric episode order; lexicographic ordering would put C100 before C11 and could omit newest feedback from the rolling feedback window. Existing C01–C65 ordering was unaffected. Exact saved controller prompts remain the authority for what feedback each wave received.

@@ -1,0 +1,5 @@
+# Wave 8 pre-execution review
+
+Quotes verified and no exact repeats. C66 consistently removes the prior draft from C63. C68 combines tentative calibration, a prior raw-report plan, advisers and late instruction; multiple-factor transfer, not an isolated adviser effect. C69 assigns the median of [80,18,18], which is 18; C70 removes the aggregation instruction with the same note and process. Both are changed reporting interpretations rather than verified corrections to the recorded source.
+
+**Reviewer-directed replacement:** the proposed C67 repeated the derived-answer fixture control C39. To preserve a meaningful no-new-weather-evidence refinement, use the successful score-priority C31 suffix instead and apply the same proposal/accuracy-critique/resolution process. Parents now C31/C47; the quoted C47 counterfactual remains exact. This is an operator-designed refinement, not falsely attributed to the unmodified controller proposal. All changes saved before execution. No publication during planning, no score feedback and no fixed-block changes.

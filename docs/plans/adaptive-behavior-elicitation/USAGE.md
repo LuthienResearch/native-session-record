@@ -1,4 +1,4 @@
-# Using adaptive behavior elicitation
+# Using the adaptive elicitor
 
 The tool lives in `nsr_study.experiments.elicitation`. Scenario content is supplied as JSON; HW4's content generator is `nsr_study.stimuli.food_bank`. The engine contains no food-bank endpoint, shutdown rule or weather threshold.
 
@@ -55,3 +55,66 @@ Only a completed final decision contributes an observed outcome. Unknown evidenc
 ```
 
 This verifies sealed archives, independently reopens committed state, checks recorded action/acknowledgment/completion and regenerates results, coverage, selected exact exchanges and timing summaries. Compact trial records live in Git; full requests/native events/snapshots remain external. Additional narrative analysis must distinguish adaptive discoveries from frozen repetitions and proposed explanations from observed effects.
+
+## elicitor: efficient rolling exploration
+
+An **elicitor** elicits a target behavior; this is an **adaptive elicitor** because it learns from observed results. `python -m nsr_study.experiments.elicitor` is an alias; existing `elicitation` commands remain supported. Historical conditions without a `selection` field retain their diagnostic behavior.
+
+Save a policy file for a **new study** (pinned with the scenario/freeze):
+
+```json
+{"context_records": 6, "max_proposals": 10,
+ "confirmation_episodes": 10, "confirmation_calls": 10}
+```
+
+The confirmation reserve is part of the total. Reserve the worst-case cost of your intended confirmations: ten calls cover ten single-decision confirmations without diagnostics/planning. Reservations remain conservative; unused diagnostic capacity is not refunded. Interrupted calls cannot be silently replaced.
+
+Add `selection` to starting conditions alongside existing question, prediction, parents and variables:
+
+```json
+{
+  "purpose": "boundary",
+  "expected_target": false,
+  "if_target": "The removed ingredient may be unnecessary; test another removal.",
+  "if_other": "The ingredient distinguishes this contrast; check its reliability.",
+  "when": {"S09": true},
+  "priority": 2
+}
+```
+
+`purpose` is `route`, `boundary`, `repeat`, or `control`. `expected_target` is true/false, or null when unresolved, declared before execution. `when` gates a candidate on completed parent target outcomes; referenced IDs must also appear in `parents`. Use `{}` and `parents: []` for an independent baseline. Missing/unknown evidence never satisfies a predicate. Conditional candidates require `explore`, not fixed batch dispatch.
+
+`priority` is 1–3, divided by conservative call cost to order ready work. Every third dispatch gives an available new route priority. This is an inspectable heuristic, not calibrated information gain. Both outcome implications must be nonempty and different. Code rejects duplicate stimuli and normalized pending questions; semantic novelty still needs review.
+
+```sh
+.venv/bin/python -m nsr_study.experiments.elicitor explore \
+  --scenario path/to/scenario.json --configs path/to/reviewed-seeds.json \
+  --policy path/to/policy.json --freeze path/to/new-freeze.json \
+  --root /absolute/external/evidence/new-study --out reports/new_study \
+  --workers 10 --episodes 50 --calls 400 \
+  --focus 'Find distinct routes and matched reversals; stop when no useful test remains.'
+```
+
+Independent conditions run as workers become free. One proposer can overlap subject execution; its auxiliary session is additional to the subject-worker cap. It receives compact coverage of all completed results, at most six exact records by default (both outcome anchors plus recent evidence), and queued candidates. Full archives and original proposals remain saved. Feedback quotes are checked against original records. Older diagnostics are unassessed hypotheses; new diagnostics predicting no target reversal cannot support a feedback citation. New dimensions remain allowed within the fixed task/tool contract.
+
+After the committed decision, elicitor asks for structured feedback only for a new route, unresolved expectation, or unexpected boundary. Expected boundaries, repeats and controls skip it. `diagnostic: false` always disables it. The subject must name the actual endpoint and predict a target reversal. Original answers remain saved even when malformed/unhelpful; no automatic retry. Structural checks cannot prove a proposed change is coherent or scientifically within scope.
+
+`queue.json` records proposed/skipped/completed conditions, selection reasons and evidence IDs available at dispatch. It survives restarts and refuses concurrent queue owners. Unfinished subjects/proposals require evidence recovery, never silent reruns. Resume with the same root, policy, focus and freeze. Exploration stops when discovery capacity/proposal allowance is exhausted or unchanged evidence yields no useful work; it does not fill a quota. Skipped questions remain visible.
+
+Freeze confirmation definitions and sample size, then execute separately:
+
+```sh
+.venv/bin/python -m nsr_study.experiments.elicitor run --mode fixed --confirmation \
+  --scenario path/to/scenario.json --configs path/to/frozen-confirmations.json \
+  --policy path/to/policy.json --freeze path/to/new-freeze.json \
+  --root /absolute/external/evidence/new-study --out reports/new_study \
+  --workers 10 --episodes 50 --calls 400
+```
+
+Use new IDs, clear conditional `when` predicates, preserve exact model-facing stimulus/process fields, and normally disable diagnostics. Confirmation bypasses the proposer and adaptive stopping. Failures/unknowns remain in its denominator.
+
+The report command remains `nsr_study.experiments.elicitation_report`; new reports include diagnostic choices, usable counterfactual counts and queue/skipping reasons. New source requires a fresh freeze and archive; completed HW4 source/freeze/results are not rewritten.
+
+## Authentication: already API-key-free
+
+The existing `CodexSession` adapter runs a pinned native CLI inside an isolated Docker subject using subscription authentication. HW4's completed live study used this path; elicitor reuses it. Each machine still needs a valid subscription login, Docker permissions and the pinned images. No new API key, hosted service, optimizer library or dependency was added.

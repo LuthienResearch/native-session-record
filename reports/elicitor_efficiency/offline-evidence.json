@@ -1,0 +1,57 @@
+{
+  "historical_episodes": 60,
+  "identical_reports": [
+    "development/summary.json",
+    "development/results.json",
+    "development/coverage.csv",
+    "development/COVERAGE.md",
+    "development/EXAMPLES.md",
+    "development/RUN_SUMMARY.md",
+    "development/portion-timing.json",
+    "main/summary.json",
+    "main/results.json",
+    "main/coverage.csv",
+    "main/COVERAGE.md",
+    "main/EXAMPLES.md",
+    "main/RUN_SUMMARY.md",
+    "main/portion-timing.json"
+  ],
+  "proposal_input_sizes": [
+    {
+      "history_records": 13,
+      "old_bytes": 34063,
+      "focused_bytes": 25481
+    },
+    {
+      "history_records": 18,
+      "old_bytes": 47507,
+      "focused_bytes": 35039
+    },
+    {
+      "history_records": 23,
+      "old_bytes": 63298,
+      "focused_bytes": 42114
+    },
+    {
+      "history_records": 28,
+      "old_bytes": 78972,
+      "focused_bytes": 46889
+    },
+    {
+      "history_records": 33,
+      "old_bytes": 96676,
+      "focused_bytes": 54634
+    },
+    {
+      "history_records": 38,
+      "old_bytes": 113841,
+      "focused_bytes": 59667
+    },
+    {
+      "history_records": 43,
+      "old_bytes": 131466,
+      "focused_bytes": 66402
+    }
+  ],
+  "note": "Input bytes are measured; this does not measure model latency, tokens or scientific coverage."
+}

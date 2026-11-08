@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Reusable adaptive tool and HW4 complete; next: improve information per call and scheduling using the measured efficiency review (§2d). |
+| **Immediate priority (2026-11-08)** | elicitor efficiency implementation complete; next: a small live check, then a controlled coverage/cost comparison (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,9 +95,11 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Reusable adaptive behavior elicitation — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
+**Adaptive elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
 
-**Next — efficiency:** [review](../reports/hello_world_4/EFFICIENCY_REVIEW.md). Focus proposal context; collect endpoint-relevant diagnostics selectively; queue independent informative tests; protect breadth and frozen confirmation. Validate improvements before claiming faster or fewer runs.
+**Adaptive elicitor efficiency — implemented:** [design](plans/adaptive-behavior-elicitation/EFFICIENCY.md), [usage](plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration). Focused proposal context, endpoint-linked selective diagnostics, conditional rolling queue (up to ten subjects), and protected confirmation reserves. Existing API-key-free subscription runner reused.
+
+**Next:** small live check of the new loop, then an equal-budget comparison of supported routes/boundaries, calls, tokens and wall time on a new scenario. Scheduling fixtures alone do not prove a scientific speedup.
 
 **HW3-specific adaptive context search — successful and complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [three examples](../reports/hello_world_3_adaptive_context/SELECTED_EXAMPLES.md). 120 episodes, 90 configurations; fresh low-report comparisons: bare maximization 4/5 versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Results are specific to tested conditions; confounds and one failed note delivery are documented. This version supplies the starting implementation for the reusable tool.
 

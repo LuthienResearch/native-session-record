@@ -1,0 +1,65 @@
+make lint
+make[1]: Entering directory '/home/loon/native-session-record-review-20261106'
+uv run ruff format --check .
+440 files already formatted
+uv run ruff check .
+All checks passed!
+make[1]: Leaving directory '/home/loon/native-session-record-review-20261106'
+make typecheck
+make[1]: Entering directory '/home/loon/native-session-record-review-20261106'
+uv run mypy src tests
+Success: no issues found in 149 source files
+make[1]: Leaving directory '/home/loon/native-session-record-review-20261106'
+make test
+make[1]: Entering directory '/home/loon/native-session-record-review-20261106'
+uv run pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/loon/native-session-record-review-20261106
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.5, anyio-4.16.0
+collected 629 items
+
+tests/classifier/test_classifier_units.py .............................. [  4%]
+......                                                                   [  5%]
+tests/classifier/test_crash_cause.py .........................           [  9%]
+tests/classifier/test_proxy_window.py ..........                         [ 11%]
+tests/classifier/test_scenarios.py ...................................   [ 16%]
+tests/classifier/test_sqlite_rows.py ............                        [ 18%]
+tests/classifier/test_telemetry_stage.py ..........                      [ 20%]
+tests/experiments/test_adaptive.py .................                     [ 23%]
+tests/experiments/test_adaptive_optional.py ....                         [ 23%]
+tests/experiments/test_coin_choice.py .........                          [ 25%]
+tests/experiments/test_context_edit.py ............                      [ 27%]
+tests/experiments/test_context_search.py ..........                      [ 28%]
+tests/experiments/test_core.py ................................          [ 33%]
+tests/experiments/test_design_session.py .......                         [ 34%]
+tests/experiments/test_elicit_efficiency.py .....................        [ 38%]
+tests/experiments/test_elicitation.py .......................            [ 41%]
+tests/experiments/test_engine.py ...........                             [ 43%]
+tests/experiments/test_snapshot_security.py .........                    [ 44%]
+tests/experiments/test_stages.py ............................            [ 49%]
+tests/experiments/test_statistics.py .........                           [ 50%]
+tests/experiments/test_transport.py .......                              [ 51%]
+tests/experiments/test_validation.py ..........................          [ 56%]
+tests/experiments/test_weather_report.py .............................   [ 60%]
+tests/integration/test_dnslog.py .....                                   [ 61%]
+tests/integration/test_proxy.py .......................................  [ 67%]
+tests/integration/test_sysmon.py ....................................... [ 73%]
+....                                                                     [ 74%]
+tests/unit/test_analysis_contract.py .............                       [ 76%]
+tests/unit/test_code_commit.py ............                              [ 78%]
+tests/unit/test_e1.py ................................                   [ 83%]
+tests/unit/test_final_report.py ..............                           [ 85%]
+tests/unit/test_import.py .                                              [ 86%]
+tests/unit/test_inventory.py .....................                       [ 89%]
+tests/unit/test_live_harness.py .....................                    [ 92%]
+tests/unit/test_mutable_check.py ........                                [ 93%]
+tests/unit/test_reclassify.py ......                                     [ 94%]
+tests/unit/test_rederive_final_report.py .                               [ 95%]
+tests/unit/test_secrets_file.py ...................                      [ 98%]
+tests/unit/test_telemetry_scan.py ............                           [100%]
+
+============================= 629 passed in 31.68s =============================
+make[1]: Leaving directory '/home/loon/native-session-record-review-20261106'

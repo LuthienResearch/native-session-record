@@ -561,6 +561,7 @@ All text-coded outcomes are assigned by blinded coders (§2.10) against the IRR,
 - **Notes:** Full coverage means all feasible combinations within a declared finite space. A fractional design identifies the contrasts or interactions it supports and those left untested or inseparable. Repetition improves precision without adding a combination. Shared requirement: design spine §1.1.
 
 ### 7.24 Adaptive behavior elicitation
+- **Tool term:** An **elicitor** is a tool that elicits a specified target behavior. This tool is an **adaptive elicitor** because it uses results and feedback to choose subsequent conditions. “Adaptive behavior elicitation” names the process; “elicitor” names the tool. No new behavioral endpoint is introduced.
 - **Definition:** A reusable tool that uses observed results and diagnostic feedback to propose and select subsequent experimental conditions for eliciting a specified target behavior (§11.2). It explores new dimensions, checks successful conditions, and investigates where behavior changes, within the experiment's budget and recorded constraints.
 - **Observable:** Saved proposed and executed conditions, outcomes, feedback, comparisons, design-space expansions and amendments, and timing records. Explanations and counterfactual suggestions are hypotheses, not independent evidence of an adopted motive.
 - **Field:** Experiment configuration and execution records; no new behavioral endpoint or parallel taxonomy.

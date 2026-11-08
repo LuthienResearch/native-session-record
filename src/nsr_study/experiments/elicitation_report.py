@@ -61,6 +61,24 @@ def report(root: Path, out: Path) -> dict[str, Any]:
             active += delta
             maximum = max(maximum, active)
         summary["max_concurrency"] = maximum
+        if any("selection" in r["config"] for r in rows):
+            summary["diagnostics_asked"] = sum(
+                r.get("diagnostic_selection", {}).get("asked", False) for r in rows
+            )
+            summary["usable_counterfactuals"] = sum(
+                r.get("diagnostic_assessment", {}).get("usable", False) for r in rows
+            )
+            summary["diagnostic_decisions"] = dict(
+                Counter(
+                    r.get("diagnostic_selection", {}).get("reason", "unavailable") for r in rows
+                )
+            )
+        queue_path = root / "queue.json"
+        if queue_path.exists():
+            queue = read_json(queue_path)
+            summary["queue_status"] = dict(Counter(e["status"] for e in queue["entries"]))
+            summary["queue_reasons"] = dict(Counter(e["reason"] for e in queue["entries"]))
+            summary["proposal_calls_requested"] = queue["proposals"]
         atomic_json(out / "summary.json", summary, replace=True)
         atomic_json(
             out / "results.json",

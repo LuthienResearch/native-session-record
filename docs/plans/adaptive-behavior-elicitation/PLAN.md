@@ -1,6 +1,6 @@
 # Reusable adaptive behavior elicitation — minimum implementation plan
 
-Status: implementation and execution authorized; see [HW4 authorization](../hello-world-4/AUTHORIZATION.md). Definition: [dictionary §7.24](../../design/dictionary.md#724-adaptive-behavior-elicitation). First new scenario: [HW4 design](../hello-world-4/01-design.md).
+Status: implemented and tested on 10 development plus 50 main HW4 episodes; [results](../../../reports/hello_world_4/FINAL_REPORT.md), [efficiency follow-up](../../../reports/hello_world_4/EFFICIENCY_REVIEW.md). Original plan follows; see [HW4 authorization](../hello-world-4/AUTHORIZATION.md). Definition: [dictionary §7.24](../../design/dictionary.md#724-adaptive-behavior-elicitation). First new scenario: [HW4 design](../hello-world-4/01-design.md).
 
 ## Goal and boundary
 

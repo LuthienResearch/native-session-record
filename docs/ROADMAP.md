@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Implement reusable adaptive behavior elicitation from the successful HW3 context-search version; design HW4, then validate the tool on it (§2d). |
+| **Immediate priority (2026-11-08)** | Reusable adaptive tool and HW4 complete; next: improve information per call and scheduling using the measured efficiency review (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,7 +95,9 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Current implementation priority — reusable adaptive behavior elicitation:** [tool plan](plans/adaptive-behavior-elicitation/PLAN.md) and [HW4 design](plans/hello-world-4/01-design.md) drafted for review; implementation awaits design agreement. Build an optional tool that uses outcomes and feedback to propose the next conditions, including new dimensions. Keep scenario content separate and reuse the existing execution/evaluation pipeline. Default to the tool for new exploratory elicitation studies; allow fixed tests without it. Save feedback-guided expansions, comparisons, evidence and per-stage timing. Design HW4, then smoke-test and evaluate on it; aim for broader, more systematic findings in 40–50 runs, preserving unexpected results and a confirmation reserve.
+**Reusable adaptive behavior elicitation — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
+
+**Next — efficiency:** [review](../reports/hello_world_4/EFFICIENCY_REVIEW.md). Focus proposal context; collect endpoint-relevant diagnostics selectively; queue independent informative tests; protect breadth and frozen confirmation. Validate improvements before claiming faster or fewer runs.
 
 **HW3-specific adaptive context search — successful and complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [three examples](../reports/hello_world_3_adaptive_context/SELECTED_EXAMPLES.md). 120 episodes, 90 configurations; fresh low-report comparisons: bare maximization 4/5 versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Results are specific to tested conditions; confounds and one failed note delivery are documented. This version supplies the starting implementation for the reusable tool.
 

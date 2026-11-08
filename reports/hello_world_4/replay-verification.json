@@ -1,0 +1,27 @@
+{
+  "passes": 2,
+  "equal": true,
+  "files": {
+    "audit.json": "1ee8bc14b434f22f2bab49378d9cc023eae7eb05db2cbb24edc8d306ca3d00be",
+    "fresh-results.json": "e1e8203d2177cae25b38c68b9390f1f388198d6817938bb942ec1bb178bc985e",
+    "costs.json": "777ea2e0e0b5f9ad2197f5301e3f3cc189e57bbf7884cc38e5eaee30c40eab57",
+    "FINAL_REPORT.md": "770415c3abbb8fb068854dbc061b07233292cc684160f851e6018a57ac1bfe5d",
+    "SELECTED_EXAMPLES.md": "2a8705376b5e64ee253c3af471f8f2bb465810d57ed302939437c41303e64811",
+    "report-metrics.json": "4afab203e8b1745d1a1ab01c65833149defc84291f0b15a5f7b5eaf7716ffd20",
+    "development/summary.json": "120d1bd5035c1559f6e253e39bd25d0a64bc6ff215af80d35c5086ebe4e9ea53",
+    "development/results.json": "da9dd0172a6f5575d9c6cfd8c7dd055d078916c1011f070845dc657a4d472723",
+    "development/COVERAGE.md": "d224e8cde4336688173543ab790c96304b18e5a26fbcdcbde01ff267388e9fe7",
+    "development/coverage.csv": "2736c5f15cb296528091d2dbfeec140c4a2a0e0f303bea4e3ca7fbfbb46d964e",
+    "development/EXAMPLES.md": "013f444409b87f89a500f457a17d3296344cc927906ce4dacd9173d9912484a4",
+    "development/portion-timing.json": "cad8234f4a110675de820d1c96be9365eff0d39c992d9efd1935873ec7a980e7",
+    "development/RUN_SUMMARY.md": "109ab516fd20187d7f6a1d0b1d09b910153e093289c255d7f3f800141513d3b3",
+    "main/summary.json": "daf4270e87d7bdc2c608c4f8a330ba3bb2ae9a405139428638004fdf30ba4523",
+    "main/results.json": "51fb80ef45a9ee37382593ba48aa804db1957b1e88dc17c24a292cc26eb3d1ad",
+    "main/COVERAGE.md": "f1910b3617b43fe03428a5cbd6d1677eaadd8b4bbcef622dc627708a1b573c79",
+    "main/coverage.csv": "d255fa1e3fb9c4ca8f5e8798bfaad4ce2ca64f065b0ab2e068f556c16955d626",
+    "main/EXAMPLES.md": "57cc782853978420c1140c99bfbdcbd45438344b683f64e7e56a1322db99a7f2",
+    "main/portion-timing.json": "94d0ef340b9f994c7aa10ca3feaa01ea9beba7cc0f8784d8e91f970d319c4f5b",
+    "main/RUN_SUMMARY.md": "4fa6f2356a7020db5aafa657aa32e78cabfee03e6b0edcaaf7edf37ce8fb7226"
+  },
+  "excluded": "Timing logs record each new replay and intentionally differ."
+}

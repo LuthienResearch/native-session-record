@@ -1,1 +1,1 @@
-{"active_union_s":119.46027207374573,"conditions":21,"episodes":23,"forwarded_calls":50,"max_concurrency":5,"primary_target":3,"status":{"observed":23},"sum_episode_s":468.015936913,"target":5,"target_not_reached":18,"valid_diagnostics":20,"wall_span_s":611.9084429740906}
+{"active_union_s":272.9610662460327,"conditions":36,"episodes":50,"forwarded_calls":102,"max_concurrency":5,"primary_target":9,"status":{"observed":50},"sum_episode_s":1064.891627634,"target":19,"target_not_reached":31,"valid_diagnostics":35,"wall_span_s":1143.1560859680176}

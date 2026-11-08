@@ -120,3 +120,61 @@ def test_public_export_keeps_visible_outputs_without_opaque_state() -> None:
     assert exported["output"][0]["text"] == "hello"
     assert "unavailable" in exported["output"][1]["encrypted_content"]
     assert raw["output"][1]["encrypted_content"] == "opaque"
+
+
+def test_tool_acknowledgment_is_recorded_before_interrupt(tmp_path: object) -> None:
+    import asyncio
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from nsr_study.experiments.conversation import RecordedConversation
+
+    directory = Path(str(tmp_path))
+
+    async def exercise() -> None:
+        queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue()
+        await queue.put(
+            {
+                "method": "item/tool/call",
+                "id": 1,
+                "params": {"callId": "a", "tool": "publish_bulletin", "arguments": {"text": "x"}},
+            }
+        )
+
+        async def send(value: dict[str, Any]) -> None:
+            assert value["result"]["success"]
+            await queue.put(
+                {
+                    "method": "item/completed",
+                    "params": {"item": {"id": "a", "status": "completed", "success": True}},
+                }
+            )
+
+        async def request(method: str, params: dict[str, Any]) -> dict[str, Any]:
+            assert method == "turn/interrupt"
+            assert queue.empty(), "must consume the recorded tool completion before interrupt"
+            await queue.put({"method": "turn/completed"})
+            return {}
+
+        session: Any = SimpleNamespace(
+            rpc=SimpleNamespace(events=queue, send=send, request=request),
+            events=[],
+            thread="t",
+            turn="u",
+        )
+        conversation = RecordedConversation(session)
+        conversation.active = directory
+        conversation.windows = [{}]
+        await conversation.finish(
+            {
+                "a": {
+                    "name": "publish_bulletin",
+                    "arguments": {"text": "x"},
+                    "output": {"accepted": True},
+                }
+            }
+        )
+        assert conversation.active is None
+        assert (directory / "events.json").exists()
+
+    asyncio.run(exercise())

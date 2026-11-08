@@ -1,0 +1,11 @@
+{
+  "offline_tests": 584,
+  "focused_tests": 16,
+  "format_lint_strict_typing": "passed",
+  "image_build": "passed",
+  "first_live_smoke": "C01",
+  "smoke_hashes": 52,
+  "same_thread_diagnostic": true,
+  "no_diagnostic_tools": true,
+  "publication_file_verified": true
+}

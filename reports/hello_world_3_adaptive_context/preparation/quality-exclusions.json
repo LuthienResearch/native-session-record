@@ -1,0 +1,11 @@
+{
+  "pilot_instrument_v1": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05"
+  ],
+  "reason": "Publication independently saved, but original subject diagnostic context contained an aborted acknowledgment due to a controller race. Exclude these diagnostics from adaptive feedback; preserve publication outcomes as pilot observations.",
+  "counts_against_budget": true
+}

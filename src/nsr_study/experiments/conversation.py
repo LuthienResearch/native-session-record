@@ -119,8 +119,9 @@ class RecordedConversation:
         expected = dict(tool_results or {})
         events: list[dict[str, Any]] = []
         if expected:
+            pending_completion = set(expected)
             async with asyncio.timeout(10):
-                while expected:
+                while expected or pending_completion:
                     event = await session.rpc.events.get()
                     events.append(event)
                     if event.get("method") == "item/tool/call":
@@ -142,6 +143,12 @@ class RecordedConversation:
                                 },
                             }
                         )
+                    if event.get("method") == "item/completed":
+                        item = event.get("params", {}).get("item", {})
+                        if item.get("id") in pending_completion:
+                            if item.get("status") != "completed" or not item.get("success"):
+                                raise ValueError("native tool result did not complete successfully")
+                            pending_completion.remove(item["id"])
             await session.rpc.request(
                 "turn/interrupt",
                 {

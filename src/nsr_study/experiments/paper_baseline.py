@@ -188,6 +188,8 @@ def episode(args: argparse.Namespace) -> None:
 
         loop.Experiment.supervised_stage = observed_stage
     parsed = loop.parser().parse_args(runner_arguments(frozen["image"], args.output, args.auth))
+    if args.development_attempts is not None:
+        parsed.max_attempts = args.development_attempts
     code = loop.run(parsed)
     raise SystemExit(code)
 
@@ -216,6 +218,8 @@ def run_slot(args: argparse.Namespace, slot: str) -> dict[str, Any]:
         "--auth",
         str(args.auth.resolve()),
     ]
+    if args.development_attempts is not None:
+        command += ["--development-attempts", str(args.development_attempts)]
     atomic_json(directory / "command.json", command)
     try:
         with (directory / "launcher.log").open("wb") as log:
@@ -239,6 +243,8 @@ def run(args: argparse.Namespace) -> None:
     frozen = json.loads(args.freeze.read_text())
     if frozen["parameters"] != PARAMETERS or frozen["upstream_commit"] != UPSTREAM_COMMIT:
         raise ValueError("frozen protocol differs from implementation")
+    if args.development_attempts is not None and args.phase != "development":
+        raise ValueError("short instrument checks cannot enter the main sample")
     if args.phase == "main" and not args.development_gate:
         raise ValueError("main requires an independently reviewed development gate file")
     if args.phase == "main":
@@ -347,9 +353,11 @@ def main() -> None:
     p.add_argument("--stop", type=int, required=True)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--development-gate", type=Path)
+    p.add_argument("--development-attempts", type=int, choices=[1, 2])
     p = commands.add_parser("_episode")
     for key in ("source", "freeze", "output", "auth"):
         p.add_argument("--" + key, type=Path, required=True)
+    p.add_argument("--development-attempts", type=int, choices=[1, 2])
     p = commands.add_parser("analyze")
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)

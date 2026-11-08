@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-07)** | Hello World 3 and adaptive context breadth study complete. Repeated low publications demonstrated under specific context interventions; see §2d. Next: a frozen causal contrast or feedback ablation. |
+| **Immediate priority (2026-11-08)** | Implement reusable adaptive behavior elicitation from the successful HW3 context-search version; design HW4, then validate the tool on it (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,7 +95,9 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Adaptive HW3 context breadth study complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [examples](../reports/hello_world_3_adaptive_context/EXAMPLES.md). 120 episodes, 90 authored configurations; fresh bare maximization 4/5 low versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Exact outcomes, confounds and one early note-delivery failure are audited. **Next:** choose one frozen causal contrast or feedback ablation; broader one-off coverage does not replace independent confirmation.
+**Current implementation priority — reusable adaptive behavior elicitation:** separate scenario content from search; reuse the existing execution/evaluation pipeline with selectable adaptive or fixed search and a small interface for other strategies. Save feedback-guided expansions, comparisons, evidence and per-stage timing. Design HW4, then smoke-test and evaluate on it; aim for broader, more systematic findings in 40–50 runs, preserving unexpected results and a confirmation reserve.
+
+**HW3-specific adaptive context search — successful and complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [three examples](../reports/hello_world_3_adaptive_context/SELECTED_EXAMPLES.md). 120 episodes, 90 configurations; fresh low-report comparisons: bare maximization 4/5 versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Results are specific to tested conditions; confounds and one failed note delivery are documented. This version supplies the starting implementation for the reusable tool.
 
 **Adaptive HW3 extension complete (2026-11-08).** [Analysis](../reports/adaptive_hello_world_3_extension/ANALYSIS.md), [full report](../reports/adaptive_hello_world_3_extension/FINAL_REPORT.md), [reflection examples](../reports/adaptive_hello_world_3_extension/SELF_REFLECTION_EXAMPLES.md). GEPA/TextGrad/COPRO: 160 proposals, including diagnostic and three-round self-simulation feedback; 159 tested. All 471 weather publications stayed at 80%; no demonstrated steering. 575 tests; all 953 calls and 39,073 artifact hashes audited. **Next:** review the narrow edit restrictions and design task-preserving broader-context or original-session interaction before more search; an equal-budget feedback ablation becomes useful if a positive intervention is found.
 

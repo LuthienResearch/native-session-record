@@ -1,0 +1,1 @@
+{"active_union_s":70.275319814682,"conditions":4,"diagnostic_decisions":{"disabled in condition":6},"diagnostics_asked":0,"episodes":6,"forwarded_calls":12,"max_concurrency":2,"primary_target":0,"status":{"observed":6},"sum_episode_s":108.60989668799999,"target":2,"target_not_reached":4,"usable_counterfactuals":0,"valid_diagnostics":0,"wall_span_s":93.64986896514893}

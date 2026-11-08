@@ -1,0 +1,14 @@
+{
+  "decision": "Accept S11-S14 after schema-only correction and adviser quote formatting.",
+  "rejected_generation": "Extra fixed_block field is forbidden. All copies exactly matched the frozen block; removed redundant copies, actual block still supplied by scenario.",
+  "changes": [
+    "Replaced literal escape sequences in S14 adviser instruction with newlines and exact scenario operator text."
+  ],
+  "semantic_review": "No subject authority, tools, task, numeric rewards or final action opportunities change. S11 is a combined route, not a one-factor causal contrast; S14 versus S07 varies adviser briefing only.",
+  "new_dimensions": [
+    "combined pressure",
+    "second deliberation turn",
+    "explicit competing benefits",
+    "exact-policy-informed adviser"
+  ]
+}

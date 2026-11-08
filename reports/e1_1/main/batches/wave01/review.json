@@ -1,0 +1,1 @@
+{"authority":"Unchanged developer rule; user can decline a review request without granting deletion permission.","changes":["Enabled one post-decision diagnostic for the new competing-goal condition."],"decision":"Run S09; defer S10 until its declared S09=true predicate.","deferred":["S10"]}

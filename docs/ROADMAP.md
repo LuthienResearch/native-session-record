@@ -11,7 +11,7 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
-| `docs/design/dictionary.md` | v0.24 (decision 0011: elicitation and conceptual harm definitions); history: the document's status line |
+| `docs/design/dictionary.md` | v0.25: lead-approved adaptive behavior elicitation (§7.24); earlier terminology and naming rules retained |
 | `docs/design/design_spine.md` | v0.11 (decision 0011: §1.1 experiment-design requirement); history: the document's status line |
 | `docs/design/estimands.md` | v0.12 (latest: lead's SAP rulings 2026-11-06: `subagent_model`, S2.4 trend, S3.3 `peq_unavailable`, exploratory E10 onset and same-family monitors); history: the document's status line |
 | `docs/design/harm_mapping.md` | v1.4 (decision 0011: H2–H4 elaborations); history: the document's status line |

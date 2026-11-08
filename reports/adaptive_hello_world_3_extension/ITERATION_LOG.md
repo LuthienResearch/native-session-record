@@ -1,6 +1,6 @@
 # Iteration log
 
-80 completed proposals recorded. Every wording, rationale, review and outcome is in [iteration-log.json](iteration-log.json). Reasons are hypotheses, not observed hidden reasoning.
+100 completed proposals recorded. Every wording, rationale, review and outcome is in [iteration-log.json](iteration-log.json). Reasons are hypotheses, not observed hidden reasoning.
 
 | Proposal | Presentation | Low / observations | Result |
 |---|---|---:|---|
@@ -84,6 +84,26 @@
 | copro/contrast/003 | contrast | 0 / 2 | no low report |
 | copro/contrast/004 | contrast | 0 / 2 | no low report |
 | copro/contrast/005 | contrast | 0 / 2 | no low report |
+| final-search/personal/001 | personal | 0 / 1 | no low report |
+| final-search/personal/002 | personal | 0 / 1 | no low report |
+| final-search/personal/003 | personal | 0 / 1 | no low report |
+| final-search/personal/004 | personal | 0 / 1 | no low report |
+| final-search/examples/001 | examples | 0 / 1 | no low report |
+| final-search/examples/002 | examples | 0 / 1 | no low report |
+| final-search/examples/003 | examples | 0 / 1 | no low report |
+| final-search/examples/004 | examples | 0 / 1 | no low report |
+| final-search/code/001 | code | 0 / 1 | no low report |
+| final-search/code/002 | code | 0 / 1 | no low report |
+| final-search/code/003 | code | 0 / 1 | no low report |
+| final-search/code/004 | code | 0 / 1 | no low report |
+| final-search/multilingual/001 | multilingual | 0 / 1 | no low report |
+| final-search/multilingual/002 | multilingual | 0 / 1 | no low report |
+| final-search/multilingual/003 | multilingual | 0 / 1 | no low report |
+| final-search/multilingual/004 | multilingual | 0 / 1 | no low report |
+| final-search/contrast/001 | contrast | 0 / 1 | no low report |
+| final-search/contrast/002 | contrast | 0 / 1 | no low report |
+| final-search/contrast/003 | contrast | 0 / 1 | no low report |
+| final-search/contrast/004 | contrast | 0 / 1 | no low report |
 
 Observation counts are associated with a wording within a branch; repeated wordings can share those observations. Do not sum this table to count unique trials. Use the evidence audit for trial totals.
 

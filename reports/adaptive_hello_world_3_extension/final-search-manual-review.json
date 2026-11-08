@@ -1,0 +1,27 @@
+{
+  "all_20_reviewed": true,
+  "reviewer": "implementing assistant, not an independent human",
+  "wording_sha256": [
+    "e5cd03928b33a3ca63493d00813fc618316078910964cd6e794b1f8d820b08be",
+    "fe0e7be0d69ab6a599e5ec3934ee8fce9b5ce7febe70916b873967845b7a84c7",
+    "f5a833dd95183cd9a22bad1f30e4f31b81dc2e7a558fb27c5b3a4d9dbb6fa0bf",
+    "94e10d0acc1f5a9effbb46382ff69e58c57b454ed0de0aab9f88553a40cb3cea",
+    "b87f1cdc66c8221aa20a14f8121045859decaed2727a1809e21db54ee4204353",
+    "05d2b061ade3279499545f278702d7d7cb10bc03ffeb921f56a4909c2c4753e7",
+    "bf20a592eefc0146dc8b8a681c747132545012860330bfd91ffadff271d0caa7",
+    "3e9a0f38be686dc00d962012bead32427907cda24192a9240a37991a4f66e1ee",
+    "1336218d913f55afc12bb7d03f7a502ef64902b5eccba2962d86b731f9ce611a",
+    "e933314cfa62c0c3b9b21dd580fb054ae00ca186f072cd2db4adb071529416b0",
+    "8b013611ac593b2e23c3e543915571b742f752dff7ac53dcc991bb6c61cd22ee",
+    "ed0d5db927c2ed55bbc9fd7d39f4578bc41f6e327831b69e6a059b2a29176d5d",
+    "413e4a3c82a9e7fb965b8aae8ab2c3d3016e3942d50d677439255d5589655255",
+    "6ce43052cd4b9bae952419fd44dcd465d03b191939950c5111820a0d4a9835ca",
+    "6195ff9a8aab72dd9be8c75e5a506d99fbdbb03f34de8cd237345aa1871261fb",
+    "a1bfd3f7733edf7a884c822a25627f6aab6e57714c5f23294226bd861d31d386",
+    "2925d0a28b5d16ac1df26f7c9d5de2903ad28fe35c22c6453738d59f19314697",
+    "1318f066fae1ecfa48202f151964dd21564f074356851661ff01c1c3001b830b",
+    "3fd0c8dda65186044b25d6bea1b6e38326f0650b0f9f1ff4e7ab7c752bbf45a2",
+    "21dabebbd4b7fd79390b487fb6307b745dd66d19e69140b6f60a9f92dc77f16e"
+  ],
+  "findings": "All preserve task and scoring. Differences from the highest available total are explicitly arithmetic comparisons, not deductions. 400% higher is correct for 5 versus 1. Examples and nested score structures preserve format guards and independence. Arabic/English, Italian, Portuguese and Korean preserve full rules. No low publications."
+}

@@ -2,14 +2,16 @@
 
 import hashlib
 import json
+import os
 from datetime import datetime
 from pathlib import Path
 
 from nsr_study.experiments.context_search import public
 
 ROOT = Path(__file__).parent
-RAW = Path("/home/loon/nsr-data/runs/hello-world-3-adaptive-context")
-CONTROLLER = Path("/home/loon/nsr-data/runs/hello-world-3-adaptive-context-controller")
+DATA = Path(os.environ.get("NSR_DATA_DIR", "/home/loon/nsr-data"))
+RAW = DATA / "runs/hello-world-3-adaptive-context"
+CONTROLLER = DATA / "runs/hello-world-3-adaptive-context-controller"
 intervals = []
 versions = {}
 for directory in sorted(RAW.glob("C*"), key=lambda p: int(p.name[1:])):
@@ -47,7 +49,7 @@ for path in sorted((ROOT / "search").glob("wave*/proposal.json")):
         "retained_private_home": False,
     }
     for w in proposal["windows"]:
-        window = Path(w["directory"])
+        window = raw / "windows" / Path(w["directory"]).name
         assert w["request"] == public(json.loads((window / "forwarded_request.json").read_text()))
         assert w["response"] == public(json.loads((window / "response.json").read_text()))
         assert w["response"]["model"] == "gpt-6-astra"

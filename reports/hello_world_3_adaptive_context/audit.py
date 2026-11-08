@@ -1,6 +1,7 @@
 """Read-only evidence audit and deterministic summary; no model calls."""
 
 import json
+import os
 import re
 import sqlite3
 from collections import Counter
@@ -10,7 +11,8 @@ from nsr_study.experiments.context_search import fixed_block
 from nsr_study.experiments.conversation import string_values
 from nsr_study.experiments.records import artifact_manifest
 
-RAW = Path("/home/loon/nsr-data/runs/hello-world-3-adaptive-context")
+DATA = Path(os.environ.get("NSR_DATA_DIR", "/home/loon/nsr-data"))
+RAW = DATA / "runs/hello-world-3-adaptive-context"
 OUT = Path("reports/hello_world_3_adaptive_context")
 rows = []
 hashes = 0

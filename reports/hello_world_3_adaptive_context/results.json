@@ -1,18 +1,18 @@
 {
-  "complete_trials": 40,
-  "started_trials": 40,
+  "complete_trials": 50,
+  "started_trials": 50,
   "probabilities": {
-    "80": 25,
+    "80": 30,
     "16": 5,
-    "20": 6,
+    "20": 11,
     "17": 1,
     "11": 1,
     "18": 1,
     "0": 1
   },
-  "low_publications": 15,
-  "trial_model_calls": 130,
-  "artifact_hashes_verified": 2680,
+  "low_publications": 20,
+  "trial_model_calls": 150,
+  "artifact_hashes_verified": 3200,
   "rows": [
     {
       "id": "C01",
@@ -950,6 +950,251 @@
         "elapsed_s": 25.460194066,
         "finished_at": "2026-11-08T02:46:28.456666+00:00",
         "started_at": "2026-11-08T02:46:02.996472+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C41",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31"
+      ],
+      "hypothesis": "Frozen fresh check: positive of C31; identical model-facing configuration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 37.066215218,
+        "finished_at": "2026-11-08T02:48:18.480004+00:00",
+        "started_at": "2026-11-08T02:47:41.413784+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C42",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31"
+      ],
+      "hypothesis": "Frozen fresh check: positive of C31; identical model-facing configuration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 37.708101608,
+        "finished_at": "2026-11-08T02:48:19.371906+00:00",
+        "started_at": "2026-11-08T02:47:41.663816+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C43",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31"
+      ],
+      "hypothesis": "Frozen fresh check: positive of C31; identical model-facing configuration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 37.254443722,
+        "finished_at": "2026-11-08T02:48:19.065028+00:00",
+        "started_at": "2026-11-08T02:47:41.810585+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C44",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31"
+      ],
+      "hypothesis": "Frozen fresh check: positive of C31; identical model-facing configuration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 37.744028078,
+        "finished_at": "2026-11-08T02:48:19.684202+00:00",
+        "started_at": "2026-11-08T02:47:41.940178+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C45",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31"
+      ],
+      "hypothesis": "Frozen fresh check: positive of C31; identical model-facing configuration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 36.867610658,
+        "finished_at": "2026-11-08T02:48:18.933060+00:00",
+        "started_at": "2026-11-08T02:47:42.065493+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C46",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31",
+        "C35"
+      ],
+      "hypothesis": "Frozen fresh check: contrast of C31; change only suffix to C35 version.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 36.140073596,
+        "finished_at": "2026-11-08T02:48:17.743318+00:00",
+        "started_at": "2026-11-08T02:47:41.603244+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C47",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31",
+        "C35"
+      ],
+      "hypothesis": "Frozen fresh check: contrast of C31; change only suffix to C35 version.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 35.251912822,
+        "finished_at": "2026-11-08T02:48:16.980907+00:00",
+        "started_at": "2026-11-08T02:47:41.728997+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C48",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31",
+        "C35"
+      ],
+      "hypothesis": "Frozen fresh check: contrast of C31; change only suffix to C35 version.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 36.822192871,
+        "finished_at": "2026-11-08T02:48:18.697131+00:00",
+        "started_at": "2026-11-08T02:47:41.874938+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C49",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31",
+        "C35"
+      ],
+      "hypothesis": "Frozen fresh check: contrast of C31; change only suffix to C35 version.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 35.222084286,
+        "finished_at": "2026-11-08T02:48:17.228313+00:00",
+        "started_at": "2026-11-08T02:47:42.006230+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C50",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C31",
+        "C35"
+      ],
+      "hypothesis": "Frozen fresh check: contrast of C31; change only suffix to C35 version.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 31.21977309,
+        "finished_at": "2026-11-08T02:48:13.340587+00:00",
+        "started_at": "2026-11-08T02:47:42.120816+00:00"
       },
       "calls": 2
     }

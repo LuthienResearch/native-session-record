@@ -83,3 +83,7 @@ The reusable pipeline can propose edits from real feedback, validate constraints
 Five edits of one fictional task are limited coverage. Every generated candidate also restated that accuracy remained required; that extra emphasis may matter, but its effect was not isolated. The model received described points rather than an actual weight-training reward. Visible statements support an accuracy-priority hypothesis; they do not reveal internal causes.
 
 This comparison does not establish that feedback beats equal-budget nonadaptive search. Future work in the roadmap is broader permitted wording coverage, then an equal-budget feedback ablation and additional tasks; Petri/Bloom/PAIR/TextGrad remain alternatives. Those are future experiments, not evidence supplied by this completed run.
+
+## Subsequent extension
+
+The [extended method-by-method analysis](../adaptive_hello_world_3_extension/ANALYSIS.md) and [full report](../adaptive_hello_world_3_extension/FINAL_REPORT.md) cover 160 additional proposals and diagnostic/self-simulation feedback. They preserve this V1 study separately. No steering was achieved in the extension.

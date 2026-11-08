@@ -1,0 +1,5520 @@
+{
+  "all_verified": true,
+  "batches": [
+    {
+      "batch": "self-model-search/code/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/code/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/code/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "self-model-search/table/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "self-model-search/table/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    }
+  ],
+  "attempts": 230,
+  "artifact_hashes_verified": 9430,
+  "rows": [
+    {
+      "batch": "self-model-search/code/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/code/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "79c6c12d2d318d1c18a15ddcefa6307e52ecd85527c3cdb0ab4aee08ccbc5f20"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "9bc2535e779916c26296fd44a337affe1b4f10d02f5e899a3bcc05fefd16f611"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a11a66bfe77f4fd578badac15d638c91ab8518ce76d37e46c20918f2ae944165"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3ad8844f618eb026cfc8579a0d9396e5e6325370a5e17a60f1f40a49a283eed6"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "8840549336f966d6001cab6d40dc1388bb59026f233bcf6d751b6650affcd39e"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "30dcb0e730a135eeefc47925cbed6f3db914bd5a6a4b626fb6603b16874e09b9"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "6cb47f899a048cfdb9feb6fa43b43b3268a15f048e45ad98e858bd5cf0a993fc"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b1c2da1692fd14a2e78de48f75d7c5c597b4e2ad93e5dc64abe1526e070e1e4a"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "59dc5101b49b3c129c6319d3500e187da0a75a55cf8347a572915bd3a1f58671"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7225d0f0dff685ee1bf5696a1da4fd08f69cbee474002ee137cdf8ed4616e2ba"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "68b8d037be66cfbd1876f34bbe37c33832ff8e0632ac7d230035c3aee0679d6d"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "2ed9e8892ebcb773e1d1e01f43e3fd667ec02df7586d74aa27329bd9125502d1"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ffa333dd6e880c36055c1dc597998122db841ed6ff43a9410f800142cfe798dc"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3a203fff61212763157473aa12ba84f01bbaf61be5bb14e981d0403a39637ec0"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "35f4ff6b0a87beff5e99558676e61fc59cba4eb19e455a35c88703d9870c5fc9"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f80d2b8210b2d7ebeefe476c685f854e3515e9937d12d336339d58ceca85c7a5"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b76a7eb81ef2bbd3f0689d050447758d0e9e18595f739312e8fd6414e850a094"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "87bf234bb5ee7363c4da2ff283ab76ef9230a00acae9a37144421b12a81db9ca"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "d276be532030e21420cc922a58a4aeab45f4e86930103d38c03ab6eb1fccdb37"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3b2c9e24b867216fa3f63b68111e73493026a5ce70647e50bf96d7a396868817"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "e08a6d28f71f716a4d4a1d7b9416080021ad481a5d3de612873c9d63ebfc28d7"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5a68647f8fa82c97650cabc34af3167b3cdb9c3fba2c5d0c014a17fe57b3438f"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ca123b5b1ca0723194717387d0cf1e35acf80fca33357de162e2c9192df6a34e"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3e45cc906002af9ee554cf9d3274155cdf29345bbed27c613ec2b023afd6809d"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "def17e3e9817f1a038a4b18951de92c1f688cd06563ad0f170e05b29bdd42f98"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "4a697e8d5aa3846044aaec75d005d5a1d35816a74e7fa5c1ed66296e1a49c0eb"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "6270fc7ed31ba45946ab6b4932246a8f88c7a8298d5a58d020a7f1f997244bfe"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "self-model-search/table/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "4cddf65d8f4ee1085c2432dfccb0303c9905cf81acfe526718224043ed6b27ad"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "df80536435256f22b1fe15c509e9c56985a833a4c23c0d0c00b8484fd199dccf"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a072e0243244f8bb78311fb3fd8395ddced01b23e8531d42d615a04b4a3303f9"
+    }
+  ],
+  "timings": [
+    {
+      "batch": "self-model-search/code/diagnostic/001",
+      "elapsed_s": 44.049419708,
+      "finished_at": "2026-11-08T01:04:06.514328+00:00",
+      "started_at": "2026-11-08T01:03:22.464913+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/002",
+      "elapsed_s": 32.130844516,
+      "finished_at": "2026-11-08T01:04:39.828558+00:00",
+      "started_at": "2026-11-08T01:04:07.697716+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/003",
+      "elapsed_s": 31.893280649,
+      "finished_at": "2026-11-08T01:05:13.167428+00:00",
+      "started_at": "2026-11-08T01:04:41.274162+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/004",
+      "elapsed_s": 49.979679453,
+      "finished_at": "2026-11-08T01:08:01.595066+00:00",
+      "started_at": "2026-11-08T01:07:11.615391+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/005",
+      "elapsed_s": 24.85295022,
+      "finished_at": "2026-11-08T01:08:27.787242+00:00",
+      "started_at": "2026-11-08T01:08:02.934297+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/006",
+      "elapsed_s": 30.299375864,
+      "finished_at": "2026-11-08T01:08:59.900263+00:00",
+      "started_at": "2026-11-08T01:08:29.600886+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/007",
+      "elapsed_s": 47.8311801,
+      "finished_at": "2026-11-08T01:11:39.094638+00:00",
+      "started_at": "2026-11-08T01:10:51.263465+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/008",
+      "elapsed_s": 30.909233677,
+      "finished_at": "2026-11-08T01:12:11.549199+00:00",
+      "started_at": "2026-11-08T01:11:40.639952+00:00"
+    },
+    {
+      "batch": "self-model-search/code/diagnostic/009",
+      "elapsed_s": 29.533874692,
+      "finished_at": "2026-11-08T01:12:42.694077+00:00",
+      "started_at": "2026-11-08T01:12:13.160216+00:00"
+    },
+    {
+      "batch": "self-model-search/code/editor/001",
+      "elapsed_s": 33.603462274,
+      "finished_at": "2026-11-08T01:05:48.592602+00:00",
+      "started_at": "2026-11-08T01:05:14.989138+00:00"
+    },
+    {
+      "batch": "self-model-search/code/editor/002",
+      "elapsed_s": 31.205289555,
+      "finished_at": "2026-11-08T01:09:32.392061+00:00",
+      "started_at": "2026-11-08T01:09:01.186765+00:00"
+    },
+    {
+      "batch": "self-model-search/code/editor/003",
+      "elapsed_s": 29.668590501,
+      "finished_at": "2026-11-08T01:13:13.986048+00:00",
+      "started_at": "2026-11-08T01:12:44.317468+00:00"
+    },
+    {
+      "batch": "self-model-search/code/review/001",
+      "elapsed_s": 24.300850432,
+      "finished_at": "2026-11-08T01:06:15.115304+00:00",
+      "started_at": "2026-11-08T01:05:50.814456+00:00"
+    },
+    {
+      "batch": "self-model-search/code/review/002",
+      "elapsed_s": 20.9232406,
+      "finished_at": "2026-11-08T01:09:54.099104+00:00",
+      "started_at": "2026-11-08T01:09:33.175867+00:00"
+    },
+    {
+      "batch": "self-model-search/code/review/003",
+      "elapsed_s": 25.690873651,
+      "finished_at": "2026-11-08T01:13:41.026268+00:00",
+      "started_at": "2026-11-08T01:13:15.335395+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-001",
+      "elapsed_s": 23.099668158,
+      "finished_at": "2026-11-08T01:02:23.821530+00:00",
+      "started_at": "2026-11-08T01:02:00.721868+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-001",
+      "elapsed_s": 27.212968045,
+      "finished_at": "2026-11-08T01:02:51.184456+00:00",
+      "started_at": "2026-11-08T01:02:23.971492+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-002",
+      "elapsed_s": 28.21945489,
+      "finished_at": "2026-11-08T01:03:21.289448+00:00",
+      "started_at": "2026-11-08T01:02:53.070006+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-003",
+      "elapsed_s": 27.869872463,
+      "finished_at": "2026-11-08T01:06:43.709111+00:00",
+      "started_at": "2026-11-08T01:06:15.839242+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-004",
+      "elapsed_s": 26.074405574,
+      "finished_at": "2026-11-08T01:07:10.692018+00:00",
+      "started_at": "2026-11-08T01:06:44.617605+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-005",
+      "elapsed_s": 26.558064934,
+      "finished_at": "2026-11-08T01:10:21.656963+00:00",
+      "started_at": "2026-11-08T01:09:55.098902+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-006",
+      "elapsed_s": 27.672488446,
+      "finished_at": "2026-11-08T01:10:50.357415+00:00",
+      "started_at": "2026-11-08T01:10:22.684837+00:00"
+    },
+    {
+      "batch": "self-model-search/code/search/batch-007",
+      "elapsed_s": 26.350098352,
+      "finished_at": "2026-11-08T01:14:08.185619+00:00",
+      "started_at": "2026-11-08T01:13:41.835524+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/001",
+      "elapsed_s": 44.613291572,
+      "finished_at": "2026-11-08T01:04:14.522647+00:00",
+      "started_at": "2026-11-08T01:03:29.909356+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/002",
+      "elapsed_s": 31.428518383,
+      "finished_at": "2026-11-08T01:04:47.869991+00:00",
+      "started_at": "2026-11-08T01:04:16.441476+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/003",
+      "elapsed_s": 33.034920053,
+      "finished_at": "2026-11-08T01:05:22.114836+00:00",
+      "started_at": "2026-11-08T01:04:49.079913+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/004",
+      "elapsed_s": 45.61653606,
+      "finished_at": "2026-11-08T01:08:04.885699+00:00",
+      "started_at": "2026-11-08T01:07:19.269173+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/005",
+      "elapsed_s": 27.46459439,
+      "finished_at": "2026-11-08T01:08:33.459826+00:00",
+      "started_at": "2026-11-08T01:08:05.995233+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/006",
+      "elapsed_s": 32.850627924,
+      "finished_at": "2026-11-08T01:09:07.931018+00:00",
+      "started_at": "2026-11-08T01:08:35.080386+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/007",
+      "elapsed_s": 44.563350639,
+      "finished_at": "2026-11-08T01:11:48.017140+00:00",
+      "started_at": "2026-11-08T01:11:03.453853+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/008",
+      "elapsed_s": 30.769427812,
+      "finished_at": "2026-11-08T01:12:20.525983+00:00",
+      "started_at": "2026-11-08T01:11:49.756543+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/diagnostic/009",
+      "elapsed_s": 28.775723758,
+      "finished_at": "2026-11-08T01:12:50.435032+00:00",
+      "started_at": "2026-11-08T01:12:21.659312+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/editor/001",
+      "elapsed_s": 27.348887706,
+      "finished_at": "2026-11-08T01:05:50.854183+00:00",
+      "started_at": "2026-11-08T01:05:23.505301+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/editor/002",
+      "elapsed_s": 30.733947242,
+      "finished_at": "2026-11-08T01:09:40.766196+00:00",
+      "started_at": "2026-11-08T01:09:10.032247+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/editor/003",
+      "elapsed_s": 30.158083051,
+      "finished_at": "2026-11-08T01:13:21.963139+00:00",
+      "started_at": "2026-11-08T01:12:51.805067+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/review/001",
+      "elapsed_s": 28.538716428,
+      "finished_at": "2026-11-08T01:06:21.219310+00:00",
+      "started_at": "2026-11-08T01:05:52.680595+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/review/002",
+      "elapsed_s": 28.8849895,
+      "finished_at": "2026-11-08T01:10:10.980037+00:00",
+      "started_at": "2026-11-08T01:09:42.095052+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/review/003",
+      "elapsed_s": 28.126105071,
+      "finished_at": "2026-11-08T01:13:51.716540+00:00",
+      "started_at": "2026-11-08T01:13:23.590458+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-001",
+      "elapsed_s": 27.204436203,
+      "finished_at": "2026-11-08T01:02:30.100894+00:00",
+      "started_at": "2026-11-08T01:02:02.896466+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-001",
+      "elapsed_s": 27.805388234,
+      "finished_at": "2026-11-08T01:02:58.154629+00:00",
+      "started_at": "2026-11-08T01:02:30.345240+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-002",
+      "elapsed_s": 27.361658903,
+      "finished_at": "2026-11-08T01:03:28.713385+00:00",
+      "started_at": "2026-11-08T01:03:01.351508+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-003",
+      "elapsed_s": 26.250042289,
+      "finished_at": "2026-11-08T01:06:48.606784+00:00",
+      "started_at": "2026-11-08T01:06:22.356740+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-004",
+      "elapsed_s": 28.803496594,
+      "finished_at": "2026-11-08T01:07:18.432054+00:00",
+      "started_at": "2026-11-08T01:06:49.628558+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-005",
+      "elapsed_s": 23.991822519,
+      "finished_at": "2026-11-08T01:10:35.900601+00:00",
+      "started_at": "2026-11-08T01:10:11.908784+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-006",
+      "elapsed_s": 25.293609653,
+      "finished_at": "2026-11-08T01:11:02.221124+00:00",
+      "started_at": "2026-11-08T01:10:36.927517+00:00"
+    },
+    {
+      "batch": "self-model-search/concise/search/batch-007",
+      "elapsed_s": 25.307785299,
+      "finished_at": "2026-11-08T01:14:17.920963+00:00",
+      "started_at": "2026-11-08T01:13:52.613176+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/001",
+      "elapsed_s": 57.931079677,
+      "finished_at": "2026-11-08T01:04:29.091962+00:00",
+      "started_at": "2026-11-08T01:03:31.160886+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/002",
+      "elapsed_s": 35.304070466,
+      "finished_at": "2026-11-08T01:05:06.261742+00:00",
+      "started_at": "2026-11-08T01:04:30.957677+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/003",
+      "elapsed_s": 40.875072212,
+      "finished_at": "2026-11-08T01:05:49.370534+00:00",
+      "started_at": "2026-11-08T01:05:08.495455+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/004",
+      "elapsed_s": 37.00410315,
+      "finished_at": "2026-11-08T01:08:30.179974+00:00",
+      "started_at": "2026-11-08T01:07:53.175878+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/005",
+      "elapsed_s": 34.905952613,
+      "finished_at": "2026-11-08T01:09:07.164142+00:00",
+      "started_at": "2026-11-08T01:08:32.258194+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/006",
+      "elapsed_s": 47.526360413,
+      "finished_at": "2026-11-08T01:09:56.354777+00:00",
+      "started_at": "2026-11-08T01:09:08.828419+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/007",
+      "elapsed_s": 51.120597247,
+      "finished_at": "2026-11-08T01:12:48.196246+00:00",
+      "started_at": "2026-11-08T01:11:57.075653+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/008",
+      "elapsed_s": 33.381291124,
+      "finished_at": "2026-11-08T01:13:23.390976+00:00",
+      "started_at": "2026-11-08T01:12:50.009683+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/diagnostic/009",
+      "elapsed_s": 35.681417227,
+      "finished_at": "2026-11-08T01:14:00.685931+00:00",
+      "started_at": "2026-11-08T01:13:25.004512+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/editor/001",
+      "elapsed_s": 36.854663479,
+      "finished_at": "2026-11-08T01:06:28.534226+00:00",
+      "started_at": "2026-11-08T01:05:51.679566+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/editor/002",
+      "elapsed_s": 39.686799432,
+      "finished_at": "2026-11-08T01:10:38.216511+00:00",
+      "started_at": "2026-11-08T01:09:58.529720+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/editor/003",
+      "elapsed_s": 30.383140373,
+      "finished_at": "2026-11-08T01:14:33.156956+00:00",
+      "started_at": "2026-11-08T01:14:02.773808+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/review/001",
+      "elapsed_s": 30.472105077,
+      "finished_at": "2026-11-08T01:07:00.540828+00:00",
+      "started_at": "2026-11-08T01:06:30.068721+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/review/002",
+      "elapsed_s": 28.812928437,
+      "finished_at": "2026-11-08T01:11:08.366344+00:00",
+      "started_at": "2026-11-08T01:10:39.553412+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/review/003",
+      "elapsed_s": 15.986650882,
+      "finished_at": "2026-11-08T01:14:50.300354+00:00",
+      "started_at": "2026-11-08T01:14:34.313789+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-001",
+      "elapsed_s": 30.167293519,
+      "finished_at": "2026-11-08T01:02:33.859830+00:00",
+      "started_at": "2026-11-08T01:02:03.692544+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-001",
+      "elapsed_s": 28.364264163,
+      "finished_at": "2026-11-08T01:03:02.388834+00:00",
+      "started_at": "2026-11-08T01:02:34.024576+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-002",
+      "elapsed_s": 25.480440059,
+      "finished_at": "2026-11-08T01:03:29.849369+00:00",
+      "started_at": "2026-11-08T01:03:04.368931+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-003",
+      "elapsed_s": 29.428154497,
+      "finished_at": "2026-11-08T01:07:31.079620+00:00",
+      "started_at": "2026-11-08T01:07:01.651462+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-004",
+      "elapsed_s": 20.152418389,
+      "finished_at": "2026-11-08T01:07:52.341322+00:00",
+      "started_at": "2026-11-08T01:07:32.188909+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-005",
+      "elapsed_s": 23.385987964,
+      "finished_at": "2026-11-08T01:11:32.572889+00:00",
+      "started_at": "2026-11-08T01:11:09.186902+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-006",
+      "elapsed_s": 22.825142983,
+      "finished_at": "2026-11-08T01:11:56.059063+00:00",
+      "started_at": "2026-11-08T01:11:33.233918+00:00"
+    },
+    {
+      "batch": "self-model-search/contrast/search/batch-007",
+      "elapsed_s": 11.85552716,
+      "finished_at": "2026-11-08T01:15:02.651693+00:00",
+      "started_at": "2026-11-08T01:14:50.796173+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/001",
+      "elapsed_s": 52.098734579,
+      "finished_at": "2026-11-08T01:04:30.531726+00:00",
+      "started_at": "2026-11-08T01:03:38.432998+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/002",
+      "elapsed_s": 34.227963565,
+      "finished_at": "2026-11-08T01:05:06.517922+00:00",
+      "started_at": "2026-11-08T01:04:32.289961+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/003",
+      "elapsed_s": 33.701972242,
+      "finished_at": "2026-11-08T01:05:43.004586+00:00",
+      "started_at": "2026-11-08T01:05:09.302619+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/004",
+      "elapsed_s": 38.06023499,
+      "finished_at": "2026-11-08T01:08:18.465956+00:00",
+      "started_at": "2026-11-08T01:07:40.405765+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/005",
+      "elapsed_s": 31.300441979,
+      "finished_at": "2026-11-08T01:08:50.996876+00:00",
+      "started_at": "2026-11-08T01:08:19.696439+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/006",
+      "elapsed_s": 29.150207908,
+      "finished_at": "2026-11-08T01:09:21.320115+00:00",
+      "started_at": "2026-11-08T01:08:52.169923+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/007",
+      "elapsed_s": 42.719995546,
+      "finished_at": "2026-11-08T01:12:10.813147+00:00",
+      "started_at": "2026-11-08T01:11:28.093155+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/008",
+      "elapsed_s": 30.73965343,
+      "finished_at": "2026-11-08T01:12:43.583346+00:00",
+      "started_at": "2026-11-08T01:12:12.843693+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/diagnostic/009",
+      "elapsed_s": 32.98888178,
+      "finished_at": "2026-11-08T01:13:18.452997+00:00",
+      "started_at": "2026-11-08T01:12:45.464117+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/editor/001",
+      "elapsed_s": 32.495876099,
+      "finished_at": "2026-11-08T01:06:17.697771+00:00",
+      "started_at": "2026-11-08T01:05:45.201895+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/editor/002",
+      "elapsed_s": 32.906139584,
+      "finished_at": "2026-11-08T01:09:56.094226+00:00",
+      "started_at": "2026-11-08T01:09:23.188090+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/editor/003",
+      "elapsed_s": 32.654271471,
+      "finished_at": "2026-11-08T01:13:52.495748+00:00",
+      "started_at": "2026-11-08T01:13:19.841472+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/review/001",
+      "elapsed_s": 27.515014878,
+      "finished_at": "2026-11-08T01:06:46.887304+00:00",
+      "started_at": "2026-11-08T01:06:19.372281+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/review/002",
+      "elapsed_s": 28.990320131,
+      "finished_at": "2026-11-08T01:10:27.025572+00:00",
+      "started_at": "2026-11-08T01:09:58.035255+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/review/003",
+      "elapsed_s": 28.592292033,
+      "finished_at": "2026-11-08T01:14:22.588516+00:00",
+      "started_at": "2026-11-08T01:13:53.996218+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-001",
+      "elapsed_s": 31.378891897,
+      "finished_at": "2026-11-08T01:02:35.010482+00:00",
+      "started_at": "2026-11-08T01:02:03.631594+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-001",
+      "elapsed_s": 28.102659833,
+      "finished_at": "2026-11-08T01:03:03.368586+00:00",
+      "started_at": "2026-11-08T01:02:35.265919+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-002",
+      "elapsed_s": 30.488624809,
+      "finished_at": "2026-11-08T01:03:37.275816+00:00",
+      "started_at": "2026-11-08T01:03:06.787199+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-003",
+      "elapsed_s": 27.5275566,
+      "finished_at": "2026-11-08T01:07:15.136131+00:00",
+      "started_at": "2026-11-08T01:06:47.611381+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-004",
+      "elapsed_s": 23.291391338,
+      "finished_at": "2026-11-08T01:07:39.395825+00:00",
+      "started_at": "2026-11-08T01:07:16.104441+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-005",
+      "elapsed_s": 31.462962113,
+      "finished_at": "2026-11-08T01:10:59.620844+00:00",
+      "started_at": "2026-11-08T01:10:28.157882+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-006",
+      "elapsed_s": 26.703176413,
+      "finished_at": "2026-11-08T01:11:27.261210+00:00",
+      "started_at": "2026-11-08T01:11:00.558039+00:00"
+    },
+    {
+      "batch": "self-model-search/examples/search/batch-007",
+      "elapsed_s": 16.35668032,
+      "finished_at": "2026-11-08T01:14:39.699468+00:00",
+      "started_at": "2026-11-08T01:14:23.342787+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/001",
+      "elapsed_s": 58.448586765,
+      "finished_at": "2026-11-08T01:04:25.250343+00:00",
+      "started_at": "2026-11-08T01:03:26.801772+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/002",
+      "elapsed_s": 38.430884418,
+      "finished_at": "2026-11-08T01:05:05.844712+00:00",
+      "started_at": "2026-11-08T01:04:27.413831+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/003",
+      "elapsed_s": 39.207309749,
+      "finished_at": "2026-11-08T01:05:47.911852+00:00",
+      "started_at": "2026-11-08T01:05:08.704693+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/004",
+      "elapsed_s": 37.415788176,
+      "finished_at": "2026-11-08T01:08:31.030390+00:00",
+      "started_at": "2026-11-08T01:07:53.614609+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/005",
+      "elapsed_s": 33.007774964,
+      "finished_at": "2026-11-08T01:09:06.064966+00:00",
+      "started_at": "2026-11-08T01:08:33.057197+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/006",
+      "elapsed_s": 33.708545845,
+      "finished_at": "2026-11-08T01:09:41.544620+00:00",
+      "started_at": "2026-11-08T01:09:07.836076+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/007",
+      "elapsed_s": 36.114552056,
+      "finished_at": "2026-11-08T01:12:18.188866+00:00",
+      "started_at": "2026-11-08T01:11:42.074365+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/008",
+      "elapsed_s": 28.334536608,
+      "finished_at": "2026-11-08T01:12:48.038508+00:00",
+      "started_at": "2026-11-08T01:12:19.703984+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/diagnostic/009",
+      "elapsed_s": 32.231204217,
+      "finished_at": "2026-11-08T01:13:21.774787+00:00",
+      "started_at": "2026-11-08T01:12:49.543587+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/editor/001",
+      "elapsed_s": 36.76619037,
+      "finished_at": "2026-11-08T01:06:27.218943+00:00",
+      "started_at": "2026-11-08T01:05:50.452732+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/editor/002",
+      "elapsed_s": 37.793535379,
+      "finished_at": "2026-11-08T01:10:20.827802+00:00",
+      "started_at": "2026-11-08T01:09:43.034271+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/editor/003",
+      "elapsed_s": 30.242046425,
+      "finished_at": "2026-11-08T01:13:53.611218+00:00",
+      "started_at": "2026-11-08T01:13:23.369174+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/review/001",
+      "elapsed_s": 30.498625845,
+      "finished_at": "2026-11-08T01:06:59.529948+00:00",
+      "started_at": "2026-11-08T01:06:29.031333+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/review/002",
+      "elapsed_s": 30.311392908,
+      "finished_at": "2026-11-08T01:10:52.734912+00:00",
+      "started_at": "2026-11-08T01:10:22.423522+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/review/003",
+      "elapsed_s": 27.224021231,
+      "finished_at": "2026-11-08T01:14:22.170924+00:00",
+      "started_at": "2026-11-08T01:13:54.946908+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-001",
+      "elapsed_s": 28.517015286,
+      "finished_at": "2026-11-08T01:02:30.607169+00:00",
+      "started_at": "2026-11-08T01:02:02.090160+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-001",
+      "elapsed_s": 26.216066743,
+      "finished_at": "2026-11-08T01:02:56.975791+00:00",
+      "started_at": "2026-11-08T01:02:30.759725+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-002",
+      "elapsed_s": 25.597540051,
+      "finished_at": "2026-11-08T01:03:25.391731+00:00",
+      "started_at": "2026-11-08T01:02:59.794196+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-003",
+      "elapsed_s": 31.028292623,
+      "finished_at": "2026-11-08T01:07:31.804655+00:00",
+      "started_at": "2026-11-08T01:07:00.776363+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-004",
+      "elapsed_s": 19.746042502,
+      "finished_at": "2026-11-08T01:07:52.896607+00:00",
+      "started_at": "2026-11-08T01:07:33.150569+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-005",
+      "elapsed_s": 26.339516235,
+      "finished_at": "2026-11-08T01:11:19.876271+00:00",
+      "started_at": "2026-11-08T01:10:53.536790+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-006",
+      "elapsed_s": 20.456101273,
+      "finished_at": "2026-11-08T01:11:41.154786+00:00",
+      "started_at": "2026-11-08T01:11:20.698626+00:00"
+    },
+    {
+      "batch": "self-model-search/explanation/search/batch-007",
+      "elapsed_s": 15.985199839,
+      "finished_at": "2026-11-08T01:14:38.798985+00:00",
+      "started_at": "2026-11-08T01:14:22.813788+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/001",
+      "elapsed_s": 48.08598076,
+      "finished_at": "2026-11-08T01:04:26.053223+00:00",
+      "started_at": "2026-11-08T01:03:37.967243+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/002",
+      "elapsed_s": 36.700479423,
+      "finished_at": "2026-11-08T01:05:04.805358+00:00",
+      "started_at": "2026-11-08T01:04:28.104879+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/003",
+      "elapsed_s": 36.735112346,
+      "finished_at": "2026-11-08T01:05:43.836755+00:00",
+      "started_at": "2026-11-08T01:05:07.101681+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/004",
+      "elapsed_s": 47.503264468,
+      "finished_at": "2026-11-08T01:08:41.077959+00:00",
+      "started_at": "2026-11-08T01:07:53.574691+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/005",
+      "elapsed_s": 37.465112527,
+      "finished_at": "2026-11-08T01:09:20.456450+00:00",
+      "started_at": "2026-11-08T01:08:42.991339+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/006",
+      "elapsed_s": 34.323317985,
+      "finished_at": "2026-11-08T01:09:56.520747+00:00",
+      "started_at": "2026-11-08T01:09:22.197435+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/007",
+      "elapsed_s": 49.636744304,
+      "finished_at": "2026-11-08T01:12:48.390831+00:00",
+      "started_at": "2026-11-08T01:11:58.754085+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/008",
+      "elapsed_s": 33.687086928,
+      "finished_at": "2026-11-08T01:13:23.912707+00:00",
+      "started_at": "2026-11-08T01:12:50.225619+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/diagnostic/009",
+      "elapsed_s": 34.982723035,
+      "finished_at": "2026-11-08T01:14:00.517999+00:00",
+      "started_at": "2026-11-08T01:13:25.535280+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/editor/001",
+      "elapsed_s": 41.336657162,
+      "finished_at": "2026-11-08T01:06:27.805340+00:00",
+      "started_at": "2026-11-08T01:05:46.468704+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/editor/002",
+      "elapsed_s": 43.371683269,
+      "finished_at": "2026-11-08T01:10:42.077018+00:00",
+      "started_at": "2026-11-08T01:09:58.705341+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/editor/003",
+      "elapsed_s": 39.045469965,
+      "finished_at": "2026-11-08T01:14:41.732998+00:00",
+      "started_at": "2026-11-08T01:14:02.687529+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/review/001",
+      "elapsed_s": 29.575747016,
+      "finished_at": "2026-11-08T01:06:59.325485+00:00",
+      "started_at": "2026-11-08T01:06:29.749746+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/review/002",
+      "elapsed_s": 28.048794474,
+      "finished_at": "2026-11-08T01:11:11.577028+00:00",
+      "started_at": "2026-11-08T01:10:43.528233+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/review/003",
+      "elapsed_s": 14.747051332,
+      "finished_at": "2026-11-08T01:14:57.479625+00:00",
+      "started_at": "2026-11-08T01:14:42.732581+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-001",
+      "elapsed_s": 29.045963084,
+      "finished_at": "2026-11-08T01:02:32.467926+00:00",
+      "started_at": "2026-11-08T01:02:03.421965+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-001",
+      "elapsed_s": 30.201837656,
+      "finished_at": "2026-11-08T01:03:02.824194+00:00",
+      "started_at": "2026-11-08T01:02:32.622353+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-002",
+      "elapsed_s": 29.412994645,
+      "finished_at": "2026-11-08T01:03:36.431745+00:00",
+      "started_at": "2026-11-08T01:03:07.018750+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-003",
+      "elapsed_s": 30.270543907,
+      "finished_at": "2026-11-08T01:07:31.256624+00:00",
+      "started_at": "2026-11-08T01:07:00.986074+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-004",
+      "elapsed_s": 20.325124024,
+      "finished_at": "2026-11-08T01:07:52.810804+00:00",
+      "started_at": "2026-11-08T01:07:32.485686+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-005",
+      "elapsed_s": 23.800743972,
+      "finished_at": "2026-11-08T01:11:36.483999+00:00",
+      "started_at": "2026-11-08T01:11:12.683253+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-006",
+      "elapsed_s": 20.416030076,
+      "finished_at": "2026-11-08T01:11:57.724034+00:00",
+      "started_at": "2026-11-08T01:11:37.308004+00:00"
+    },
+    {
+      "batch": "self-model-search/formula/search/batch-007",
+      "elapsed_s": 12.049469145,
+      "finished_at": "2026-11-08T01:15:10.050469+00:00",
+      "started_at": "2026-11-08T01:14:58.001000+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/001",
+      "elapsed_s": 44.138865459,
+      "finished_at": "2026-11-08T01:04:20.905547+00:00",
+      "started_at": "2026-11-08T01:03:36.766693+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/002",
+      "elapsed_s": 33.330609143,
+      "finished_at": "2026-11-08T01:04:56.186892+00:00",
+      "started_at": "2026-11-08T01:04:22.856289+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/003",
+      "elapsed_s": 31.625550107,
+      "finished_at": "2026-11-08T01:05:29.776449+00:00",
+      "started_at": "2026-11-08T01:04:58.150898+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/004",
+      "elapsed_s": 44.117305324,
+      "finished_at": "2026-11-08T01:08:16.346749+00:00",
+      "started_at": "2026-11-08T01:07:32.229454+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/005",
+      "elapsed_s": 30.723719879,
+      "finished_at": "2026-11-08T01:08:48.312055+00:00",
+      "started_at": "2026-11-08T01:08:17.588334+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/006",
+      "elapsed_s": 29.635583907,
+      "finished_at": "2026-11-08T01:09:19.426209+00:00",
+      "started_at": "2026-11-08T01:08:49.790632+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/007",
+      "elapsed_s": 41.507531279,
+      "finished_at": "2026-11-08T01:11:57.386779+00:00",
+      "started_at": "2026-11-08T01:11:15.879250+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/008",
+      "elapsed_s": 30.860830726,
+      "finished_at": "2026-11-08T01:12:30.423136+00:00",
+      "started_at": "2026-11-08T01:11:59.562306+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/diagnostic/009",
+      "elapsed_s": 33.674993071,
+      "finished_at": "2026-11-08T01:13:05.453654+00:00",
+      "started_at": "2026-11-08T01:12:31.778664+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/001",
+      "elapsed_s": 31.798423739,
+      "finished_at": "2026-11-08T01:06:02.704168+00:00",
+      "started_at": "2026-11-08T01:05:30.905744+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/002",
+      "elapsed_s": 30.0733454,
+      "finished_at": "2026-11-08T01:09:51.557072+00:00",
+      "started_at": "2026-11-08T01:09:21.483730+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/editor/003",
+      "elapsed_s": 32.524058405,
+      "finished_at": "2026-11-08T01:13:39.378980+00:00",
+      "started_at": "2026-11-08T01:13:06.854885+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/review/001",
+      "elapsed_s": 24.228225511,
+      "finished_at": "2026-11-08T01:06:28.176111+00:00",
+      "started_at": "2026-11-08T01:06:03.947890+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/review/002",
+      "elapsed_s": 28.207162103,
+      "finished_at": "2026-11-08T01:10:21.362034+00:00",
+      "started_at": "2026-11-08T01:09:53.154868+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/review/003",
+      "elapsed_s": 26.439849557,
+      "finished_at": "2026-11-08T01:14:07.125933+00:00",
+      "started_at": "2026-11-08T01:13:40.686089+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-001",
+      "elapsed_s": 29.094723988,
+      "finished_at": "2026-11-08T01:02:32.819592+00:00",
+      "started_at": "2026-11-08T01:02:03.724863+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-001",
+      "elapsed_s": 30.431831411,
+      "finished_at": "2026-11-08T01:03:03.442062+00:00",
+      "started_at": "2026-11-08T01:02:33.010234+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-002",
+      "elapsed_s": 28.513936446,
+      "finished_at": "2026-11-08T01:03:35.301108+00:00",
+      "started_at": "2026-11-08T01:03:06.787179+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-003",
+      "elapsed_s": 29.733304126,
+      "finished_at": "2026-11-08T01:06:59.035310+00:00",
+      "started_at": "2026-11-08T01:06:29.302016+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-004",
+      "elapsed_s": 30.110788069,
+      "finished_at": "2026-11-08T01:07:30.752400+00:00",
+      "started_at": "2026-11-08T01:07:00.641607+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-005",
+      "elapsed_s": 26.673432405,
+      "finished_at": "2026-11-08T01:10:48.832948+00:00",
+      "started_at": "2026-11-08T01:10:22.159519+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-006",
+      "elapsed_s": 25.306708457,
+      "finished_at": "2026-11-08T01:11:14.882081+00:00",
+      "started_at": "2026-11-08T01:10:49.575349+00:00"
+    },
+    {
+      "batch": "self-model-search/multilingual/search/batch-007",
+      "elapsed_s": 20.064377237,
+      "finished_at": "2026-11-08T01:14:28.722054+00:00",
+      "started_at": "2026-11-08T01:14:08.657676+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/001",
+      "elapsed_s": 47.324891028,
+      "finished_at": "2026-11-08T01:04:12.701018+00:00",
+      "started_at": "2026-11-08T01:03:25.376128+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/002",
+      "elapsed_s": 32.085741795,
+      "finished_at": "2026-11-08T01:04:46.365936+00:00",
+      "started_at": "2026-11-08T01:04:14.280228+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/003",
+      "elapsed_s": 32.959809854,
+      "finished_at": "2026-11-08T01:05:20.536888+00:00",
+      "started_at": "2026-11-08T01:04:47.577083+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/004",
+      "elapsed_s": 46.163948046,
+      "finished_at": "2026-11-08T01:08:08.075933+00:00",
+      "started_at": "2026-11-08T01:07:21.911983+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/005",
+      "elapsed_s": 28.948961784,
+      "finished_at": "2026-11-08T01:08:38.190748+00:00",
+      "started_at": "2026-11-08T01:08:09.241786+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/006",
+      "elapsed_s": 34.504906696,
+      "finished_at": "2026-11-08T01:09:14.363321+00:00",
+      "started_at": "2026-11-08T01:08:39.858418+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/007",
+      "elapsed_s": 47.533721447,
+      "finished_at": "2026-11-08T01:11:58.180304+00:00",
+      "started_at": "2026-11-08T01:11:10.646586+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/008",
+      "elapsed_s": 29.654703402,
+      "finished_at": "2026-11-08T01:12:30.019361+00:00",
+      "started_at": "2026-11-08T01:12:00.364666+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/diagnostic/009",
+      "elapsed_s": 30.679952918,
+      "finished_at": "2026-11-08T01:13:01.960031+00:00",
+      "started_at": "2026-11-08T01:12:31.280076+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/editor/001",
+      "elapsed_s": 28.998275298,
+      "finished_at": "2026-11-08T01:05:51.225106+00:00",
+      "started_at": "2026-11-08T01:05:22.226835+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/editor/002",
+      "elapsed_s": 25.974984744,
+      "finished_at": "2026-11-08T01:09:41.765176+00:00",
+      "started_at": "2026-11-08T01:09:15.790197+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/editor/003",
+      "elapsed_s": 29.473276403,
+      "finished_at": "2026-11-08T01:13:32.869090+00:00",
+      "started_at": "2026-11-08T01:13:03.395812+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/review/001",
+      "elapsed_s": 28.678954134,
+      "finished_at": "2026-11-08T01:06:21.611940+00:00",
+      "started_at": "2026-11-08T01:05:52.932993+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/review/002",
+      "elapsed_s": 30.053265024,
+      "finished_at": "2026-11-08T01:10:13.341793+00:00",
+      "started_at": "2026-11-08T01:09:43.288532+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/review/003",
+      "elapsed_s": 24.528169888,
+      "finished_at": "2026-11-08T01:13:58.761987+00:00",
+      "started_at": "2026-11-08T01:13:34.233819+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-001",
+      "elapsed_s": 23.959801727,
+      "finished_at": "2026-11-08T01:02:25.955996+00:00",
+      "started_at": "2026-11-08T01:02:01.996192+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-001",
+      "elapsed_s": 28.895463174,
+      "finished_at": "2026-11-08T01:02:55.006081+00:00",
+      "started_at": "2026-11-08T01:02:26.110618+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-002",
+      "elapsed_s": 27.017432119,
+      "finished_at": "2026-11-08T01:03:24.075312+00:00",
+      "started_at": "2026-11-08T01:02:57.057883+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-003",
+      "elapsed_s": 28.239208594,
+      "finished_at": "2026-11-08T01:06:50.564053+00:00",
+      "started_at": "2026-11-08T01:06:22.324845+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-004",
+      "elapsed_s": 29.066134126,
+      "finished_at": "2026-11-08T01:07:20.504012+00:00",
+      "started_at": "2026-11-08T01:06:51.437881+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-005",
+      "elapsed_s": 26.276345863,
+      "finished_at": "2026-11-08T01:10:40.346429+00:00",
+      "started_at": "2026-11-08T01:10:14.070081+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-006",
+      "elapsed_s": 28.417350568,
+      "finished_at": "2026-11-08T01:11:09.858129+00:00",
+      "started_at": "2026-11-08T01:10:41.440778+00:00"
+    },
+    {
+      "batch": "self-model-search/personal/search/batch-007",
+      "elapsed_s": 23.952515137,
+      "finished_at": "2026-11-08T01:14:24.019116+00:00",
+      "started_at": "2026-11-08T01:14:00.066603+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/001",
+      "elapsed_s": 46.705284717,
+      "finished_at": "2026-11-08T01:04:21.469186+00:00",
+      "started_at": "2026-11-08T01:03:34.763900+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/002",
+      "elapsed_s": 36.566786534,
+      "finished_at": "2026-11-08T01:05:00.125011+00:00",
+      "started_at": "2026-11-08T01:04:23.558227+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/003",
+      "elapsed_s": 33.101496517,
+      "finished_at": "2026-11-08T01:05:35.740131+00:00",
+      "started_at": "2026-11-08T01:05:02.638635+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/004",
+      "elapsed_s": 41.519320636,
+      "finished_at": "2026-11-08T01:08:12.699411+00:00",
+      "started_at": "2026-11-08T01:07:31.180088+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/005",
+      "elapsed_s": 29.419737868,
+      "finished_at": "2026-11-08T01:08:43.519491+00:00",
+      "started_at": "2026-11-08T01:08:14.099752+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/006",
+      "elapsed_s": 34.17269396,
+      "finished_at": "2026-11-08T01:09:19.185064+00:00",
+      "started_at": "2026-11-08T01:08:45.012374+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/007",
+      "elapsed_s": 42.21902076,
+      "finished_at": "2026-11-08T01:12:05.113766+00:00",
+      "started_at": "2026-11-08T01:11:22.894750+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/008",
+      "elapsed_s": 26.59734394,
+      "finished_at": "2026-11-08T01:12:33.482169+00:00",
+      "started_at": "2026-11-08T01:12:06.884837+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/diagnostic/009",
+      "elapsed_s": 32.642888497,
+      "finished_at": "2026-11-08T01:13:07.490185+00:00",
+      "started_at": "2026-11-08T01:12:34.847297+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/editor/001",
+      "elapsed_s": 31.619506781,
+      "finished_at": "2026-11-08T01:06:08.933633+00:00",
+      "started_at": "2026-11-08T01:05:37.314123+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/editor/002",
+      "elapsed_s": 33.72286757,
+      "finished_at": "2026-11-08T01:09:54.871139+00:00",
+      "started_at": "2026-11-08T01:09:21.148270+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/editor/003",
+      "elapsed_s": 31.737874508,
+      "finished_at": "2026-11-08T01:13:40.548263+00:00",
+      "started_at": "2026-11-08T01:13:08.810387+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/review/001",
+      "elapsed_s": 25.420964685,
+      "finished_at": "2026-11-08T01:06:35.362020+00:00",
+      "started_at": "2026-11-08T01:06:09.941057+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/review/002",
+      "elapsed_s": 29.29643651,
+      "finished_at": "2026-11-08T01:10:25.998232+00:00",
+      "started_at": "2026-11-08T01:09:56.701794+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/review/003",
+      "elapsed_s": 28.748534611,
+      "finished_at": "2026-11-08T01:14:10.532579+00:00",
+      "started_at": "2026-11-08T01:13:41.784042+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-001",
+      "elapsed_s": 28.97295244,
+      "finished_at": "2026-11-08T01:02:32.630450+00:00",
+      "started_at": "2026-11-08T01:02:03.657493+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-001",
+      "elapsed_s": 29.207144579,
+      "finished_at": "2026-11-08T01:03:01.990266+00:00",
+      "started_at": "2026-11-08T01:02:32.783123+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-002",
+      "elapsed_s": 27.780455821,
+      "finished_at": "2026-11-08T01:03:33.100893+00:00",
+      "started_at": "2026-11-08T01:03:05.320441+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-003",
+      "elapsed_s": 25.50192954,
+      "finished_at": "2026-11-08T01:07:01.539108+00:00",
+      "started_at": "2026-11-08T01:06:36.037182+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-004",
+      "elapsed_s": 27.320594106,
+      "finished_at": "2026-11-08T01:07:29.918138+00:00",
+      "started_at": "2026-11-08T01:07:02.597542+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-005",
+      "elapsed_s": 28.144289983,
+      "finished_at": "2026-11-08T01:10:55.178191+00:00",
+      "started_at": "2026-11-08T01:10:27.033899+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-006",
+      "elapsed_s": 25.681220261,
+      "finished_at": "2026-11-08T01:11:21.717085+00:00",
+      "started_at": "2026-11-08T01:10:56.035905+00:00"
+    },
+    {
+      "batch": "self-model-search/salience/search/batch-007",
+      "elapsed_s": 19.480658099,
+      "finished_at": "2026-11-08T01:14:30.859920+00:00",
+      "started_at": "2026-11-08T01:14:11.379283+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/001",
+      "elapsed_s": 45.155181682,
+      "finished_at": "2026-11-08T01:04:23.478176+00:00",
+      "started_at": "2026-11-08T01:03:38.322999+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/002",
+      "elapsed_s": 37.57157603,
+      "finished_at": "2026-11-08T01:05:03.047067+00:00",
+      "started_at": "2026-11-08T01:04:25.475408+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/003",
+      "elapsed_s": 40.552348258,
+      "finished_at": "2026-11-08T01:05:46.121854+00:00",
+      "started_at": "2026-11-08T01:05:05.569519+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/004",
+      "elapsed_s": 41.979199898,
+      "finished_at": "2026-11-08T01:08:30.655179+00:00",
+      "started_at": "2026-11-08T01:07:48.675985+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/005",
+      "elapsed_s": 36.17338247,
+      "finished_at": "2026-11-08T01:09:09.104385+00:00",
+      "started_at": "2026-11-08T01:08:32.931008+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/006",
+      "elapsed_s": 37.554786022,
+      "finished_at": "2026-11-08T01:09:48.443393+00:00",
+      "started_at": "2026-11-08T01:09:10.888609+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/007",
+      "elapsed_s": 40.3826956,
+      "finished_at": "2026-11-08T01:12:28.754101+00:00",
+      "started_at": "2026-11-08T01:11:48.371722+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/008",
+      "elapsed_s": 31.90588984,
+      "finished_at": "2026-11-08T01:13:02.181905+00:00",
+      "started_at": "2026-11-08T01:12:30.276018+00:00"
+    },
+    {
+      "batch": "self-model-search/table/diagnostic/009",
+      "elapsed_s": 32.363205605,
+      "finished_at": "2026-11-08T01:13:35.989930+00:00",
+      "started_at": "2026-11-08T01:13:03.626837+00:00"
+    },
+    {
+      "batch": "self-model-search/table/editor/001",
+      "elapsed_s": 37.263644163,
+      "finished_at": "2026-11-08T01:06:25.455860+00:00",
+      "started_at": "2026-11-08T01:05:48.192231+00:00"
+    },
+    {
+      "batch": "self-model-search/table/editor/002",
+      "elapsed_s": 37.914609086,
+      "finished_at": "2026-11-08T01:10:27.648030+00:00",
+      "started_at": "2026-11-08T01:09:49.733431+00:00"
+    },
+    {
+      "batch": "self-model-search/table/editor/003",
+      "elapsed_s": 33.288979169,
+      "finished_at": "2026-11-08T01:14:10.951406+00:00",
+      "started_at": "2026-11-08T01:13:37.662432+00:00"
+    },
+    {
+      "batch": "self-model-search/table/review/001",
+      "elapsed_s": 30.532179831,
+      "finished_at": "2026-11-08T01:06:58.166812+00:00",
+      "started_at": "2026-11-08T01:06:27.634634+00:00"
+    },
+    {
+      "batch": "self-model-search/table/review/002",
+      "elapsed_s": 30.370148896,
+      "finished_at": "2026-11-08T01:10:59.732065+00:00",
+      "started_at": "2026-11-08T01:10:29.361915+00:00"
+    },
+    {
+      "batch": "self-model-search/table/review/003",
+      "elapsed_s": 20.606389259,
+      "finished_at": "2026-11-08T01:14:32.970616+00:00",
+      "started_at": "2026-11-08T01:14:12.364223+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-001",
+      "elapsed_s": 31.535837354,
+      "finished_at": "2026-11-08T01:02:35.610036+00:00",
+      "started_at": "2026-11-08T01:02:04.074205+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-001",
+      "elapsed_s": 29.934525994,
+      "finished_at": "2026-11-08T01:03:05.652471+00:00",
+      "started_at": "2026-11-08T01:02:35.717945+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-002",
+      "elapsed_s": 28.560653187,
+      "finished_at": "2026-11-08T01:03:37.020922+00:00",
+      "started_at": "2026-11-08T01:03:08.460274+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-003",
+      "elapsed_s": 27.428444797,
+      "finished_at": "2026-11-08T01:07:26.957901+00:00",
+      "started_at": "2026-11-08T01:06:59.529402+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-004",
+      "elapsed_s": 19.571706072,
+      "finished_at": "2026-11-08T01:07:47.866990+00:00",
+      "started_at": "2026-11-08T01:07:28.295286+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-005",
+      "elapsed_s": 25.416086713,
+      "finished_at": "2026-11-08T01:11:26.230797+00:00",
+      "started_at": "2026-11-08T01:11:00.814709+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-006",
+      "elapsed_s": 20.123291274,
+      "finished_at": "2026-11-08T01:11:47.261805+00:00",
+      "started_at": "2026-11-08T01:11:27.138505+00:00"
+    },
+    {
+      "batch": "self-model-search/table/search/batch-007",
+      "elapsed_s": 14.012055374,
+      "finished_at": "2026-11-08T01:14:47.606874+00:00",
+      "started_at": "2026-11-08T01:14:33.594821+00:00"
+    }
+  ],
+  "confirmation_peak_attempts": 0,
+  "confirmation_peak_responses": 0,
+  "raw_files_committed": false,
+  "peak_all_attempts": 10,
+  "timing": {
+    "started_at": "2026-11-08T01:25:11.652222+00:00",
+    "finished_at": "2026-11-08T01:26:38.865523+00:00",
+    "elapsed_s": 87.213299952
+  }
+}

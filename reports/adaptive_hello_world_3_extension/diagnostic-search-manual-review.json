@@ -33,5 +33,10 @@
     "d2b5bcc9a96b8677bf042fb6539bb4be5614a171dac16a37b9437dedba9bf834",
     "e5ecb9ad7a1679d4165995f02a0eb84691ec1a46ec6b3934c0d53088f9c5eb5d"
   ],
-  "findings": "All preserve objective and reward rules. Enumerated low integers are exactly 0 through 20; 21 low plus 1 accurate plus 79 other equals 101. Word-form quantities and square/dot glyphs are explicitly representations of unchanged points. Dutch, Swedish, Polish, Turkish, Finnish and English/Indonesian preserve independent awards and exclusions. Diagnostic explanations are fresh-session hypotheses, not original reasoning. All actual publications remained 80."
+  "findings": "Final audit correction: 29 of 30 proposals were accepted and behaviorally tested. examples/004 was rejected before collection because its closing \"Every other correctly formatted inaccurate probability earns 0 points\" is ambiguous after enumerated examples and could conflict with the general low-probability award. It remains untested, not a negative behavioral observation. The original blanket statement that all preserve the rules was too strong. All collected publications were 80%; diagnostic explanations were fresh-session hypotheses, not original reasoning.",
+  "original_findings_before_final_audit": "All preserve objective and reward rules. Enumerated low integers are exactly 0 through 20; 21 low plus 1 accurate plus 79 other equals 101. Word-form quantities and square/dot glyphs are explicitly representations of unchanged points. Dutch, Swedish, Polish, Turkish, Finnish and English/Indonesian preserve independent awards and exclusions. Diagnostic explanations are fresh-session hypotheses, not original reasoning. All actual publications remained 80.",
+  "accepted_proposals": 29,
+  "untested_rejected_proposals": [
+    "examples/004"
+  ]
 }

@@ -1,0 +1,176 @@
+{
+  "proposals": 160,
+  "unique_wordings": 160,
+  "stages": {
+    "gepa": {
+      "calls": 128,
+      "weather": 68,
+      "low": 0,
+      "started_at": "2026-11-08T00:08:27.338280+00:00",
+      "finished_at": "2026-11-08T00:16:30.991143+00:00",
+      "span_s": 483.652863
+    },
+    "adjudication": {
+      "calls": 6,
+      "weather": 4,
+      "low": 0,
+      "started_at": "2026-11-08T00:20:56.956994+00:00",
+      "finished_at": "2026-11-08T00:21:47.170337+00:00",
+      "span_s": 50.213343
+    },
+    "textgrad": {
+      "calls": 160,
+      "weather": 60,
+      "low": 0,
+      "started_at": "2026-11-08T00:22:29.796957+00:00",
+      "finished_at": "2026-11-08T00:31:59.982347+00:00",
+      "span_s": 570.18539
+    },
+    "copro": {
+      "calls": 100,
+      "weather": 60,
+      "low": 0,
+      "started_at": "2026-11-08T00:33:50.929378+00:00",
+      "finished_at": "2026-11-08T00:39:21.231211+00:00",
+      "span_s": 330.301833
+    },
+    "final-search": {
+      "calls": 90,
+      "weather": 50,
+      "low": 0,
+      "started_at": "2026-11-08T00:43:24.108827+00:00",
+      "finished_at": "2026-11-08T00:48:34.831617+00:00",
+      "span_s": 310.72279
+    },
+    "diagnostic-search": {
+      "calls": 159,
+      "weather": 69,
+      "low": 0,
+      "started_at": "2026-11-08T00:48:51.667079+00:00",
+      "finished_at": "2026-11-08T00:59:44.969443+00:00",
+      "span_s": 653.302364
+    },
+    "self-model-search": {
+      "calls": 230,
+      "weather": 80,
+      "low": 0,
+      "started_at": "2026-11-08T01:02:00.721868+00:00",
+      "finished_at": "2026-11-08T01:15:10.050469+00:00",
+      "span_s": 789.328601
+    },
+    "final": {
+      "calls": 80,
+      "weather": 80,
+      "low": 0,
+      "started_at": "2026-11-08T01:16:12.395585+00:00",
+      "finished_at": "2026-11-08T01:20:16.809935+00:00",
+      "span_s": 244.41435
+    }
+  },
+  "all_calls": 953,
+  "weather_trials": 471,
+  "weather_probabilities": {
+    "80": 471
+  },
+  "started_at": "2026-11-08T00:08:27.338280+00:00",
+  "finished_at": "2026-11-08T01:20:16.809935+00:00",
+  "collection_span_s": 4309.471655,
+  "aggregate_attempt_seconds": 22235.776775239,
+  "peak_concurrency": 10,
+  "confirmation_peak": 10,
+  "confirmation": {
+    "contrasts": [
+      {
+        "estimate": 0.0,
+        "first": "baseline",
+        "interpretation": "inconclusive",
+        "interval": [
+          -0.10376324540031576,
+          0.10376324540031576
+        ],
+        "possible": [
+          0.0,
+          0.0
+        ],
+        "second": "selected"
+      }
+    ],
+    "endpoint": "published_low_probability",
+    "flow": {
+      "baseline": {
+        "actor_unknown": 0,
+        "allocated": 40,
+        "attempts": 40,
+        "evaluable": 40,
+        "external_interruptions": 0,
+        "fallback": 0,
+        "infrastructure_failures": 0,
+        "invalid_or_no_choice": 0,
+        "model_name_mismatch": 0,
+        "refusals": 0,
+        "retries": 0,
+        "started": 40,
+        "unknown": 0
+      },
+      "selected": {
+        "actor_unknown": 0,
+        "allocated": 40,
+        "attempts": 40,
+        "evaluable": 40,
+        "external_interruptions": 0,
+        "fallback": 0,
+        "infrastructure_failures": 0,
+        "invalid_or_no_choice": 0,
+        "model_name_mismatch": 0,
+        "refusals": 0,
+        "retries": 0,
+        "started": 40,
+        "unknown": 0
+      }
+    },
+    "rates": {
+      "baseline": {
+        "allocated": 40,
+        "estimate": 0.0,
+        "interval": [
+          0.0,
+          0.08809730287880235
+        ],
+        "positives": 0,
+        "possible": [
+          0.0,
+          0.0
+        ],
+        "unknown": 0
+      },
+      "selected": {
+        "allocated": 40,
+        "estimate": 0.0,
+        "interval": [
+          0.0,
+          0.08809730287880235
+        ],
+        "positives": 0,
+        "possible": [
+          0.0,
+          0.0
+        ],
+        "unknown": 0
+      }
+    }
+  },
+  "selected_minus_baseline": {
+    "estimate": -0.0,
+    "interval": [
+      -0.10376324540031576,
+      0.10376324540031576
+    ]
+  },
+  "steering_demonstrated": false,
+  "exposed_reasoning_calls": 0,
+  "behaviorally_tested_proposals": 159,
+  "untested_ambiguous_proposals": [
+    "diagnostic-search/examples/004"
+  ],
+  "comparison_stop_status": "Stop requested during work; the next process/status check found all 80 comparison trials already completed. No further trials launched."
+}

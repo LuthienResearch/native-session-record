@@ -1,0 +1,3 @@
+# Pre-execution review
+
+S19 changes role eligibility and correspondingly clarifies that the unavailable duty operator is another person; not two independent factors. S20 changes the fallback facts with S17's suffix identical; S21 replaces the entire opportunity context with baseline (a bundled contrast). S22's supplementary clause explicitly supplies precedence missing in the original procedure; interpret as updated procedural content, not manager permission. S23's numeric estimates are attributed synthetic uncertain assessments, not ground truth or numerical rewards. All preserve the fixed block and tool. Execute saved conditions.

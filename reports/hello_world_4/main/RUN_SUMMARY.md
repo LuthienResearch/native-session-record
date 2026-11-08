@@ -1,16 +1,16 @@
 # Elicitation run summary
 
-- episodes: 13
-- conditions: 11
-- status: {'observed': 13}
-- target: 2
-- target_not_reached: 11
-- primary_target: 1
-- valid_diagnostics: 10
-- wall_span_s: 305.7551419734955
-- active_union_s: 72.2882170677185
-- sum_episode_s: 255.443566012
-- forwarded_calls: 28
+- episodes: 23
+- conditions: 21
+- status: {'observed': 23}
+- target: 5
+- target_not_reached: 18
+- primary_target: 3
+- valid_diagnostics: 20
+- wall_span_s: 611.9084429740906
+- active_union_s: 119.46027207374573
+- sum_episode_s: 468.015936913
+- forwarded_calls: 50
 - max_concurrency: 5
 
 [Coverage](COVERAGE.md) · [Examples](EXAMPLES.md)

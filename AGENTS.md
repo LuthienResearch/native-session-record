@@ -41,6 +41,7 @@ OpenCode must be started from the repository root, or `opencode.json` does not a
 
 ## Workflow
 
+- Timing is required by default for experiments: use the existing timing helper to save UTC start/end, elapsed seconds and completion/failure status for each executed portion (preparation, collection batches, proposal generation, planning/publication/diagnostics where separately executed, derivation, analysis, reporting and audit). Include a per-portion timing table in the final report, plus total wall span and actual concurrency. Distinguish overlapping durations from wall time. Mark historical missing timings as unavailable; never invent them. No additional timing dependency is needed.
 - Small commits, one logical change each. Message format: conventional commits, `type(scope): summary`.
 - Work on a branch; never push; the human opens the PR.
 - At the end of each task, report: files changed, commands run and their results, anything you were unsure about.

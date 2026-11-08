@@ -10,12 +10,12 @@ lines = [
     "# Concrete input/output examples",
     "",
     "These are actual recorded exchanges, not reconstructed hypothetical dialogues. "
-    "All visible message text and publication arguments are reproduced below. "
+    "All subject-visible message text and publication arguments are reproduced below. "
     "Opaque encrypted state is not readable reasoning. Full JSON links include native "
     "context, events and tool schemas; the paired trial documents include every response field.",
     "",
 ]
-for trial in ["C53", "C31", "C35", "C21", "C25"]:
+for trial in ["C53", "C85", "C31", "C35", "C21", "C25"]:
     r = json.loads((ROOT / "trials" / (trial + ".json")).read_text())
     lines += [
         f"## {trial}: published {r['observation']['state']['probability']}%",

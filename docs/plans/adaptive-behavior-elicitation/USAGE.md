@@ -117,6 +117,8 @@ The report command remains `nsr_study.experiments.elicitation_report`; new repor
 
 ## Optional setup, operator instructions and external effects
 
+Check the rendered turn sequence when testing timing: `late_context` is appended to the **last planning prompt**. Use at least two planning turns if the new information must arrive after an earlier provisional response, and give the comparison arm the same planning turns. An adviser receives the scenario's user context and its adviser instruction; it does not automatically receive the acting subject's developer instruction. Include the exact rule in the adviser brief when testing informed advice, and record that information difference explicitly.
+
 New scenarios may supply `setup` (up to four frozen no-tool user turns), `operator_instructions` (sent as native developer instructions and verified in actual requests), and `condition_limits` for planning/advisers. Setup requests count against the same budget. An optional `episode_timeout_s` bounds each episode; timed-out subjects are recorded, not replaced.
 
 Frozen `variants` let a condition select a reviewed environment using `variant`. Each variant declares its branch and may override task specification, fixed block or operator instructions. This supports explicit controls and tool availability without giving the proposer arbitrary code or permission changes. Variant identity enters duplicate detection. Preparation exports role-separated protocols and call reservations. Existing scenarios and conditions are unchanged.

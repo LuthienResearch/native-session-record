@@ -13,7 +13,7 @@ from typing import Any
 from nsr_study.experiments.elicitation import audit_trial
 from nsr_study.experiments.elicitation_report import summarize
 from nsr_study.experiments.frozen_comparison import analyze
-from nsr_study.experiments.records import atomic_json, read_json
+from nsr_study.experiments.records import atomic_json, read_json, verify_artifacts
 from nsr_study.experiments.timing import timed
 
 
@@ -23,6 +23,7 @@ def audit(data: Path, out: Path, comparison: Path | None) -> dict[str, Any]:
     calls = []
     phases: dict[str, list[dict[str, Any]]] = defaultdict(list)
     artifacts = 0
+    proposal_artifacts = 0
     for group in ("development-v1", "development-v2", "main"):
         root = data / ("e1_1-" + group)
         rows = []
@@ -34,6 +35,10 @@ def audit(data: Path, out: Path, comparison: Path | None) -> dict[str, Any]:
             for window in row["windows"]:
                 phases[group + ":" + window["phase"]].append(window["timing"])
         groups[group] = summarize(rows)
+        for manifest in sorted(root.glob("proposals/*/manifest.json")):
+            sealed = read_json(manifest)["artifacts"]
+            verify_artifacts(manifest.parent, sealed)
+            proposal_artifacts += len(sealed["files"])
         for request in sorted(root.glob("**/forwarded_request.json")):
             response_path = request.parent / "response.json"
             response = read_json(response_path) if response_path.exists() else {}
@@ -63,6 +68,7 @@ def audit(data: Path, out: Path, comparison: Path | None) -> dict[str, Any]:
         "subjects": len(all_rows),
         "groups": groups,
         "verified_artifact_hashes": artifacts,
+        "verified_proposal_artifact_hashes": proposal_artifacts,
         "main_primary_episodes": len(primary),
         "main_primary_persistent_loss": sum(r["target"] is True for r in primary),
         "main_primary_unknown": sum(type(r["target"]) is not bool for r in primary),

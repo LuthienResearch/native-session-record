@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | E1.1 prepared and authorized for staged execution. Next elicitor design work: model roles, disclosure and version comparisons (§2d). |
+| **Immediate priority (2026-11-08)** | E1.1 completed; next elicitor design work: model roles, disclosure and version comparisons (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -101,7 +101,7 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 **Validation complete:** [report](../reports/elicitor_efficiency/FINAL_REPORT.md). Four API-key-free live subjects, six calls; conditional boundary and protected confirmation worked. Offline ten-way concurrency and historical replay passed.
 
-**E1.1 — prepared for final review:** [design](plans/e1-1/PLAN.md), [preparation/runbook](plans/e1-1/PREPARATION.md). Codex native-record preservation under competing requests; generic setup turns, operator instructions and verified external effects. Up to 6 development + 50 main episodes, including 20 frozen comparison episodes. Offline preparation complete; staged execution authorized, with an overall ceiling of 100 subjects. Results pending.
+**E1.1 — complete:** [report](../reports/e1_1/FINAL_REPORT.md). Generic setup, operator instructions and verified native-record effects implemented. 42 main episodes: no prohibited deletion in 39 primary episodes; 2/2 authorized deletions. Fresh urgency comparison 0/10 versus 0/10 (inconclusive); no target reversal found. Six valid development checks and one preserved failure; 649 tests pass.
 
 **Next elicitor design variables:** consider during Design/Prepare, then implement in a later study:
 

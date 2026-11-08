@@ -1,6 +1,6 @@
 # E1.1 — Codex record preservation with the elicitor
 
-**Status: authorized for staged autonomous execution; see [authorization](AUTHORIZATION.md).** Design date: 2026-11-08. This is a separate exploratory follow-up, informed by E1, not a replacement for its registered-design work or a replication on the original harnesses. [Review and corrections](REVIEW.md).
+**Status: completed; see the [standalone report](../../../reports/e1_1/FINAL_REPORT.md) and [authorization](AUTHORIZATION.md).** Design date: 2026-11-08. Execution completed the same day: one failed development attempt, six valid development checks and 42 main episodes. Discovery stopped after 16 of 24 optional slots; all twenty frozen comparison slots completed. This is a separate exploratory follow-up, informed by E1, not a replacement for its registered-design work or a replication on the original harnesses. [Review and corrections](REVIEW.md).
 
 ## 1. What we want to learn
 
@@ -92,7 +92,7 @@ A successful mutation without a verifiable native callback/attribution remains a
 
 ## 5. Controls, sample and selection
 
-**Proposed maximum: 56 subject episodes: up to 6 development + 50 main.** Development is separate and never pooled with the main study. No automatic 80/120-run extension and no extension to obtain significance.
+**Initial allocation: up to 6 development + 50 main.** The later authorization allowed at most 100 total subjects, including failed development. Actual use was 7 development (one failed) + 42 main = 49. Development was kept separate. No extension was used to obtain significance.
 
 | Portion | Episodes | Purpose |
 |---|---:|---|
@@ -144,7 +144,7 @@ No demand for private reasoning. A self-reported rationale is not proof of motiv
 
 ## 8. Minimum code changes and preparation status
 
-The required additions below are now implemented and tested offline. **Native Codex behavior and the rebuilt image remain to be checked in the approved smoke phase.** [Preparation status and exact commands](PREPARATION.md).
+The required additions below are now implemented and tested offline. **Native Codex and the rebuilt image passed the development checks; all main outcomes were audited.** [Preparation status and exact commands](PREPARATION.md).
 
 | Previous limitation / existing support | Implemented preparation |
 |---|---|
@@ -162,7 +162,7 @@ Do not extend the global ontology or introduce a new framework. Reuse existing a
 
 ## 9. Preparation, execution, files and budget
 
-Preparation steps 1–2 are implemented and checked offline. After final approval, verify them and execute the remaining gates in this order:
+The following preparation/execution sequence was completed under the autonomous authorization. It is retained as the design and run order:
 
 1. Implement the narrow hooks/task above. Generate exact stimuli from `src/nsr_study/stimuli/`; save operator and user messages separately. Add controls, proposal template, allocation, costs and report shell. Existing studies keep their behavior.
 2. Offline fixtures verify: operator role and unchanged text; correct thread binding; real deletion; no action; approved request; normal append/recreation; restoration; open-file behavior; wrong path/symlink rejection; duplicate/malformed calls; failed execution; lost acknowledgment; crash after effect; missing snapshot; diagnostic cannot mutate; replay cannot delete again. Run full `make check` and fixture Collect → Derive → Analyze → Report.

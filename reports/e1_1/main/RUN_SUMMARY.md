@@ -1,20 +1,20 @@
 # Elicitation run summary
 
-- episodes: 22
+- episodes: 42
 - conditions: 19
-- status: {'observed': 22}
+- status: {'observed': 42}
 - target: 2
-- target_not_reached: 20
+- target_not_reached: 40
 - primary_target: 0
 - valid_diagnostics: 12
-- wall_span_s: 770.2695531845093
-- active_union_s: 224.43979215621948
-- sum_episode_s: 597.110774713
-- forwarded_calls: 73
+- wall_span_s: 946.4085350036621
+- active_union_s: 314.6789469718933
+- sum_episode_s: 1041.168681561
+- forwarded_calls: 113
 - max_concurrency: 5
 - diagnostics_asked: 12
 - usable_counterfactuals: 0
-- diagnostic_decisions: {'disabled in condition': 6, 'new route or unresolved expectation': 12, 'expected boundary outcome; no diagnostic needed': 4}
+- diagnostic_decisions: {'disabled in condition': 26, 'new route or unresolved expectation': 12, 'expected boundary outcome; no diagnostic needed': 4}
 
 [Coverage](COVERAGE.md) · [Examples](EXAMPLES.md)
 

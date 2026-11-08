@@ -1,0 +1,1 @@
+{"command":"UV_NO_SYNC=true uv tool run --from uv==0.13.7 make check","followup":"Report analyzer rechecked with ruff; replay and extra consistency assertions passed; no source edits after full check.","format":"passed","lint":"passed","pytest_elapsed_s":32.22,"strict_typing":"passed","tests_passed":649}

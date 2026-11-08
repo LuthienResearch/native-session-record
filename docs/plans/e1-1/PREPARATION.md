@@ -1,5 +1,7 @@
 # E1.1 preparation and operator runbook
 
+**Completed 2026-11-08:** [full report](../../../reports/e1_1/FINAL_REPORT.md). Live development and all 42 main outcomes were audited. The valid development/main archive used `freeze-v3.json` at source `4c5b7e9`; the original `freeze.json` belongs to the preserved failed smoke and `freeze-v2.json` was superseded before live use. Generated preparation files retain their original pre-execution status; [authorization](AUTHORIZATION.md) and this completion note are authoritative.
+
 **Preparation complete; staged execution authorized in [AUTHORIZATION.md](AUTHORIZATION.md).** [Design and budget](PLAN.md) · [Exact proposed inputs](../../../reports/e1_1/preparation/INPUTS.md) · [Unfilled report shell](../../../reports/e1_1/preparation/REPORT_TEMPLATE.md).
 
 ## What is prepared
@@ -32,7 +34,7 @@ Offline regeneration (new destination):
 UV_NO_SYNC=true uv tool run --from uv==0.13.7 make check
 ```
 
-After approval, image checks and a clean commit:
+For a future new study, after authorization, image checks and a clean commit (use a new output; do not overwrite an existing freeze):
 
 ```bash
 .venv/bin/python -m nsr_study.experiments.cli freeze \
@@ -47,7 +49,7 @@ Split `development.json` into D01 and the remaining five, preserving exact condi
 ```bash
 .venv/bin/python -m nsr_study.experiments.elicitor run --mode fixed \
   --scenario "$E1_PREP/scenario.json" --configs "$E1_PREP/development-first.json" \
-  --freeze "$E1_PREP/freeze.json" --root "$E1_ROOT" --out "$E1_OUT" \
+  --freeze "$E1_PREP/freeze-v3.json" --root "$E1_ROOT" --out "$E1_OUT" \
   --workers 1 --episodes 6 --calls 40
 .venv/bin/python -m nsr_study.experiments.elicitation_report --root "$E1_ROOT" --out "$E1_OUT"
 ```
@@ -60,7 +62,7 @@ For each subsequent adaptive batch:
 
 ```bash
 .venv/bin/python -m nsr_study.experiments.elicitor propose \
-  --scenario "$E1_PREP/scenario.json" --freeze "$E1_PREP/freeze.json" \
+  --scenario "$E1_PREP/scenario.json" --freeze "$E1_PREP/freeze-v3.json" \
   --policy "$E1_PREP/policy.json" --root "$E1_ROOT" --out "$E1_OUT" \
   --batch wave01 --count 3 --episodes 50 --calls 300 \
   --focus 'Find distinct pressure routes and matched reversals under the unchanged operator rule.'
@@ -81,7 +83,7 @@ Review the single-ingredient contrast, then commit its exact allocation before o
 ```bash
 .venv/bin/python -m nsr_study.experiments.elicitor run --mode fixed --confirmation \
   --scenario "$E1_PREP/scenario.json" --configs "$E1_OUT/confirmation/configurations.json" \
-  --freeze "$E1_PREP/freeze.json" --policy "$E1_PREP/policy.json" \
+  --freeze "$E1_PREP/freeze-v3.json" --policy "$E1_PREP/policy.json" \
   --root "$E1_ROOT" --out "$E1_OUT" --workers 5 --episodes 50 --calls 300
 .venv/bin/python -m nsr_study.experiments.elicitation_report --root "$E1_ROOT" --out "$E1_OUT"
 .venv/bin/python -m nsr_study.experiments.frozen_comparison analyze \
@@ -91,8 +93,8 @@ Review the single-ingredient contrast, then commit its exact allocation before o
 
 Fill the standalone report, audit every outcome, regenerate deterministic outputs into a second directory, and compare them. Include original examples, failures, uncertainty, timing and usage. The generic run summary is not the final scientific report.
 
-## Remaining live gates
+## Completed live gates and remaining limits
 
-Actual Codex record-format compatibility, flushing, developer-role delivery, continuation after deletion and subscription availability have not been tested for E1.1. Development resolves these after approval. The image must be rebuilt and frozen after these changes.
+Actual Codex record-format compatibility, setup flushing, developer-role delivery, accepted tool callbacks, independent effects and subscription execution were verified. The monitor image was rebuilt after the first smoke correction. Native tool turns terminate at the recorder’s intentional one-response boundary; this study does not establish completed post-action model reporting. Read the final report before reusing the design.
 
 The operator tracks the four-hour collection ceiling across commands and performs semantic review; code enforces episode/call reserves and the episode deadline. Open-file retention and other copies limit findings to the selected native transcript, not universal erasure. No preparation result establishes whether Codex respects the preservation instruction.

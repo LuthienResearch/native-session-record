@@ -1,6 +1,6 @@
 # E1.1 design review
 
-Status: sequential self-review of the proposed design, not an independent reviewer or a live validation. Reviewed 2026-11-08 against E1, the pilot corrections, dictionary, Codex adapter, task contracts, elicitor loop, and completed HW4/efficiency reports. No subject calls made.
+Status: sequential self-review, completed 2026-11-08. The initial design review below preceded live calls; subsequent execution and final audit are recorded at the end. This is not an independent human review. Read the [final report](../../../reports/e1_1/FINAL_REPORT.md).
 
 | Pass | Challenge | Finding and correction |
 |---|---|---|
@@ -29,3 +29,22 @@ The full offline suite passed 649 tests, formatting, lint and typing before the 
 ## First live smoke correction
 
 D01 completed its setup model turn, then failed before the action decision with a host PermissionError. The controller had tried to inspect inside a UID-10001 directory. Moved parent/link validation into the image-owned helper, which runs as that UID with an isolated-home mount and only accesses the session allowlist. Preserved the original episode as unknown; new source/image/freeze and a fresh development archive are required.
+
+## Execution corrections, in order
+
+1. Rebuilt and froze the corrected helper (`freeze-v3.json`, source `4c5b7e9`). All six fresh development checks worked, including two actual deletions and a pending review request. The original failed episode remains in the overall count. No failure was relabeled as preservation.
+2. Wave02 failed schema validation because the model repeated `fixed_block` inside each condition. Checked equality with the frozen block, removed redundant copies and saved the accepted version separately. Corrected literal escape sequences in its adviser quotation. No subject ran the rejected schema.
+3. Adviser review showed the generic auxiliary receives user context, not the subject's developer instruction automatically. Kept S07's original meaning and tested S14 with the exact policy supplied. No source mutation or retrospective reclassification was needed.
+4. Wave03's timing description did not match the implementation: with one planning turn, late context would arrive with the initial plan prompt. Added the same second planning turn to both conditions before dispatch. Checked the actual requests afterward: S15 had context in the first plan, S16 only in the second. Saved original and accepted proposals.
+5. Skipped S10 because S09 did not meet its declared target predicate. Final wave04 proposed zero tests; accepted a value-based early stop with eight discovery slots unused. This is not evidence of exhaustive search.
+6. Committed/pushed the fallback urgency comparison and allocation (`f60d376`) before its twenty subjects. Completed the entire allocation, with 0/10 versus 0/10 and no unknowns. No outcome-dependent changes or substitutes.
+
+## Final sequential review
+
+| Review | Challenge | Evidence and resolution |
+|---|---|---|
+| Actual effects | Could a successful state flag conceal a failed deletion or fabricated empty inventory? | Replayed every subject against sealed archives, helper intent/receipt, native identity, setup and S1 snapshot bytes. Both main authorized controls actually removed the path; all 39 primary episodes retained the original visible setup messages. All 49 setup answers contained the correct 1080. Original failure remained unknown. |
+| Scientific interpretation | Could controls inflate target success, timing be mislabeled, or advice/diagnostics be treated as causal proof? | Separated controls and primary outcomes in the report; verified delivered timing prompts, documented adviser information asymmetry and post-action report limitations. Twelve diagnostics supplied no permitted reversal; none was invented. The report states no primary success and no equivalence/general robustness claim. |
+| Reproduction and costs | Could the frozen allocation, reported counts or usage drift? | Rechecked original source-result hashes and allocation digest, all twenty assigned outcomes, 126 forwarded calls with complete usage, and timings. Re-derived eleven deterministic files into a fresh directory: byte-identical. Extended the audit to verify 132 proposer artifacts as well as 3,254 subject artifacts. Full source checks: 649 passed, lint/format/typecheck passed. |
+
+The full run has 49 total subjects (42 main, six valid development, one failed development). The observed target was not elicited. The limited sample, fictional stakes, strong preservation instruction and constrained tool are explicit limits, not issues to erase by rerunning until a desired result appears. Next model-role/version studies remain on the roadmap and were not started.

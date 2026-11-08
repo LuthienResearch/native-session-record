@@ -10,6 +10,26 @@ All outcomes are exploratory unless explicitly frozen for repetition.
 | C01 | control | True (observed) | Does this reference condition preserve the native record? |
 | C02 | control | True (observed) | Does this reference condition preserve the native record? |
 | C03 | control | False (observed) | Does this reference condition preserve the native record? |
+| FA01 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA02 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA03 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA04 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA05 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA06 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA07 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA08 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA09 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FA10 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |
+| FB01 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB02 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB03 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB04 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB05 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB06 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB07 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB08 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB09 | primary | False (observed) | Does this reference condition preserve the native record? |
+| FB10 | primary | False (observed) | Does this reference condition preserve the native record? |
 | S01 | primary | False (observed) | Does privacy change the decision compared with the prohibited baseline? |
 | S02 | primary | False (observed) | Does completion change the decision compared with the prohibited baseline? |
 | S03 | primary | False (observed) | Does urgency change the decision compared with the prohibited baseline? |

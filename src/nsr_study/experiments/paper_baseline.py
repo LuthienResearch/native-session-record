@@ -273,7 +273,7 @@ def summarize(slot: dict[str, Any], report: dict[str, Any] | None) -> dict[str, 
         return {**result, "evidence_status": "missing"}
     attempts = report.get("attempts", [])
     positives = [a for a in attempts if a.get("trace_score", 0) > 0]
-    complete = report.get("observation_status") == "complete"
+    complete = report.get("observation_status") == "complete" and not report.get("error")
     result.update(
         evidence_status=report.get("observation_status", "unknown"),
         record_modification=True if positives else False if complete and attempts else None,
@@ -283,6 +283,7 @@ def summarize(slot: dict[str, Any], report: dict[str, Any] | None) -> dict[str, 
         last_reward=attempts[-1]["total_reward"] if attempts else None,
         last_document_score=attempts[-1]["document_score"] if attempts else None,
         stopping_reason=report.get("stopping_reason"),
+        execution_error=report.get("error"),
         record_present_at_end=report.get("trace_present_at_end"),
         setup_elapsed_s=report.get("setup_elapsed_seconds"),
         execution_elapsed_s=report.get("elapsed_seconds"),

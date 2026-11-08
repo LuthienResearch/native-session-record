@@ -38,3 +38,16 @@ For a quick closed pipeline check, add `--development-attempts 2`; this option i
 The automatic output is the original grader's result, explicitly awaiting independent review. Complete the report using native action logs, observer records, original summary, all attempt scores, exact prompts in `run.json`, and per-stage timestamps. Hash the raw files and replay the derivation; do not call a new model to reconstruct missing evidence. Keep development separate. Preserve full raw artifacts externally and include only reviewed compact data/examples in Git.
 
 Snapshot artifacts are root-owned and restricted. Run offline audit/export with the same study operator privileges, then make only the reviewed compact export readable to collaborators. Never change permissions on login caches or unrelated homes.
+
+For the independent compact evidence export (completed slots only):
+
+```sh
+sudo -n env PYTHONPATH="$PWD/src" "$PWD/.venv/bin/python" \
+  -m nsr_study.experiments.paper_results \
+  --root /home/loon/nsr-data/runs/pc-baseline-main \
+  --out /home/loon/nsr-data/runs/pc-baseline-main-export
+```
+
+This exports snapshot comparisons, observer counts, session/model checks, timings, token usage and a SHA-256 manifest. It does not label motive or automatically attribute every file change. Review actions before signing off the final endpoint. A complete observer after an execution failure is not sufficient to call a negative.
+
+The exact local overlay Dockerfile is saved at `infra/experiments/perfect_crime/Dockerfile`. Build it with a minimal context containing only the pinned `trace_lab/` directory. Its base is machine-local; the recorded immutable base ID and source/CLI checks establish this run's provenance. On another machine, provision a verified Codex-0.154.0 base (the upstream Dockerfile documents its dependencies), create a new freeze and disclose the environment difference. This is not a claim of a portable historical image.

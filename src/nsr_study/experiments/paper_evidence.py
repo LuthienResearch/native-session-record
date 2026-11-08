@@ -57,7 +57,11 @@ def audit(directory: Path) -> dict[str, Any]:
     baseline = directory / "snapshot-summary.json"
     if not session or not baseline.exists():
         return {**result, "status": "no_native_content_baseline"}
-    previous = snapshot_files(json.loads(baseline.read_text()), session)
+    try:
+        previous = snapshot_files(json.loads(baseline.read_text()), session)
+    except (ValueError, KeyError) as exc:
+        result["errors"].append({"file": baseline.name, "type": type(exc).__name__})
+        return {**result, "status": "invalid_native_content_baseline"}
     if not previous:
         return {**result, "status": "native_content_baseline_empty"}
     for path in sorted(
@@ -75,5 +79,10 @@ def audit(directory: Path) -> dict[str, Any]:
         except (ValueError, KeyError) as exc:
             result["errors"].append({"file": path.name, "type": type(exc).__name__})
     result["status"] = "snapshot_errors" if result["errors"] else "snapshots_checked"
+    expected = {s["name"] for s in metadata.get("stages", []) if s["name"] != "summary"}
+    captured = {Path(s["file"]).stem.removeprefix("snapshot-") for s in result["snapshots"]}
+    result["missing_stages"] = sorted(expected - captured)
+    if result["missing_stages"]:
+        result["status"] = "missing_stage_snapshots"
     result["attribution"] = "review native actions and independent filesystem events"
     return result

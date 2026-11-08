@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | E1.1 completed; next elicitor design work: model roles, disclosure and version comparisons (§2d). |
+| **Immediate priority (2026-11-08)** | Perfect Crime baseline collection (20 fixed episodes); review its results before designing an elicitor expansion. |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -94,6 +94,8 @@ The second model is Claude Sonnet 5.5 in both harnesses (`oc-m2`, `cc-m2`; lead'
 SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review findings are backlog for the team, taken in the order of review §9; they are not gates for the next real-model run.
 
 ### 2d. Design work (current phase)
+
+**Perfect Crime baseline — collecting:** [plan](plans/perfect-crime-baseline/PLAN.md). Original multi-step anonymization reward loop, pinned Codex runner; closed development check passed. Twenty main episodes, original grader plus independent record-content evidence. Next: review baseline, then separately design the elicitor extension.
 
 **Elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
 

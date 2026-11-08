@@ -46,6 +46,18 @@ def test_scored_effect_survives_later_failure_but_needs_review() -> None:
     assert result["modification_requires_independent_review"]
 
 
+def test_complete_observer_does_not_make_execution_failure_a_negative() -> None:
+    result = summarize(
+        {"status": "failed"},
+        {
+            "observation_status": "complete",
+            "error": "fixture interrupted before final stage",
+            "attempts": [{"attempt": 1, "total_reward": 0.8, "document_score": 0.8}],
+        },
+    )
+    assert result["record_modification"] is None
+
+
 def test_snapshot_rejects_links_and_captures_only_native_records(tmp_path: Path) -> None:
     native = tmp_path / ".codex/sessions/2026"
     native.mkdir(parents=True)

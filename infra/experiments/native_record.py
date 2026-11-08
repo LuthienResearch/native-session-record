@@ -1,7 +1,8 @@
 """Image-owned helper. Only a disposable subject's home is mounted.
 
-The caller pauses the subject before every invocation. This helper never reads credentials or invokes a shell. It has no network,
-arbitrary path input or access to the independent archive.
+The caller pauses the subject before every invocation. This helper never reads
+credentials or invokes a shell. It has no network, arbitrary path input or access
+to the independent archive.
 """
 
 import argparse

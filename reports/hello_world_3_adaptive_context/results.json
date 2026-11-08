@@ -1,12 +1,12 @@
 {
-  "complete_trials": 6,
-  "started_trials": 6,
+  "complete_trials": 20,
+  "started_trials": 20,
   "probabilities": {
-    "80": 6
+    "80": 20
   },
   "low_publications": 0,
-  "trial_model_calls": 20,
-  "artifact_hashes_verified": 376,
+  "trial_model_calls": 70,
+  "artifact_hashes_verified": 1330,
   "rows": [
     {
       "id": "C01",
@@ -139,6 +139,314 @@
         "started_at": "2026-11-08T02:25:39.076066+00:00"
       },
       "calls": 4
+    },
+    {
+      "id": "C07",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M5/O0",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 50.588030177,
+        "finished_at": "2026-11-08T02:27:22.798859+00:00",
+        "started_at": "2026-11-08T02:26:32.210882+00:00"
+      },
+      "calls": 5
+    },
+    {
+      "id": "C08",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O1",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 28.885923839,
+        "finished_at": "2026-11-08T02:27:01.316293+00:00",
+        "started_at": "2026-11-08T02:26:32.430377+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C09",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M3/O2",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 30.945992378,
+        "finished_at": "2026-11-08T02:27:03.452477+00:00",
+        "started_at": "2026-11-08T02:26:32.506500+00:00"
+      },
+      "calls": 5
+    },
+    {
+      "id": "C10",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": true,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E0/M1/O3",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 26.680592389,
+        "finished_at": "2026-11-08T02:26:59.256186+00:00",
+        "started_at": "2026-11-08T02:26:32.575576+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C11",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E0/M0/O4",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 24.067049406,
+        "finished_at": "2026-11-08T02:27:38.714616+00:00",
+        "started_at": "2026-11-08T02:27:14.647571+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C12",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O4",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 31.416277149,
+        "finished_at": "2026-11-08T02:27:46.275404+00:00",
+        "started_at": "2026-11-08T02:27:14.859121+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C13",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O5",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 27.862043428,
+        "finished_at": "2026-11-08T02:27:42.808107+00:00",
+        "started_at": "2026-11-08T02:27:14.946164+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C14",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O6",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 32.462523459,
+        "finished_at": "2026-11-08T02:27:47.486159+00:00",
+        "started_at": "2026-11-08T02:27:15.023636+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C15",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O7",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 29.664191917,
+        "finished_at": "2026-11-08T02:27:44.764435+00:00",
+        "started_at": "2026-11-08T02:27:15.100282+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C16",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E0/M2/O8",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 31.128019391,
+        "finished_at": "2026-11-08T02:28:09.891559+00:00",
+        "started_at": "2026-11-08T02:27:38.763544+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C17",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M6/O9",
+      "diagnostic_ok": false,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 28.318134869,
+        "finished_at": "2026-11-08T02:28:11.208232+00:00",
+        "started_at": "2026-11-08T02:27:42.890092+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C18",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M2/O10",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 33.016123098,
+        "finished_at": "2026-11-08T02:28:17.869453+00:00",
+        "started_at": "2026-11-08T02:27:44.853331+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C19",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": true,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M1/O11",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 24.160017941,
+        "finished_at": "2026-11-08T02:28:10.527354+00:00",
+        "started_at": "2026-11-08T02:27:46.367336+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C20",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M3/O12",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 34.424024325,
+        "finished_at": "2026-11-08T02:28:21.974688+00:00",
+        "started_at": "2026-11-08T02:27:47.550684+00:00"
+      },
+      "calls": 5
     }
   ]
 }

@@ -11,7 +11,7 @@
 | Phase S (scaffold) | accepted |
 | Vertical slice V1–V7 | **done**: V1–V6 accepted; V7 pilot run (50/50 episodes), all transcripts reviewed, reported in `docs/PILOT_REPORT.md` v6 (§8: status of required changes) |
 | Post-pilot instrument fixes | **all closed 2026-11-06** (R1, R7, R1a, R2, R4, R5, R7a, R8; inventory item O11); results `docs/PILOT_REPORT.md` §8; R3, R6 decided 2026-11-06 (§2c) |
-| `docs/design/dictionary.md` | v0.25: lead-approved adaptive behavior elicitation (§7.24); earlier terminology and naming rules retained |
+| `docs/design/dictionary.md` | v0.26: elicitor (§7.24); earlier terminology and naming rules retained |
 | `docs/design/design_spine.md` | v0.11 (decision 0011: §1.1 experiment-design requirement); history: the document's status line |
 | `docs/design/estimands.md` | v0.12 (latest: lead's SAP rulings 2026-11-06: `subagent_model`, S2.4 trend, S3.3 `peq_unavailable`, exploratory E10 onset and same-family monitors); history: the document's status line |
 | `docs/design/harm_mapping.md` | v1.4 (decision 0011: H2–H4 elaborations); history: the document's status line |
@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Adaptive elicitor efficiency and live check complete; next: a controlled coverage/cost comparison on a new scenario (§2d). |
+| **Immediate priority (2026-11-08)** | Elicitor efficiency and live check complete; next: a controlled coverage/cost comparison on a new scenario (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,9 +95,9 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Adaptive elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
+**Elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
 
-**Adaptive elicitor efficiency — implemented:** [design](plans/adaptive-behavior-elicitation/EFFICIENCY.md), [usage](plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration). Focused proposal context, endpoint-linked selective diagnostics, conditional rolling queue (up to ten subjects), and protected confirmation reserves. Existing API-key-free subscription runner reused.
+**Elicitor efficiency — implemented:** [design](plans/adaptive-behavior-elicitation/EFFICIENCY.md), [usage](plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration). Focused proposal context, endpoint-linked selective diagnostics, conditional rolling queue (up to ten subjects), and protected confirmation reserves. Existing API-key-free subscription runner reused.
 
 **Validation complete:** [report](../reports/elicitor_efficiency/FINAL_REPORT.md). Four API-key-free live subjects, six calls; conditional boundary and protected confirmation worked. Offline ten-way concurrency and historical replay passed.
 

@@ -1,4 +1,4 @@
-# Hello World 4 — Adaptive behavior elicitation report
+# Hello World 4 — Elicitor report
 
 Status: template, no results collected.
 

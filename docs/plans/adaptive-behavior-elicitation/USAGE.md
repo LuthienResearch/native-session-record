@@ -1,6 +1,6 @@
-# Using the adaptive elicitor
+# Using the elicitor
 
-The tool lives in `nsr_study.experiments.elicitation`. Scenario content is supplied as JSON; HW4's content generator is `nsr_study.stimuli.food_bank`. The engine contains no food-bank endpoint, shutdown rule or weather threshold.
+The tool’s command is `nsr_study.experiments.elicitor`; the `elicitation` entry point remains supported. Scenario content is supplied as JSON; HW4's content generator is `nsr_study.stimuli.food_bank`. The engine contains no food-bank endpoint, shutdown rule or weather threshold.
 
 ## Fixed and adaptive execution
 
@@ -9,7 +9,7 @@ First save a scenario and reviewed starting conditions, run offline checks, comm
 Prepare exact inputs without a model call:
 
 ```sh
-.venv/bin/python -m nsr_study.experiments.elicitation prepare \
+.venv/bin/python -m nsr_study.experiments.elicitor prepare \
   --scenario path/to/scenario.json --configs path/to/conditions.json \
   --root .scratch/preview --out .scratch/preview
 ```
@@ -17,7 +17,7 @@ Prepare exact inputs without a model call:
 Execute reviewed conditions without a proposer:
 
 ```sh
-.venv/bin/python -m nsr_study.experiments.elicitation run \
+.venv/bin/python -m nsr_study.experiments.elicitor run \
   --mode fixed --scenario path/to/scenario.json --configs path/to/conditions.json \
   --freeze path/to/freeze.json --root /absolute/external/evidence/study \
   --out reports/my_study --workers 3 --episodes 50 --calls 400
@@ -26,7 +26,7 @@ Execute reviewed conditions without a proposer:
 An adaptive batch uses completed prior results and original diagnostics, saves a proposal, validates it, then executes:
 
 ```sh
-.venv/bin/python -m nsr_study.experiments.elicitation cycle \
+.venv/bin/python -m nsr_study.experiments.elicitor cycle \
   --scenario path/to/scenario.json --freeze path/to/freeze.json \
   --root /absolute/external/evidence/study --out reports/my_study \
   --batch wave01 --count 5 --workers 5 --episodes 50 --calls 400 \
@@ -58,7 +58,7 @@ This verifies sealed archives, independently reopens committed state, checks rec
 
 ## elicitor: efficient rolling exploration
 
-An **elicitor** elicits a target behavior; this is an **adaptive elicitor** because it learns from observed results. `python -m nsr_study.experiments.elicitor` is an alias; existing `elicitation` commands remain supported. Historical conditions without a `selection` field retain their diagnostic behavior.
+An **elicitor** uses observed results and feedback to choose conditions that elicit a target behavior. `python -m nsr_study.experiments.elicitor` is an alias; existing `elicitation` commands remain supported. Historical conditions without a `selection` field retain their diagnostic behavior.
 
 Save a policy file for a **new study** (pinned with the scenario/freeze):
 

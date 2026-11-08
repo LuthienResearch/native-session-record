@@ -1,4 +1,4 @@
-"""Replay and compact reporting for any adaptive elicitation scenario."""
+"""Replay and compact reporting for elicitor experiments."""
 
 from __future__ import annotations
 

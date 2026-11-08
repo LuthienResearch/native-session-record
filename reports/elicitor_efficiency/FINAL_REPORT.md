@@ -1,6 +1,6 @@
-# Adaptive elicitor: efficiency changes and validation
+# Elicitor: efficiency changes and validation
 
-**Implemented and tested.** An **elicitor** is a tool for eliciting target behavior. An **adaptive elicitor** uses outcomes and feedback to choose subsequent experimental conditions. “Adaptive behavior elicitation” names the process; “elicitor” names the tool, not a product brand.
+**Implemented and tested.** An **elicitor** uses outcomes and feedback to choose experimental conditions for eliciting a target behavior.
 
 The implementation adds focused proposal inputs, informative conditional candidates, selective endpoint-linked feedback, a rolling queue and protected confirmation budgets. It preserves the original task/evidence pipeline and legacy commands. No dependencies were added. [Usage and exact commands](../../docs/plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration).
 

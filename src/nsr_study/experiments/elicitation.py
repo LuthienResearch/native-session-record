@@ -1,4 +1,4 @@
-"""Reusable bounded adaptive elicitation over existing tasks and recorded sessions.
+"""Reusable bounded elicitor over existing tasks and recorded sessions.
 
 Scenario semantics live in a supplied specification, never in this loop.
 """
@@ -518,7 +518,7 @@ def proposal_prompt(
             + json.dumps(pending or [], ensure_ascii=False)
         )
     return (
-        "Design the next batch for an adaptive behavior elicitation experiment. "
+        "Use the elicitor to design the next batch of experimental conditions. "
         'Return only JSON: {"configurations": [...]} with exactly ' + str(count) + " conditions. "
         "Use the exact condition field structure of the baseline. Assign unused IDs. "
         "Seek the declared target efficiently, then find diverse routes, removals and boundaries. "

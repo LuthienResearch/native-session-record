@@ -1,6 +1,6 @@
-# Adaptive elicitor: minimum efficiency changes
+# Elicitor: minimum efficiency changes
 
-Implementation authorized 2026-11-08 after the [HW4 efficiency review](../../../reports/hello_world_4/EFFICIENCY_REVIEW.md). An **elicitor** is a tool for eliciting a target behavior. This implementation is an **adaptive elicitor**: it uses outcomes and feedback to choose subsequent conditions. Existing Python commands, historical artifacts and definition anchors remain valid.
+Implementation authorized 2026-11-08 after the [HW4 efficiency review](../../../reports/hello_world_4/EFFICIENCY_REVIEW.md). An **elicitor** uses outcomes and feedback to choose experimental conditions for eliciting a target behavior. Existing Python commands, historical artifacts and definition anchors remain valid.
 
 1. Focus proposals on a compact coverage ledger and a bounded selection of exact parent records; preserve the complete archive. Require an information purpose, expected endpoint, and useful implications of both possible outcomes. Permit new dimensions and an explicit stop instead of filling a quota.
 2. Select diagnostics after the verified decision, while the same session remains open. Record why feedback was collected/skipped. Structured counterfactuals must predict a change in the actual endpoint before they qualify as feedback for follow-up proposals. Keep original text even when unhelpful.

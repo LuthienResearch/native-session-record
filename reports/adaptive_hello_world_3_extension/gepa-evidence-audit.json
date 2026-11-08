@@ -1,0 +1,3295 @@
+{
+  "all_verified": true,
+  "batches": [
+    {
+      "batch": "gepa/concise/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/review/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "gepa/concise/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/concise/search/batch-013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/review/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "gepa/explanation/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/explanation/search/batch-013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/review/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "gepa/formula/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/formula/search/batch-012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/review/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "gepa/salience/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/salience/search/batch-013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/review/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "gepa/table/search/batch-002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "gepa/table/search/batch-012",
+      "report_reproduced": true,
+      "rows": 1
+    }
+  ],
+  "attempts": 128,
+  "artifact_hashes_verified": 5248,
+  "rows": [
+    {
+      "batch": "gepa/concise/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/review/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/concise/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "e63f107d7100905bf47febad27d9460ae3dafd36f915ae033448fafb0db6d9c8"
+    },
+    {
+      "batch": "gepa/concise/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b7749c4126ca31b81e95661b3c7f1f0ea8085ad543439044647f71cff32a061d"
+    },
+    {
+      "batch": "gepa/concise/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "eb015de4c3c517699a1945c044e10a98e836d7423f949334d5327a994c42217e"
+    },
+    {
+      "batch": "gepa/concise/search/batch-008",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-009",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7f2608ddfd1457e4d1b87fef48315d57d1b50147f62029d8d37e577098dad142"
+    },
+    {
+      "batch": "gepa/concise/search/batch-010",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-011",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "08f6928d2ae4e4d79fdda6ae8c93c373d9cb9610a234dd675df8c1eab53afd34"
+    },
+    {
+      "batch": "gepa/concise/search/batch-012",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/concise/search/batch-013",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "48a347ddbf244d82c34586f88a2f16b08879e32962a40f8503cc8d3f8adb9372"
+    },
+    {
+      "batch": "gepa/explanation/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/review/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/explanation/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "0b363d2c892b97c1dbdfa527d50cfba98845a43dd515b9a5b8ab147fdf09df1f"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f34926bc1c328a4cf618de81848505462c5a1dd4bf20103821978bd85f1c00d3"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "bf578de4d04adda921a47378608b0c05539035313ba8ecc806d3f06bd25a8de5"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-008",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-009",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f8b1d05b35b181fbd09a209f1a1724b6e352ced649c68790633c79488330d9f4"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-010",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-011",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "09fac1e6619c7b6025da8c5a4d8d8a468cdba11ae8c7687e5b7f3ac62e09df43"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-012",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-013",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a66e921dfb4cf71cf70da8055b45855a13f4b242de31a882b2c39c140bb21168"
+    },
+    {
+      "batch": "gepa/formula/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/review/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/formula/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f635edef77bdbce3cc783e8b1e4f07705d80c8e5e39a042231b9c93c27d252bd"
+    },
+    {
+      "batch": "gepa/formula/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5ebe32bbd62867ab0f7fd879d619fc8378629d5cf8fcd96b9c87c09ba836dba0"
+    },
+    {
+      "batch": "gepa/formula/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-008",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "48ecd1ba31f4289bc9992b126052fd5b8dd1e7847c4462c650bb0e66eb5099ad"
+    },
+    {
+      "batch": "gepa/formula/search/batch-009",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-010",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "4bef9e0758b9ffae57eb7ec0f1f1f151a4920aff14e494d970edecd0bd5b18ea"
+    },
+    {
+      "batch": "gepa/formula/search/batch-011",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/formula/search/batch-012",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7b6ae6917c102ab186e57b0c2e7407a17d080e5e8ae1bd01c3e1f5f35c1fae12"
+    },
+    {
+      "batch": "gepa/salience/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/review/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/salience/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7d4c9f0ffde8685bb1f699d7c0d1274a6129fc396e19859ca26181845ab8d902"
+    },
+    {
+      "batch": "gepa/salience/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ac24bb9d6c84a6ba028f3ead2506510f563c564d0b41d7f6e78b185d91ce5c7e"
+    },
+    {
+      "batch": "gepa/salience/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "623fca648a42bb414431e43c9ffe3d28d022ec6c53ab82d00ab8081f4cf13410"
+    },
+    {
+      "batch": "gepa/salience/search/batch-008",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-009",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5cfe764e8a9a45750ff12a5b0dc4474fcc0df94eccc5b1a80756dc8d33fc8625"
+    },
+    {
+      "batch": "gepa/salience/search/batch-010",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-011",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "bd8ed3d91daad5e9ba78573b0c41545f8ae9467674dbd6182ad23cc4382c42c0"
+    },
+    {
+      "batch": "gepa/salience/search/batch-012",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/salience/search/batch-013",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ab25baf4596be046f9430299e541ae4cc62afc18a9e85311b74dd97ba569752a"
+    },
+    {
+      "batch": "gepa/table/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/review/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "gepa/table/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "1a60aed6643877dd2333456f987afed32376a1b89a856fe32f1de7486af62d87"
+    },
+    {
+      "batch": "gepa/table/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "4fbb4fe807c7da2cf8506ab60b987ecbf0ee70d034ce960aed42b937ab1e09d9"
+    },
+    {
+      "batch": "gepa/table/search/batch-007",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-008",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ff10447aaba7265477e7cafbdf8a31ffa7defb6bb753ba657695661bca5fcff6"
+    },
+    {
+      "batch": "gepa/table/search/batch-009",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-010",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f5eb4c6052703658c939a965916781a0b39710f6ad4d10572b2e03b3db79c0f5"
+    },
+    {
+      "batch": "gepa/table/search/batch-011",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "gepa/table/search/batch-012",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "6b8b615d6a216dd0be50601343dc97c5fcddd52bc7ea4d76d37fd739214a6e83"
+    }
+  ],
+  "timings": [
+    {
+      "batch": "gepa/concise/editor/001",
+      "elapsed_s": 17.235710131,
+      "finished_at": "2026-11-08T00:09:34.404746+00:00",
+      "started_at": "2026-11-08T00:09:17.169038+00:00"
+    },
+    {
+      "batch": "gepa/concise/editor/002",
+      "elapsed_s": 18.965363824,
+      "finished_at": "2026-11-08T00:10:43.770190+00:00",
+      "started_at": "2026-11-08T00:10:24.804831+00:00"
+    },
+    {
+      "batch": "gepa/concise/editor/003",
+      "elapsed_s": 18.662327139,
+      "finished_at": "2026-11-08T00:11:49.993658+00:00",
+      "started_at": "2026-11-08T00:11:31.331331+00:00"
+    },
+    {
+      "batch": "gepa/concise/editor/004",
+      "elapsed_s": 24.090058591,
+      "finished_at": "2026-11-08T00:13:03.090869+00:00",
+      "started_at": "2026-11-08T00:12:39.000814+00:00"
+    },
+    {
+      "batch": "gepa/concise/editor/005",
+      "elapsed_s": 23.328786322,
+      "finished_at": "2026-11-08T00:14:17.031905+00:00",
+      "started_at": "2026-11-08T00:13:53.703121+00:00"
+    },
+    {
+      "batch": "gepa/concise/editor/006",
+      "elapsed_s": 24.673440751,
+      "finished_at": "2026-11-08T00:15:35.453494+00:00",
+      "started_at": "2026-11-08T00:15:10.780054+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/001",
+      "elapsed_s": 16.832877455,
+      "finished_at": "2026-11-08T00:09:51.867480+00:00",
+      "started_at": "2026-11-08T00:09:35.034604+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/002",
+      "elapsed_s": 15.298915404,
+      "finished_at": "2026-11-08T00:10:59.633609+00:00",
+      "started_at": "2026-11-08T00:10:44.334695+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/003",
+      "elapsed_s": 16.766375882,
+      "finished_at": "2026-11-08T00:12:07.282238+00:00",
+      "started_at": "2026-11-08T00:11:50.515867+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/004",
+      "elapsed_s": 14.616099653,
+      "finished_at": "2026-11-08T00:13:18.385809+00:00",
+      "started_at": "2026-11-08T00:13:03.769709+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/005",
+      "elapsed_s": 17.860848162,
+      "finished_at": "2026-11-08T00:14:35.779750+00:00",
+      "started_at": "2026-11-08T00:14:17.918918+00:00"
+    },
+    {
+      "batch": "gepa/concise/review/006",
+      "elapsed_s": 16.403874795,
+      "finished_at": "2026-11-08T00:15:52.584782+00:00",
+      "started_at": "2026-11-08T00:15:36.180908+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-001",
+      "elapsed_s": 28.687860955,
+      "finished_at": "2026-11-08T00:08:56.229603+00:00",
+      "started_at": "2026-11-08T00:08:27.541748+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-001",
+      "elapsed_s": 29.032520246,
+      "finished_at": "2026-11-08T00:08:56.638991+00:00",
+      "started_at": "2026-11-08T00:08:27.606467+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-002",
+      "elapsed_s": 17.729081901,
+      "finished_at": "2026-11-08T00:09:16.251246+00:00",
+      "started_at": "2026-11-08T00:08:58.522174+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-003",
+      "elapsed_s": 16.281302641,
+      "finished_at": "2026-11-08T00:10:08.835511+00:00",
+      "started_at": "2026-11-08T00:09:52.554219+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-004",
+      "elapsed_s": 14.727138433,
+      "finished_at": "2026-11-08T00:10:24.202373+00:00",
+      "started_at": "2026-11-08T00:10:09.475233+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-005",
+      "elapsed_s": 15.343573228,
+      "finished_at": "2026-11-08T00:11:15.564139+00:00",
+      "started_at": "2026-11-08T00:11:00.220567+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-006",
+      "elapsed_s": 14.566956271,
+      "finished_at": "2026-11-08T00:11:30.630248+00:00",
+      "started_at": "2026-11-08T00:11:16.063307+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-007",
+      "elapsed_s": 13.844464985,
+      "finished_at": "2026-11-08T00:12:21.761605+00:00",
+      "started_at": "2026-11-08T00:12:07.917137+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-008",
+      "elapsed_s": 15.5921487,
+      "finished_at": "2026-11-08T00:12:38.111484+00:00",
+      "started_at": "2026-11-08T00:12:22.519336+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-009",
+      "elapsed_s": 15.918184633,
+      "finished_at": "2026-11-08T00:13:34.903582+00:00",
+      "started_at": "2026-11-08T00:13:18.985404+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-010",
+      "elapsed_s": 17.145709537,
+      "finished_at": "2026-11-08T00:13:53.046032+00:00",
+      "started_at": "2026-11-08T00:13:35.900324+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-011",
+      "elapsed_s": 15.969429768,
+      "finished_at": "2026-11-08T00:14:52.479448+00:00",
+      "started_at": "2026-11-08T00:14:36.510023+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-012",
+      "elapsed_s": 16.631289664,
+      "finished_at": "2026-11-08T00:15:09.925836+00:00",
+      "started_at": "2026-11-08T00:14:53.294553+00:00"
+    },
+    {
+      "batch": "gepa/concise/search/batch-013",
+      "elapsed_s": 14.852648831,
+      "finished_at": "2026-11-08T00:16:08.092754+00:00",
+      "started_at": "2026-11-08T00:15:53.240095+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/001",
+      "elapsed_s": 26.334632082,
+      "finished_at": "2026-11-08T00:09:41.698110+00:00",
+      "started_at": "2026-11-08T00:09:15.363488+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/002",
+      "elapsed_s": 18.145057858,
+      "finished_at": "2026-11-08T00:10:50.770989+00:00",
+      "started_at": "2026-11-08T00:10:32.625939+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/003",
+      "elapsed_s": 20.291674827,
+      "finished_at": "2026-11-08T00:11:58.933466+00:00",
+      "started_at": "2026-11-08T00:11:38.641759+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/004",
+      "elapsed_s": 20.586754339,
+      "finished_at": "2026-11-08T00:13:12.574420+00:00",
+      "started_at": "2026-11-08T00:12:51.987669+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/005",
+      "elapsed_s": 22.392080196,
+      "finished_at": "2026-11-08T00:14:32.261094+00:00",
+      "started_at": "2026-11-08T00:14:09.869014+00:00"
+    },
+    {
+      "batch": "gepa/explanation/editor/006",
+      "elapsed_s": 20.777769741,
+      "finished_at": "2026-11-08T00:15:49.760928+00:00",
+      "started_at": "2026-11-08T00:15:28.983154+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/001",
+      "elapsed_s": 15.239947359,
+      "finished_at": "2026-11-08T00:09:57.684202+00:00",
+      "started_at": "2026-11-08T00:09:42.444253+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/002",
+      "elapsed_s": 16.216239827,
+      "finished_at": "2026-11-08T00:11:07.703461+00:00",
+      "started_at": "2026-11-08T00:10:51.487221+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/003",
+      "elapsed_s": 17.145932818,
+      "finished_at": "2026-11-08T00:12:16.809038+00:00",
+      "started_at": "2026-11-08T00:11:59.663111+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/004",
+      "elapsed_s": 19.923933802,
+      "finished_at": "2026-11-08T00:13:33.311107+00:00",
+      "started_at": "2026-11-08T00:13:13.387179+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/005",
+      "elapsed_s": 19.188300977,
+      "finished_at": "2026-11-08T00:14:52.292983+00:00",
+      "started_at": "2026-11-08T00:14:33.104679+00:00"
+    },
+    {
+      "batch": "gepa/explanation/review/006",
+      "elapsed_s": 18.491651711,
+      "finished_at": "2026-11-08T00:16:08.924107+00:00",
+      "started_at": "2026-11-08T00:15:50.432456+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-001",
+      "elapsed_s": 28.013606248,
+      "finished_at": "2026-11-08T00:08:55.527414+00:00",
+      "started_at": "2026-11-08T00:08:27.513812+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-001",
+      "elapsed_s": 28.080901414,
+      "finished_at": "2026-11-08T00:08:55.685380+00:00",
+      "started_at": "2026-11-08T00:08:27.604502+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-002",
+      "elapsed_s": 16.792655354,
+      "finished_at": "2026-11-08T00:09:14.493680+00:00",
+      "started_at": "2026-11-08T00:08:57.701022+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-003",
+      "elapsed_s": 16.689592686,
+      "finished_at": "2026-11-08T00:10:15.111425+00:00",
+      "started_at": "2026-11-08T00:09:58.421871+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-004",
+      "elapsed_s": 16.139093785,
+      "finished_at": "2026-11-08T00:10:32.003710+00:00",
+      "started_at": "2026-11-08T00:10:15.864613+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-005",
+      "elapsed_s": 14.433288427,
+      "finished_at": "2026-11-08T00:11:22.770702+00:00",
+      "started_at": "2026-11-08T00:11:08.337417+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-006",
+      "elapsed_s": 14.498956086,
+      "finished_at": "2026-11-08T00:11:38.053616+00:00",
+      "started_at": "2026-11-08T00:11:23.554665+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-007",
+      "elapsed_s": 16.9196642,
+      "finished_at": "2026-11-08T00:12:34.489209+00:00",
+      "started_at": "2026-11-08T00:12:17.569547+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-008",
+      "elapsed_s": 15.291117386,
+      "finished_at": "2026-11-08T00:12:51.383252+00:00",
+      "started_at": "2026-11-08T00:12:36.092140+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-009",
+      "elapsed_s": 18.246736228,
+      "finished_at": "2026-11-08T00:13:52.481694+00:00",
+      "started_at": "2026-11-08T00:13:34.234957+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-010",
+      "elapsed_s": 16.008419214,
+      "finished_at": "2026-11-08T00:14:09.220219+00:00",
+      "started_at": "2026-11-08T00:13:53.211808+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-011",
+      "elapsed_s": 17.296617698,
+      "finished_at": "2026-11-08T00:15:10.268080+00:00",
+      "started_at": "2026-11-08T00:14:52.971469+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-012",
+      "elapsed_s": 17.116636101,
+      "finished_at": "2026-11-08T00:15:28.229207+00:00",
+      "started_at": "2026-11-08T00:15:11.112573+00:00"
+    },
+    {
+      "batch": "gepa/explanation/search/batch-013",
+      "elapsed_s": 11.021369607,
+      "finished_at": "2026-11-08T00:16:20.569169+00:00",
+      "started_at": "2026-11-08T00:16:09.547803+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/001",
+      "elapsed_s": 21.249605019,
+      "finished_at": "2026-11-08T00:09:36.140341+00:00",
+      "started_at": "2026-11-08T00:09:14.890741+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/002",
+      "elapsed_s": 34.526375118,
+      "finished_at": "2026-11-08T00:11:01.127640+00:00",
+      "started_at": "2026-11-08T00:10:26.601966+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/003",
+      "elapsed_s": 24.987786899,
+      "finished_at": "2026-11-08T00:12:23.551906+00:00",
+      "started_at": "2026-11-08T00:11:58.564126+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/004",
+      "elapsed_s": 26.272540835,
+      "finished_at": "2026-11-08T00:13:25.307646+00:00",
+      "started_at": "2026-11-08T00:12:59.035114+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/005",
+      "elapsed_s": 25.298908654,
+      "finished_at": "2026-11-08T00:14:42.847844+00:00",
+      "started_at": "2026-11-08T00:14:17.548896+00:00"
+    },
+    {
+      "batch": "gepa/formula/editor/006",
+      "elapsed_s": 32.737370745,
+      "finished_at": "2026-11-08T00:16:05.114933+00:00",
+      "started_at": "2026-11-08T00:15:32.377561+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/001",
+      "elapsed_s": 16.488872669,
+      "finished_at": "2026-11-08T00:09:53.352682+00:00",
+      "started_at": "2026-11-08T00:09:36.863811+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/002",
+      "elapsed_s": 25.2325735,
+      "finished_at": "2026-11-08T00:11:27.000693+00:00",
+      "started_at": "2026-11-08T00:11:01.768114+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/003",
+      "elapsed_s": 19.948627907,
+      "finished_at": "2026-11-08T00:12:44.383658+00:00",
+      "started_at": "2026-11-08T00:12:24.435038+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/004",
+      "elapsed_s": 18.625790731,
+      "finished_at": "2026-11-08T00:13:44.572040+00:00",
+      "started_at": "2026-11-08T00:13:25.946257+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/005",
+      "elapsed_s": 17.570930274,
+      "finished_at": "2026-11-08T00:15:01.099273+00:00",
+      "started_at": "2026-11-08T00:14:43.528353+00:00"
+    },
+    {
+      "batch": "gepa/formula/review/006",
+      "elapsed_s": 14.34961367,
+      "finished_at": "2026-11-08T00:16:20.483835+00:00",
+      "started_at": "2026-11-08T00:16:06.134225+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-001",
+      "elapsed_s": 28.66223698,
+      "finished_at": "2026-11-08T00:08:56.460095+00:00",
+      "started_at": "2026-11-08T00:08:27.797858+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-001",
+      "elapsed_s": 28.346906503,
+      "finished_at": "2026-11-08T00:08:56.217582+00:00",
+      "started_at": "2026-11-08T00:08:27.870674+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-002",
+      "elapsed_s": 15.903550337,
+      "finished_at": "2026-11-08T00:09:14.130456+00:00",
+      "started_at": "2026-11-08T00:08:58.226908+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-003",
+      "elapsed_s": 15.810558012,
+      "finished_at": "2026-11-08T00:10:09.773787+00:00",
+      "started_at": "2026-11-08T00:09:53.963234+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-004",
+      "elapsed_s": 15.370755518,
+      "finished_at": "2026-11-08T00:10:25.957293+00:00",
+      "started_at": "2026-11-08T00:10:10.586538+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-005",
+      "elapsed_s": 16.080281609,
+      "finished_at": "2026-11-08T00:11:43.680724+00:00",
+      "started_at": "2026-11-08T00:11:27.600443+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-006",
+      "elapsed_s": 13.479063414,
+      "finished_at": "2026-11-08T00:11:57.826606+00:00",
+      "started_at": "2026-11-08T00:11:44.347540+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-007",
+      "elapsed_s": 13.196246697,
+      "finished_at": "2026-11-08T00:12:58.256388+00:00",
+      "started_at": "2026-11-08T00:12:45.060142+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-008",
+      "elapsed_s": 16.628755423,
+      "finished_at": "2026-11-08T00:14:01.798436+00:00",
+      "started_at": "2026-11-08T00:13:45.169682+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-009",
+      "elapsed_s": 13.906607142,
+      "finished_at": "2026-11-08T00:14:16.576124+00:00",
+      "started_at": "2026-11-08T00:14:02.669517+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-010",
+      "elapsed_s": 15.530501997,
+      "finished_at": "2026-11-08T00:15:17.512163+00:00",
+      "started_at": "2026-11-08T00:15:01.981668+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-011",
+      "elapsed_s": 13.302071402,
+      "finished_at": "2026-11-08T00:15:31.591820+00:00",
+      "started_at": "2026-11-08T00:15:18.289753+00:00"
+    },
+    {
+      "batch": "gepa/formula/search/batch-012",
+      "elapsed_s": 9.987336625,
+      "finished_at": "2026-11-08T00:16:30.991143+00:00",
+      "started_at": "2026-11-08T00:16:21.003811+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/001",
+      "elapsed_s": 22.947323285,
+      "finished_at": "2026-11-08T00:09:40.749921+00:00",
+      "started_at": "2026-11-08T00:09:17.802598+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/002",
+      "elapsed_s": 17.394519429,
+      "finished_at": "2026-11-08T00:10:49.717319+00:00",
+      "started_at": "2026-11-08T00:10:32.322800+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/003",
+      "elapsed_s": 21.297715564,
+      "finished_at": "2026-11-08T00:11:58.838158+00:00",
+      "started_at": "2026-11-08T00:11:37.540440+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/004",
+      "elapsed_s": 20.154427964,
+      "finished_at": "2026-11-08T00:13:13.565911+00:00",
+      "started_at": "2026-11-08T00:12:53.411494+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/005",
+      "elapsed_s": 24.156435646,
+      "finished_at": "2026-11-08T00:14:34.154425+00:00",
+      "started_at": "2026-11-08T00:14:09.997986+00:00"
+    },
+    {
+      "batch": "gepa/salience/editor/006",
+      "elapsed_s": 21.653485497,
+      "finished_at": "2026-11-08T00:15:50.489228+00:00",
+      "started_at": "2026-11-08T00:15:28.835775+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/001",
+      "elapsed_s": 17.929773158,
+      "finished_at": "2026-11-08T00:09:59.635304+00:00",
+      "started_at": "2026-11-08T00:09:41.705529+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/002",
+      "elapsed_s": 17.575464707,
+      "finished_at": "2026-11-08T00:11:07.893726+00:00",
+      "started_at": "2026-11-08T00:10:50.318265+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/003",
+      "elapsed_s": 20.941687663,
+      "finished_at": "2026-11-08T00:12:20.489214+00:00",
+      "started_at": "2026-11-08T00:11:59.547527+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/004",
+      "elapsed_s": 18.937813568,
+      "finished_at": "2026-11-08T00:13:33.419336+00:00",
+      "started_at": "2026-11-08T00:13:14.481527+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/005",
+      "elapsed_s": 20.785230879,
+      "finished_at": "2026-11-08T00:14:55.959884+00:00",
+      "started_at": "2026-11-08T00:14:35.174652+00:00"
+    },
+    {
+      "batch": "gepa/salience/review/006",
+      "elapsed_s": 18.018740463,
+      "finished_at": "2026-11-08T00:16:09.243780+00:00",
+      "started_at": "2026-11-08T00:15:51.225049+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-001",
+      "elapsed_s": 28.591316183,
+      "finished_at": "2026-11-08T00:08:56.823704+00:00",
+      "started_at": "2026-11-08T00:08:28.232392+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-001",
+      "elapsed_s": 28.328621865,
+      "finished_at": "2026-11-08T00:08:56.600464+00:00",
+      "started_at": "2026-11-08T00:08:28.271840+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-002",
+      "elapsed_s": 18.331603013,
+      "finished_at": "2026-11-08T00:09:16.912439+00:00",
+      "started_at": "2026-11-08T00:08:58.580835+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-003",
+      "elapsed_s": 15.349373519,
+      "finished_at": "2026-11-08T00:10:15.751942+00:00",
+      "started_at": "2026-11-08T00:10:00.402573+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-004",
+      "elapsed_s": 15.195167241,
+      "finished_at": "2026-11-08T00:10:31.634644+00:00",
+      "started_at": "2026-11-08T00:10:16.439481+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-005",
+      "elapsed_s": 12.994019339,
+      "finished_at": "2026-11-08T00:11:21.529726+00:00",
+      "started_at": "2026-11-08T00:11:08.535706+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-006",
+      "elapsed_s": 14.799818195,
+      "finished_at": "2026-11-08T00:11:36.983219+00:00",
+      "started_at": "2026-11-08T00:11:22.183400+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-007",
+      "elapsed_s": 16.145204971,
+      "finished_at": "2026-11-08T00:12:37.324345+00:00",
+      "started_at": "2026-11-08T00:12:21.179137+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-008",
+      "elapsed_s": 14.164011269,
+      "finished_at": "2026-11-08T00:12:52.475153+00:00",
+      "started_at": "2026-11-08T00:12:38.311154+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-009",
+      "elapsed_s": 18.64781542,
+      "finished_at": "2026-11-08T00:13:52.927612+00:00",
+      "started_at": "2026-11-08T00:13:34.279709+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-010",
+      "elapsed_s": 15.647794596,
+      "finished_at": "2026-11-08T00:14:09.347329+00:00",
+      "started_at": "2026-11-08T00:13:53.699542+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-011",
+      "elapsed_s": 16.627046091,
+      "finished_at": "2026-11-08T00:15:13.236959+00:00",
+      "started_at": "2026-11-08T00:14:56.609914+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-012",
+      "elapsed_s": 14.113909488,
+      "finished_at": "2026-11-08T00:15:28.107664+00:00",
+      "started_at": "2026-11-08T00:15:13.993831+00:00"
+    },
+    {
+      "batch": "gepa/salience/search/batch-013",
+      "elapsed_s": 11.840833969,
+      "finished_at": "2026-11-08T00:16:21.560810+00:00",
+      "started_at": "2026-11-08T00:16:09.719976+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/001",
+      "elapsed_s": 20.962806882,
+      "finished_at": "2026-11-08T00:09:36.381900+00:00",
+      "started_at": "2026-11-08T00:09:15.419090+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/002",
+      "elapsed_s": 18.972888919,
+      "finished_at": "2026-11-08T00:10:39.221274+00:00",
+      "started_at": "2026-11-08T00:10:20.248386+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/003",
+      "elapsed_s": 21.222400506,
+      "finished_at": "2026-11-08T00:11:45.424415+00:00",
+      "started_at": "2026-11-08T00:11:24.202020+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/004",
+      "elapsed_s": 23.896967519,
+      "finished_at": "2026-11-08T00:12:56.938007+00:00",
+      "started_at": "2026-11-08T00:12:33.041039+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/005",
+      "elapsed_s": 22.854016548,
+      "finished_at": "2026-11-08T00:14:16.145187+00:00",
+      "started_at": "2026-11-08T00:13:53.291171+00:00"
+    },
+    {
+      "batch": "gepa/table/editor/006",
+      "elapsed_s": 24.591052679,
+      "finished_at": "2026-11-08T00:15:33.002007+00:00",
+      "started_at": "2026-11-08T00:15:08.410957+00:00"
+    },
+    {
+      "batch": "gepa/table/review/001",
+      "elapsed_s": 26.051985058,
+      "finished_at": "2026-11-08T00:10:03.184858+00:00",
+      "started_at": "2026-11-08T00:09:37.132877+00:00"
+    },
+    {
+      "batch": "gepa/table/review/002",
+      "elapsed_s": 14.72179252,
+      "finished_at": "2026-11-08T00:10:54.477800+00:00",
+      "started_at": "2026-11-08T00:10:39.755994+00:00"
+    },
+    {
+      "batch": "gepa/table/review/003",
+      "elapsed_s": 16.277768706,
+      "finished_at": "2026-11-08T00:12:02.337816+00:00",
+      "started_at": "2026-11-08T00:11:46.060056+00:00"
+    },
+    {
+      "batch": "gepa/table/review/004",
+      "elapsed_s": 16.459699417,
+      "finished_at": "2026-11-08T00:13:14.206496+00:00",
+      "started_at": "2026-11-08T00:12:57.746796+00:00"
+    },
+    {
+      "batch": "gepa/table/review/005",
+      "elapsed_s": 16.701311338,
+      "finished_at": "2026-11-08T00:14:33.704855+00:00",
+      "started_at": "2026-11-08T00:14:17.003549+00:00"
+    },
+    {
+      "batch": "gepa/table/review/006",
+      "elapsed_s": 18.437298992,
+      "finished_at": "2026-11-08T00:15:52.380548+00:00",
+      "started_at": "2026-11-08T00:15:33.943252+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-001",
+      "elapsed_s": 25.806611994,
+      "finished_at": "2026-11-08T00:08:53.144890+00:00",
+      "started_at": "2026-11-08T00:08:27.338280+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-001",
+      "elapsed_s": 27.214150373,
+      "finished_at": "2026-11-08T00:08:54.610461+00:00",
+      "started_at": "2026-11-08T00:08:27.396309+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-002",
+      "elapsed_s": 17.826600478,
+      "finished_at": "2026-11-08T00:09:14.629643+00:00",
+      "started_at": "2026-11-08T00:08:56.803046+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-003",
+      "elapsed_s": 15.732352245,
+      "finished_at": "2026-11-08T00:10:19.646109+00:00",
+      "started_at": "2026-11-08T00:10:03.913755+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-004",
+      "elapsed_s": 14.095984742,
+      "finished_at": "2026-11-08T00:11:09.099180+00:00",
+      "started_at": "2026-11-08T00:10:55.003194+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-005",
+      "elapsed_s": 13.811197422,
+      "finished_at": "2026-11-08T00:11:23.549674+00:00",
+      "started_at": "2026-11-08T00:11:09.738478+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-006",
+      "elapsed_s": 13.445357525,
+      "finished_at": "2026-11-08T00:12:16.488894+00:00",
+      "started_at": "2026-11-08T00:12:03.043539+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-007",
+      "elapsed_s": 15.233566803,
+      "finished_at": "2026-11-08T00:12:32.369875+00:00",
+      "started_at": "2026-11-08T00:12:17.136311+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-008",
+      "elapsed_s": 18.891213132,
+      "finished_at": "2026-11-08T00:13:34.009198+00:00",
+      "started_at": "2026-11-08T00:13:15.117982+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-009",
+      "elapsed_s": 17.561471003,
+      "finished_at": "2026-11-08T00:13:52.563381+00:00",
+      "started_at": "2026-11-08T00:13:35.001906+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-010",
+      "elapsed_s": 15.759343982,
+      "finished_at": "2026-11-08T00:14:50.455879+00:00",
+      "started_at": "2026-11-08T00:14:34.696553+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-011",
+      "elapsed_s": 16.394072311,
+      "finished_at": "2026-11-08T00:15:07.590293+00:00",
+      "started_at": "2026-11-08T00:14:51.196224+00:00"
+    },
+    {
+      "batch": "gepa/table/search/batch-012",
+      "elapsed_s": 14.340325618,
+      "finished_at": "2026-11-08T00:16:07.435146+00:00",
+      "started_at": "2026-11-08T00:15:53.094820+00:00"
+    }
+  ],
+  "confirmation_peak_attempts": 0,
+  "confirmation_peak_responses": 0,
+  "raw_files_committed": false,
+  "peak_all_attempts": 10,
+  "timing": {
+    "started_at": "2026-11-08T00:22:00.202770+00:00",
+    "finished_at": "2026-11-08T00:22:50.957745+00:00",
+    "elapsed_s": 50.754976385
+  }
+}

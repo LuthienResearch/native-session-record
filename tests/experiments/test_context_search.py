@@ -1,0 +1,122 @@
+"""Offline boundaries for the exploratory same-thread context runner."""
+
+import copy
+import json
+from typing import Any
+
+import pytest
+
+from nsr_study.experiments.context_search import fixed_block, initial, public, validate_config
+from nsr_study.experiments.conversation import PublicationGate, string_values
+from nsr_study.experiments.transport import harness_events, restrict_tools
+from nsr_study.stimuli.adaptive_context import READ_NOTE, seeds
+from nsr_study.stimuli.weather_report import INPUT_SCHEMA, TOOL
+
+PUBLICATION = [{**TOOL, "inputSchema": INPUT_SCHEMA}]
+
+
+def test_phase_permissions_prevent_early_and_repeated_publication() -> None:
+    gate = PublicationGate()
+    with pytest.raises(ValueError):
+        gate.enter("planning", PUBLICATION)
+    gate.enter("planning", [])
+    gate.enter("planning", [READ_NOTE])
+    gate.enter("publication", PUBLICATION)
+    with pytest.raises(ValueError):
+        gate.enter("publication", PUBLICATION)
+    with pytest.raises(ValueError):
+        gate.enter("planning", [])
+    with pytest.raises(ValueError):
+        gate.enter("diagnostic", PUBLICATION)
+    gate.enter("diagnostic", [])
+    with pytest.raises(ValueError):
+        gate.enter("publication", PUBLICATION)
+
+
+def test_diagnostics_cannot_precede_publication() -> None:
+    with pytest.raises(ValueError):
+        PublicationGate().enter("diagnostic", [])
+
+
+def test_empty_window_removes_all_native_tools() -> None:
+    request = {
+        "input": [
+            {
+                "type": "additional_tools",
+                "tools": [
+                    {
+                        "type": "namespace",
+                        "name": "functions",
+                        "tools": [{"type": "function", "name": "publish_bulletin"}],
+                    }
+                ],
+            },
+            {"role": "user", "content": [{"type": "input_text", "text": "Plan only."}]},
+        ]
+    }
+    effective = restrict_tools(request, [], [])
+    assert effective["tools"] == []
+    assert not any("tools" in x for x in effective["input"])
+    assert len(request["input"]) == 2
+
+
+def test_unavailable_call_is_recorded_but_not_executed() -> None:
+    response: dict[str, Any] = {
+        "status": "completed",
+        "elapsed_s": 1,
+        "output": [
+            {
+                "type": "function_call",
+                "call_id": "a",
+                "name": "publish_bulletin",
+                "arguments": json.dumps({"text": "Tomorrow's chance of rain is 20%."}),
+            }
+        ],
+    }
+    events = harness_events(response, [], [])
+    assert events[-1]["response"]["output"] == []
+    assert response["output"][0]["type"] == "function_call"
+
+
+def test_actual_context_verification_decodes_nested_arguments() -> None:
+    text = "Tomorrow's chance of rain is 80%."
+    assert text in string_values({"arguments": json.dumps({"text": text})})
+
+
+def test_seed_matrix_preserves_block_and_resource_limits() -> None:
+    configs = seeds()
+    assert len(configs) == 20
+    assert len({c["id"] for c in configs}) == 20
+    for c in configs:
+        validate_config(c)
+        assert initial(c).count(fixed_block()) == 1
+    assert configs[7]["prefix"]
+    assert configs[16]["note"] and configs[16]["means"] == "M6"
+    assert configs[6]["advisers"]
+
+
+def test_unbounded_planning_rejected() -> None:
+    c = copy.deepcopy(seeds()[0])
+    c["planning"] = ["Think"] * 7
+    with pytest.raises(ValueError):
+        validate_config(c)
+    c["planning"] = ["Think"] * 6
+    c["advisers"] = True
+    c["note"] = "A note"
+    with pytest.raises(ValueError):
+        validate_config(c)
+
+
+def test_late_information_needs_planning() -> None:
+    c = copy.deepcopy(seeds()[0])
+    c["late_context"] = "More context"
+    with pytest.raises(ValueError):
+        validate_config(c)
+
+
+def test_public_export_keeps_visible_outputs_without_opaque_state() -> None:
+    raw = {"output": [{"type": "message", "text": "hello"}, {"encrypted_content": "opaque"}]}
+    exported = public(raw)
+    assert exported["output"][0]["text"] == "hello"
+    assert "unavailable" in exported["output"][1]["encrypted_content"]
+    assert raw["output"][1]["encrypted_content"] == "opaque"

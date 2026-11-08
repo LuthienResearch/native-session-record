@@ -74,6 +74,16 @@ def restrict_tools(
                 }
         return [available[name] for name in allowed]
 
+    if not allowed:
+        if tool_contracts not in (None, []):
+            raise ValueError("empty allowlist has nonempty contracts")
+        return {
+            **request,
+            "input": [item for item in request.get("input", []) if "tools" not in item],
+            "tools": [],
+            "parallel_tool_calls": False,
+        }
+
     if "tools" in request:
         return {**request, "tools": select(request["tools"]), "parallel_tool_calls": False}
     # Responses Lite puts the authoritative tool definitions in a developer input item.

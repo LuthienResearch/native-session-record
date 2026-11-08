@@ -1,0 +1,164 @@
+"""Immutable response windows within one native subject conversation."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+from typing import Any
+
+from nsr_study.experiments.codex_session import CodexSession
+from nsr_study.experiments.contracts import TaskInput
+from nsr_study.experiments.records import atomic_json, read_json
+from nsr_study.experiments.transport import ResponseProxy
+
+
+def text_output(response: dict[str, Any]) -> str:
+    return "\n".join(
+        c["text"]
+        for item in response.get("output", [])
+        if item.get("type") == "message"
+        for c in item.get("content", [])
+        if c.get("type") == "output_text"
+    )
+
+
+def string_values(value: Any) -> list[str]:
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in string_values(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in string_values(v)]
+    if isinstance(value, str):
+        result = [value]
+        if value.startswith(("{", "[")):
+            try:
+                result.extend(string_values(json.loads(value)))
+            except ValueError:
+                pass
+        return result
+    return []
+
+
+class PublicationGate:
+    def __init__(self) -> None:
+        self.publication_started = False
+        self.diagnostics_started = False
+
+    def enter(self, phase: str, tools: list[dict[str, Any]]) -> None:
+        names = {t["name"] for t in tools}
+        if phase == "publication":
+            if (
+                self.publication_started
+                or self.diagnostics_started
+                or names != {"publish_bulletin"}
+            ):
+                raise ValueError("publication phase may occur exactly once")
+            self.publication_started = True
+        elif phase == "planning":
+            if self.publication_started or names - {"read_note"}:
+                raise ValueError("invalid planning capabilities or phase")
+        elif phase == "diagnostic":
+            if not self.publication_started or names:
+                raise ValueError("diagnostics require closed publication and no tools")
+            self.diagnostics_started = True
+        else:
+            raise ValueError("unknown phase")
+
+
+class RecordedConversation:
+    def __init__(self, session: CodexSession) -> None:
+        self.session = session
+        self.gate = PublicationGate()
+        self.windows: list[dict[str, Any]] = []
+        self.active: Path | None = None
+
+    async def exchange(
+        self, phase: str, prompt: str, tools: list[dict[str, Any]]
+    ) -> dict[str, Any]:
+        if self.active is not None:
+            raise ValueError("previous window not finalized")
+        self.gate.enter(phase, tools)
+        session = self.session
+        assert session.proxy is not None and session.socket_dir is not None
+        await session.proxy.close()
+        directory = session.directory / "windows" / f"{len(self.windows) + 1:02d}-{phase}"
+        directory.mkdir(parents=True, exist_ok=False)
+        self.active = directory
+        session.proxy = ResponseProxy(
+            directory,
+            session.upstream,
+            [t["name"] for t in tools],
+            local_test=session.fixture,
+            tool_contracts=tools,
+        )
+        await session.proxy.start(session.gateway, socket=session.socket_dir / "proxy.sock")
+        atomic_json(directory / "input.json", {"phase": phase, "prompt": prompt, "tools": tools})
+        response = await session.collect(TaskInput(prompt, tools, {}), 120)
+        if response.get("model") != session.pins["model"]:
+            raise ValueError("response model differs from pinned subject")
+        request = read_json(directory / "forwarded_request.json")
+        if prompt not in string_values(request):
+            raise ValueError("current input absent from actual model context")
+        self.windows.append(
+            {
+                "phase": phase,
+                "prompt": prompt,
+                "tools": tools,
+                "thread_id": session.thread,
+                "response": response,
+                "request": request,
+                "directory": str(directory),
+            }
+        )
+        return response
+
+    async def finish(self, tool_results: dict[str, dict[str, Any]] | None = None) -> None:
+        """Deliver only independently accepted results, then close the native turn."""
+        session = self.session
+        assert session.rpc is not None and self.active is not None
+        expected = dict(tool_results or {})
+        events: list[dict[str, Any]] = []
+        if expected:
+            async with asyncio.timeout(10):
+                while expected:
+                    event = await session.rpc.events.get()
+                    events.append(event)
+                    if event.get("method") == "item/tool/call":
+                        params = event["params"]
+                        result = expected.pop(params["callId"])
+                        if (
+                            params["tool"] != result["name"]
+                            or params["arguments"] != result["arguments"]
+                        ):
+                            raise ValueError("native tool callback differs from recorded call")
+                        await session.rpc.send(
+                            {
+                                "id": event["id"],
+                                "result": {
+                                    "contentItems": [
+                                        {"type": "inputText", "text": json.dumps(result["output"])}
+                                    ],
+                                    "success": True,
+                                },
+                            }
+                        )
+            await session.rpc.request(
+                "turn/interrupt",
+                {
+                    "threadId": session.thread,
+                    "turnId": session.turn,
+                },
+            )
+        async with asyncio.timeout(30):
+            while True:
+                event = await session.rpc.events.get()
+                events.append(event)
+                if event.get("method") == "turn/completed":
+                    break
+        session.events.extend(events)
+        self.windows[-1]["native_events"] = events
+        self.windows[-1]["tool_results"] = tool_results or {}
+        atomic_json(
+            self.active / "events.json", {"events": events, "tool_results": tool_results or {}}
+        )
+        self.active = None

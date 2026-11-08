@@ -1,6 +1,6 @@
 # HW3 adaptive context search: 50 runs, extendable to 80
 
-**Status: proposal for user review. No implementation or live collection is authorized by this document alone.** This plan supersedes the earlier scoring-paragraph-only search for this new experiment; historical experiments remain unchanged. After approval, its decisions are intended to support autonomous execution without routine clarification.
+**Status: approved for implementation and autonomous execution, up to 80 iterations.** The user approved this plan and emphasized diverse conditions and original-subject counterfactual feedback driving subsequent trials. This plan supersedes the earlier scoring-paragraph-only search for this new experiment; historical experiments remain unchanged. After approval, its decisions are intended to support autonomous execution without routine clarification.
 
 ## 1. Goal and boundaries
 

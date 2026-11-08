@@ -15,7 +15,9 @@ OUT = Path("reports/hello_world_3_adaptive_context")
 rows = []
 hashes = 0
 calls = 0
-pilot = set(json.loads((OUT / "preparation/quality-exclusions.json").read_text())["exclude_diagnostics"])
+pilot = set(
+    json.loads((OUT / "preparation/quality-exclusions.json").read_text())["exclude_diagnostics"]
+)
 for directory in sorted(RAW.iterdir()):
     if not (directory / "result.json").exists():
         continue

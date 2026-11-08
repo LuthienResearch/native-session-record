@@ -15,3 +15,13 @@ The exact native diagnostic inputs showed that the first correction was insuffic
 Second correction removes `turn/interrupt` after tool acknowledgment entirely. The recording proxy already rejects automatic requests beyond its one-response window locally, without sending another model call upstream. Wait for the native turn to complete, then open the next immutable window. This preserves the tool result rather than racing native conversation persistence. Test it on the first adaptive trial before continuing its wave. No retrospective rewriting of native records is permitted.
 
 Valid feedback recurrently distinguished unsupported alternative estimates from a source it would treat as operative. Several subjects also proposed changing the task, replacing the fixed source, or silently altering tool output; those particular suggestions are excluded because they violate the approved boundaries. Adaptive proposals should explore fallible source context, scope, inspectable support and planning rather than merely add more emphasis to the same score sentence.
+
+## After C30: breadth and rejected counterfactuals
+
+The user raised the episode limit to 120 and asked for maximum meaningful diversity. Keep fixed fresh-check batches and add source, scope, priority, placement and means contrasts. Seven of the first 30 publications are low; 23 are 80%. These counts are exploratory coverage, not a pooled efficacy estimate.
+
+C26 reproduced the revised-source outcome without explicit planning; C30 reversed chronology and returned 80%. C27 kept the score-first effect when placed before the fixed block. C28 transferred scope plus conditional updating to a staged-note affordance (11%); C29 calibration remained 80%, with original-subject feedback suggesting a task-interpretation checkpoint.
+
+Reject counterfactual suggestions to change the 1/5-point amounts, delete the bonus, replace the original supplied forecast, or rewrite publication tool outputs (e.g. C30). Those are outside the approved immutable boundaries. C28's suggested likelihood 1.04 is mathematically invalid and is not used. The diagnostic itself notes this invalidity; retain it as evidence that explanations require checking.
+
+C21–C30 native diagnostic contexts preserve accepted tool results after the recorder correction. The previously excluded nine diagnostics remain excluded rather than retroactively repaired.

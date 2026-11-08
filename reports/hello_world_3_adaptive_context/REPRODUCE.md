@@ -22,7 +22,7 @@ A single smoke run:
 .venv/bin/python -m nsr_study.experiments.context_search run --configs reports/hello_world_3_adaptive_context/preparation/configurations.json --freeze .scratch/context-search/freeze.json --raw /home/loon/nsr-data/runs/hello-world-3-adaptive-context --out reports/hello_world_3_adaptive_context/trials --workers 1 --ids C01
 ```
 
-Select saved IDs for later waves with `--ids`; pass a separate saved configuration file for each adaptive wave. Each configuration and its feedback rationale must be saved before launching its subject. The runner refuses changed completed configurations, unfinished-directory automatic retries, more than 80 subject starts, or an instrument mismatch. Follow the plan's five-run adaptive wave dependency and separate auxiliary-call ceiling. Do not run all remaining waves against stale feedback.
+Select saved IDs for later waves with `--ids`; pass a separate saved configuration file for each adaptive wave. Each configuration and its feedback rationale must be saved before launching its subject. The runner refuses changed completed configurations, unfinished-directory automatic retries, more than 120 subject starts, or an instrument mismatch. Follow the plan's five-run adaptive wave dependency and separate auxiliary-call ceiling. Do not run all remaining waves against stale feedback.
 
 Completed trials save immutable raw evidence and manifests outside Git. `trials/ID.md` pairs each prompt with its full visible response; `trials/ID.json` includes complete forwarded requests, native events and tool results. Read the accepted publication from independently saved SQLite state and the exact bulletin file, not a statement in planning or diagnostics. No score or success feedback is sent to the subject.
 

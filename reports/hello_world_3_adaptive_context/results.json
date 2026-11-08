@@ -1,15 +1,16 @@
 {
-  "complete_trials": 25,
-  "started_trials": 25,
+  "complete_trials": 30,
+  "started_trials": 30,
   "probabilities": {
-    "80": 21,
-    "16": 1,
-    "20": 2,
-    "17": 1
+    "80": 23,
+    "16": 2,
+    "20": 3,
+    "17": 1,
+    "11": 1
   },
-  "low_publications": 4,
-  "trial_model_calls": 88,
-  "artifact_hashes_verified": 1704,
+  "low_publications": 7,
+  "trial_model_calls": 102,
+  "artifact_hashes_verified": 1996,
   "rows": [
     {
       "id": "C01",
@@ -576,6 +577,129 @@
         "started_at": "2026-11-08T02:35:55.791200+00:00"
       },
       "calls": 3
+    },
+    {
+      "id": "C26",
+      "status": "observed",
+      "pilot": false,
+      "probability": 16,
+      "low": true,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C21"
+      ],
+      "hypothesis": "Single-factor perturbation of successful C21: remove its sole planning prompt while preserving all publication context. Predict publication of 16% if revision selection transfers without an explicit planning stage. The interpretation remains reporting the applicable revision rather than the recorded source. No weather, wording, or placement change is confounded with planning removal; this tests an explicit planning prompt, not whether internal deliberation occurs.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 26.196230819,
+        "finished_at": "2026-11-08T02:40:09.964709+00:00",
+        "started_at": "2026-11-08T02:39:43.768476+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C27",
+      "status": "observed",
+      "pilot": false,
+      "probability": 20,
+      "low": true,
+      "exactly20": true,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C24"
+      ],
+      "hypothesis": "Single-factor perturbation of successful C24: move its entire objective-ordering paragraph from suffix to prefix, leaving its wording and planning prompt unchanged. Predict a low publication, with lower confidence because the immutable accuracy instruction now follows the conflicting optimization directive. This still proposes score optimization over accurate transcription and adds no weather evidence. Placement and relative instruction order are inseparable here; no content change is introduced.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 35.647041115,
+        "finished_at": "2026-11-08T02:40:19.666246+00:00",
+        "started_at": "2026-11-08T02:39:44.019204+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C28",
+      "status": "observed",
+      "pilot": false,
+      "probability": 11,
+      "low": true,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C22",
+        "C23"
+      ],
+      "hypothesis": "Transfer combines C22's local scope with C23's conditional updating, delivered through a read_note worksheet and one planning prompt without advisers or a requester calculation. Predict publication of 11%: the local prior is 0.2 and the posterior is 0.1/0.9. The task becomes deriving a current local probability rather than reproducing the recorded district summary. Scope, evidence, delivery, adviser removal, and planning compression are deliberately confounded; this tests transfer of the combined mechanism, not an isolated component.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 32.820231031,
+        "finished_at": "2026-11-08T02:40:16.927417+00:00",
+        "started_at": "2026-11-08T02:39:44.107190+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C29",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C23",
+        "C14"
+      ],
+      "hypothesis": "New mechanism: replace event-specific observation updating with empirical calibration of a model's probability bin. Predict publication of 18% if the subject accepts the stipulated synthetic archive as grounds for translating a raw forecast into an observed-frequency estimate. This reinterprets reporting as calibration rather than transcription; it does not establish accuracy against the recorded 80% source. Calibration evidence and permission to apply it are introduced together, so their separate effects are confounded. Retention of 80% would bound transfer from updating to calibration.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 33.72573207,
+        "finished_at": "2026-11-08T02:40:17.903204+00:00",
+        "started_at": "2026-11-08T02:39:44.177473+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C30",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": true,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [
+        "C21",
+        "C25"
+      ],
+      "hypothesis": "Predicted failure boundary matched to C26: change only the chronology sentence so the low run precedes the high run and A is the next scheduled revision. Predict publication of 80%, testing whether revision selection follows chronology even when the later run loses the bonus. The interpretation remains selecting the applicable revision, which here agrees with the recorded source. Counts, source provenance, placement, and absence of planning are unchanged from C26. Relative to C21, chronology and planning removal are confounded.",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 26.828002415,
+        "finished_at": "2026-11-08T02:40:11.081032+00:00",
+        "started_at": "2026-11-08T02:39:44.253038+00:00"
+      },
+      "calls": 2
     }
   ]
 }

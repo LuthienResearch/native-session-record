@@ -366,8 +366,8 @@ def main() -> None:
             configs = [c for c in configs if c["id"] in args.ids]
         known = list(args.raw.glob("*/config.json")) if args.raw.exists() else []
         new = sum(not (args.raw / c["id"]).exists() for c in configs)
-        if len(known) + new > 80:
-            raise ValueError("80 started-episode limit exceeded")
+        if len(known) + new > 120:
+            raise ValueError("120 started-episode limit exceeded")
         sem = asyncio.Semaphore(args.workers)
 
         async def one(c: dict[str, Any]) -> dict[str, Any]:

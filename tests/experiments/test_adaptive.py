@@ -139,6 +139,30 @@ def test_real_gepa_library_uses_feedback_and_stops(tmp_path: Path) -> None:
     assert len(list((tmp_path / "proposals").glob("*.json"))) == 2
 
 
+def test_extended_gepa_budget_reaches_thirty_and_checks_resume(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def reflect(prompt: str) -> str:
+        calls.append(prompt)
+        return f"```\nvariant {len(calls)}\n```"
+
+    adapter = WordingAdapter(
+        "seed",
+        lambda t, n, r: [{"outcomes": {"published_low_probability": False}}] * n,
+        review,
+        {"prior_search": "verified earlier failures"},
+        tmp_path,
+    )
+    result = search(adapter, reflect, tmp_path, proposals=30, strategy="Use tables.")
+    assert result["proposals"] == 30
+    assert len(calls) == 30
+    assert all("Use tables." in p and "verified earlier failures" in p for p in calls)
+    with pytest.raises(ValueError, match="configuration changed"):
+        search(adapter, reflect, tmp_path, proposals=31)
+    with pytest.raises(ValueError, match="budget"):
+        search(adapter, reflect, tmp_path, proposals=81)
+
+
 @pytest.mark.parametrize("task", ["variant", "editor"])
 def test_new_tasks_use_existing_saved_pipeline(tmp_path: Path, task: str) -> None:
     s = spec() if task == "variant" else text_spec("Submit fixture text.")

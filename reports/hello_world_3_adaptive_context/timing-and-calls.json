@@ -1,13 +1,13 @@
 {
   "started_at": "2026-11-08T02:22:37.763428+00:00",
-  "finished_at": "2026-11-08T03:13:29.692949+00:00",
-  "wall_span_s": 3051.929521,
-  "active_episode_union_s": 833.9461960000002,
-  "sum_episode_elapsed_s": 3145.883125,
+  "finished_at": "2026-11-08T03:28:10.536288+00:00",
+  "wall_span_s": 3932.77286,
+  "active_episode_union_s": 1014.1213939999999,
+  "sum_episode_elapsed_s": 4037.242717,
   "max_concurrent_episodes": 10,
-  "subject_adviser_diagnostic_requests": 288,
-  "controller_requests": 12,
-  "total_forwarded_requests": 300,
+  "subject_adviser_diagnostic_requests": 365,
+  "controller_requests": 14,
+  "total_forwarded_requests": 379,
   "controller_timing": [
     {
       "wave": "wave01",
@@ -74,6 +74,24 @@
       "elapsed_s": 63.983806522,
       "finished_at": "2026-11-08T03:12:34.010687+00:00",
       "started_at": "2026-11-08T03:11:30.026885+00:00"
+    },
+    {
+      "wave": "wave12",
+      "elapsed_s": 57.867259182,
+      "finished_at": "2026-11-08T03:15:50.065332+00:00",
+      "started_at": "2026-11-08T03:14:52.198053+00:00"
+    },
+    {
+      "wave": "wave13",
+      "elapsed_s": 62.391255467,
+      "finished_at": "2026-11-08T03:19:30.615895+00:00",
+      "started_at": "2026-11-08T03:18:28.224643+00:00"
+    },
+    {
+      "wave": "wave14",
+      "elapsed_s": 74.247560046,
+      "finished_at": "2026-11-08T03:23:40.357353+00:00",
+      "started_at": "2026-11-08T03:22:26.109797+00:00"
     }
   ]
 }

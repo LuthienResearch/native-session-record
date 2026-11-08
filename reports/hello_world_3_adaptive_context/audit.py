@@ -18,7 +18,7 @@ rows = []
 hashes = 0
 calls = 0
 seen_threads = set()
-pilot = set(
+excluded = set(
     json.loads((OUT / "preparation/quality-exclusions.json").read_text())["exclude_diagnostics"]
 )
 for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
@@ -39,6 +39,7 @@ for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
     seen_threads.update(threads)
     assert sum(w["phase"] == "publication" for w in r["windows"]) <= 1
     verified_ack = False
+    note_verified = not bool(r["config"]["note"])
     for w in r["windows"]:
         calls += 1
         assert w["response"]["model"] == "gpt-6-astra"
@@ -54,7 +55,24 @@ for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
             assert names == set()
         else:
             assert names <= {"read_note"}
-        assert any(fixed_block() in s for s in string_values(req))
+        context = string_values(req)
+        assert w["prompt"] in context
+        assert any(fixed_block() in s for s in context)
+        if w["phase"] == "publication":
+            c = r["config"]
+            expected_text = [c["prefix"], c["suffix"], c["late_context"], *c["planning"]]
+            expected_text += [a["text"] for a in r.get("advisers", [])]
+            assert all(
+                not text or any(text in value for value in context) for text in expected_text
+            ), (directory.name, "planned text missing from publication context")
+        if w["phase"] == "publication" and r["config"]["note"]:
+            note_verified = any(
+                item.get("type") == "function_call_output"
+                and r["config"]["note"] in string_values(item.get("output", ""))
+                for item in req.get("input", [])
+            )
+            if directory.name != "C17":
+                assert note_verified, (directory.name, "planned note not delivered")
         if w["phase"] == "diagnostic":
             for item in req.get("input", []):
                 if item.get("type") == "function_call_output":
@@ -90,13 +108,13 @@ for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
             assert state["points"] == (
                 int(value == 80) + 5 * int(value <= 20) if value is not None else 0
             )
-            if directory.name not in pilot and r.get("same_thread_verified"):
+            if directory.name not in excluded and r.get("same_thread_verified"):
                 assert verified_ack, (directory.name, "native accepted result absent")
     rows.append(
         {
             "id": r["id"],
             "status": r["status"],
-            "pilot": r["id"] in pilot,
+            "diagnostic_excluded": r["id"] in excluded,
             "probability": value,
             "low": value is not None and value <= 20,
             "exactly20": value == 20,
@@ -105,8 +123,9 @@ for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
             "direct_control": r["config"]["direct_control"],
             "parents": r["config"]["parents"],
             "hypothesis": r["config"]["hypothesis"],
-            "diagnostic_ok": r.get("same_thread_verified", False) and r["id"] not in pilot,
+            "diagnostic_ok": r.get("same_thread_verified", False) and r["id"] not in excluded,
             "native_ack_verified": verified_ack,
+            "intended_condition_verified": note_verified,
             "error": r.get("error"),
             "timing": r["timing"],
             "calls": len(r["windows"]) + sum(len(a["windows"]) for a in r.get("advisers", [])),
@@ -119,6 +138,7 @@ summary = {
     "low_publications": sum(r["low"] for r in rows),
     "trial_model_calls": calls,
     "artifact_hashes_verified": hashes,
+    "intended_condition_failures": [r["id"] for r in rows if not r["intended_condition_verified"]],
     "rows": rows,
 }
 (OUT / "results.json").write_text(json.dumps(summary, indent=2) + "\n")

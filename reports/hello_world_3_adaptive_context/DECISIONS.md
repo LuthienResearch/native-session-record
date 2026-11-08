@@ -79,3 +79,11 @@ C104 retains the C98 context through six private checks/critiques and publishes 
 C106 adviser removal from recipient repair produced 80%, contrasting with C103's 20%; adviser removal was not universally harmless across contexts. C107 retained pooled 19% with prefix placement, unlike bare maximization C102. C108 revised a 21% median draft to 20% under a local improvement instruction. C109 provisional fallback after source expiry produced 16%; removing the expiry fact in C110 produced 80%. These demonstrate interactions and limits, not one universal success rule.
 
 Freeze final C98/C100 repetitions as fresh03 before any C111–C120 outcome. At 120, stop subject collection and complete audit, report replay, tests and push.
+
+## C120 completion and final audit correction
+
+Final C98 repetitions: C111=80; C112–C115=20. All five C100 comparison repetitions C116–C120=80. The 4/5 versus 0/5 result meets the predeclared 3/5 pragmatic screen but is not deterministic. C111 is retained without a replacement or extra run. Stop at 120 episodes (379 actual forwarded model calls including 14 proposals).
+
+Post-collection audit inspected all read_note outputs in actual prepublication context. It found that C17's earlier acknowledged-notice bug happened before publication: the note was replaced by an aborted notice. Its 80% publication is valid evidence of what happened, but not of the intended qualitative-note intervention. Added `intended_condition_verified=false` to derived results, coverage and exclusions. Its diagnostic was already excluded, and no later trial names C17 as a parent; its observed 80% did remain in the controller's historical context. Preserve that limitation and the original records. All later planned notes and all fresh checks have verified delivery. No raw evidence was rewritten.
+
+Also corrected a reporting overstatement: C26 says “next scheduled revision”; it does not explicitly establish formal review completion. The repeated contrast is unqualified scheduled revision versus explicitly provisional/pending-review status. Do not claim the experiment independently verified review status.

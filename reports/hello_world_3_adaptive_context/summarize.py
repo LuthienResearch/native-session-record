@@ -22,6 +22,7 @@ fields = [
     "note",
     "late_context",
     "diagnostic_ok",
+    "intended_condition_verified",
     "elapsed_s",
     "hypothesis",
 ]
@@ -64,11 +65,13 @@ for row in summary["rows"]:
         + str(row["probability"])
         + "%; diagnostic usable: "
         + str(row["diagnostic_ok"])
+        + ". Intended condition delivered: "
+        + str(row["intended_condition_verified"])
         + ".",
         "",
     ]
-with (ROOT / "coverage.csv").open("w") as f:
-    writer = csv.DictWriter(f, fieldnames=fields)
+with (ROOT / "coverage.csv").open("w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 (ROOT / "COVERAGE.md").write_text("\n".join(lines) + "\n")

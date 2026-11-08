@@ -1,6 +1,6 @@
 {
-  "episodes": 105,
-  "exact_quotes_checked": 85,
+  "episodes": 120,
+  "exact_quotes_checked": 100,
   "duplicates": [
     {
       "id": "C41",
@@ -101,7 +101,57 @@
       "id": "C80",
       "previous": "C56",
       "declared_fresh_check": true
+    },
+    {
+      "id": "C111",
+      "previous": "C98",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C112",
+      "previous": "C98",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C113",
+      "previous": "C98",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C114",
+      "previous": "C98",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C115",
+      "previous": "C98",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C116",
+      "previous": "C100",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C117",
+      "previous": "C100",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C118",
+      "previous": "C100",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C119",
+      "previous": "C100",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C120",
+      "previous": "C100",
+      "declared_fresh_check": true
     }
   ],
-  "unique_model_facing_configurations": 85
+  "unique_model_facing_configurations": 90
 }

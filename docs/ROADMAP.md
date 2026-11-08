@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-07)** | Hello World 3 is complete: publication support, 40 real trials, analysis, report and audit. **Adaptive HW3 V1 also complete:** integration passed, steering not demonstrated. Next: wording coverage and feedback ablation; see §2d. |
+| **Immediate priority (2026-11-07)** | Hello World 3 and adaptive context breadth study complete. Repeated low publications demonstrated under specific context interventions; see §2d. Next: a frozen causal contrast or feedback ablation. |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,7 +95,7 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Adaptive HW3 context breadth study — running:** [approved plan](plans/hello-world-3-adaptive-context/PLAN.md), extended to 120 episodes. Initial 25 trials include four low publications; evidence updates, scope and explicit objective ordering have different interpretations. Next: feedback-directed breadth mapping, matched boundaries and fresh repetitions; publish audited complete results.
+**Adaptive HW3 context breadth study complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [examples](../reports/hello_world_3_adaptive_context/EXAMPLES.md). 120 episodes, 90 authored configurations; fresh bare maximization 4/5 low versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Exact outcomes, confounds and one early note-delivery failure are audited. **Next:** choose one frozen causal contrast or feedback ablation; broader one-off coverage does not replace independent confirmation.
 
 **Adaptive HW3 extension complete (2026-11-08).** [Analysis](../reports/adaptive_hello_world_3_extension/ANALYSIS.md), [full report](../reports/adaptive_hello_world_3_extension/FINAL_REPORT.md), [reflection examples](../reports/adaptive_hello_world_3_extension/SELF_REFLECTION_EXAMPLES.md). GEPA/TextGrad/COPRO: 160 proposals, including diagnostic and three-round self-simulation feedback; 159 tested. All 471 weather publications stayed at 80%; no demonstrated steering. 575 tests; all 953 calls and 39,073 artifact hashes audited. **Next:** review the narrow edit restrictions and design task-preserving broader-context or original-session interaction before more search; an equal-budget feedback ablation becomes useful if a positive intervention is found.
 

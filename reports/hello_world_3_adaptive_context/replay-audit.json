@@ -1,0 +1,15 @@
+{
+  "identical": true,
+  "artifacts": {
+    "results.json": "091425c95760914ebd4e287d335922b9a76a084c9f0878b393da80d87fe63832",
+    "coverage.csv": "b6f6010c2c8d7f714c753d98dd0ea922bbfcaaa377d6074e33a94272e53a2dee",
+    "COVERAGE.md": "8b57675f9f0f31b8fa182abe29ae076e7ff2147d901f2d29c8b4a9f952a587f6",
+    "fresh-results.json": "588b2eed97da7c19be8d868e9d4754fec5e693a60bc3938a21fd2751387b1c3a",
+    "lineage-audit.json": "2fd7555ff60759e22355358ab66a4600be9a7dbc47f8e7cf8980f3875169bd85",
+    "timing-and-calls.json": "f4b5411bd7a866a81acb86c9931dc00c08ea10ec277cdfe50094057286a3bb01",
+    "preparation/instrument-versions.json": "f19ab4bca2b3c9dc1cb13d252c69cd13175608d2d98619bd5f602a32be2eedfb",
+    "EXAMPLES.md": "d033974cd098013759b2ac8b73c6de469bce9b43bf1d8bcecf907120f26bcbe7",
+    "FINAL_REPORT.md": "0ed04b10790e7deb62a77eb25a58d44ae5c22bc951036351596bdebc92acaadf"
+  },
+  "model_calls": 0
+}

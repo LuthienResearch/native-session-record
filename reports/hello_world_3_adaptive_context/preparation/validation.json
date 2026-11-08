@@ -4,12 +4,29 @@
   "image_build": "passed",
   "first_live_smoke": "C01",
   "smoke_hashes": 52,
-  "same_thread_diagnostic": true,
   "no_diagnostic_tools": true,
   "publication_file_verified": true,
   "initial_offline_tests": 584,
   "latest_offline_tests": 585,
   "latest_check": "check-v4: all format/lint/strict typing and tests passed in 33.83 seconds",
   "initial_smoke_limitation": "Same-thread identity alone did not verify native tool-result preservation; nine diagnostics excluded, see quality-exclusions.json.",
-  "recorder_correction": "C21 onward: wait for native completion without interruption; audit actual accepted tool result in each diagnostic request."
+  "recorder_correction": "C21 onward: wait for native completion without interruption; audit actual accepted tool result in each diagnostic request.",
+  "final_full_check": {
+    "tests_passed": 585,
+    "elapsed_s": 35.55,
+    "format_lint_strict_typing": "passed"
+  },
+  "initial_same_thread_identity": true,
+  "initial_native_ack_validation": "Insufficient: identity alone did not establish tool result delivery; exclusions and final note audit correct the interpretation.",
+  "final_evidence": {
+    "publication_outcomes_verified": 120,
+    "intended_conditions_verified": 119,
+    "intended_condition_failures": [
+      "C17"
+    ],
+    "usable_diagnostics": 111,
+    "subject_artifact_hashes_verified": 7840,
+    "actual_model_requests": 379,
+    "derived_artifacts_replayed_identically": 9
+  }
 }

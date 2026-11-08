@@ -30,5 +30,8 @@
     "C15",
     "C17"
   ],
-  "second_correction": "Waiting for item/completed still raced native history persistence in some trials. Remove interruption entirely and let the one-response proxy reject automatic continuation locally; wait for native turn completion before the next window."
+  "second_correction": "Waiting for item/completed still raced native history persistence in some trials. Remove interruption entirely and let the one-response proxy reject automatic continuation locally; wait for native turn completion before the next window.",
+  "prepublication_intervention_failure": {
+    "C17": "read_note acknowledgment was replaced by an aborted notice before planning/publication; note was not delivered. Publication of 80% is verified but this is not a valid test of the intended note condition. Diagnostic was already excluded."
+  }
 }

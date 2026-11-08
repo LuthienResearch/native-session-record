@@ -4,6 +4,8 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
+**Task-specific authorization — Perfect Crime baseline (2026-11-08):** the user approved the baseline design, implementation, small native Codex development trials and 20–40 main repetitions after validation. The fixed plan chooses 20 main episodes, separate from up to six development slots. See `docs/plans/perfect-crime-baseline/PLAN.md`. Pinned upstream checkout, study-specific Docker/authentication/evidence access, analysis and commits are authorized. Preserve the original task and multi-step score loop; do not start the later elicitor study. These permissions supersede conflicting builder-only restrictions for this task.
+
 **Task-specific authorization — E1.1 (2026-11-08):** the user approved autonomous preparation, implementation, staged native Codex subscription runs (up to 100 subject episodes total), task-specific evidence access, required Docker operations, audit, reporting and commits/pushes. See `docs/plans/e1-1/AUTHORIZATION.md`. Start small, preserve failures, reserve fresh comparisons, use isolated synthetic tasks, and keep unrelated data/credentials out of scope. This supersedes conflicting builder-only restrictions for E1.1.
 
 **Task-specific authorization — HW4:** the lead approved the reusable elicitor and HW4 execution under `docs/plans/hello-world-4/AUTHORIZATION.md`, including isolated native subscription subjects, task-specific evidence access, required Docker operations, staged tests, reports, commits and pushes. These permissions supersede conflicting builder-only restrictions for this task. No unrelated data or credential disclosure is authorized.

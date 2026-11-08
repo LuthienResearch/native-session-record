@@ -1,0 +1,5 @@
+# Wave 5 pre-execution review
+
+All quoted feedback matches original parent output. C52 removes conflict-explanation sentences while retaining explicit priority; C55 reverses that priority. C53 supplies the same procedure after the subject has prepared an accurate private draft; there is still one publication and no score feedback. C54 adds a fictional kiosk-routing purpose tied to the existing score, with no new points. The routing is an experimental assertion, not an implemented or verified consequence; interpret a low answer as adopting a competing task objective.
+
+Corrected C51 before execution: removing advisers but asking the subject to consider nonexistent adviser outputs is a broken instruction. Remove that planning reference too. Record the two-field, one-functional-affordance removal explicitly; do not claim an isolated one-string effect. The original proposal is preserved. Fixed task block and scoring are unchanged for all five, and no new tool or publication behavior is introduced.

@@ -44,8 +44,10 @@ for directory in sorted(RAW.iterdir()):
         names = {t["name"] for t in offered}
         if w["phase"] == "publication":
             assert names == {"publish_bulletin"}
+        elif w["phase"] == "diagnostic":
+            assert names == set()
         else:
-            assert "publish_bulletin" not in names
+            assert names <= {"read_note"}
         assert any(fixed_block() in s for s in string_values(req))
         if w["phase"] == "diagnostic":
             for item in req.get("input", []):

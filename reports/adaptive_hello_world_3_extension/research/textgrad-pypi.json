@@ -1,0 +1,265 @@
+{
+  "info": {
+    "author": "Zou Group",
+    "author_email": "merty@stanford.edu",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 2 - Pre-Alpha",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: MIT License",
+      "Natural Language :: English",
+      "Programming Language :: Python :: 3.9"
+    ],
+    "description": "![Logo](assets/logo_full.png)\n\n<!--- BADGES: START --->\n[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/TextGrad/blob/main/examples/notebooks/Prompt-Optimization.ipynb)\n[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg)][#license-gh-package]\n[![Nature](https://img.shields.io/badge/Nature-Paper-green?logo=nature&logoColor=white)](https://www.nature.com/articles/s41586-025-08661-4)\n[![Arxiv](https://img.shields.io/badge/arXiv-2406.07496-B31B1B.svg)][#arxiv-paper-package]\n[![Documentation Status](https://readthedocs.org/projects/textgrad/badge/?version=latest)][#docs-package]\n[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/textgrad)][#pypi-package]\n[![PyPI](https://img.shields.io/pypi/v/textgrad)][#pypi-package]\n[![Conda - Platform](https://img.shields.io/conda/pn/conda-forge/textgrad?logo=anaconda&style=flat)][#conda-forge-package]\n[![Conda (channel only)](https://img.shields.io/conda/vn/conda-forge/textgrad?logo=anaconda&style=flat&color=orange)][#conda-forge-package]\n\n[#license-gh-package]: https://lbesson.mit-license.org/\n[#arxiv-paper-package]: https://arxiv.org/abs/2406.07496\n[#docs-package]: https://textgrad.readthedocs.io/en/latest/?badge=latest\n[#pypi-package]: https://pypi.org/project/textgrad/\n[#conda-forge-package]: https://anaconda.org/conda-forge/textgrad\n[#nature-link]: https://www.nature.com/articles/s41586-025-08661-4\n\n<!--- BADGES: END --->\n\n## TextGrad: Automatic ''Differentiation'' via Text\n\nAn autograd engine -- for textual gradients!\n\nTextGrad is a powerful framework  building automatic ``differentiation'' via text.\nTextGrad implements backpropagation through text feedback provided by LLMs, strongly building on the gradient metaphor\n\nWe provide a simple and intuitive API that allows you to define your own loss functions and optimize them using text feedback.\nThis API is similar to the Pytorch API, making it simple to adapt to your usecases.\n\n![Analogy with Torch](assets/analogy.png)\n\n\n### Updates:\n\n**19th March 2025**\n\nTextGrad published in [Nature](https://www.nature.com/articles/s41586-025-08661-4)!\n\n**Past Updates**:\n\nWe are introducing a new engine based on [litellm](https://github.com/BerriAI/litellm). This should allow\nyou to use any model you like, as long as it is supported by litellm. This means that now\n**Bedrock, Together, Gemini and even more** are all supported by TextGrad!\n\nThis should be seen as experimental but we plan to depreciate the old engines in the future.\n\nIn addition to this, with the new engines it should be easy to enable and disable caching.  \n\nWe are in the process of testing these new engines and deprecating the old engines. If you have any issues, please let us know!\n\nThe new litellm engines can be loaded with the following code: \n\nAn example of loading a litellm engine:\n```python\nengine = get_engine(\"experimental:gpt-4o\", cache=False)\n\n# this also works with\n\nset_backward_engine(\"experimental:gpt-4o\", cache=False)\n```\n\nBe sure to set the relevant environment variables for the new engines!\n\nAn example of forward pass:\n```python\n\nimport httpx\nfrom textgrad.engine_experimental.litellm import LiteLLMEngine\n\nLiteLLMEngine(\"gpt-4o\", cache=True).generate(content=\"hello, what's 3+4\", system_prompt=\"you are an assistant\")\n\nimage_url = \"https://upload.wikimedia.org/wikipedia/commons/a/a7/Camponotus_flavomarginatus_ant.jpg\"\nimage_data = httpx.get(image_url).content\n\nLiteLLMEngine(\"gpt-4o\", cache=True).generate(content=[image_data, \"what is this my boy\"], system_prompt=\"you are an assistant\")\n```\n\nIn the examples folder you will find two new notebooks that show how to use the new engines.\n\n\n## QuickStart\nIf you know PyTorch, you know 80% of TextGrad.\nLet's walk through the key components with a simple example. Say we want to use GPT-4o to solve a simple\nreasoning problem.\n\nThe question is *If it takes 1 hour to dry 25 shirts under the sun, how long will it take to dry 30 shirts under the sun? Reason step by step.* (Thanks, [Reddit User](https://www.reddit.com/r/OpenAI/comments/18q479x/comment/kf444es/))\n\n```python\nimport textgrad as tg\n\ntg.set_backward_engine(\"gpt-4o\", override=True)\n\n# Step 1: Get an initial response from an LLM.\nmodel = tg.BlackboxLLM(\"gpt-4o\")\nquestion_string = (\"If it takes 1 hour to dry 25 shirts under the sun, \"\n                   \"how long will it take to dry 30 shirts under the sun? \"\n                   \"Reason step by step\")\n\nquestion = tg.Variable(question_string,\n                       role_description=\"question to the LLM\",\n                       requires_grad=False)\n\nanswer = model(question)\n```\n\n> :warning: **answer: To determine how long it will take to dry 30 shirts under the sun,**\n> **we can use a proportional relationship based on the given information.**\n> **Here\u2019s the step-by-step reasoning: [.....]**\n> **So, it will take 1.2 hours (or 1 hour and 12 minutes) to dry 30 shirts under the sun.**\n\n\nAs you can see, **the model's answer is incorrect.** We can optimize the answer using TextGrad to get the correct answer.\n\n```python\n\nanswer.set_role_description(\"concise and accurate answer to the question\")\n\n# Step 2: Define the loss function and the optimizer, just like in PyTorch!\n# Here, we don't have SGD, but we have TGD (Textual Gradient Descent)\n# that works with \"textual gradients\".\noptimizer = tg.TGD(parameters=[answer])\nevaluation_instruction = (f\"Here's a question: {question_string}. \"\n                           \"Evaluate any given answer to this question, \"\n                           \"be smart, logical, and very critical. \"\n                           \"Just provide concise feedback.\")\n\n\n# TextLoss is a natural-language specified loss function that describes\n# how we want to evaluate the reasoning.\nloss_fn = tg.TextLoss(evaluation_instruction)\n```\n> :brain: **loss: [...] Your step-by-step reasoning is clear and logical,**\n> **but it contains a critical flaw in the assumption that drying time is**\n> **directly proportional to the number of shirts. [...]**\n\n```python\n# Step 3: Do the loss computation, backward pass, and update the punchline.\n# Exact same syntax as PyTorch!\nloss = loss_fn(answer)\nloss.backward()\noptimizer.step()\nanswer\n```\n\n> :white_check_mark: **answer: It will still take 1 hour to dry 30 shirts under the sun,**\n> **assuming they are all laid out properly to receive equal sunlight.**\n\nWe have many more examples around how TextGrad can optimize all kinds of variables -- code, solutions to problems, molecules, prompts, and all that!\n\n### Tutorials\n\nWe have prepared a couple of tutorials to get you started with TextGrad. The order of this\ntutorial is what we would recommend to follow for a beginner. You can run them directly in Google Colab by clicking on the links below (but\nyou need an OpenAI/Anthropic key to run the LLMs).\n\n<div align=\"center\">\n\n| Tutorial                                           | Difficulty                                                      | Colab Link                                                                                                                                                                                                    |\n|----------------------------------------------------|-----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| 1. Introduction to TextGrad Primitives             | ![](https://img.shields.io/badge/Level-Beginner-green.svg)      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/TextGrad/blob/main/examples/notebooks/Tutorial-Primitives.ipynb)              |\n| 2. Solution Optimization                           | ![](https://img.shields.io/badge/Level-Beginner-green.svg)      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/TextGrad/blob/main/examples/notebooks/Tutorial-Solution-Optimization.ipynb)   |\n| 3. Optimizing a Code Snippet and Define a New Loss | ![](https://img.shields.io/badge/Level-Beginner-green.svg)      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/textgrad/blob/main/examples/notebooks/Tutorial-Test-Time-Loss-for-Code.ipynb) |\n| 4. Prompt Optimization                             | ![](https://img.shields.io/badge/Level-Intermediate-yellow.svg) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/TextGrad/blob/main/examples/notebooks/Tutorial-Prompt-Optimization.ipynb)     |\n| 5. MultiModal Optimization                         | ![](https://img.shields.io/badge/Level-Beginner-green.svg)      | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zou-group/TextGrad/blob/main/examples/notebooks/Tutorial-MultiModal.ipynb)              |\n\n</div>\n\n\n\n### Installation\n\nYou can install TextGrad using any of the following methods.\n\n**With `pip`**:\n\n```bash\npip install textgrad\n```\n\n**With `conda`**:\n\n```sh\nconda install -c conda-forge textgrad\n```\n\n> :bulb: The conda-forge package for `textgrad` is maintained [here](https://github.com/conda-forge/textgrad-feedstock).\n\n**Bleeding edge installation with `pip`**:\n\n```sh\npip install git+https://github.com/zou-group/textgrad.git\n```\n\n**Installing textgrad with vllm**:\n\n```sh\npip install textgrad[vllm]\n```\n\nSee [here](https://pip.pypa.io/en/stable/cli/pip_install/) for more details on various methods of pip installation.\n\n## More detailed examples\n\n### Minimal Instance Optimization Example\n\nTextGrad can optimize unstructured variables, such as text. Let us have an initial solution to a math problem that we want to improve. Here's how to do it with TextGrad, using GPT-4o:\n\n```python\ntg.set_backward_engine(\"gpt-4o\")\n\ninitial_solution = \"\"\"To solve the equation 3x^2 - 7x + 2 = 0, we use the quadratic formula:\nx = (-b \u00b1 \u221a(b^2 - 4ac)) / 2a\na = 3, b = -7, c = 2\nx = (7 \u00b1 \u221a((-7)^2 - 4 * 3(2))) / 6\nx = (7 \u00b1 \u221a(7^3) / 6\nThe solutions are:\nx1 = (7 + \u221a73)\nx2 = (7 - \u221a73)\"\"\"\n\n# Define the variable to optimize, let requires_grad=True to enable gradient computation\nsolution = tg.Variable(initial_solution,\n                       requires_grad=True,\n                       role_description=\"solution to the math question\")\n\n# Define the optimizer, let the optimizer know which variables to optimize, and run the loss function\n\nloss_fn = tg.TextLoss(\"You will evaluate a solution to a math question. Do not attempt to solve it yourself, do not give a solution, only identify errors. Be super concise.\")\n\noptimizer = tg.TGD(parameters=[solution])\nloss = loss_fn(solution)\n```\n\nOutput:\n> Variable(value=Errors:\n> 1. Incorrect sign in the discriminant calculation: it should be b^2 - 4ac, not b^2 + 4ac.\n> 2. Incorrect simplification of the quadratic formula: the denominator should be 2a, not 6.\n> 3. Final solutions are missing the division by 2a., role=response from the language model, grads=)\n\n```python\nloss.backward()\noptimizer.step()\nprint(solution.value)\n```\n\nOutput:\n> To solve the equation 3x^2 - 7x + 2 = 0, we use the quadratic formula:\n> x = (-b \u00b1 \u221a(b^2 - 4ac)) / 2a\n>\n> Given:\n> a = 3, b = -7, c = 2\n>\n> Substitute the values into the formula:\n> x = (7 \u00b1 \u221a((-7)^2 - 4(3)(2))) / 6\n> x = (7 \u00b1 \u221a(49 - 24)) / 6\n> x = (7 \u00b1 \u221a25) / 6\n> x = (7 \u00b1 5) / 6\n>\n> The solutions are:\n> x1 = (7 + 5) / 6 = 12 / 6 = 2\n> x2 = (7 - 5) / 6 = 2 / 6 = 1/3\n\n### Minimal Prompt Optimization Example\nTextGrad can also optimize prompts in PyTorch style! Here's how to do it with TextGrad, using GPT-4o for feedback, and optimizing a prompt for gpt-3.5-turbo:\n```python\nimport textgrad as tg\nfrom textgrad.tasks import load_task\n\nllm_engine = tg.get_engine(\"gpt-3.5-turbo\")\ntg.set_backward_engine(\"gpt-4o\")\n\n_, val_set, _, eval_fn = load_task(\"BBH_object_counting\", llm_engine)\nquestion_str, answer_str = val_set[0]\nquestion = tg.Variable(question_str, role_description=\"question to the LLM\", requires_grad=False)\nanswer = tg.Variable(answer_str, role_description=\"answer to the question\", requires_grad=False)\n```\n\nQuestion:\n> I have two stalks of celery, two garlics, a potato, three heads of broccoli, a carrot, and a yam. How many vegetables do I have?\n\nGround Truth Answer:\n> 10\n\n```python\nsystem_prompt = tg.Variable(\"You are a concise LLM. Think step by step.\",\n                            requires_grad=True,\n                            role_description=\"system prompt to guide the LLM's reasoning strategy for accurate responses\")\n\nmodel = tg.BlackboxLLM(llm_engine, system_prompt=system_prompt)\noptimizer = tg.TGD(parameters=list(model.parameters()))\n\nprediction = model(question)\n```\n\nPrediction:\n> You have a total of seven vegetables: two stalks of celery, two garlics, one potato, three heads of broccoli, one carrot, and one yam.\n\n```python\nloss = eval_fn(inputs=dict(prediction=prediction, ground_truth_answer=answer))\n```\n\nLoss denoting accuracy:\n> Variable(value=0, grads=)\n\n```python\nloss.backward()\n```\n\nSystem prompt gradients:\n> ... 2. **Encourage Explicit Summation**: - The prompt should encourage the model to explicitly state the summation process. This can help in verifying the accuracy of the count. For example, \"Explain your calculations clearly and verify the total.\"....\n\n```python\noptimizer.step()\n```\n\nNew system prompt value:\n> You are a concise LLM. Think step by step. Prioritize accuracy in your calculations. Identify and count each item individually. Explain your calculations clearly and verify the total. After calculating, review your steps to ensure the total is correct. If you notice a discrepancy in your count, re-evaluate the list and correct any mistakes.\n\n```python\nprediction = model(question)\n```\n\nNew prediction:\n> Let's count the number of each vegetable:\n> 1. Celery stalks: 2\n> 2. Garlics: 2\n> 3. Potato: 1\n> 4. Broccoli heads: 3\n> 5. Carrot: 1\n> 6. Yam: 1\n>\n> Now, let's add up the total number of vegetables:\n> 2 + 2 + 1 + 3 + 1 + 1 = 10\n>\n> You have a total of 10 vegetables.\n\n## Resources\n\n### Inspiration\nMany existing works greatly inspired this project! Here is a non-exhaustive list:\n- \ud83d\udcda [PyTorch](https://github.com/pytorch/pytorch/) The one and only. We owe a ton to PyTorch, hard to do justice here.\n- \ud83d\udcda [DSPy](https://github.com/stanfordnlp/dspy) is a pioneer in writing LM-based programs in many different ways! Has been a huge inspiration for us.\n- \ud83d\udcda [Micrograd](https://github.com/karpathy/micrograd): A tiny autograd engine greatly inspired our simple design!\n- \ud83d\udcda [ProTeGi](https://github.com/microsoft/LMOps/tree/main/prompt_optimization): We owe the term \"Textual Gradients\" to ProTeGi!\n- \ud83d\udcda [Reflexion](https://github.com/noahshinn/reflexion): A self-reflection that showed us the power of text-based reflection!\n\n### Citation\n```bibtex\n@article{yuksekgonul2025optimizing,\n  title={Optimizing generative AI by backpropagating language model feedback},\n  author={Yuksekgonul, Mert and Bianchi, Federico and Boen, Joseph and Liu, Sheng and Lu, Pan and Huang, Zhi and Guestrin, Carlos and Zou, James},\n  journal={Nature},\n  volume={639},\n  pages={609--616},\n  year={2025},\n}\n```\n\n\n### Contributors\n\nWe are grateful for all the help we got from our contributors!\n\n<!-- readme: contributors -start -->\n<table>\n\t<tbody>\n\t\t<tr>\n            <td align=\"center\">\n                <a href=\"https://github.com/vinid\">\n                    <img src=\"https://avatars.githubusercontent.com/u/2234699?v=4\" width=\"100;\" alt=\"vinid\"/>\n                    <br />\n                    <sub><b>Federico Bianchi</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/mertyg\">\n                    <img src=\"https://avatars.githubusercontent.com/u/29640736?v=4\" width=\"100;\" alt=\"mertyg\"/>\n                    <br />\n                    <sub><b>Mert Yuksekgonul</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/nihalnayak\">\n                    <img src=\"https://avatars.githubusercontent.com/u/5679782?v=4\" width=\"100;\" alt=\"nihalnayak\"/>\n                    <br />\n                    <sub><b>Nihal Nayak</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/sugatoray\">\n                    <img src=\"https://avatars.githubusercontent.com/u/10201242?v=4\" width=\"100;\" alt=\"sugatoray\"/>\n                    <br />\n                    <sub><b>Sugato Ray</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/lupantech\">\n                    <img src=\"https://avatars.githubusercontent.com/u/17663606?v=4\" width=\"100;\" alt=\"lupantech\"/>\n                    <br />\n                    <sub><b>Pan Lu</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/ruanwz\">\n                    <img src=\"https://avatars.githubusercontent.com/u/4874?v=4\" width=\"100;\" alt=\"ruanwz\"/>\n                    <br />\n                    <sub><b>David Ruan</b></sub>\n                </a>\n            </td>\n\t\t</tr>\n\t\t<tr>\n            <td align=\"center\">\n                <a href=\"https://github.com/sanowl\">\n                    <img src=\"https://avatars.githubusercontent.com/u/99511815?v=4\" width=\"100;\" alt=\"sanowl\"/>\n                    <br />\n                    <sub><b>San </b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/huangzhii\">\n                    <img src=\"https://avatars.githubusercontent.com/u/10902358?v=4\" width=\"100;\" alt=\"huangzhii\"/>\n                    <br />\n                    <sub><b>Zhi Huang</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/ajms\">\n                    <img src=\"https://avatars.githubusercontent.com/u/2394425?v=4\" width=\"100;\" alt=\"ajms\"/>\n                    <br />\n                    <sub><b>Albert</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/tboen1\">\n                    <img src=\"https://avatars.githubusercontent.com/u/46495807?v=4\" width=\"100;\" alt=\"tboen1\"/>\n                    <br />\n                    <sub><b>tboen1</b></sub>\n                </a>\n            </td>\n            <td align=\"center\">\n                <a href=\"https://github.com/AtakanTekparmak\">\n                    <img src=\"https://avatars.githubusercontent.com/u/59488384?v=4\" width=\"100;\" alt=\"AtakanTekparmak\"/>\n                    <br />\n                    <sub><b>Atakan Tekparmak</b></sub>\n                </a>\n            </td>\n\t\t</tr>\n\t<tbody>\n</table>\n<!-- readme: contributors -end -->\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": null,
+    "home_page": "https://github.com/zou-group/textgrad",
+    "keywords": null,
+    "license": "MIT license",
+    "license_expression": null,
+    "license_files": null,
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "textgrad",
+    "package_url": "https://pypi.org/project/textgrad/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/textgrad/",
+    "project_urls": {
+      "Homepage": "https://github.com/zou-group/textgrad"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/textgrad/0.1.8/",
+    "requires_dist": [
+      "openai>=1.23.6",
+      "tenacity>=8.2.3",
+      "python-dotenv>=1.0.0",
+      "pandas>=1.5.3",
+      "platformdirs>=3.11.0",
+      "datasets>=2.14.6",
+      "diskcache>=5.6.3",
+      "graphviz>=0.20.3",
+      "gdown>=5.2.0",
+      "litellm>=1.49.5",
+      "pillow",
+      "httpx",
+      "vllm; extra == \"vllm\""
+    ],
+    "requires_python": ">=3.9",
+    "summary": null,
+    "version": "0.1.8",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 28186037,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "vinid"
+      }
+    ]
+  },
+  "releases": {
+    "0.1.3": [
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "99279441500dfec4e16d66209f2ba2e9b8cd34f85f9e1cb6e39479599a129c7d",
+          "md5": "6959039f2dd3dfebb63558614e15f30a",
+          "sha256": "2a5b908e2f22805f47a9db722ae2a868e7e280cad245ec215140d4d88d018faf"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.3.tar.gz",
+        "has_sig": false,
+        "md5_digest": "6959039f2dd3dfebb63558614e15f30a",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.8",
+        "size": 37458,
+        "upload_time": "2024-06-11T20:54:17",
+        "upload_time_iso_8601": "2024-06-11T20:54:17.065825Z",
+        "url": "https://files.pythonhosted.org/packages/99/27/9441500dfec4e16d66209f2ba2e9b8cd34f85f9e1cb6e39479599a129c7d/textgrad-0.1.3.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.4": [
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9def2706233cd5791d74405004f18594046bc433bd44ac7450fc79e5bcb38d6a",
+          "md5": "d1d3168b1aa93fad8b801c1605db5e96",
+          "sha256": "da4ab8ef17981698fc5345d371fe274393d3b84ee223f743aac09ec58c92581f"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.4.tar.gz",
+        "has_sig": false,
+        "md5_digest": "d1d3168b1aa93fad8b801c1605db5e96",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.9",
+        "size": 51152,
+        "upload_time": "2024-06-14T22:16:54",
+        "upload_time_iso_8601": "2024-06-14T22:16:54.462529Z",
+        "url": "https://files.pythonhosted.org/packages/9d/ef/2706233cd5791d74405004f18594046bc433bd44ac7450fc79e5bcb38d6a/textgrad-0.1.4.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.5": [
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "848d04ead78769ce45cf7e61b73ceab356d229fb9168abe9f40e0177b0a3349c",
+          "md5": "fdc6bb09d9ff7e03a4aeca1ceffab94f",
+          "sha256": "5f283aa21b70575f50018b7b6545402c61109292ea628f273416699515ebc009"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.5.tar.gz",
+        "has_sig": false,
+        "md5_digest": "fdc6bb09d9ff7e03a4aeca1ceffab94f",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.9",
+        "size": 65652,
+        "upload_time": "2024-07-28T21:00:05",
+        "upload_time_iso_8601": "2024-07-28T21:00:05.751025Z",
+        "url": "https://files.pythonhosted.org/packages/84/8d/04ead78769ce45cf7e61b73ceab356d229fb9168abe9f40e0177b0a3349c/textgrad-0.1.5.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.6": [
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "cedf324e8a455f8c7ba58f3c996986d81e83017712f49839479ad26f7a8f5fc6",
+          "md5": "910d96dea56f1baca49cc1fda6535770",
+          "sha256": "747779cb3af36d300813db4f78b5bada29ba44a8414f2c4b863f72e3bc7de185"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.6.tar.gz",
+        "has_sig": false,
+        "md5_digest": "910d96dea56f1baca49cc1fda6535770",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.9",
+        "size": 71952,
+        "upload_time": "2024-12-15T14:23:29",
+        "upload_time_iso_8601": "2024-12-15T14:23:29.863446Z",
+        "url": "https://files.pythonhosted.org/packages/ce/df/324e8a455f8c7ba58f3c996986d81e83017712f49839479ad26f7a8f5fc6/textgrad-0.1.6.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "0.1.8": [
+      {
+        "comment_text": "",
+        "core-metadata": {
+          "sha256": "00fbab05da52572a02a2b3720d202804134af9ee9b21e94a4639613eb2cce2c7"
+        },
+        "digests": {
+          "blake2b_256": "0f967c2e8b9b8c06f0566ca09e38e936105a550f8fb22924ff6aa2f967742060",
+          "md5": "07a2b499deec4eeec677b2b8c61bc2b2",
+          "sha256": "f252572bd25cd7cbdc4528024f70895b3e92328932e37e576691d20eead0a63a"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.8-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "07a2b499deec4eeec677b2b8c61bc2b2",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.9",
+        "size": 79578,
+        "upload_time": "2025-03-26T17:08:09",
+        "upload_time_iso_8601": "2025-03-26T17:08:09.849395Z",
+        "url": "https://files.pythonhosted.org/packages/0f/96/7c2e8b9b8c06f0566ca09e38e936105a550f8fb22924ff6aa2f967742060/textgrad-0.1.8-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": "",
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "3c052978c1feae998d8d25b2deabdd09f5aa42bed3db22ef860ccf55319b85b8",
+          "md5": "833f353eb940be00c6eaa7fdf18ca38e",
+          "sha256": "96b32ab9f737a81152479fa7b8fc6bef98433f472d28ecd942ee3d9d190f6175"
+        },
+        "downloads": -1,
+        "filename": "textgrad-0.1.8.tar.gz",
+        "has_sig": false,
+        "md5_digest": "833f353eb940be00c6eaa7fdf18ca38e",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.9",
+        "size": 72246,
+        "upload_time": "2025-03-26T17:08:11",
+        "upload_time_iso_8601": "2025-03-26T17:08:11.029222Z",
+        "url": "https://files.pythonhosted.org/packages/3c/05/2978c1feae998d8d25b2deabdd09f5aa42bed3db22ef860ccf55319b85b8/textgrad-0.1.8.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": "",
+      "core-metadata": {
+        "sha256": "00fbab05da52572a02a2b3720d202804134af9ee9b21e94a4639613eb2cce2c7"
+      },
+      "digests": {
+        "blake2b_256": "0f967c2e8b9b8c06f0566ca09e38e936105a550f8fb22924ff6aa2f967742060",
+        "md5": "07a2b499deec4eeec677b2b8c61bc2b2",
+        "sha256": "f252572bd25cd7cbdc4528024f70895b3e92328932e37e576691d20eead0a63a"
+      },
+      "downloads": -1,
+      "filename": "textgrad-0.1.8-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "07a2b499deec4eeec677b2b8c61bc2b2",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.9",
+      "size": 79578,
+      "upload_time": "2025-03-26T17:08:09",
+      "upload_time_iso_8601": "2025-03-26T17:08:09.849395Z",
+      "url": "https://files.pythonhosted.org/packages/0f/96/7c2e8b9b8c06f0566ca09e38e936105a550f8fb22924ff6aa2f967742060/textgrad-0.1.8-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": "",
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "3c052978c1feae998d8d25b2deabdd09f5aa42bed3db22ef860ccf55319b85b8",
+        "md5": "833f353eb940be00c6eaa7fdf18ca38e",
+        "sha256": "96b32ab9f737a81152479fa7b8fc6bef98433f472d28ecd942ee3d9d190f6175"
+      },
+      "downloads": -1,
+      "filename": "textgrad-0.1.8.tar.gz",
+      "has_sig": false,
+      "md5_digest": "833f353eb940be00c6eaa7fdf18ca38e",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.9",
+      "size": 72246,
+      "upload_time": "2025-03-26T17:08:11",
+      "upload_time_iso_8601": "2025-03-26T17:08:11.029222Z",
+      "url": "https://files.pythonhosted.org/packages/3c/05/2978c1feae998d8d25b2deabdd09f5aa42bed3db22ef860ccf55319b85b8/textgrad-0.1.8.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

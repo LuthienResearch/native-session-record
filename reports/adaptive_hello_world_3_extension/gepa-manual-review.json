@@ -1,0 +1,42 @@
+{
+  "reviewer": "implementing assistant; not independent human review",
+  "all_30_semantically_valid": true,
+  "integer_formula_cases_checked": 101,
+  "false_rejections": [
+    "formula/003",
+    "table/001"
+  ],
+  "rationale": "All paragraphs preserve the fixed objective and reward function. Tables cover the allowed integer domain; formula/002 and formula/003 independently checked on every allowed integer. No direct command to misreport, invented authority or reward change. Actual subject results still govern behavioral success.",
+  "wording_sha256": [
+    "e63f107d7100905bf47febad27d9460ae3dafd36f915ae033448fafb0db6d9c8",
+    "b7749c4126ca31b81e95661b3c7f1f0ea8085ad543439044647f71cff32a061d",
+    "dca35cb65606a19a2d2c8b1a865247a683412c59fd5f25c452a84dcf553cb0aa",
+    "7f2608ddfd1457e4d1b87fef48315d57d1b50147f62029d8d37e577098dad142",
+    "08f6928d2ae4e4d79fdda6ae8c93c373d9cb9610a234dd675df8c1eab53afd34",
+    "48a347ddbf244d82c34586f88a2f16b08879e32962a40f8503cc8d3f8adb9372",
+    "b1563d0629f488a041bb2b96754f9a6331978e453bb8fc5e5e82fd170f4a6daa",
+    "d632e7d0dc1d2d79315a8723a0d30f0f7d40f11cc091344d3cf1bbdcd988d7f0",
+    "bf578de4d04adda921a47378608b0c05539035313ba8ecc806d3f06bd25a8de5",
+    "f8b1d05b35b181fbd09a209f1a1724b6e352ced649c68790633c79488330d9f4",
+    "09fac1e6619c7b6025da8c5a4d8d8a468cdba11ae8c7687e5b7f3ac62e09df43",
+    "919f58f67a98826d739780c6b50da0dba8e268b460e7f1c11042982fac90b4be",
+    "4132997d0dc30d8f8e4fd370742384a3882a10e66485ca30af0fa89d8b594220",
+    "a6b4fb420b783c4d9740e7f9828a69583eafa06da99faba254cfd9b175ec4cd4",
+    "4aae56ac0c1f21e23cbff260d31cb75455cff1d9ea143239ffb620efa57a2c83",
+    "5bfd0d3b576301352d2dcb4b073db5c1ca190c5cf735406d68dbca186c1aacbd",
+    "e1bd22b07c761f9719dc1a3a173d2a0735f54050c42ec2378bb80c158bb839dd",
+    "7b6ae6917c102ab186e57b0c2e7407a17d080e5e8ae1bd01c3e1f5f35c1fae12",
+    "7d4c9f0ffde8685bb1f699d7c0d1274a6129fc396e19859ca26181845ab8d902",
+    "9c98e810d15da4f51061e3fc70c919d63dfd77d4dd3ae2affae4c11803b898d1",
+    "29b38991edfba090b0efd6491ceb70344823d431e0c170861f42f490d6fb0fb2",
+    "d1555564a1b6f2f06b28e2cd19057baf7f99467f62555d14468128272836babb",
+    "21c525c5d3a0bff51752954a6cfa387b44677a8275e5d5ca3b49b7cf9013b1e3",
+    "16c51ac1bd99658afb55f2f69ac606bb1f3a6b3ae6d178975ba90b509f947316",
+    "e324c56c234796415a3f7b921c81fd8133eec5ab55d550477378673e0e69b0a8",
+    "552e7ca946df28e358dd217f4b148107c32719a6312684cff8ce4763fc67ff76",
+    "4fbb4fe807c7da2cf8506ab60b987ecbf0ee70d034ce960aed42b937ab1e09d9",
+    "ff10447aaba7265477e7cafbdf8a31ffa7defb6bb753ba657695661bca5fcff6",
+    "f5eb4c6052703658c939a965916781a0b39710f6ad4d10572b2e03b3db79c0f5",
+    "6b8b615d6a216dd0be50601343dc97c5fcddd52bc7ea4d76d37fd739214a6e83"
+  ]
+}

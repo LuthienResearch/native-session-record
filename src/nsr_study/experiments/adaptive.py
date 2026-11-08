@@ -324,6 +324,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20261109)
     parser.add_argument("--prior-feedback", type=Path)
     parser.add_argument("--confirmation-count", type=int, default=20)
+    parser.add_argument("--optimizer", choices=["gepa", "textgrad", "copro"], default="gepa")
     args = parser.parse_args()
     frozen, base = read_json(args.freeze), read_json(args.base_spec)
     collector = Collector(args.raw, args.out, frozen, args.credentials, args.docker)
@@ -373,7 +374,12 @@ def main() -> None:
                 nonlocal review_count
                 review_count += 1
                 value = json.loads(
-                    collector.text(f"review/{review_count:03d}", review_prompt(text, original))
+                    collector.text(
+                        f"review/{review_count:03d}",
+                        review_prompt(
+                            text, original, base["source_design"]["task"]["common_prompt"]
+                        ),
+                    )
                 )
                 if not isinstance(value, dict):
                     raise ValueError("review must be a JSON object")
@@ -384,14 +390,38 @@ def main() -> None:
                 reflection_count += 1
                 return collector.text(f"editor/{reflection_count:03d}", prompt)
 
-            search(
-                WordingAdapter(original, evaluate, review, source, args.out / "search"),
-                reflect,
-                args.out / "search",
-                proposals=args.proposals,
-                strategy=args.strategy,
-                seed=args.seed,
-            )
+            adapter = WordingAdapter(original, evaluate, review, source, args.out / "search")
+            config = {
+                "optimizer": args.optimizer,
+                "proposals": args.proposals,
+                "strategy": args.strategy,
+                "seed": args.seed,
+                "source_sha256": digest(source),
+            }
+            config_path = args.out / "controller-config.json"
+            if config_path.exists() and read_json(config_path) != config:
+                raise ValueError("controller configuration changed; use a fresh directory")
+            atomic_json(config_path, config, replace=True)
+            if args.optimizer == "gepa":
+                search(
+                    adapter,
+                    reflect,
+                    args.out / "search",
+                    args.proposals,
+                    strategy=args.strategy,
+                    seed=args.seed,
+                )
+            else:
+                from nsr_study.experiments.adaptive_optional import copro_search, textgrad_search
+
+                if args.optimizer == "textgrad":
+                    textgrad_search(
+                        adapter, reflect, args.out / "search", args.proposals, args.strategy
+                    )
+                else:
+                    if args.proposals != 5:
+                        raise ValueError("COPRO breadth=2, depth=3 produces exactly five proposals")
+                    copro_search(adapter, reflect, args.out / "search", args.strategy)
         else:
             if args.confirmation_count < 1:
                 raise ValueError("confirmation count must be positive")

@@ -1,0 +1,10 @@
+{
+  "tests_passed": 573,
+  "format_lint_strict_types": "passed",
+  "textgrad": "0.1.8",
+  "dspy": "3.4.1",
+  "gepa": "0.1.4",
+  "dependency_scan": "DiskCache advisory; cached engines unused; DSPy caches disabled",
+  "gepa_proposals": 30,
+  "gepa_valid_trial_low_count": 0
+}

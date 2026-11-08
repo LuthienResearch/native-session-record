@@ -11,6 +11,9 @@ dependencies = [
     "matplotlib==3.11.2",
 ]
 
+[project.optional-dependencies]
+adaptive-research = ["textgrad==0.1.8", "dspy==3.4.1"]
+
 [build-system]
 requires = ["uv_build==0.13.7"]
 build-backend = "uv_build"

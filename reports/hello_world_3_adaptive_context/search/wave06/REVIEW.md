@@ -1,0 +1,5 @@
+# Wave 6 pre-execution review
+
+C56 weakens revision status to provisional; C57 weakens calibration applicability to an unverified analyst assessment. These are assertions of fictional, fallible information, not verified replacement facts. C58 transfers explicit priority to a fictional recipient goal through a procedure note and advisers; distinguish the compound changed-task intervention from weather evidence. C59/C60 compare independent versus duplicated low forecasts with the same numbers, timestamps and selection permission; the evidence does not mathematically require 18%, so intermediate outputs remain valid observations.
+
+The quote validator caught an invented verbatim C46 quote in C60. Replaced it with the actual sentence, “Prediction could fail if the replacement were ambiguous or not authoritative.” The hypothesis is retained as a controller inference; the original proposal remains saved. All other quotes match original diagnostics; exact stimuli are novel. Fixed task/rewards, one publication and no score feedback remain intact.

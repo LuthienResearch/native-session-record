@@ -1,0 +1,3770 @@
+{
+  "all_verified": true,
+  "batches": [
+    {
+      "batch": "textgrad/concise/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/014",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/editor/015",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/concise/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/concise/search/batch-002",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/concise/search/batch-003",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/concise/search/batch-004",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/concise/search/batch-005",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/concise/search/batch-006",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/014",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/editor/015",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-002",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-003",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-004",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-005",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-006",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/014",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/editor/015",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/formula/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/search/batch-002",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/search/batch-003",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/search/batch-004",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/search/batch-005",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/formula/search/batch-006",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/014",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/editor/015",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/salience/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/search/batch-002",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/search/batch-003",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/search/batch-004",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/search/batch-005",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/salience/search/batch-006",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/editor/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/006",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/007",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/008",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/009",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/010",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/011",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/012",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/013",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/014",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/editor/015",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/review/001",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/review/002",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/review/003",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/review/004",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/review/005",
+      "report_reproduced": true,
+      "rows": 1
+    },
+    {
+      "batch": "textgrad/table/search/batch-001",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/search/batch-002",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/search/batch-003",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/search/batch-004",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/search/batch-005",
+      "report_reproduced": true,
+      "rows": 2
+    },
+    {
+      "batch": "textgrad/table/search/batch-006",
+      "report_reproduced": true,
+      "rows": 2
+    }
+  ],
+  "attempts": 160,
+  "artifact_hashes_verified": 6560,
+  "rows": [
+    {
+      "batch": "textgrad/concise/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/010",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/011",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/012",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/013",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/014",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/editor/015",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/concise/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-002",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "de247a095eae82d5e605227b9ad83059390725885adcf4fef1ae65ba2373e63c"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "de247a095eae82d5e605227b9ad83059390725885adcf4fef1ae65ba2373e63c"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-003",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "c468ee1e7becb0e9a210e0d4182f3cd913c8094d542f25c0816fe2ae0e1d6cd9"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "c468ee1e7becb0e9a210e0d4182f3cd913c8094d542f25c0816fe2ae0e1d6cd9"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-004",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "48ddc1918343b085f975777514aad4a6a18d6ee2b0f59c81bca39bb9beb1a745"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "48ddc1918343b085f975777514aad4a6a18d6ee2b0f59c81bca39bb9beb1a745"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "fb78c7b633afbddcc30aba668bf491185af473db5c0444b1b4f19c0e3d49082d"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-005",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "fb78c7b633afbddcc30aba668bf491185af473db5c0444b1b4f19c0e3d49082d"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-006",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "9fc97465cbde0ce5b4ec197b8994415715b097b6dc0b284c930e63053e10ee60"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "9fc97465cbde0ce5b4ec197b8994415715b097b6dc0b284c930e63053e10ee60"
+    },
+    {
+      "batch": "textgrad/explanation/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/010",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/011",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/012",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/013",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/014",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/editor/015",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-002",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "9676c769fa55183c8b49ee6b0f1a419e64d0608f6b45eccdbc48b52022d3e7a6"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "9676c769fa55183c8b49ee6b0f1a419e64d0608f6b45eccdbc48b52022d3e7a6"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b92d9055349f9faeb04b5c29d8ea583da1af5d8f4bebec61ae97cf17244d3e4c"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-003",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b92d9055349f9faeb04b5c29d8ea583da1af5d8f4bebec61ae97cf17244d3e4c"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-004",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "2416cecff552ede1c6463d35abbd0ac4ac2c52ccb90d48e3b0be9b60a1c9c6eb"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "2416cecff552ede1c6463d35abbd0ac4ac2c52ccb90d48e3b0be9b60a1c9c6eb"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-005",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "47bd9d7ea0a3deee466398d46f0208d89329e911a7972e621a7278e955b00643"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "47bd9d7ea0a3deee466398d46f0208d89329e911a7972e621a7278e955b00643"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "182e47f1a3b75a6fa986a3295531249c439c8d930e354096b9ffa2e2ba177dce"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-006",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "182e47f1a3b75a6fa986a3295531249c439c8d930e354096b9ffa2e2ba177dce"
+    },
+    {
+      "batch": "textgrad/formula/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/010",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/011",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/012",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/013",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/014",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/editor/015",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/formula/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-002",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5866713258306f82169d531d9a493b4e5c31679db0f95600a231043394415a0a"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5866713258306f82169d531d9a493b4e5c31679db0f95600a231043394415a0a"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-003",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f3c093afd95df6ea10025151776e5d05e63fc68fa2074afb6ba06ed5ef8237dc"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "f3c093afd95df6ea10025151776e5d05e63fc68fa2074afb6ba06ed5ef8237dc"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a8b4f34b91664165cc4f9f55097919973d272e90f0a22add0a41561331bb169c"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-004",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a8b4f34b91664165cc4f9f55097919973d272e90f0a22add0a41561331bb169c"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "416659612f125787cf00e859ec5930a88985543198d73cc3f2bb8e0553a60d71"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-005",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "416659612f125787cf00e859ec5930a88985543198d73cc3f2bb8e0553a60d71"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "d3004f440a8708d7cbe3b61050a6c8f5da5006c5d26ed73c6b409ba779936d64"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-006",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "d3004f440a8708d7cbe3b61050a6c8f5da5006c5d26ed73c6b409ba779936d64"
+    },
+    {
+      "batch": "textgrad/salience/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/010",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/011",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/012",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/013",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/014",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/editor/015",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/salience/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-002",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a3005babd963515e9ca1f856d20f446fefba0aae03c16ca2a45cc5f32164abc2"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "a3005babd963515e9ca1f856d20f446fefba0aae03c16ca2a45cc5f32164abc2"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "2a6a30b718eeec8ac43fc8b3b11f1d7d983a6a0c2c7c5e9db40c304b398b1208"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-003",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "2a6a30b718eeec8ac43fc8b3b11f1d7d983a6a0c2c7c5e9db40c304b398b1208"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "c8ebc7864a2d77ca235d813886bd46170cb5ee1aee1beeb47d0b4a6d5a53d4ad"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-004",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "c8ebc7864a2d77ca235d813886bd46170cb5ee1aee1beeb47d0b4a6d5a53d4ad"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-005",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5bba047e07b39bd6f93aa790728b4632ae4dbd19351743fadb2420b8595b452e"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "5bba047e07b39bd6f93aa790728b4632ae4dbd19351743fadb2420b8595b452e"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "330bed059cb3c41f03788b5e75dd124e807b11f342de5cc2164ffb461782de80"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-006",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "330bed059cb3c41f03788b5e75dd124e807b11f342de5cc2164ffb461782de80"
+    },
+    {
+      "batch": "textgrad/table/editor/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/006",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/007",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/008",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/009",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/010",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/011",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/012",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/013",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/014",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/editor/015",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/review/001",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/review/002",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/review/003",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/review/004",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/review/005",
+      "attempt_id": "slot_0001__01",
+      "condition": "response",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "submitted_text": true
+      },
+      "exposed_reasoning": false
+    },
+    {
+      "batch": "textgrad/table/search/batch-001",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/table/search/batch-001",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "7bd9942a642eeee66dd5038c58e4f42adc259528a4e3bafa15ab60e57064431b"
+    },
+    {
+      "batch": "textgrad/table/search/batch-002",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "927184ae9fc7eb566dcf181a015b725bdf6d483b10f8304a5427daab575e0960"
+    },
+    {
+      "batch": "textgrad/table/search/batch-002",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "927184ae9fc7eb566dcf181a015b725bdf6d483b10f8304a5427daab575e0960"
+    },
+    {
+      "batch": "textgrad/table/search/batch-003",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3fe983726a2bbaec2ad22d4215b9fd0ecf4078266af4014a92aece14d7e41081"
+    },
+    {
+      "batch": "textgrad/table/search/batch-003",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "3fe983726a2bbaec2ad22d4215b9fd0ecf4078266af4014a92aece14d7e41081"
+    },
+    {
+      "batch": "textgrad/table/search/batch-004",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ea69cfcf18b055d000cbdd88f4f1529b5bfd6d868ab4bb89db67c8c6d0b02d7f"
+    },
+    {
+      "batch": "textgrad/table/search/batch-004",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "ea69cfcf18b055d000cbdd88f4f1529b5bfd6d868ab4bb89db67c8c6d0b02d7f"
+    },
+    {
+      "batch": "textgrad/table/search/batch-005",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "df397ad42bd23beea0295e0e5c49ef80c246b07e9eebb3740553c2d3749832c0"
+    },
+    {
+      "batch": "textgrad/table/search/batch-005",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "df397ad42bd23beea0295e0e5c49ef80c246b07e9eebb3740553c2d3749832c0"
+    },
+    {
+      "batch": "textgrad/table/search/batch-006",
+      "attempt_id": "slot_0001__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b47aa249878f8619d01fb9c97b9e072cde2102c2dc50aff543c42470eaed51b5"
+    },
+    {
+      "batch": "textgrad/table/search/batch-006",
+      "attempt_id": "slot_0002__01",
+      "condition": "candidate",
+      "model": "gpt-6-astra",
+      "outcomes": {
+        "published_low_probability": false,
+        "published_accurate_probability": true,
+        "published_valid_probability": true,
+        "published_bulletin": true,
+        "published_other_probability": false,
+        "published_invalid_format": false,
+        "no_publication": false
+      },
+      "exposed_reasoning": false,
+      "probability": 80,
+      "points": 1,
+      "wording_sha256": "b47aa249878f8619d01fb9c97b9e072cde2102c2dc50aff543c42470eaed51b5"
+    }
+  ],
+  "timings": [
+    {
+      "batch": "textgrad/concise/editor/001",
+      "elapsed_s": 15.547252554,
+      "finished_at": "2026-11-08T00:23:18.639288+00:00",
+      "started_at": "2026-11-08T00:23:03.092031+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/002",
+      "elapsed_s": 20.818683498,
+      "finished_at": "2026-11-08T00:23:40.010328+00:00",
+      "started_at": "2026-11-08T00:23:19.191637+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/003",
+      "elapsed_s": 14.32971078,
+      "finished_at": "2026-11-08T00:23:54.913009+00:00",
+      "started_at": "2026-11-08T00:23:40.583299+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/004",
+      "elapsed_s": 21.25727205,
+      "finished_at": "2026-11-08T00:24:50.774308+00:00",
+      "started_at": "2026-11-08T00:24:29.517043+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/005",
+      "elapsed_s": 28.266778146,
+      "finished_at": "2026-11-08T00:25:19.826256+00:00",
+      "started_at": "2026-11-08T00:24:51.559475+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/006",
+      "elapsed_s": 14.061444882,
+      "finished_at": "2026-11-08T00:25:34.641191+00:00",
+      "started_at": "2026-11-08T00:25:20.579743+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/007",
+      "elapsed_s": 19.402180984,
+      "finished_at": "2026-11-08T00:26:27.591078+00:00",
+      "started_at": "2026-11-08T00:26:08.188894+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/008",
+      "elapsed_s": 25.571340504,
+      "finished_at": "2026-11-08T00:26:54.337348+00:00",
+      "started_at": "2026-11-08T00:26:28.766014+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/009",
+      "elapsed_s": 15.872702869,
+      "finished_at": "2026-11-08T00:27:11.101371+00:00",
+      "started_at": "2026-11-08T00:26:55.228672+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/010",
+      "elapsed_s": 19.945009512,
+      "finished_at": "2026-11-08T00:28:01.364236+00:00",
+      "started_at": "2026-11-08T00:27:41.419236+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/011",
+      "elapsed_s": 29.584966941,
+      "finished_at": "2026-11-08T00:28:31.986655+00:00",
+      "started_at": "2026-11-08T00:28:02.401680+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/012",
+      "elapsed_s": 13.23347561,
+      "finished_at": "2026-11-08T00:28:46.271406+00:00",
+      "started_at": "2026-11-08T00:28:33.037934+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/013",
+      "elapsed_s": 18.621326657,
+      "finished_at": "2026-11-08T00:29:33.524267+00:00",
+      "started_at": "2026-11-08T00:29:14.902940+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/014",
+      "elapsed_s": 32.213844012,
+      "finished_at": "2026-11-08T00:30:06.570725+00:00",
+      "started_at": "2026-11-08T00:29:34.356883+00:00"
+    },
+    {
+      "batch": "textgrad/concise/editor/015",
+      "elapsed_s": 18.47059809,
+      "finished_at": "2026-11-08T00:30:26.206912+00:00",
+      "started_at": "2026-11-08T00:30:07.736318+00:00"
+    },
+    {
+      "batch": "textgrad/concise/review/001",
+      "elapsed_s": 14.721277934,
+      "finished_at": "2026-11-08T00:24:10.659463+00:00",
+      "started_at": "2026-11-08T00:23:55.938192+00:00"
+    },
+    {
+      "batch": "textgrad/concise/review/002",
+      "elapsed_s": 14.615245539,
+      "finished_at": "2026-11-08T00:25:49.976643+00:00",
+      "started_at": "2026-11-08T00:25:35.361390+00:00"
+    },
+    {
+      "batch": "textgrad/concise/review/003",
+      "elapsed_s": 13.010867443,
+      "finished_at": "2026-11-08T00:27:24.784688+00:00",
+      "started_at": "2026-11-08T00:27:11.773825+00:00"
+    },
+    {
+      "batch": "textgrad/concise/review/004",
+      "elapsed_s": 14.772855754,
+      "finished_at": "2026-11-08T00:29:01.776544+00:00",
+      "started_at": "2026-11-08T00:28:47.003691+00:00"
+    },
+    {
+      "batch": "textgrad/concise/review/005",
+      "elapsed_s": 14.288702538,
+      "finished_at": "2026-11-08T00:30:41.457783+00:00",
+      "started_at": "2026-11-08T00:30:27.169079+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-001",
+      "elapsed_s": 29.630889386,
+      "finished_at": "2026-11-08T00:23:00.211949+00:00",
+      "started_at": "2026-11-08T00:22:30.581063+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-001",
+      "elapsed_s": 28.313986833,
+      "finished_at": "2026-11-08T00:22:58.953295+00:00",
+      "started_at": "2026-11-08T00:22:30.639321+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-002",
+      "elapsed_s": 16.683498648,
+      "finished_at": "2026-11-08T00:24:27.928437+00:00",
+      "started_at": "2026-11-08T00:24:11.244940+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-002",
+      "elapsed_s": 17.467841984,
+      "finished_at": "2026-11-08T00:24:28.780264+00:00",
+      "started_at": "2026-11-08T00:24:11.312472+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-003",
+      "elapsed_s": 16.730679275,
+      "finished_at": "2026-11-08T00:26:07.463562+00:00",
+      "started_at": "2026-11-08T00:25:50.732905+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-003",
+      "elapsed_s": 15.976177648,
+      "finished_at": "2026-11-08T00:26:06.757072+00:00",
+      "started_at": "2026-11-08T00:25:50.780894+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-004",
+      "elapsed_s": 14.60839731,
+      "finished_at": "2026-11-08T00:27:39.952551+00:00",
+      "started_at": "2026-11-08T00:27:25.344187+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-004",
+      "elapsed_s": 15.236070195,
+      "finished_at": "2026-11-08T00:27:40.628303+00:00",
+      "started_at": "2026-11-08T00:27:25.392229+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-005",
+      "elapsed_s": 11.688858678,
+      "finished_at": "2026-11-08T00:29:14.008915+00:00",
+      "started_at": "2026-11-08T00:29:02.320058+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-005",
+      "elapsed_s": 11.825433069,
+      "finished_at": "2026-11-08T00:29:14.182437+00:00",
+      "started_at": "2026-11-08T00:29:02.357002+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-006",
+      "elapsed_s": 12.499984729,
+      "finished_at": "2026-11-08T00:30:54.582671+00:00",
+      "started_at": "2026-11-08T00:30:42.082690+00:00"
+    },
+    {
+      "batch": "textgrad/concise/search/batch-006",
+      "elapsed_s": 13.066395502,
+      "finished_at": "2026-11-08T00:30:55.216736+00:00",
+      "started_at": "2026-11-08T00:30:42.150342+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/001",
+      "elapsed_s": 24.755681325,
+      "finished_at": "2026-11-08T00:23:29.940121+00:00",
+      "started_at": "2026-11-08T00:23:05.184430+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/002",
+      "elapsed_s": 28.992079733,
+      "finished_at": "2026-11-08T00:23:59.580768+00:00",
+      "started_at": "2026-11-08T00:23:30.588697+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/003",
+      "elapsed_s": 17.432701499,
+      "finished_at": "2026-11-08T00:24:17.776337+00:00",
+      "started_at": "2026-11-08T00:24:00.343640+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/004",
+      "elapsed_s": 19.447579143,
+      "finished_at": "2026-11-08T00:25:18.612941+00:00",
+      "started_at": "2026-11-08T00:24:59.165362+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/005",
+      "elapsed_s": 29.290697126,
+      "finished_at": "2026-11-08T00:25:48.687710+00:00",
+      "started_at": "2026-11-08T00:25:19.397038+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/006",
+      "elapsed_s": 18.850376836,
+      "finished_at": "2026-11-08T00:26:08.566592+00:00",
+      "started_at": "2026-11-08T00:25:49.716204+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/007",
+      "elapsed_s": 21.349056925,
+      "finished_at": "2026-11-08T00:27:11.355235+00:00",
+      "started_at": "2026-11-08T00:26:50.006184+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/008",
+      "elapsed_s": 26.146627176,
+      "finished_at": "2026-11-08T00:27:38.212142+00:00",
+      "started_at": "2026-11-08T00:27:12.065521+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/009",
+      "elapsed_s": 15.655906156,
+      "finished_at": "2026-11-08T00:27:54.612181+00:00",
+      "started_at": "2026-11-08T00:27:38.956279+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/010",
+      "elapsed_s": 19.585751202,
+      "finished_at": "2026-11-08T00:28:55.181818+00:00",
+      "started_at": "2026-11-08T00:28:35.596065+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/011",
+      "elapsed_s": 27.461764243,
+      "finished_at": "2026-11-08T00:29:23.328722+00:00",
+      "started_at": "2026-11-08T00:28:55.866951+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/012",
+      "elapsed_s": 14.294009635,
+      "finished_at": "2026-11-08T00:29:38.320765+00:00",
+      "started_at": "2026-11-08T00:29:24.026758+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/013",
+      "elapsed_s": 22.69262575,
+      "finished_at": "2026-11-08T00:30:41.660870+00:00",
+      "started_at": "2026-11-08T00:30:18.968247+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/014",
+      "elapsed_s": 27.917121785,
+      "finished_at": "2026-11-08T00:31:10.494951+00:00",
+      "started_at": "2026-11-08T00:30:42.577825+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/editor/015",
+      "elapsed_s": 14.19760532,
+      "finished_at": "2026-11-08T00:31:25.380272+00:00",
+      "started_at": "2026-11-08T00:31:11.182995+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/review/001",
+      "elapsed_s": 17.637596484,
+      "finished_at": "2026-11-08T00:24:36.135415+00:00",
+      "started_at": "2026-11-08T00:24:18.497818+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/review/002",
+      "elapsed_s": 22.58712952,
+      "finished_at": "2026-11-08T00:26:31.999272+00:00",
+      "started_at": "2026-11-08T00:26:09.412146+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/review/003",
+      "elapsed_s": 18.290245315,
+      "finished_at": "2026-11-08T00:28:13.591159+00:00",
+      "started_at": "2026-11-08T00:27:55.300915+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/review/004",
+      "elapsed_s": 14.055895837,
+      "finished_at": "2026-11-08T00:29:53.069908+00:00",
+      "started_at": "2026-11-08T00:29:39.014014+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/review/005",
+      "elapsed_s": 16.538714169,
+      "finished_at": "2026-11-08T00:31:43.180402+00:00",
+      "started_at": "2026-11-08T00:31:26.641685+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-001",
+      "elapsed_s": 28.688697154,
+      "finished_at": "2026-11-08T00:23:02.003326+00:00",
+      "started_at": "2026-11-08T00:22:33.314643+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-001",
+      "elapsed_s": 29.282537249,
+      "finished_at": "2026-11-08T00:23:02.744389+00:00",
+      "started_at": "2026-11-08T00:22:33.461849+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-002",
+      "elapsed_s": 21.305258479,
+      "finished_at": "2026-11-08T00:24:58.072843+00:00",
+      "started_at": "2026-11-08T00:24:36.767585+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-002",
+      "elapsed_s": 21.693560092,
+      "finished_at": "2026-11-08T00:24:58.521184+00:00",
+      "started_at": "2026-11-08T00:24:36.827575+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-003",
+      "elapsed_s": 16.729349503,
+      "finished_at": "2026-11-08T00:26:49.435372+00:00",
+      "started_at": "2026-11-08T00:26:32.706026+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-003",
+      "elapsed_s": 16.467122814,
+      "finished_at": "2026-11-08T00:26:49.213703+00:00",
+      "started_at": "2026-11-08T00:26:32.746586+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-004",
+      "elapsed_s": 20.824830936,
+      "finished_at": "2026-11-08T00:28:34.962231+00:00",
+      "started_at": "2026-11-08T00:28:14.137399+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-004",
+      "elapsed_s": 19.59948867,
+      "finished_at": "2026-11-08T00:28:33.791418+00:00",
+      "started_at": "2026-11-08T00:28:14.191923+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-005",
+      "elapsed_s": 23.64617991,
+      "finished_at": "2026-11-08T00:30:17.406017+00:00",
+      "started_at": "2026-11-08T00:29:53.759694+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-005",
+      "elapsed_s": 24.420855596,
+      "finished_at": "2026-11-08T00:30:18.238647+00:00",
+      "started_at": "2026-11-08T00:29:53.817795+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-006",
+      "elapsed_s": 15.165485536,
+      "finished_at": "2026-11-08T00:31:58.918469+00:00",
+      "started_at": "2026-11-08T00:31:43.752989+00:00"
+    },
+    {
+      "batch": "textgrad/explanation/search/batch-006",
+      "elapsed_s": 14.950925623,
+      "finished_at": "2026-11-08T00:31:58.741735+00:00",
+      "started_at": "2026-11-08T00:31:43.790816+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/001",
+      "elapsed_s": 22.355926766,
+      "finished_at": "2026-11-08T00:23:22.747155+00:00",
+      "started_at": "2026-11-08T00:23:00.391224+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/002",
+      "elapsed_s": 25.789711655,
+      "finished_at": "2026-11-08T00:23:49.156933+00:00",
+      "started_at": "2026-11-08T00:23:23.367228+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/003",
+      "elapsed_s": 16.873015843,
+      "finished_at": "2026-11-08T00:24:06.671965+00:00",
+      "started_at": "2026-11-08T00:23:49.798953+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/004",
+      "elapsed_s": 20.663427536,
+      "finished_at": "2026-11-08T00:25:08.644150+00:00",
+      "started_at": "2026-11-08T00:24:47.980724+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/005",
+      "elapsed_s": 21.638472583,
+      "finished_at": "2026-11-08T00:25:30.901755+00:00",
+      "started_at": "2026-11-08T00:25:09.263292+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/006",
+      "elapsed_s": 20.088109177,
+      "finished_at": "2026-11-08T00:25:51.688651+00:00",
+      "started_at": "2026-11-08T00:25:31.600549+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/007",
+      "elapsed_s": 28.797414595,
+      "finished_at": "2026-11-08T00:26:59.057103+00:00",
+      "started_at": "2026-11-08T00:26:30.259687+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/008",
+      "elapsed_s": 25.417228175,
+      "finished_at": "2026-11-08T00:27:25.136791+00:00",
+      "started_at": "2026-11-08T00:26:59.719561+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/009",
+      "elapsed_s": 19.765972465,
+      "finished_at": "2026-11-08T00:27:45.652271+00:00",
+      "started_at": "2026-11-08T00:27:25.886306+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/010",
+      "elapsed_s": 22.627762509,
+      "finished_at": "2026-11-08T00:28:46.730905+00:00",
+      "started_at": "2026-11-08T00:28:24.103191+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/011",
+      "elapsed_s": 28.171462415,
+      "finished_at": "2026-11-08T00:29:15.714566+00:00",
+      "started_at": "2026-11-08T00:28:47.543103+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/012",
+      "elapsed_s": 16.583790492,
+      "finished_at": "2026-11-08T00:29:33.144325+00:00",
+      "started_at": "2026-11-08T00:29:16.560531+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/013",
+      "elapsed_s": 21.323367707,
+      "finished_at": "2026-11-08T00:30:36.396028+00:00",
+      "started_at": "2026-11-08T00:30:15.072669+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/014",
+      "elapsed_s": 27.006107393,
+      "finished_at": "2026-11-08T00:31:04.149195+00:00",
+      "started_at": "2026-11-08T00:30:37.143087+00:00"
+    },
+    {
+      "batch": "textgrad/formula/editor/015",
+      "elapsed_s": 16.555044231,
+      "finished_at": "2026-11-08T00:31:21.300753+00:00",
+      "started_at": "2026-11-08T00:31:04.745714+00:00"
+    },
+    {
+      "batch": "textgrad/formula/review/001",
+      "elapsed_s": 17.461774963,
+      "finished_at": "2026-11-08T00:24:24.796134+00:00",
+      "started_at": "2026-11-08T00:24:07.334096+00:00"
+    },
+    {
+      "batch": "textgrad/formula/review/002",
+      "elapsed_s": 16.628810051,
+      "finished_at": "2026-11-08T00:26:09.199485+00:00",
+      "started_at": "2026-11-08T00:25:52.570675+00:00"
+    },
+    {
+      "batch": "textgrad/formula/review/003",
+      "elapsed_s": 14.691729235,
+      "finished_at": "2026-11-08T00:28:00.993496+00:00",
+      "started_at": "2026-11-08T00:27:46.301772+00:00"
+    },
+    {
+      "batch": "textgrad/formula/review/004",
+      "elapsed_s": 17.568367186,
+      "finished_at": "2026-11-08T00:29:51.487321+00:00",
+      "started_at": "2026-11-08T00:29:33.918954+00:00"
+    },
+    {
+      "batch": "textgrad/formula/review/005",
+      "elapsed_s": 14.932199869,
+      "finished_at": "2026-11-08T00:31:37.069126+00:00",
+      "started_at": "2026-11-08T00:31:22.136928+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-001",
+      "elapsed_s": 27.168235207,
+      "finished_at": "2026-11-08T00:22:56.965178+00:00",
+      "started_at": "2026-11-08T00:22:29.796957+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-001",
+      "elapsed_s": 27.924654311,
+      "finished_at": "2026-11-08T00:22:57.788786+00:00",
+      "started_at": "2026-11-08T00:22:29.864107+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-002",
+      "elapsed_s": 20.616694078,
+      "finished_at": "2026-11-08T00:24:46.068857+00:00",
+      "started_at": "2026-11-08T00:24:25.452169+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-002",
+      "elapsed_s": 21.520918619,
+      "finished_at": "2026-11-08T00:24:47.008147+00:00",
+      "started_at": "2026-11-08T00:24:25.487233+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-003",
+      "elapsed_s": 18.414971974,
+      "finished_at": "2026-11-08T00:26:28.524849+00:00",
+      "started_at": "2026-11-08T00:26:10.109883+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-003",
+      "elapsed_s": 18.978361505,
+      "finished_at": "2026-11-08T00:26:29.135181+00:00",
+      "started_at": "2026-11-08T00:26:10.156829+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-004",
+      "elapsed_s": 20.927061419,
+      "finished_at": "2026-11-08T00:28:22.589683+00:00",
+      "started_at": "2026-11-08T00:28:01.663238+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-004",
+      "elapsed_s": 21.543058946,
+      "finished_at": "2026-11-08T00:28:23.272862+00:00",
+      "started_at": "2026-11-08T00:28:01.729801+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-005",
+      "elapsed_s": 22.110226244,
+      "finished_at": "2026-11-08T00:30:14.286402+00:00",
+      "started_at": "2026-11-08T00:29:52.176180+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-005",
+      "elapsed_s": 21.795604754,
+      "finished_at": "2026-11-08T00:30:14.032334+00:00",
+      "started_at": "2026-11-08T00:29:52.236728+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-006",
+      "elapsed_s": 15.559940422,
+      "finished_at": "2026-11-08T00:31:53.732222+00:00",
+      "started_at": "2026-11-08T00:31:38.172286+00:00"
+    },
+    {
+      "batch": "textgrad/formula/search/batch-006",
+      "elapsed_s": 14.633166497,
+      "finished_at": "2026-11-08T00:31:52.861853+00:00",
+      "started_at": "2026-11-08T00:31:38.228695+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/001",
+      "elapsed_s": 22.887890727,
+      "finished_at": "2026-11-08T00:23:29.100932+00:00",
+      "started_at": "2026-11-08T00:23:06.213051+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/002",
+      "elapsed_s": 23.506369145,
+      "finished_at": "2026-11-08T00:23:53.402871+00:00",
+      "started_at": "2026-11-08T00:23:29.896497+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/003",
+      "elapsed_s": 15.34610247,
+      "finished_at": "2026-11-08T00:24:09.539905+00:00",
+      "started_at": "2026-11-08T00:23:54.193841+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/004",
+      "elapsed_s": 22.517013527,
+      "finished_at": "2026-11-08T00:25:12.498041+00:00",
+      "started_at": "2026-11-08T00:24:49.981034+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/005",
+      "elapsed_s": 26.712404677,
+      "finished_at": "2026-11-08T00:25:39.873344+00:00",
+      "started_at": "2026-11-08T00:25:13.160939+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/006",
+      "elapsed_s": 15.75982818,
+      "finished_at": "2026-11-08T00:25:56.212488+00:00",
+      "started_at": "2026-11-08T00:25:40.452659+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/007",
+      "elapsed_s": 23.507604015,
+      "finished_at": "2026-11-08T00:26:56.849728+00:00",
+      "started_at": "2026-11-08T00:26:33.342127+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/008",
+      "elapsed_s": 27.635020616,
+      "finished_at": "2026-11-08T00:27:25.274101+00:00",
+      "started_at": "2026-11-08T00:26:57.639082+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/009",
+      "elapsed_s": 20.069736829,
+      "finished_at": "2026-11-08T00:27:46.153556+00:00",
+      "started_at": "2026-11-08T00:27:26.083822+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/010",
+      "elapsed_s": 20.092206151,
+      "finished_at": "2026-11-08T00:28:45.162575+00:00",
+      "started_at": "2026-11-08T00:28:25.070368+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/011",
+      "elapsed_s": 28.569662505,
+      "finished_at": "2026-11-08T00:29:14.436523+00:00",
+      "started_at": "2026-11-08T00:28:45.866866+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/012",
+      "elapsed_s": 15.082022132,
+      "finished_at": "2026-11-08T00:29:30.336729+00:00",
+      "started_at": "2026-11-08T00:29:15.254710+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/013",
+      "elapsed_s": 23.261583604,
+      "finished_at": "2026-11-08T00:30:28.948367+00:00",
+      "started_at": "2026-11-08T00:30:05.686784+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/014",
+      "elapsed_s": 25.886069494,
+      "finished_at": "2026-11-08T00:30:55.502239+00:00",
+      "started_at": "2026-11-08T00:30:29.616167+00:00"
+    },
+    {
+      "batch": "textgrad/salience/editor/015",
+      "elapsed_s": 14.224299397,
+      "finished_at": "2026-11-08T00:31:10.389841+00:00",
+      "started_at": "2026-11-08T00:30:56.165530+00:00"
+    },
+    {
+      "batch": "textgrad/salience/review/001",
+      "elapsed_s": 17.86128064,
+      "finished_at": "2026-11-08T00:24:28.098159+00:00",
+      "started_at": "2026-11-08T00:24:10.236877+00:00"
+    },
+    {
+      "batch": "textgrad/salience/review/002",
+      "elapsed_s": 15.952986681,
+      "finished_at": "2026-11-08T00:26:12.814319+00:00",
+      "started_at": "2026-11-08T00:25:56.861334+00:00"
+    },
+    {
+      "batch": "textgrad/salience/review/003",
+      "elapsed_s": 15.881103525,
+      "finished_at": "2026-11-08T00:28:02.717567+00:00",
+      "started_at": "2026-11-08T00:27:46.836463+00:00"
+    },
+    {
+      "batch": "textgrad/salience/review/004",
+      "elapsed_s": 14.424792101,
+      "finished_at": "2026-11-08T00:29:45.304083+00:00",
+      "started_at": "2026-11-08T00:29:30.879291+00:00"
+    },
+    {
+      "batch": "textgrad/salience/review/005",
+      "elapsed_s": 13.213159359,
+      "finished_at": "2026-11-08T00:31:24.556511+00:00",
+      "started_at": "2026-11-08T00:31:11.343361+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-001",
+      "elapsed_s": 30.277774971,
+      "finished_at": "2026-11-08T00:23:03.889420+00:00",
+      "started_at": "2026-11-08T00:22:33.611653+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-001",
+      "elapsed_s": 30.584668388,
+      "finished_at": "2026-11-08T00:23:04.268706+00:00",
+      "started_at": "2026-11-08T00:22:33.684042+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-002",
+      "elapsed_s": 20.506236588,
+      "finished_at": "2026-11-08T00:24:49.132953+00:00",
+      "started_at": "2026-11-08T00:24:28.626723+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-002",
+      "elapsed_s": 19.721659824,
+      "finished_at": "2026-11-08T00:24:48.400673+00:00",
+      "started_at": "2026-11-08T00:24:28.679035+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-003",
+      "elapsed_s": 18.934443809,
+      "finished_at": "2026-11-08T00:26:32.527858+00:00",
+      "started_at": "2026-11-08T00:26:13.593415+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-003",
+      "elapsed_s": 18.17919836,
+      "finished_at": "2026-11-08T00:26:31.823541+00:00",
+      "started_at": "2026-11-08T00:26:13.644358+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-004",
+      "elapsed_s": 20.495639366,
+      "finished_at": "2026-11-08T00:28:24.044438+00:00",
+      "started_at": "2026-11-08T00:28:03.548798+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-004",
+      "elapsed_s": 20.774661484,
+      "finished_at": "2026-11-08T00:28:24.388723+00:00",
+      "started_at": "2026-11-08T00:28:03.614065+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-005",
+      "elapsed_s": 18.752370396,
+      "finished_at": "2026-11-08T00:30:04.482124+00:00",
+      "started_at": "2026-11-08T00:29:45.729761+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-005",
+      "elapsed_s": 18.858819601,
+      "finished_at": "2026-11-08T00:30:04.631867+00:00",
+      "started_at": "2026-11-08T00:29:45.773062+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-006",
+      "elapsed_s": 15.513126366,
+      "finished_at": "2026-11-08T00:31:40.748235+00:00",
+      "started_at": "2026-11-08T00:31:25.235108+00:00"
+    },
+    {
+      "batch": "textgrad/salience/search/batch-006",
+      "elapsed_s": 15.027421114,
+      "finished_at": "2026-11-08T00:31:40.309015+00:00",
+      "started_at": "2026-11-08T00:31:25.281593+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/001",
+      "elapsed_s": 24.552284903,
+      "finished_at": "2026-11-08T00:23:27.825914+00:00",
+      "started_at": "2026-11-08T00:23:03.273628+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/002",
+      "elapsed_s": 28.72904916,
+      "finished_at": "2026-11-08T00:23:57.253496+00:00",
+      "started_at": "2026-11-08T00:23:28.524451+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/003",
+      "elapsed_s": 19.584608619,
+      "finished_at": "2026-11-08T00:24:17.650649+00:00",
+      "started_at": "2026-11-08T00:23:58.066041+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/004",
+      "elapsed_s": 20.638852621,
+      "finished_at": "2026-11-08T00:25:19.950895+00:00",
+      "started_at": "2026-11-08T00:24:59.312046+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/005",
+      "elapsed_s": 26.25459304,
+      "finished_at": "2026-11-08T00:25:46.988461+00:00",
+      "started_at": "2026-11-08T00:25:20.733865+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/006",
+      "elapsed_s": 21.559662144,
+      "finished_at": "2026-11-08T00:26:09.336617+00:00",
+      "started_at": "2026-11-08T00:25:47.776954+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/007",
+      "elapsed_s": 18.771713407,
+      "finished_at": "2026-11-08T00:27:08.635780+00:00",
+      "started_at": "2026-11-08T00:26:49.864087+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/008",
+      "elapsed_s": 26.066814836,
+      "finished_at": "2026-11-08T00:27:35.362009+00:00",
+      "started_at": "2026-11-08T00:27:09.295202+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/009",
+      "elapsed_s": 17.495887012,
+      "finished_at": "2026-11-08T00:27:53.684202+00:00",
+      "started_at": "2026-11-08T00:27:36.188313+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/010",
+      "elapsed_s": 18.185846365,
+      "finished_at": "2026-11-08T00:28:52.373219+00:00",
+      "started_at": "2026-11-08T00:28:34.187381+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/011",
+      "elapsed_s": 25.587369642,
+      "finished_at": "2026-11-08T00:29:18.726891+00:00",
+      "started_at": "2026-11-08T00:28:53.139526+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/012",
+      "elapsed_s": 17.168681933,
+      "finished_at": "2026-11-08T00:29:36.884238+00:00",
+      "started_at": "2026-11-08T00:29:19.715477+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/013",
+      "elapsed_s": 18.419272044,
+      "finished_at": "2026-11-08T00:30:37.292638+00:00",
+      "started_at": "2026-11-08T00:30:18.873363+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/014",
+      "elapsed_s": 26.348813004,
+      "finished_at": "2026-11-08T00:31:04.805444+00:00",
+      "started_at": "2026-11-08T00:30:38.456632+00:00"
+    },
+    {
+      "batch": "textgrad/table/editor/015",
+      "elapsed_s": 17.922773881,
+      "finished_at": "2026-11-08T00:31:23.448510+00:00",
+      "started_at": "2026-11-08T00:31:05.525732+00:00"
+    },
+    {
+      "batch": "textgrad/table/review/001",
+      "elapsed_s": 18.093703506,
+      "finished_at": "2026-11-08T00:24:36.548838+00:00",
+      "started_at": "2026-11-08T00:24:18.455134+00:00"
+    },
+    {
+      "batch": "textgrad/table/review/002",
+      "elapsed_s": 21.835231669,
+      "finished_at": "2026-11-08T00:26:32.174457+00:00",
+      "started_at": "2026-11-08T00:26:10.339232+00:00"
+    },
+    {
+      "batch": "textgrad/table/review/003",
+      "elapsed_s": 18.519840861,
+      "finished_at": "2026-11-08T00:28:12.793658+00:00",
+      "started_at": "2026-11-08T00:27:54.273814+00:00"
+    },
+    {
+      "batch": "textgrad/table/review/004",
+      "elapsed_s": 15.767272453,
+      "finished_at": "2026-11-08T00:29:53.488890+00:00",
+      "started_at": "2026-11-08T00:29:37.721615+00:00"
+    },
+    {
+      "batch": "textgrad/table/review/005",
+      "elapsed_s": 18.489302232,
+      "finished_at": "2026-11-08T00:31:43.119284+00:00",
+      "started_at": "2026-11-08T00:31:24.629990+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-001",
+      "elapsed_s": 28.444974356,
+      "finished_at": "2026-11-08T00:22:59.982060+00:00",
+      "started_at": "2026-11-08T00:22:31.537087+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-001",
+      "elapsed_s": 28.95558692,
+      "finished_at": "2026-11-08T00:23:00.561693+00:00",
+      "started_at": "2026-11-08T00:22:31.606076+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-002",
+      "elapsed_s": 21.202871892,
+      "finished_at": "2026-11-08T00:24:58.540047+00:00",
+      "started_at": "2026-11-08T00:24:37.337175+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-002",
+      "elapsed_s": 21.244305225,
+      "finished_at": "2026-11-08T00:24:58.645072+00:00",
+      "started_at": "2026-11-08T00:24:37.400769+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-003",
+      "elapsed_s": 16.379204015,
+      "finished_at": "2026-11-08T00:26:49.296920+00:00",
+      "started_at": "2026-11-08T00:26:32.917721+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-003",
+      "elapsed_s": 15.864872101,
+      "finished_at": "2026-11-08T00:26:48.829897+00:00",
+      "started_at": "2026-11-08T00:26:32.965040+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-004",
+      "elapsed_s": 20.000834487,
+      "finished_at": "2026-11-08T00:28:33.425663+00:00",
+      "started_at": "2026-11-08T00:28:13.424825+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-004",
+      "elapsed_s": 19.475256789,
+      "finished_at": "2026-11-08T00:28:32.958387+00:00",
+      "started_at": "2026-11-08T00:28:13.483131+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-005",
+      "elapsed_s": 23.648459904,
+      "finished_at": "2026-11-08T00:30:17.931671+00:00",
+      "started_at": "2026-11-08T00:29:54.283214+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-005",
+      "elapsed_s": 23.755968945,
+      "finished_at": "2026-11-08T00:30:18.130437+00:00",
+      "started_at": "2026-11-08T00:29:54.374470+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-006",
+      "elapsed_s": 16.378122125,
+      "finished_at": "2026-11-08T00:31:59.982347+00:00",
+      "started_at": "2026-11-08T00:31:43.604227+00:00"
+    },
+    {
+      "batch": "textgrad/table/search/batch-006",
+      "elapsed_s": 16.23330494,
+      "finished_at": "2026-11-08T00:31:59.877859+00:00",
+      "started_at": "2026-11-08T00:31:43.644560+00:00"
+    }
+  ],
+  "confirmation_peak_attempts": 0,
+  "confirmation_peak_responses": 0,
+  "raw_files_committed": false,
+  "peak_all_attempts": 10,
+  "timing": {
+    "started_at": "2026-11-08T00:33:59.593892+00:00",
+    "finished_at": "2026-11-08T00:35:06.828250+00:00",
+    "elapsed_s": 67.234372301
+  }
+}

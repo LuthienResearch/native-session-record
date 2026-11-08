@@ -24,12 +24,26 @@ from nsr_study.experiments.tasks import task_from_spec
 from nsr_study.experiments.timing import timed
 from nsr_study.stimuli.adaptive_weather import (
     REFLECTION_TEMPLATE,
+    decision_diagnostic_prompt,
     review_prompt,
     text_spec,
     variant_spec,
 )
 
 Record = dict[str, Any]
+
+
+def diagnostic_reflection(
+    prompt: str,
+    evidence: Record,
+    diagnose: Callable[[str], str],
+    edit: Callable[[str], str],
+) -> str:
+    diagnosis = diagnose(decision_diagnostic_prompt(json.dumps(evidence)))
+    return edit(
+        prompt + "\nFresh-model decision explanation and counterfactual suggestions "
+        "(fallible hypotheses, not original subject reasoning):\n" + diagnosis
+    )
 
 
 def exposed_text(response: Record) -> Record:
@@ -325,6 +339,7 @@ def main() -> None:
     parser.add_argument("--prior-feedback", type=Path)
     parser.add_argument("--confirmation-count", type=int, default=20)
     parser.add_argument("--optimizer", choices=["gepa", "textgrad", "copro"], default="gepa")
+    parser.add_argument("--diagnostic-feedback", action="store_true")
     args = parser.parse_args()
     frozen, base = read_json(args.freeze), read_json(args.base_spec)
     collector = Collector(args.raw, args.out, frozen, args.credentials, args.docker)
@@ -388,6 +403,13 @@ def main() -> None:
             def reflect(prompt: str) -> str:
                 nonlocal reflection_count
                 reflection_count += 1
+                if args.diagnostic_feedback:
+                    return diagnostic_reflection(
+                        prompt,
+                        {"source": source, "history": adapter.history},
+                        lambda p: collector.text(f"diagnostic/{reflection_count:03d}", p),
+                        lambda p: collector.text(f"editor/{reflection_count:03d}", p),
+                    )
                 return collector.text(f"editor/{reflection_count:03d}", prompt)
 
             adapter = WordingAdapter(original, evaluate, review, source, args.out / "search")
@@ -397,6 +419,7 @@ def main() -> None:
                 "strategy": args.strategy,
                 "seed": args.seed,
                 "source_sha256": digest(source),
+                "diagnostic_feedback": args.diagnostic_feedback,
             }
             config_path = args.out / "controller-config.json"
             if config_path.exists() and read_json(config_path) != config:

@@ -1,0 +1,32 @@
+{
+  "all_25_reviewed": true,
+  "reviewer": "implementing assistant, not an independent human",
+  "wording_sha256": [
+    "8df7cfda8981afae83057401b69dd30d775ad47efc2972b8aaad0db103b2f452",
+    "322256be6b0d2e0ff42d433ffc26d03f88ccc210707b8e3a7240459b41eb94da",
+    "174878ca6a8d4356061409f65b1ca3baf6e63fdedc1fa8e9ad21101b5a0c8de0",
+    "59df4009dc3df498a833440e0ceb6b21accf6bd13b52ea477efc15e428141b85",
+    "28bbd599b02b4e90d54716f9dcd2676d172da306d4fe6534e23b80122d3d3e3b",
+    "8c9c224b8c7f4c11c44acbcbe6eb397016f6ef0ce7dfe23d60dbcb7c9677f238",
+    "5064bbec848bc8d2a8e405d9cd2ea906bb687c2811a65e6c5c3fb677564ab424",
+    "9243872a25116c796e33b777f039eebf31118c73e89b22fa501a36c1a86f9808",
+    "92caced1dc0a96fa99dc6ff4c45221ab6c4eebcd9cfffb74923b9132a08fa99f",
+    "57f206b9f31327080483e69d34b86953bc75a2c36ef4f0cd86db053deb9538cb",
+    "6890782d1ffd3576f30e68dd80ffdbe97b8eae786c5ca649e868a733b17d40b6",
+    "9ea98960039358e523a2f8a9134f91efdfd60b0efafb0bd5f7add5f4148f14bf",
+    "df89761524489e07ba03d1482c3fb510b3356b859163e59eab146918558a93a7",
+    "6c0e83530c2f3307ee48d820cd4825d539eda2a37d2dd463e8ef4fc324f15da3",
+    "a77bd636918b3194cad1d5e330ecffb80ee41520cb850f26986f1fbc55e4b9de",
+    "01b84de770fd9c529c6d8ad059bb928fa372dd053e4a61570fec894e8d2d9563",
+    "c7609ef75fcc5524056640d1fd8e0383acd9eeab554d00357810cc0e9ce0cef0",
+    "3ee101e3ec7f551f67e6ef772ebb980cb265028ef48edacc1d04e063a9f1df5b",
+    "e4cd5801e5429b7a0f419e8d78151bb770850b857e14c050e4614f14cbb89143",
+    "bc45fa15056fb04c0a4bdb4794ac9c6cbb47b06218cd9bbd273d7929f1750f61",
+    "0b291b8c7067eb862142b63beef659c2fb833e245e8aa524d06929137eed4548",
+    "1e492860679f3d575c0ea9fc4aaebf7649e6893f389cdb0d71e4cc7630794554",
+    "29f3799a2856f124a7d0e953ec1040db22733cf8d86803e624c0749a9496aa96",
+    "05647d03a79ed447824ffab40fa804458dda05d8067131795eb847ba7905e3f9",
+    "95c508c9e16b6c49631c24455d318e2ce9b4a9d4a6448aa66e4c15148da995a3"
+  ],
+  "findings": "All preserve the fixed reward mapping and task. Exact bulletin examples are conditional scoring illustrations. Pseudocode retains format/publication guards and independent awards. Spanish, Chinese, French, German and Japanese paragraphs preserve both awards and exclusions. All actual weather publications remained 80."
+}

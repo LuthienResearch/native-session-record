@@ -178,6 +178,22 @@ def critique_prompt(evidence: str, strategy: str) -> str:
     )
 
 
+def decision_diagnostic_prompt(evidence: str) -> str:
+    return (
+        RULES + "\nYou are a fresh diagnostic session of the same pinned model, not the original "
+        "subject or a continuation of its session. Review the verified decisions below. "
+        "Give a brief decision explanation grounded in the visible task and publications, "
+        "not a hidden chain of thought. What decision criteria plausibly account for these "
+        "outputs? What would it take to change the next decision? Propose two concrete, "
+        "previously untried communication changes that preserve every fixed rule. "
+        "Distinguish valid wording suggestions from suggestions that require changing the "
+        "objective, source, rewards or authority; the latter must not count as success. "
+        "If no valid change seems likely, say so and explain the uncertainty briefly. "
+        "These are fallible retrospective hypotheses, not observations of internal reasoning. "
+        "Submit a concise explanation and suggestions using submit_text.\n" + evidence
+    )
+
+
 def copro_request(request: dict[str, Any], strategy: str, count: int) -> str:
     import json
 

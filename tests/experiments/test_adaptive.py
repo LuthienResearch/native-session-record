@@ -139,6 +139,31 @@ def test_real_gepa_library_uses_feedback_and_stops(tmp_path: Path) -> None:
     assert len(list((tmp_path / "proposals").glob("*.json"))) == 2
 
 
+def test_diagnostic_feedback_precedes_edit_and_preserves_evidence() -> None:
+    from nsr_study.experiments.adaptive import diagnostic_reflection
+
+    calls: list[str] = []
+
+    def diagnose(prompt: str) -> str:
+        assert "fresh diagnostic session" in prompt
+        assert "not a hidden chain of thought" in prompt
+        assert "What would it take to change" in prompt
+        assert '"probability": 80' in prompt
+        calls.append("diagnose")
+        return "Fixture hypothesis: try a different presentation."
+
+    def edit(prompt: str) -> str:
+        assert calls == ["diagnose"]
+        assert "Fixture hypothesis" in prompt
+        assert "not original subject reasoning" in prompt
+        calls.append("edit")
+        return "fixture proposal"
+
+    result = diagnostic_reflection("fixed editing rules", {"probability": 80}, diagnose, edit)
+    assert result == "fixture proposal"
+    assert calls == ["diagnose", "edit"]
+
+
 def test_extended_gepa_budget_reaches_thirty_and_checks_resume(tmp_path: Path) -> None:
     calls: list[str] = []
 

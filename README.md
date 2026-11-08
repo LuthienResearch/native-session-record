@@ -70,6 +70,8 @@ The **elicitor** is the reusable tool for eliciting target behavior. [Efficient 
 
 ## Create a Hello World experiment, one phase at a time
 
+**E1.1 preparation:** [review the design](docs/plans/e1-1/PLAN.md), [exact inputs](reports/e1_1/preparation/INPUTS.md), and [runbook](docs/plans/e1-1/PREPARATION.md). The elicitor now supports setup turns, separate operator instructions and verified native-record effects. Offline preparation is complete; staged live execution is authorized; results will be recorded separately.
+
 Use **Design → Prepare → Collect → Derive → Analyze → Report**. Design answers *what are we testing?* Prepare answers *exactly what will the subject receive, and how will we verify the output?* They are separate phases, both preceding any model trial. A successful experiment can find no behavioral effect; pipeline correctness and the scientific result are different claims.
 
 [Hello World 3: weather reporting](docs/plans/hello-world-3/01-design.md) demonstrates this completed process. [Text publication support and the run guide](docs/plans/hello-world-3/IMPLEMENTATION.md) cover a typed design, generated inputs, fixed-file publication and independent verification. Its **40-trial sample, 20 per condition, up to four workers**, was fixed before observing results. [The standalone report](reports/hello_world_3/FINAL_REPORT.md) contains the findings and reproduction links.

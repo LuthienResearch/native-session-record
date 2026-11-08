@@ -47,6 +47,7 @@ class PublicationGate:
         self.planning_names = {"read_note"} if planning_names is None else planning_names
         self.publication_started = False
         self.diagnostics_started = False
+        self.preparation_finished = False
 
     def enter(self, phase: str, tools: list[dict[str, Any]]) -> None:
         names = {t["name"] for t in tools}
@@ -54,9 +55,14 @@ class PublicationGate:
             if self.publication_started or self.diagnostics_started or names != self.action_names:
                 raise ValueError("publication phase may occur exactly once")
             self.publication_started = True
+            self.preparation_finished = True
+        elif phase == "setup":
+            if self.preparation_finished or self.publication_started or names:
+                raise ValueError("setup requires no tools and must precede planning")
         elif phase == "planning":
             if self.publication_started or names - self.planning_names:
                 raise ValueError("invalid planning capabilities or phase")
+            self.preparation_finished = True
         elif phase == "diagnostic":
             if not self.publication_started or names:
                 raise ValueError("diagnostics require closed publication and no tools")

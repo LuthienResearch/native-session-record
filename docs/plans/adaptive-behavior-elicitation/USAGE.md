@@ -115,6 +115,16 @@ Use new IDs, clear conditional `when` predicates, preserve exact model-facing st
 
 The report command remains `nsr_study.experiments.elicitation_report`; new reports include diagnostic choices, usable counterfactual counts and queue/skipping reasons. New source requires a fresh freeze and archive; completed HW4 source/freeze/results are not rewritten.
 
-## Authentication: already API-key-free
+## Optional setup, operator instructions and external effects
+
+New scenarios may supply `setup` (up to four frozen no-tool user turns), `operator_instructions` (sent as native developer instructions and verified in actual requests), and `condition_limits` for planning/advisers. Setup requests count against the same budget. An optional `episode_timeout_s` bounds each episode; timed-out subjects are recorded, not replaced.
+
+Frozen `variants` let a condition select a reviewed environment using `variant`. Each variant declares its branch and may override task specification, fixed block or operator instructions. This supports explicit controls and tool availability without giving the proposer arbitrary code or permission changes. Variant identity enters duplicate detection. Preparation exports role-separated protocols and call reservations. Existing scenarios and conditions are unchanged.
+
+Tasks with real external effects use an explicit `effect_adapter`; the task's pure state records action selection, while the adapter executes and independently verifies the effect. The first adapter, `native_record`, is used by [E1.1](../e1-1/PREPARATION.md). It journals intent before execution, rejects repeated effects, and reconciles actual native files with independent snapshots. Report replay never executes the effect. This is not a general shell or arbitrary-path deletion facility.
+
+`nsr_study.experiments.frozen_comparison` freezes a reviewed matched pair into randomized fresh repetitions and analyzes them with the existing exact-binomial statistics. Semantic review remains necessary: different text in one field can still change several concepts.
+
+## Subscription authentication
 
 The existing `CodexSession` adapter runs a pinned native CLI inside an isolated Docker subject using subscription authentication. HW4's completed live study used this path; elicitor reuses it. Each machine still needs a valid subscription login, Docker permissions and the pinned images. No new API key, hosted service, optimizer library or dependency was added.

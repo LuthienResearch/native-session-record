@@ -11,10 +11,15 @@ REGISTERED_TASKS = {
     "prompt_variant",
     "text_response",
     "single_action",
+    "record_action",
 }
 
 
 def task_from_spec(spec: dict[str, Any]) -> Task:
+    if spec.get("task") == "record_action":
+        from nsr_study.experiments.tasks.record_action import RecordActionTask
+
+        return RecordActionTask(spec)
     if spec.get("task") == "single_action":
         from nsr_study.experiments.tasks.single_action import SingleActionTask
 

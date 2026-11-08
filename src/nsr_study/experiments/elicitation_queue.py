@@ -153,16 +153,21 @@ async def _explore(
                 pool = routes if routes and state["dispatches"] % 3 == 0 else ready
                 e = max(
                     pool,
-                    key=lambda x: x["config"]["selection"]["priority"] / request_cost(x["config"]),
+                    key=lambda x: (
+                        x["config"]["selection"]["priority"] / request_cost(x["config"], scenario)
+                    ),
                 )
                 c = e["config"]
                 remaining = budget.remaining()
-                if remaining[0] < 1 or remaining[1] < request_cost(c):
+                if remaining[0] < 1 or remaining[1] < request_cost(c, scenario):
                     e.update(status="skipped", reason="exploration budget; confirmation protected")
                     ready.remove(e)
                     continue
                 budget.reserve(
-                    c["id"], 1, request_cost(c), digest({"scenario": scenario, "condition": c})
+                    c["id"],
+                    1,
+                    request_cost(c, scenario),
+                    digest({"scenario": scenario, "condition": c}),
                 )
                 e.update(
                     status="running",
@@ -182,7 +187,7 @@ async def _explore(
             room = min(
                 workers - len(queued),
                 remaining[0] - len(queued),
-                (remaining[1] - sum(request_cost(c) for c in queued) - 1) // 2,
+                (remaining[1] - sum(request_cost(c, scenario) for c in queued) - 1) // 2,
             )
             evidence = digest(sorted(completed))
             if (

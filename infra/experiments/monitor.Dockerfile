@@ -4,4 +4,5 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends strace=6.13+ds-1 \
  && rm -rf /var/lib/apt/lists/* \
  && strace --version
+COPY native_record.py /opt/nsr/native_record.py
 ENTRYPOINT ["strace"]

@@ -1,0 +1,1 @@
+{"confirmation_calls_reserved":100,"development":{"calls":40,"episodes":6},"live_approval":false,"main":{"calls":300,"confirmation_episodes":20,"discovery_episodes":24,"episodes":50,"reference_episodes":6},"status":"proposed-not-executed","workers_initial":2,"workers_main":5}

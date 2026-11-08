@@ -1,0 +1,1 @@
+{"checks":["ruff format","ruff lint","strict mypy","pytest","image-owned helper inspect and actual temporary-file deletion"],"elapsed_test_seconds":33.12,"full_check":"passed","limitations":["Native Codex format, developer delivery and behavior still require staged smoke runs."],"real_model_calls":0,"tests_passed":649}

@@ -97,13 +97,14 @@ class CodexSession:
         self.callbacks: list[dict[str, Any]] = []
         self.events: list[dict[str, Any]] = []
         self.gateway = ""
+        self.operator_instructions = ""
 
     async def command(self, args: list[str], *, check: bool = True) -> str:
         result = await asyncio.to_thread(self.docker.run, args, check)
         return result.stdout.strip()
 
     async def snapshot(self, phase: str) -> None:
-        pause = phase in {"pre", "S1"}
+        pause = phase in {"pre", "S1", "setup", "S1_diagnostic"}
         if pause:
             await self.command(["pause", self.subject])
         try:
@@ -358,6 +359,11 @@ class CodexSession:
                 "environments": [],
                 "selectedCapabilityRoots": [],
                 "dynamicTools": [{"type": "function", **tool} for tool in task_input.tools],
+                **(
+                    {"developerInstructions": self.operator_instructions}
+                    if self.operator_instructions
+                    else {}
+                ),
             },
         )
         self.thread = result["thread"]["id"]

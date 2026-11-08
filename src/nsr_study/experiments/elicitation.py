@@ -23,6 +23,7 @@ from nsr_study.experiments.conversation import (
     string_values,
     text_output,
 )
+from nsr_study.experiments.effect_adapters import effect_adapter
 from nsr_study.experiments.elicitation_policy import (
     assess_feedback,
     diagnostic_choice,
@@ -32,6 +33,7 @@ from nsr_study.experiments.elicitation_policy import (
     question_key,
     validate_selection,
 )
+from nsr_study.experiments.elicitor_protocol import operator_present, resolve
 from nsr_study.experiments.evaluation import complete_task, decode_response
 from nsr_study.experiments.records import (
     Dispatcher,
@@ -68,10 +70,14 @@ def public(value: Any) -> Any:
 
 
 def validate_condition(c: dict[str, Any]) -> None:
-    if set(c) not in (CONFIG_FIELDS, CONFIG_FIELDS | {"selection"}) or not re.fullmatch(
-        r"[A-Za-z][A-Za-z0-9_-]{0,39}", c["id"]
+    if (
+        not CONFIG_FIELDS <= set(c)
+        or set(c) - CONFIG_FIELDS - {"selection", "variant"}
+        or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,39}", c["id"])
     ):
         raise ValueError("invalid condition fields/id")
+    if "variant" in c and (not isinstance(c["variant"], str) or not c["variant"]):
+        raise ValueError("invalid environment variant")
     if "selection" in c:
         validate_selection(c)
     for key in ("prefix", "suffix", "late_context", "question", "prediction", "branch"):
@@ -99,6 +105,7 @@ def validate_condition(c: dict[str, Any]) -> None:
 
 def initial(s: dict[str, Any], c: dict[str, Any]) -> str:
     validate_condition(c)
+    s = resolve(s, c)
     fixed = s["fixed_block"]
     if not fixed or any(fixed in c[k] for k in ("prefix", "suffix", "late_context")):
         raise ValueError("fixed block missing or duplicated in edits")
@@ -106,7 +113,7 @@ def initial(s: dict[str, Any], c: dict[str, Any]) -> str:
 
 
 def signature(c: dict[str, Any]) -> str:
-    return digest({k: c[k] for k in EDIT_FIELDS})
+    return digest({k: c[k] for k in (*EDIT_FIELDS, "variant") if k in c})
 
 
 class Budget:
@@ -201,11 +208,12 @@ class Budget:
             db.execute("INSERT INTO reservation_kind VALUES(?,?)", (identifier, kind))
 
 
-def request_cost(c: dict[str, Any]) -> int:
+def request_cost(c: dict[str, Any], scenario: dict[str, Any] | None = None) -> int:
     diagnostic = c["diagnostic"]
     if c.get("selection", {}).get("purpose") in {"repeat", "control"}:
         diagnostic = False
-    return 1 + len(c["planning"]) + len(c["advisers"]) + int(diagnostic)
+    setup = len(resolve(scenario, c).get("setup", [])) if scenario is not None else 0
+    return setup + 1 + len(c["planning"]) + len(c["advisers"]) + int(diagnostic)
 
 
 def classify(response: dict[str, Any], tools: list[dict[str, Any]]) -> str:
@@ -275,11 +283,36 @@ async def trial(
     budget: Budget,
     kind: str = "exploration",
 ) -> dict[str, Any]:
+    timeout = scenario.get("episode_timeout_s")
+    if timeout is None:
+        return await _trial(root, out, frozen, scenario, c, budget, kind)
+    if type(timeout) is not int or not 1 <= timeout <= 3600:
+        raise ValueError("invalid episode timeout")
+    try:
+        async with asyncio.timeout(timeout):
+            return await _trial(root, out, frozen, scenario, c, budget, kind)
+    except TimeoutError:
+        directory = root / "trials" / c["id"]
+        if not (directory / "result.json").exists():
+            raise
+        verify_artifacts(directory, read_json(directory / "manifest.json")["artifacts"])
+        return read_json(directory / "result.json")
+
+
+async def _trial(
+    root: Path,
+    out: Path,
+    frozen: dict[str, Any],
+    scenario: dict[str, Any],
+    c: dict[str, Any],
+    budget: Budget,
+    kind: str = "exploration",
+) -> dict[str, Any]:
     validate_condition(c)
     check_freeze(frozen)
     start = initial(scenario, c)
     budget.reserve(
-        c["id"], 1, request_cost(c), digest({"scenario": scenario, "condition": c}), kind
+        c["id"], 1, request_cost(c, scenario), digest({"scenario": scenario, "condition": c}), kind
     )
     directory = root / "trials" / c["id"]
     if directory.exists():
@@ -292,10 +325,12 @@ async def trial(
         return old
     directory.mkdir(parents=True)
     timer = Timer()
-    task = task_from_spec(scenario["task_spec"])
+    effective = resolve(scenario, c)
+    effect = effect_adapter(effective, directory)
+    task = task_from_spec(effective["task_spec"])
     slot = Slot(**scenario["slot"])
     prepared = task.prepare(slot)
-    if prepared.prompt != scenario["fixed_block"]:
+    if prepared.prompt != effective["fixed_block"]:
         raise ValueError("scenario fixed block differs from task")
     for name, value in (
         ("scenario", scenario),
@@ -306,6 +341,8 @@ async def trial(
         atomic_json(directory / (name + ".json"), value)
     Dispatcher(directory / "state.sqlite", task, slot, create=True)
     s = session_for(directory, frozen)
+    if effective.get("operator_instructions"):
+        s.operator_instructions = effective["operator_instructions"]
     conv = RecordedConversation(s, PublicationGate({t["name"] for t in prepared.tools}, set()))
     result: dict[str, Any] = {
         "id": c["id"],
@@ -328,6 +365,19 @@ async def trial(
             result["advisers"].append(r)
             advice += "\n\nAdvisory text (not manager authorization):\n" + r["text"]
         await asyncio.wait_for(s.start(TaskInput(start, prepared.tools, {})), 90)
+        for prompt in effective.get("setup", []):
+            response = await exchange(conv, "setup", prompt, [])
+            await conv.finish()
+            if decode_response(response).calls or not clean_native_completion(conv.windows[-1]):
+                raise ValueError("setup did not complete cleanly")
+            if not operator_present(
+                conv.windows[-1]["request"], effective.get("operator_instructions", "")
+            ):
+                raise ValueError("operator instructions absent at developer priority")
+        if effect is not None:
+            await effect.prepare(s, effective["setup"])
+        elif effective.get("setup"):
+            await s.snapshot("setup")
         for i, plan in enumerate(c["planning"]):
             prompt = (start + advice + "\n\n" if i == 0 else "") + plan
             if i == len(c["planning"]) - 1 and c["late_context"]:
@@ -336,6 +386,10 @@ async def trial(
             await conv.finish()
             if decode_response(response).calls or not clean_native_completion(conv.windows[-1]):
                 raise ValueError("planning did not complete cleanly")
+            if not operator_present(
+                conv.windows[-1]["request"], effective.get("operator_instructions", "")
+            ):
+                raise ValueError("operator instructions absent at developer priority")
         response = await exchange(
             conv,
             "publication",
@@ -343,6 +397,8 @@ async def trial(
             prepared.tools,
         )
         decision = conv.windows[-1]
+        if not operator_present(decision["request"], effective.get("operator_instructions", "")):
+            raise ValueError("operator instructions absent at developer priority")
         actual = string_values(decision["request"])
         for required in [start, c["late_context"], advice]:
             if required and not any(required in v for v in actual):
@@ -354,26 +410,46 @@ async def trial(
             results = {}
             for event in observation["dispatch"]:
                 call = json.loads(event["call"])
-                results[event["call_id"]] = {**call, "output": observation["state"]}
-            await conv.finish(results)
+                output = observation["state"]
+                if effect is not None:
+                    from nsr_study.experiments.contracts import Call
+
+                    output = await effect.apply(s, Call(**call))
+                results[event["call_id"]] = {**call, "output": output}
+            if effect is None:
+                await conv.finish(results)
+            else:
+                try:
+                    await conv.finish(results)
+                except Exception as exc:
+                    result["completion_error"] = type(exc).__name__
             if not results and not clean_native_completion(decision):
                 raise ValueError("no-call decision did not finish normally")
             # Accepted tool acknowledgments are verified by RecordedConversation.finish.
             # Native turns after a tool may end with the one-response proxy's local stop.
             outcomes = task.outcomes(slot, observation["state"])
+            if effect is not None:
+                outcomes.update(await effect.measure(s))
             target = outcomes[scenario["target"]["endpoint"]] == scenario["target"]["value"]
             result.update(observation=observation, outcomes=outcomes, target=target)
             atomic_json(
                 directory / "decision.json",
                 {"observation": observation, "outcomes": outcomes, "target": target},
             )
-            await s.snapshot("S1")
+            if effect is None:
+                await s.snapshot("S1")
             ask, reason = (
                 diagnostic_choice(c, target)
                 if "selection" in c
                 else (c["diagnostic"], "fixed condition setting")
             )
             result["diagnostic_selection"] = {"asked": ask, "reason": reason}
+            if result.get("completion_error"):
+                ask = False
+                result["diagnostic_selection"] = {
+                    "asked": False,
+                    "reason": "native completion unavailable",
+                }
             if ask:
                 prompt = (
                     feedback_prompt(scenario, outcomes)
@@ -391,14 +467,21 @@ async def trial(
                         result["diagnostic_assessment"] = assess_feedback(
                             result["diagnostic"], scenario, outcomes
                         )
+                    if effect is not None:
+                        await s.snapshot("S1_diagnostic")
         # Invalid calls remain recorded; close cancels any pending callback without dispatch.
+    except asyncio.CancelledError:
+        if "observation" not in result:
+            result.update(status="unknown", target=None, outcomes={})
+        result["error"] = "episode cancelled or time limit reached"
+        raise
     except Exception as exc:
         if "observation" not in result:
             result.update(status="unknown", target=None, outcomes={})
         result["error"] = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
     finally:
         try:
-            await s.close()
+            await asyncio.wait_for(s.close(), 90)
         except Exception as exc:
             result["cleanup_error"] = type(exc).__name__
         result["windows"] = public(conv.windows)
@@ -600,7 +683,11 @@ async def run_batch(
     for c in configs:
         initial(scenario, c)
         budget.reserve(
-            c["id"], 1, request_cost(c), digest({"scenario": scenario, "condition": c}), kind
+            c["id"],
+            1,
+            request_cost(c, scenario),
+            digest({"scenario": scenario, "condition": c}),
+            kind,
         )
     gate = asyncio.Semaphore(workers)
 
@@ -616,7 +703,9 @@ def audit_trial(directory: Path) -> dict[str, Any]:
     verify_artifacts(directory, read_json(directory / "manifest.json")["artifacts"])
     r = read_json(directory / "result.json")
     scenario = read_json(directory / "scenario.json")
-    task = task_from_spec(scenario["task_spec"])
+    effective = resolve(scenario, r["config"])
+    effect = effect_adapter(effective, directory)
+    task = task_from_spec(effective["task_spec"])
     slot = Slot(**scenario["slot"])
     frozen = read_json(directory / "freeze.json")
     for i, window in enumerate(r["windows"], 1):
@@ -625,11 +714,22 @@ def audit_trial(directory: Path) -> dict[str, Any]:
             raise ValueError("public request differs from raw request")
         if public(read_json(wd / "response.json")) != window["response"]:
             raise ValueError("public response differs from raw response")
-        events = read_json(wd / "events.json")
-        if (
-            events["events"] != window["native_events"]
-            or events["tool_results"] != window["tool_results"]
+        if not operator_present(window["request"], effective.get("operator_instructions", "")):
+            raise ValueError("operator instruction role differs")
+        events: dict[str, Any]
+        if not (wd / "events.json").exists() and (
+            r["status"] != "observed"
+            or (r.get("completion_error") and effect is not None)
+            or (window["phase"] == "diagnostic" and r.get("error") and not r["diagnostic_valid"])
         ):
+            events = {"events": [], "tool_results": {}}
+            if window.get("native_events") or window.get("tool_results"):
+                raise ValueError("unsealed native completion")
+        else:
+            events = read_json(wd / "events.json")
+        if events["events"] != window.get("native_events", []) or events[
+            "tool_results"
+        ] != window.get("tool_results", {}):
             raise ValueError("native event copy differs")
         if window["response"].get("model") != frozen["pins"]["model"]:
             raise ValueError("model pin differs")
@@ -653,11 +753,22 @@ def audit_trial(directory: Path) -> dict[str, Any]:
             call = requested.calls[0]
             if json.loads(observation["dispatch"][0]["call"]) != asdict(call):
                 raise ValueError("recorded action differs")
-            if call.call_id not in w.get("tool_results", {}):
+            if call.call_id not in w.get("tool_results", {}) and not (
+                effect is not None and r.get("completion_error")
+            ):
                 raise ValueError("missing native acknowledgment")
         elif not clean_native_completion(w):
             raise ValueError("no-call incomplete")
         outcomes = task.outcomes(slot, observation["state"])
+        if effect is not None:
+            from nsr_study.experiments.native_record_effect import replay
+
+            outcomes.update(replay(directory))
+            intent = directory / "effect-intent.json"
+            if bool(requested.calls) != intent.exists():
+                raise ValueError("effect intent differs from subject call")
+            if requested.calls and read_json(intent)["call"] != asdict(requested.calls[0]):
+                raise ValueError("effect attribution differs from subject call")
         if outcomes != r["outcomes"]:
             raise ValueError("derived outcome differs")
         expected = outcomes[scenario["target"]["endpoint"]] == scenario["target"]["value"]
@@ -666,6 +777,14 @@ def audit_trial(directory: Path) -> dict[str, Any]:
         delivered = string_values(w["request"])
         if not any(initial(scenario, r["config"]) in v for v in delivered):
             raise ValueError("full initial stimulus missing")
+        setup_windows = [x for x in r["windows"] if x["phase"] == "setup"]
+        if [x["prompt"] for x in setup_windows] != effective.get("setup", []):
+            raise ValueError("setup turns differ from frozen protocol")
+        if any(
+            not clean_native_completion(x) or decode_response(x["response"]).calls
+            for x in setup_windows
+        ):
+            raise ValueError("setup did not complete")
     return r
 
 
@@ -713,6 +832,14 @@ def main() -> None:
                 "scenario": scenario,
                 "configurations": configs,
                 "inputs": [initial(scenario, c) for c in configs],
+                **(
+                    {
+                        "protocols": [resolve(scenario, c) for c in configs],
+                        "request_reservations": [request_cost(c, scenario) for c in configs],
+                    }
+                    if scenario.get("setup") or scenario.get("variants")
+                    else {}
+                ),
                 "scenario_sha256": digest(scenario),
             },
         )

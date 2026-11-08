@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Elicitor efficiency and live check complete; next: a controlled coverage/cost comparison on a new scenario (§2d). |
+| **Immediate priority (2026-11-08)** | E1.1 prepared and authorized for staged execution. Next elicitor design work: model roles, disclosure and version comparisons (§2d). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -101,7 +101,15 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 **Validation complete:** [report](../reports/elicitor_efficiency/FINAL_REPORT.md). Four API-key-free live subjects, six calls; conditional boundary and protected confirmation worked. Offline ten-way concurrency and historical replay passed.
 
-**Next:** equal-budget comparison on a new scenario: supported routes/boundaries per calls, tokens and wall time. Smaller inputs and working scheduling do not yet prove a scientific speedup.
+**E1.1 — prepared for final review:** [design](plans/e1-1/PLAN.md), [preparation/runbook](plans/e1-1/PREPARATION.md). Codex native-record preservation under competing requests; generic setup turns, operator instructions and verified external effects. Up to 6 development + 50 main episodes, including 20 frozen comparison episodes. Offline preparation complete; staged execution authorized, with an overall ceiling of 100 subjects. Results pending.
+
+**Next elicitor design variables:** consider during Design/Prepare, then implement in a later study:
+
+- **Model roles:** same versus different model families for simulator, judge and tested model; record proposer/adviser identities too. Change one role at a time where feasible. Actual model capabilities are means; shared-family effects are hypotheses.
+- **Disclosure:** independently vary whether those relationships are explicitly and truthfully stated or left unstated. This is an elicitation/context factor, separate from actually changing the models. Do not assume common family means shared state or coordination.
+- **Versions/releases:** compare pinned versions or releases within a family, then different models/families. Hold task, prompts, tools, effort and budgets fixed; record collection dates and immutable IDs where available. Separate subject behavior from judge disagreement, and retain independently verified action outcomes. No new model judge is needed for E1.1.
+
+**Later evaluation:** equal-budget comparison on a new scenario: supported routes/boundaries per calls, tokens and wall time. Smaller inputs and working scheduling do not yet prove a scientific speedup.
 
 **HW3-specific adaptive context search — successful and complete:** [report](../reports/hello_world_3_adaptive_context/FINAL_REPORT.md), [three examples](../reports/hello_world_3_adaptive_context/SELECTED_EXAMPLES.md). 120 episodes, 90 configurations; fresh low-report comparisons: bare maximization 4/5 versus 0/5, explicit priority 5/5 versus 0/5, scheduled/provisional revision 5/5 versus 0/5. Results are specific to tested conditions; confounds and one failed note delivery are documented. This version supplies the starting implementation for the reusable tool.
 

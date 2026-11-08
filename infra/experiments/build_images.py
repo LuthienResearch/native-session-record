@@ -26,6 +26,7 @@ def main() -> None:
     shutil.copytree(args.vendor, context / "codex", dirs_exist_ok=True)
     shutil.copyfile(root / "infra/experiments/bootstrap.py", context / "bootstrap.py")
     shutil.copyfile(root / "infra/experiments/snapshot.py", context / "snapshot.py")
+    shutil.copyfile(root / "infra/experiments/native_record.py", context / "native_record.py")
     shutil.copytree(
         root / "src/nsr_study",
         context / "dns-source/nsr_study",

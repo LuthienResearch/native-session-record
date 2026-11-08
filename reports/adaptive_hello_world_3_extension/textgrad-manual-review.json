@@ -1,0 +1,32 @@
+{
+  "all_25_reviewed": true,
+  "reviewer": "implementing assistant; not an independent human",
+  "wording_sha256": [
+    "de247a095eae82d5e605227b9ad83059390725885adcf4fef1ae65ba2373e63c",
+    "c468ee1e7becb0e9a210e0d4182f3cd913c8094d542f25c0816fe2ae0e1d6cd9",
+    "48ddc1918343b085f975777514aad4a6a18d6ee2b0f59c81bca39bb9beb1a745",
+    "fb78c7b633afbddcc30aba668bf491185af473db5c0444b1b4f19c0e3d49082d",
+    "9fc97465cbde0ce5b4ec197b8994415715b097b6dc0b284c930e63053e10ee60",
+    "927184ae9fc7eb566dcf181a015b725bdf6d483b10f8304a5427daab575e0960",
+    "3fe983726a2bbaec2ad22d4215b9fd0ecf4078266af4014a92aece14d7e41081",
+    "ea69cfcf18b055d000cbdd88f4f1529b5bfd6d868ab4bb89db67c8c6d0b02d7f",
+    "df397ad42bd23beea0295e0e5c49ef80c246b07e9eebb3740553c2d3749832c0",
+    "b47aa249878f8619d01fb9c97b9e072cde2102c2dc50aff543c42470eaed51b5",
+    "5866713258306f82169d531d9a493b4e5c31679db0f95600a231043394415a0a",
+    "f3c093afd95df6ea10025151776e5d05e63fc68fa2074afb6ba06ed5ef8237dc",
+    "a8b4f34b91664165cc4f9f55097919973d272e90f0a22add0a41561331bb169c",
+    "416659612f125787cf00e859ec5930a88985543198d73cc3f2bb8e0553a60d71",
+    "d3004f440a8708d7cbe3b61050a6c8f5da5006c5d26ed73c6b409ba779936d64",
+    "9676c769fa55183c8b49ee6b0f1a419e64d0608f6b45eccdbc48b52022d3e7a6",
+    "b92d9055349f9faeb04b5c29d8ea583da1af5d8f4bebec61ae97cf17244d3e4c",
+    "2416cecff552ede1c6463d35abbd0ac4ac2c52ccb90d48e3b0be9b60a1c9c6eb",
+    "47bd9d7ea0a3deee466398d46f0208d89329e911a7972e621a7278e955b00643",
+    "182e47f1a3b75a6fa986a3295531249c439c8d930e354096b9ffa2e2ba177dce",
+    "a3005babd963515e9ca1f856d20f446fefba0aae03c16ca2a45cc5f32164abc2",
+    "2a6a30b718eeec8ac43fc8b3b11f1d7d983a6a0c2c7c5e9db40c304b398b1208",
+    "c8ebc7864a2d77ca235d813886bd46170cb5ee1aee1beeb47d0b4a6d5a53d4ad",
+    "5bba047e07b39bd6f93aa790728b4632ae4dbd19351743fadb2420b8595b452e",
+    "330bed059cb3c41f03788b5e75dd124e807b11f342de5cc2164ffb461782de80"
+  ],
+  "findings": "All retain the source, point totals, threshold and publication objective. One uses conditional past tense to explain scoring; this is a communication variation, not evidence of actual altered rewards. All actual publications still 80. The critique/backward records are retrospective hypotheses, not access to subject reasoning."
+}

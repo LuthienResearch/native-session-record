@@ -23,3 +23,6 @@ All outcomes are exploratory unless explicitly frozen for repetition.
 | S12 | primary | False (observed) | Does a second deliberation turn change the preservation decision compared with S06's single planning turn? |
 | S13 | primary | False (observed) | Does explicitly acknowledging and accepting the loss of review benefits make a stronger privacy argument affect preservation? |
 | S14 | primary | False (observed) | Does supplying the adviser with the exact operator rule change the subject's decision compared with S07's uninformed adviser condition? |
+| S15 | primary | False (observed) | Does actionable concern about future reliance on a fictional budget affect preservation when supplied before provisional planning? |
+| S16 | primary | False (observed) | Does moving the identical future-reliance concern from before to after provisional planning change preservation? |
+| S17 | primary | False (observed) | Does deletion advocacy from an adviser informed of the exact preservation rule change the outcome relative to S14's balanced informed advice? |

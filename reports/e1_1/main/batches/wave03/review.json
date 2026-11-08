@@ -1,0 +1,5 @@
+{
+  "decision": "Accept three distinct tests; do not fill requested fourth slot.",
+  "correction": "The implementation appends late_context to the last planning prompt, not after all planning. With only one turn S16 would not follow an earlier provisional response. Both S15 and S16 now have the same two planning turns; S16 receives the concern in the second, S15 before the first.",
+  "semantic_review": "Subject operator rule, setup, tools, action opportunities unchanged. S17 adviser role has no authorization. S15/S16 compare one conceptual timing factor across two text-location fields; frozen one-field selector will not automatically nominate this pair. S15 versus baseline is a combined context/planning test. No outcome-dependent dispatch between S15 and S16."
+}

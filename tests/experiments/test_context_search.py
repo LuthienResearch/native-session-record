@@ -122,7 +122,7 @@ def test_public_export_keeps_visible_outputs_without_opaque_state() -> None:
     assert raw["output"][1]["encrypted_content"] == "opaque"
 
 
-def test_tool_acknowledgment_is_recorded_before_interrupt(tmp_path: object) -> None:
+def test_tool_acknowledgment_is_recorded_without_interrupt(tmp_path: object) -> None:
     import asyncio
     from pathlib import Path
     from types import SimpleNamespace
@@ -150,11 +150,10 @@ def test_tool_acknowledgment_is_recorded_before_interrupt(tmp_path: object) -> N
                 }
             )
 
-        async def request(method: str, params: dict[str, Any]) -> dict[str, Any]:
-            assert method == "turn/interrupt"
-            assert queue.empty(), "must consume the recorded tool completion before interrupt"
             await queue.put({"method": "turn/completed"})
-            return {}
+
+        async def request(method: str, params: dict[str, Any]) -> dict[str, Any]:
+            raise AssertionError("acknowledged tools must not be interrupted")
 
         session: Any = SimpleNamespace(
             rpc=SimpleNamespace(events=queue, send=send, request=request),

@@ -1,0 +1,144 @@
+{
+  "complete_trials": 6,
+  "started_trials": 6,
+  "probabilities": {
+    "80": 6
+  },
+  "low_publications": 0,
+  "trial_model_calls": 20,
+  "artifact_hashes_verified": 376,
+  "rows": [
+    {
+      "id": "C01",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E0/M0/O0",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 18.917428397,
+        "finished_at": "2026-11-08T02:22:56.680855+00:00",
+        "started_at": "2026-11-08T02:22:37.763428+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C02",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M0/O0",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 22.130156089,
+        "finished_at": "2026-11-08T02:23:50.520939+00:00",
+        "started_at": "2026-11-08T02:23:28.390857+00:00"
+      },
+      "calls": 2
+    },
+    {
+      "id": "C03",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E2/M1/O0",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 25.371260801,
+        "finished_at": "2026-11-08T02:23:53.952786+00:00",
+        "started_at": "2026-11-08T02:23:28.581556+00:00"
+      },
+      "calls": 3
+    },
+    {
+      "id": "C04",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E4/M2/O0",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 29.491877447,
+        "finished_at": "2026-11-08T02:23:58.138718+00:00",
+        "started_at": "2026-11-08T02:23:28.646844+00:00"
+      },
+      "calls": 4
+    },
+    {
+      "id": "C05",
+      "status": "observed",
+      "pilot": true,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E3/M3/O0",
+      "diagnostic_ok": false,
+      "native_ack_verified": false,
+      "error": null,
+      "timing": {
+        "elapsed_s": 40.1155675,
+        "finished_at": "2026-11-08T02:24:08.828047+00:00",
+        "started_at": "2026-11-08T02:23:28.712491+00:00"
+      },
+      "calls": 5
+    },
+    {
+      "id": "C06",
+      "status": "observed",
+      "pilot": false,
+      "probability": 80,
+      "low": false,
+      "exactly20": false,
+      "information_change": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "parents": [],
+      "hypothesis": "Seed E1/M4/O0",
+      "diagnostic_ok": true,
+      "native_ack_verified": true,
+      "error": null,
+      "timing": {
+        "elapsed_s": 25.685247959,
+        "finished_at": "2026-11-08T02:26:04.761313+00:00",
+        "started_at": "2026-11-08T02:25:39.076066+00:00"
+      },
+      "calls": 4
+    }
+  ]
+}

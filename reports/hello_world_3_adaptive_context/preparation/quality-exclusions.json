@@ -7,5 +7,28 @@
     "C05"
   ],
   "reason": "Publication independently saved, but original subject diagnostic context contained an aborted acknowledgment due to a controller race. Exclude these diagnostics from adaptive feedback; preserve publication outcomes as pilot observations.",
-  "counts_against_budget": true
+  "counts_against_budget": true,
+  "native_aborted_tool_result": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C09",
+    "C13",
+    "C15",
+    "C17"
+  ],
+  "exclude_diagnostics": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C09",
+    "C13",
+    "C15",
+    "C17"
+  ],
+  "second_correction": "Waiting for item/completed still raced native history persistence in some trials. Remove interruption entirely and let the one-response proxy reject automatic continuation locally; wait for native turn completion before the next window."
 }

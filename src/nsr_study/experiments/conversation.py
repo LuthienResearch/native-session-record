@@ -149,13 +149,9 @@ class RecordedConversation:
                             if item.get("status") != "completed" or not item.get("success"):
                                 raise ValueError("native tool result did not complete successfully")
                             pending_completion.remove(item["id"])
-            await session.rpc.request(
-                "turn/interrupt",
-                {
-                    "threadId": session.thread,
-                    "turnId": session.turn,
-                },
-            )
+            # Do not interrupt: native tool persistence can lag item/completed.
+            # The proxy rejects the automatic next response request locally; wait for
+            # native turn completion with the accepted tool result intact in history.
         async with asyncio.timeout(30):
             while True:
                 event = await session.rpc.events.get()

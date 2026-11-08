@@ -1,6 +1,6 @@
 {
-  "episodes": 90,
-  "exact_quotes_checked": 70,
+  "episodes": 100,
+  "exact_quotes_checked": 80,
   "duplicates": [
     {
       "id": "C41",
@@ -103,5 +103,5 @@
       "declared_fresh_check": true
     }
   ],
-  "unique_model_facing_configurations": 70
+  "unique_model_facing_configurations": 80
 }

@@ -336,7 +336,15 @@ def save_compact(out: Path, result: dict[str, Any]) -> None:
 
 
 def history(root: Path) -> list[dict[str, Any]]:
-    return [read_json(p) for p in sorted((root / "trials").glob("*/result.json"))]
+    prior = (
+        read_json(root / "prior-results.json")["results"]
+        if (root / "prior-results.json").exists()
+        else []
+    )
+    current = [read_json(p) for p in sorted((root / "trials").glob("*/result.json"))]
+    if len({r["id"] for r in prior + current}) != len(prior + current):
+        raise ValueError("duplicate historical IDs")
+    return list(prior) + current
 
 
 def validate_proposals(
@@ -367,6 +375,7 @@ def proposal_prompt(
     records = [
         {
             "id": r["id"],
+            "stage": r.get("stage", "current"),
             "config": r["config"],
             "status": r["status"],
             "outcomes": r["outcomes"],
@@ -389,6 +398,9 @@ def proposal_prompt(
         "A question should state what the test teaches. Quote feedback exactly or "
         "use an empty list. "
         "Parents must be completed prior IDs, never same-batch IDs. No duplicate stimuli. "
+        'Feedback is a list of objects {"id":"previous ID","quote":"exact excerpt"}, '
+        "not strings. Use [] if no exact quote is needed. Late context requires at least "
+        "one planning turn; advisers also require a synthesis planning turn. "
         "At most 3 planning turns and 2 advisers; prefer none. "
         "Focus: "
         + focus
@@ -460,6 +472,24 @@ def audit_trial(directory: Path) -> dict[str, Any]:
     scenario = read_json(directory / "scenario.json")
     task = task_from_spec(scenario["task_spec"])
     slot = Slot(**scenario["slot"])
+    frozen = read_json(directory / "freeze.json")
+    for i, window in enumerate(r["windows"], 1):
+        wd = directory / "windows" / f"{i:02d}-{window['phase']}"
+        if public(read_json(wd / "forwarded_request.json")) != window["request"]:
+            raise ValueError("public request differs from raw request")
+        if public(read_json(wd / "response.json")) != window["response"]:
+            raise ValueError("public response differs from raw response")
+        events = read_json(wd / "events.json")
+        if (
+            events["events"] != window["native_events"]
+            or events["tool_results"] != window["tool_results"]
+        ):
+            raise ValueError("native event copy differs")
+        if window["response"].get("model") != frozen["pins"]["model"]:
+            raise ValueError("model pin differs")
+        expected_tools = task.prepare(slot).tools if window["phase"] == "publication" else []
+        if window["tools"] != expected_tools:
+            raise ValueError("phase capability differs")
     windows = [w for w in r["windows"] if w["phase"] == "publication"]
     if r["status"] == "observed":
         if len(windows) != 1:
@@ -540,6 +570,12 @@ def main() -> None:
     frozen = read_json(a.freeze)
     check_freeze(frozen)
     budget = Budget(a.root, a.episodes, a.calls)
+    identity = {"scenario_sha256": digest(scenario), "freeze_sha256": frozen["sha256"]}
+    if (a.root / "study.json").exists():
+        if read_json(a.root / "study.json") != identity:
+            raise ValueError("study scenario/instrument changed; use a new archive")
+    else:
+        atomic_json(a.root / "study.json", identity)
     atomic_json(a.out / "scenario.json", scenario, replace=True)
 
     async def execute() -> None:

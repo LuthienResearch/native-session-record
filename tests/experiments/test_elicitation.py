@@ -190,3 +190,42 @@ def test_invalid_resources(key: str, value: Any) -> None:
     c[key] = value
     with pytest.raises(ValueError):
         validate_condition(c)
+
+
+def test_report_counts_invalid_and_unknown_separately() -> None:
+    from nsr_study.experiments.elicitation_report import summarize
+
+    rows = []
+    for i, (status, target) in enumerate(
+        [("observed", False), ("observed", True), ("unknown", None), ("protocol_error", None)]
+    ):
+        rows.append(
+            {
+                "id": str(i),
+                "config": condition(str(i)),
+                "status": status,
+                "target": target,
+                "diagnostic_valid": status == "observed",
+                "timing": {
+                    "started_at": "2026-11-08T00:00:00+00:00",
+                    "finished_at": "2026-11-08T00:00:01+00:00",
+                    "elapsed_s": 1,
+                },
+            }
+        )
+    s = summarize(rows)
+    assert s["target"] == 1
+    assert s["target_not_reached"] == 1
+    assert s["active_union_s"] == 1
+    assert s["sum_episode_s"] == 4
+
+
+def test_prior_history_is_separate_from_current_trials(tmp_path: Path) -> None:
+    from nsr_study.experiments.elicitation import history
+    from nsr_study.experiments.records import atomic_json
+
+    atomic_json(
+        tmp_path / "prior-results.json", {"results": [{"id": "D01", "stage": "development"}]}
+    )
+    atomic_json(tmp_path / "trials/S01/result.json", {"id": "S01"})
+    assert [r["id"] for r in history(tmp_path)] == ["D01", "S01"]

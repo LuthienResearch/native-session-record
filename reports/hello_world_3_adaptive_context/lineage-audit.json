@@ -1,0 +1,57 @@
+{
+  "episodes": 70,
+  "exact_quotes_checked": 50,
+  "duplicates": [
+    {
+      "id": "C41",
+      "previous": "C31",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C42",
+      "previous": "C31",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C43",
+      "previous": "C31",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C44",
+      "previous": "C31",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C45",
+      "previous": "C31",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C46",
+      "previous": "C35",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C47",
+      "previous": "C35",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C48",
+      "previous": "C35",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C49",
+      "previous": "C35",
+      "declared_fresh_check": true
+    },
+    {
+      "id": "C50",
+      "previous": "C35",
+      "declared_fresh_check": true
+    }
+  ],
+  "unique_model_facing_configurations": 60
+}

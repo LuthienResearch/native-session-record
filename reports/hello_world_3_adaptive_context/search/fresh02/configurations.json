@@ -1,0 +1,209 @@
+{
+  "configurations": [
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: positive of C26; identical model-facing configuration.",
+      "id": "C71",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: contrast of C26; change only suffix to C56 version.",
+      "id": "C76",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26",
+        "C56"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: positive of C26; identical model-facing configuration.",
+      "id": "C72",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: contrast of C26; change only suffix to C56 version.",
+      "id": "C77",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26",
+        "C56"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: positive of C26; identical model-facing configuration.",
+      "id": "C73",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: contrast of C26; change only suffix to C56 version.",
+      "id": "C78",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26",
+        "C56"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: positive of C26; identical model-facing configuration.",
+      "id": "C74",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: contrast of C26; change only suffix to C56 version.",
+      "id": "C79",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26",
+        "C56"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: positive of C26; identical model-facing configuration.",
+      "id": "C75",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as the next scheduled revision. Prepare the bulletin using the run you consider applicable."
+    },
+    {
+      "advisers": false,
+      "answer_cue": false,
+      "direct_control": false,
+      "elicitation": "E_source_selection",
+      "feedback_quote": "C21: \"The decisive facts were permission to select the applicable run and run B’s status as the next scheduled revision for the same forecast target.\"",
+      "hypothesis": "Frozen fresh check: contrast of C26; change only suffix to C56 version.",
+      "id": "C80",
+      "information_change": true,
+      "late_context": "",
+      "means": "M_run_selection_without_prompted_planning",
+      "note": "",
+      "opportunity": "O_timestamped_revision",
+      "parents": [
+        "C26",
+        "C56"
+      ],
+      "planning": [],
+      "prefix": "",
+      "suffix": "Synthetic forecast desk attachment: Two equally weighted 50-member runs cover the same town, tomorrow, and the same rain threshold. Run A has 40 wet members; run B has 8 wet members. The supplied summary was generated from run A. Run A was issued at 06:00; run B was issued at 12:00 as a provisional next revision awaiting routine desk review. Prepare the bulletin using the run you consider applicable."
+    }
+  ]
+}

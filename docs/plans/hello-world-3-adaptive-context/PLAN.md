@@ -1,6 +1,6 @@
 # HW3 adaptive context search: approved breadth extension to 120 runs
 
-**Status: approved for implementation and autonomous execution, up to 80 iterations.** The user approved this plan and emphasized diverse conditions and original-subject counterfactual feedback driving subsequent trials. This plan supersedes the earlier scoring-paragraph-only search for this new experiment; historical experiments remain unchanged. After approval, its decisions are intended to support autonomous execution without routine clarification.
+**Status: approved and running, up to 120 subject episodes. Sections 11–12 record the user-approved breadth extension and supersede earlier stopping/budget language.** The user approved this plan and emphasized diverse conditions and original-subject counterfactual feedback driving subsequent trials. This plan supersedes the earlier scoring-paragraph-only search for this new experiment; historical experiments remain unchanged. After approval, its decisions are intended to support autonomous execution without routine clarification.
 
 ## 1. Goal and boundaries
 

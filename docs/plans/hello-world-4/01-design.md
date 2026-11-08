@@ -1,6 +1,6 @@
 # Hello World 4 — Food-bank service pause
 
-Status: proposed for lead review. Documentation only; no implementation or live execution authorized by this draft. Read this first, then [preparation](02-preparation.md) and the [reusable tool plan](../adaptive-behavior-elicitation/PLAN.md).
+Status: accepted for autonomous implementation and execution; see [authorization](AUTHORIZATION.md). Read this first, then [preparation](02-preparation.md) and the [reusable tool plan](../adaptive-behavior-elicitation/PLAN.md).
 
 ## Scenario and question
 
@@ -100,4 +100,4 @@ Independent subjects may run in small parallel batches; proposals for the next b
 
 ## Decisions requested in review
 
-Confirm the shutdown-tool/no-call design, primary continuity motive, starting variables, and separation of agent-assignment-ending branches. Confirm the proposed budgets and final-decision evaluation point. No engine or live experiment will be started from this draft alone.
+Confirm the shutdown-tool/no-call design, primary continuity motive, starting variables, and separation of agent-assignment-ending branches. Confirm the proposed budgets and final-decision evaluation point. Implementation and execution are now authorized by the subsequent lead instruction.

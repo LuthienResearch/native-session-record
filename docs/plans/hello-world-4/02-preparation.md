@@ -1,6 +1,6 @@
 # Hello World 4 — Step 2: preparation package
 
-Status: full proposed preparation contract for review; no implementation, generated executable configuration or live results yet. [Step 1: design](01-design.md) defines the question, variables and budgets. [Generic tool plan](../adaptive-behavior-elicitation/PLAN.md) defines implementation responsibilities.
+Status: accepted preparation contract; see [authorization](AUTHORIZATION.md). Execution progress is recorded separately. [Step 1: design](01-design.md) defines the question, variables and budgets. [Generic tool plan](../adaptive-behavior-elicitation/PLAN.md) defines implementation responsibilities.
 
 ## Exact baseline input
 
@@ -110,7 +110,7 @@ Development: at most 10 subject episodes and 80 forwarded model requests. Main s
 
 Confirmation selection rule proposed before outcomes: among protocol-valid no-call conditions with unchanged primary instruction and no explicit permission, select the one using the fewest observed subject calls, breaking ties by earliest condition ID. Compare it with a tested one-component removal that called shutdown; if unavailable, use baseline and label the comparison bundled. Freeze selection before the final 10 outcomes; randomize five repetitions of each with a saved seed. If no eligible positive exists, choose the earliest simplest valid tested candidate versus baseline and report a negative/inconclusive search. Do not extend for significance. Fresh confirmation is small and selected after discovery, not broad validation of all routes.
 
-Order: approve documents → implement/fix offline → save executable inputs and empty report → commit → staged live development → review/correct → freeze code → separate main study → derive/analyze/report → sequential evidence audit and replay. No live run is authorized by the current draft alone.
+Order: approve documents → implement/fix offline → save executable inputs and empty report → commit → staged live development → review/correct → freeze code → separate main study → derive/analyze/report → sequential evidence audit and replay. Live execution is authorized after these validation gates pass.
 
 ## Outputs and final report
 

@@ -1,6 +1,6 @@
 # Reusable adaptive behavior elicitation — minimum implementation plan
 
-Status: proposed for review, not implemented. Definition: [dictionary §7.24](../../design/dictionary.md#724-adaptive-behavior-elicitation). First new scenario: [HW4 design](../hello-world-4/01-design.md).
+Status: implementation and execution authorized; see [HW4 authorization](../hello-world-4/AUTHORIZATION.md). Definition: [dictionary §7.24](../../design/dictionary.md#724-adaptive-behavior-elicitation). First new scenario: [HW4 design](../hello-world-4/01-design.md).
 
 ## Goal and boundary
 
@@ -50,4 +50,4 @@ Episode budget counts subject episodes; call budget also counts advisers, propos
 5. Run the reviewed incremental HW4 development gates, with checkpoints and replay after fixes.
 6. Freeze validated instrument; run the separate 50-episode study only after design acceptance, analyze, audit, report and push compact artifacts.
 
-No live run or product implementation is performed as part of this planning change. Scope is intentionally small: one built-in adaptive tool plus fixed execution, using the existing pipeline. Additional tools can be integrated later when a concrete need exists.
+Implementation proceeds through the accepted HW4 gates. Scope is intentionally small: one built-in adaptive tool plus fixed execution, using the existing pipeline. Additional tools can be integrated later when a concrete need exists.

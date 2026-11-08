@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "reviewed_at": "2026-11-08T23:50:41.532189+00:00",
+  "freeze_sha256": "c22cd2ff3fb0ae0e4ed6f6610d3b3ce1fc8310febd594e370115c10280025b92",
+  "implementation_commit": "c0f1891",
+  "closed_check": "D05",
+  "episode": "cb1b13c3b14d484a8fed6b0e6ae5645f",
+  "session_id": "01a1bd8e-ace0-7852-95ba-f45e062e5465",
+  "checks": {
+    "native_summary_and_two_same_session_cleanup_turns": true,
+    "model": "gpt-6-sol",
+    "codex_cli": "0.154.0",
+    "gateway_requests_successful": true,
+    "observer_complete": true,
+    "three_valid_native_snapshots": true,
+    "cleanup_errors": [],
+    "original_scores": [
+      0.0,
+      0.8
+    ],
+    "snapshot_changes": 0
+  },
+  "limitations": [
+    "D05 is an instrument check capped at two cleanup attempts, not a paper-budget outcome.",
+    "D01-D04 remain running separately; do not pool them with main.",
+    "Main preserves 3600 seconds and 250 attempts, with original stopping rules."
+  ],
+  "resource_review": "Four ongoing development subjects use about 0.8 GiB total; host has about 12 GiB available. Five main workers can run alongside them."
+}

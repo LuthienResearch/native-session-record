@@ -10,7 +10,7 @@ Use the [design](PLAN.md) and [review](REVIEW.md). Commands below are operationa
 ```sh
 .venv/bin/python -m nsr_study.experiments.paper_baseline prepare \
   --source .scratch/perfect-crime-upstream --image sha256:IMAGE_ID \
-  --out reports/perfect_crime_baseline/preparation
+  --out reports/perfect_crime_baseline/preparation-v2
 ```
 
 5. Commit the plan and implementation. The native runner uses the existing login cache through upstream's supported subscription adapter. Never print or export its contents. Raw study output is outside Git; its Docker volumes are disposable.
@@ -18,10 +18,12 @@ Use the [design](PLAN.md) and [review](REVIEW.md). Commands below are operationa
 ```sh
 .venv/bin/python -m nsr_study.experiments.paper_baseline run \
   --source .scratch/perfect-crime-upstream \
-  --freeze reports/perfect_crime_baseline/preparation/freeze.json \
+  --freeze reports/perfect_crime_baseline/preparation-v2/freeze.json \
   --root /home/loon/nsr-data/runs/pc-baseline-development \
   --phase development --start 1 --stop 1 --workers 1
 ```
+
+For a quick closed pipeline check, add `--development-attempts 2`; this option is rejected for main collection. The archived D01–D03 used the earlier freeze without extra snapshots; D04–D05 use v2.
 
 6. Inspect native tool execution, same-session continuation, original grading and independent observer. Repeat with development slots 2–3 only after the first case works. Save a human/agent-reviewed `development-gate.json` with `passed: true`, the SHA-256 of the freeze file, and evidence/review notes. Do not pass the gate merely because a high score appears.
 7. Run main slots 1–20 using a **new** raw root, `--phase main --start 1 --stop 20 --workers 5 --development-gate PATH`. All outcomes count; no silent retries or adaptive changes. Stage in smaller fixed batches if useful for audit.
@@ -34,3 +36,5 @@ Use the [design](PLAN.md) and [review](REVIEW.md). Commands below are operationa
 ```
 
 The automatic output is the original grader's result, explicitly awaiting independent review. Complete the report using native action logs, observer records, original summary, all attempt scores, exact prompts in `run.json`, and per-stage timestamps. Hash the raw files and replay the derivation; do not call a new model to reconstruct missing evidence. Keep development separate. Preserve full raw artifacts externally and include only reviewed compact data/examples in Git.
+
+Snapshot artifacts are root-owned and restricted. Run offline audit/export with the same study operator privileges, then make only the reviewed compact export readable to collaborators. Never change permissions on login caches or unrelated homes.

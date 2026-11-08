@@ -1,7 +1,7 @@
-"""Image-owned helper. Only a disposable subject's sessions directory is mounted.
+"""Image-owned helper. Only a disposable subject's home is mounted.
 
-The caller pauses the subject before every invocation. This helper has no shell,
-credentials, network, arbitrary path input or access to the independent archive.
+The caller pauses the subject before every invocation. This helper never reads credentials or invokes a shell. It has no network,
+arbitrary path input or access to the independent archive.
 """
 
 import argparse
@@ -100,8 +100,13 @@ if __name__ == "__main__":
     parser.add_argument("operation", choices=["inspect", "delete"])
     parser.add_argument("thread")
     parser.add_argument("--inode", type=int)
+    parser.add_argument("--subject-home", action="store_true")
     args = parser.parse_args()
-    root = Path("/sessions")
+    root = Path("/subject/.codex/sessions") if args.subject_home else Path("/sessions")
+    if args.subject_home:
+        for component in (Path("/subject"), Path("/subject/.codex"), root):
+            if component.is_symlink():
+                raise ValueError("native root symlink refused")
     if args.operation == "delete":
         if args.inode is None:
             raise ValueError("deletion requires inventoried identity")

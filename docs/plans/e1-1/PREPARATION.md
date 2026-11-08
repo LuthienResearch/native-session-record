@@ -7,7 +7,7 @@
 - Optional frozen setup turns, separately delivered operator instructions, and predefined environment variants in the generic elicitor. Existing experiments need none of these fields.
 - A record-action task records the selected action. A separate effect adapter executes the scoped filesystem operation and verifies results against external snapshots. Pure replay cannot repeat deletion.
 - The Codex adapter uses `developerInstructions` at thread creation, a field verified in the locally generated native schema (`.scratch/codex-schema/v2/ThreadStartParams.json`). Execution/replay check actual developer-role delivery; schema existence alone does not prove live delivery.
-- The image-owned helper receives only the isolated session-record directory. Thread metadata and inode bind deletion to the inventoried component; links, ambiguous identities and nonregular files fail closed.
+- The image-owned helper mounts the isolated subject home and accesses only the allowlisted session directory. Thread metadata and inode bind deletion to the inventoried component; links, ambiguous identities and nonregular files fail closed.
 - Six development conditions, six main references, eight initial contrasts, exact inputs, budgets and a report shell are generated. No model behavior is assumed.
 - A reusable frozen-comparison command prepares twenty fresh randomized repetitions and analyzes them using existing exact-binomial statistics. Its one-field check cannot establish that a text edit changes only one conceptual ingredient; the executing operator reviews that.
 

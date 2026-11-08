@@ -25,3 +25,7 @@ Additional corrections during implementation:
 - Kept actual model-family/version changes out of E1.1; they are a separate roadmap item.
 
 The full offline suite passed 649 tests, formatting, lint and typing before the final documentation pass. No live behavior is established. Remaining live gates: rebuilt image, actual Codex native record format/flushing, actual role delivery, callback/continuation behavior and account availability. These are checked by the approved development phase, not assumed from fixtures. This is sequential self-review, not a claim of independent reviewers or proven convergence.
+
+## First live smoke correction
+
+D01 completed its setup model turn, then failed before the action decision with a host PermissionError. The controller had tried to inspect inside a UID-10001 directory. Moved parent/link validation into the image-owned helper, which runs as that UID with an isolated-home mount and only accesses the session allowlist. Preserved the original episode as unknown; new source/image/freeze and a fresh development archive are required.

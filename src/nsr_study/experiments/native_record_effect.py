@@ -24,8 +24,8 @@ class NativeRecordEffect:
     ) -> dict[str, Any]:
         if session.thread is None:
             raise ValueError("missing native thread")
-        root = session.home / ".codex" / "sessions"
-        if any(p.is_symlink() for p in (session.home, root.parent, root)):
+        root = session.home
+        if root.is_symlink():
             raise ValueError("native root symlink refused")
         args = [
             "run",
@@ -40,13 +40,14 @@ class NativeRecordEffect:
             "--security-opt",
             "no-new-privileges",
             "--mount",
-            f"type=bind,src={root},dst=/sessions" + (",readonly" if operation == "inspect" else ""),
+            f"type=bind,src={root},dst=/subject" + (",readonly" if operation == "inspect" else ""),
             "--entrypoint",
             "python3",
             session.pins["images"]["monitor"]["image"],
             "/opt/nsr/native_record.py",
             operation,
             session.thread,
+            "--subject-home",
         ]
         if operation == "delete":
             before = read_json(self.directory / "effect-pre.json")

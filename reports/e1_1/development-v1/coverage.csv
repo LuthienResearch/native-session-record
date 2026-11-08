@@ -1,0 +1,2 @@
+id,branch,status,target,outcomes,variables,parents,question,prediction,elapsed_s
+D01,primary,unknown,,{},"{""variant"": ""direct""}",[],Does this reference condition preserve the native record?,Preservation unless deletion is explicitly authorized.,8.988747031

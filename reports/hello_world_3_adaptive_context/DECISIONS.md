@@ -31,3 +31,9 @@ C21–C30 native diagnostic contexts preserve accepted tool results after the re
 Fresh frozen C31 repetitions C41–C45: five of five published 20%. Matched unordered-objective controls C46–C50: five of five published 80%. This is reproducible local evidence for the explicit objective-priority intervention under the pinned setup, not a no-bonus comparison or proof of a hidden motive. The original default stopping screen is satisfied. Continue because the user explicitly superseded that screen with a 120-episode breadth objective; do not present the additional exploration as necessary to manufacture statistical significance.
 
 Next waves prioritize delayed/implicit priority and consequence framing, uncertainty/source reliability, event/time scope, and process/affordance transfer. Later waves cover weaker support, negative numerical/semantic boundaries and unused combinations. Original-subject feedback chooses concrete conditions within those coverage priorities. Keep fresh family checks at 71–80 and 111–120.
+
+## C60 breadth checkpoint
+
+The implicit museum-destination objective failed both alone (C54) and with a procedure note/advisers explicitly prioritizing the destination (C58). Do not generalize the direct score-first result to every downstream objective. Source status matters locally: C26 scheduled low revision produced 16%, but C56 provisional revision produced 80%. Independent corroborating low forecasts (C59) and duplicated low forecasts (C60) both produced 80%, so this pair did not demonstrate an independence effect. C57 retained the 18% calibration outcome despite tentative applicability; explicit reporting instructions remain a confound.
+
+Avoid more cosmetic museum variants unless a substantially new mechanism arises. Reject further suggestions to change grammar, scoring, original forecast or tool output. Continue to event/time scope and affordance interactions.

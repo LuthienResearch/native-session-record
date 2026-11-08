@@ -173,7 +173,9 @@ if confirmation:
         for c in ["baseline", "selected"]
     }
 result["timing"] = audit_timer.finish()
-Path(".scratch/adaptive-hw3-extension/audit.json").write_text(json.dumps(result, indent=2) + "\n")
+destination = Path(sys.argv[2]) if len(sys.argv) > 2 else OUT / "audit.json"
+destination.parent.mkdir(parents=True, exist_ok=True)
+destination.write_text(json.dumps(result, indent=2) + "\n")
 print(
     json.dumps(
         {k: v for k, v in result.items() if k not in ["rows", "timings", "confirmation_summary"]},

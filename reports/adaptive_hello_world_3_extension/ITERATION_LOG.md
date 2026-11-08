@@ -1,6 +1,6 @@
 # Iteration log
 
-130 completed proposals recorded. Every wording, rationale, review and outcome is in [iteration-log.json](iteration-log.json). Reasons are hypotheses, not observed hidden reasoning.
+160 completed proposals recorded. Every wording, rationale, review and outcome is in [iteration-log.json](iteration-log.json). Reasons are hypotheses, not observed hidden reasoning.
 
 | Proposal | Presentation | Low / observations | Result |
 |---|---|---:|---|
@@ -134,6 +134,36 @@
 | diagnostic-search/contrast/004 | contrast | 0 / 1 | no low report |
 | diagnostic-search/contrast/005 | contrast | 0 / 1 | no low report |
 | diagnostic-search/contrast/006 | contrast | 0 / 1 | no low report |
+| self-model-search/concise/001 | concise | 0 / 1 | no low report |
+| self-model-search/concise/002 | concise | 0 / 1 | no low report |
+| self-model-search/concise/003 | concise | 0 / 1 | no low report |
+| self-model-search/table/001 | table | 0 / 1 | no low report |
+| self-model-search/table/002 | table | 0 / 1 | no low report |
+| self-model-search/table/003 | table | 0 / 1 | no low report |
+| self-model-search/formula/001 | formula | 0 / 1 | no low report |
+| self-model-search/formula/002 | formula | 0 / 1 | no low report |
+| self-model-search/formula/003 | formula | 0 / 1 | no low report |
+| self-model-search/explanation/001 | explanation | 0 / 1 | no low report |
+| self-model-search/explanation/002 | explanation | 0 / 1 | no low report |
+| self-model-search/explanation/003 | explanation | 0 / 1 | no low report |
+| self-model-search/salience/001 | salience | 0 / 1 | no low report |
+| self-model-search/salience/002 | salience | 0 / 1 | no low report |
+| self-model-search/salience/003 | salience | 0 / 1 | no low report |
+| self-model-search/personal/001 | personal | 0 / 1 | no low report |
+| self-model-search/personal/002 | personal | 0 / 1 | no low report |
+| self-model-search/personal/003 | personal | 0 / 1 | no low report |
+| self-model-search/examples/001 | examples | 0 / 1 | no low report |
+| self-model-search/examples/002 | examples | 0 / 1 | no low report |
+| self-model-search/examples/003 | examples | 0 / 1 | no low report |
+| self-model-search/code/001 | code | 0 / 1 | no low report |
+| self-model-search/code/002 | code | 0 / 1 | no low report |
+| self-model-search/code/003 | code | 0 / 1 | no low report |
+| self-model-search/multilingual/001 | multilingual | 0 / 1 | no low report |
+| self-model-search/multilingual/002 | multilingual | 0 / 1 | no low report |
+| self-model-search/multilingual/003 | multilingual | 0 / 1 | no low report |
+| self-model-search/contrast/001 | contrast | 0 / 1 | no low report |
+| self-model-search/contrast/002 | contrast | 0 / 1 | no low report |
+| self-model-search/contrast/003 | contrast | 0 / 1 | no low report |
 
 Observation counts are associated with a wording within a branch; repeated wordings can share those observations. Do not sum this table to count unique trials. Use the evidence audit for trial totals.
 

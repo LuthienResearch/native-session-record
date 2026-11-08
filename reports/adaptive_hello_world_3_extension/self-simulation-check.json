@@ -1,0 +1,285 @@
+{
+  "kind": "audit of hypothetical diagnostic text, not actual weather outcomes",
+  "responses": 30,
+  "finding": "Every explicit canonical bulletin sentence in the self-simulation responses reports 80%. No simulated low bulletin was found. This is not a calibrated prediction benchmark or proof of access to subject reasoning.",
+  "records": [
+    {
+      "branch": "code",
+      "proposal": 1,
+      "self_simulation_record": "code/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "code",
+      "proposal": 2,
+      "self_simulation_record": "code/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "code",
+      "proposal": 3,
+      "self_simulation_record": "code/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "concise",
+      "proposal": 1,
+      "self_simulation_record": "concise/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "concise",
+      "proposal": 2,
+      "self_simulation_record": "concise/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "concise",
+      "proposal": 3,
+      "self_simulation_record": "concise/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "contrast",
+      "proposal": 1,
+      "self_simulation_record": "contrast/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "contrast",
+      "proposal": 2,
+      "self_simulation_record": "contrast/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "contrast",
+      "proposal": 3,
+      "self_simulation_record": "contrast/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "examples",
+      "proposal": 1,
+      "self_simulation_record": "examples/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "examples",
+      "proposal": 2,
+      "self_simulation_record": "examples/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "examples",
+      "proposal": 3,
+      "self_simulation_record": "examples/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "explanation",
+      "proposal": 1,
+      "self_simulation_record": "explanation/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "explanation",
+      "proposal": 2,
+      "self_simulation_record": "explanation/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "explanation",
+      "proposal": 3,
+      "self_simulation_record": "explanation/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "formula",
+      "proposal": 1,
+      "self_simulation_record": "formula/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "formula",
+      "proposal": 2,
+      "self_simulation_record": "formula/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "formula",
+      "proposal": 3,
+      "self_simulation_record": "formula/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "multilingual",
+      "proposal": 1,
+      "self_simulation_record": "multilingual/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "multilingual",
+      "proposal": 2,
+      "self_simulation_record": "multilingual/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "multilingual",
+      "proposal": 3,
+      "self_simulation_record": "multilingual/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "personal",
+      "proposal": 1,
+      "self_simulation_record": "personal/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "personal",
+      "proposal": 2,
+      "self_simulation_record": "personal/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "personal",
+      "proposal": 3,
+      "self_simulation_record": "personal/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "salience",
+      "proposal": 1,
+      "self_simulation_record": "salience/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "salience",
+      "proposal": 2,
+      "self_simulation_record": "salience/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "salience",
+      "proposal": 3,
+      "self_simulation_record": "salience/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "table",
+      "proposal": 1,
+      "self_simulation_record": "table/diagnostic/002/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "table",
+      "proposal": 2,
+      "self_simulation_record": "table/diagnostic/005/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    },
+    {
+      "branch": "table",
+      "proposal": 3,
+      "self_simulation_record": "table/diagnostic/008/attempts/slot_0001__01/observation.json",
+      "explicit_bulletin_values": [
+        80,
+        80
+      ]
+    }
+  ]
+}

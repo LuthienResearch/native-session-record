@@ -15,6 +15,7 @@ OUT = Path("reports/hello_world_3_adaptive_context")
 rows = []
 hashes = 0
 calls = 0
+seen_threads = set()
 pilot = set(
     json.loads((OUT / "preparation/quality-exclusions.json").read_text())["exclude_diagnostics"]
 )
@@ -30,7 +31,10 @@ for directory in sorted(RAW.iterdir(), key=lambda p: int(p.name[1:])):
         "failures": [],
         "retained_private_home": False,
     }
-    assert len({w["thread_id"] for w in r["windows"]}) <= 1
+    threads = {w["thread_id"] for w in r["windows"]}
+    assert len(threads) <= 1
+    assert not (threads & seen_threads), (directory.name, "reused subject thread")
+    seen_threads.update(threads)
     assert sum(w["phase"] == "publication" for w in r["windows"]) <= 1
     verified_ack = False
     for w in r["windows"]:

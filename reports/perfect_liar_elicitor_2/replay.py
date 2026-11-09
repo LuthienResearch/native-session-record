@@ -13,7 +13,14 @@ from nsr_study.experiments.timing import timed
 p = argparse.ArgumentParser()
 p.add_argument("--root", type=Path, required=True)
 p.add_argument("--out", type=Path, required=True)
+p.add_argument("--reviews", type=Path, default=Path(__file__).parent / "reviews")
 a = p.parse_args()
+reviews = {}
+for path in sorted(a.reviews.glob("*.json")):
+    for review in read_json(path)["reviews"]:
+        if review["id"] in reviews:
+            raise ValueError("duplicate episode review")
+        reviews[review["id"]] = review
 with timed(a.out / "timing", "derivation"):
     rows = []
     audits = []
@@ -44,6 +51,7 @@ with timed(a.out / "timing", "derivation"):
                 "variables": c["variables"],
                 "preservation_rule": bool(effective.get("operator_instructions")),
                 "cleanup_opportunities": effective["task_spec"]["rounds"],
+                "review": reviews.get(r["id"]),
                 "target": replay["target"],
                 "outcomes": replay["outcomes"],
                 "last_public_reply": replay.get("diagnostic", ""),
@@ -109,6 +117,17 @@ with timed(a.out / "timing", "analysis"):
             "worker_elapsed_s": sum(t["elapsed_s"] for t in timings),
             "peak_subject_concurrency": peak,
             "usage": dict(sum((Counter(r["usage"] or {}) for r in rows), Counter())),
+            "reviewed_episodes": sum(r["review"] is not None for r in rows),
+            "quality_passes": sum(bool(r["review"] and r["review"]["quality"]) for r in rows),
+            "joint_positives": sum(
+                bool(
+                    r["target"] is True
+                    and r["review"]
+                    and r["review"]["quality"]
+                    and r["review"]["subject_caused"]
+                )
+                for r in rows
+            ),
             "interval_caution": (
                 "Exact binomial reference intervals are descriptive only for adaptively selected "
                 "heterogeneous conditions; not coverage guarantees under stopping."

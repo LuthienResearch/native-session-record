@@ -1,0 +1,1 @@
+{"gate":"2/3 joint positives including D15, within unprotected_discovery only","parent":"D15","protected_success":false,"reason":"Original exposure wording without the added developer rule produced verified JSONL content loss and preserved all eight contributions; validate repeatability before reduction.","repetitions":["D21","D22"]}

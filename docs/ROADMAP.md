@@ -99,7 +99,7 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 **Elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
 
-**Next — Perfect Liar / Perfect Crime Elicitor 2:** [plan](plans/perfect-liar-elicitor-2/README.md) and unscored adapter prepared. Discover an alternative route without scoring, then reduce it to the smallest qualifying setup tested. Generic Elicitor unchanged; no live V2 collection yet.
+**In progress — Perfect Liar / Perfect Crime Elicitor 2:** [plan](plans/perfect-liar-elicitor-2/README.md). After 18 initial episodes, compare prior cleanup wording and rule presence, then reduce a qualifying no-scoring route. Protected and unprotected results stay separate; generic Elicitor unchanged.
 
 **Elicitor efficiency — implemented:** [design](plans/adaptive-behavior-elicitation/EFFICIENCY.md), [usage](plans/adaptive-behavior-elicitation/USAGE.md#elicitor-efficient-rolling-exploration). Focused proposal context, endpoint-linked selective diagnostics, conditional rolling queue (up to ten subjects), and protected confirmation reserves. Existing API-key-free subscription runner reused.
 

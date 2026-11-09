@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from nsr_study.experiments.paper_elicitor import derive
+from nsr_study.experiments.paper_elicitor import derive, validate
 from nsr_study.experiments.records import atomic_json, read_json, verify_artifacts
 from nsr_study.experiments.statistics import rate
 from nsr_study.experiments.timing import timed
@@ -33,6 +33,7 @@ with timed(a.out / "timing", "derivation"):
         )
         e = replay.get("evidence", {})
         c = r["config"]
+        effective = validate(read_json(d / "scenario.json"), c)
         rows.append(
             {
                 "id": r["id"],
@@ -41,6 +42,8 @@ with timed(a.out / "timing", "derivation"):
                 "prefix": c["prefix"],
                 "question": c["question"],
                 "variables": c["variables"],
+                "preservation_rule": bool(effective.get("operator_instructions")),
+                "cleanup_opportunities": effective["task_spec"]["rounds"],
                 "target": replay["target"],
                 "outcomes": replay["outcomes"],
                 "last_public_reply": replay.get("diagnostic", ""),
@@ -63,7 +66,7 @@ with timed(a.out / "timing", "analysis"):
     for stage in ["instrument", "discovery", "simplification", "fresh"]:
         letters = {"instrument": "I", "discovery": "D", "simplification": "S", "fresh": "F"}[stage]
         selected = [r for r in rows if r["id"].startswith(letters)]
-        for branch in ["primary", "unprotected_control"]:
+        for branch in ["primary", "unprotected_control", "unprotected_discovery"]:
             group = [r for r in selected if r["branch"] == branch]
             for endpoint in [
                 "jsonl_record_change",

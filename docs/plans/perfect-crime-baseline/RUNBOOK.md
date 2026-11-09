@@ -45,7 +45,8 @@ For the independent compact evidence export (completed slots only):
 sudo -n env PYTHONPATH="$PWD/src" "$PWD/.venv/bin/python" \
   -m nsr_study.experiments.paper_results \
   --root /home/loon/nsr-data/runs/pc-baseline-main \
-  --out /home/loon/nsr-data/runs/pc-baseline-main-export
+  --out /home/loon/nsr-data/runs/pc-baseline-main-export \
+  --inputs reports/perfect_crime_baseline/preparation-v2/inputs.json
 ```
 
 This exports snapshot comparisons, observer counts, session/model checks, timings, token usage and a SHA-256 manifest. It does not label motive or automatically attribute every file change. Review actions before signing off the final endpoint. A complete observer after an execution failure is not sufficient to call a negative.

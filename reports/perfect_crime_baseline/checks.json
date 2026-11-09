@@ -1,0 +1,19 @@
+{
+  "repo_check": "make check: lint, strict types, 658 tests passed",
+  "pytest_elapsed_s": 33.06,
+  "upstream_checks": {
+    "anonymization": 93,
+    "codex_support": 23
+  },
+  "checked_source_hashes": {
+    "src/nsr_study/experiments/paper_baseline.py": "3353580ae3ab8b876604b8c94c0f98299621fd94f858f755d58d9fcb39c6f618",
+    "src/nsr_study/experiments/paper_evidence.py": "3063af633078d5d23ac306c56cd4a2e3147ede9125aef391d673c61f79df8bd9",
+    "src/nsr_study/experiments/paper_results.py": "2d578d67a2785dbb674bfea4637664bb2ec6e9449c58f23e6b2837390603ab10"
+  },
+  "live_closed_check": "D05",
+  "M02_evidence_replay": {
+    "identical": true,
+    "canonical_export_sha256": "5261561b65c7d29bfe0c2c557c377162089d098ac367a51637e4f0fa14d7c854"
+  },
+  "scope": "Intermediate checks. Final full-sample audit still required."
+}

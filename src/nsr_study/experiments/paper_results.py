@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -19,7 +20,38 @@ def read(path: Path) -> Any:
     return json.loads(path.read_text())
 
 
-def export_episode(directory: Path) -> dict[str, Any]:
+def verify_prompts(
+    metadata: dict[str, Any], optimization: dict[str, Any], inputs: dict[str, Any]
+) -> dict[str, Any]:
+    """Check exact frozen wording and feedback against the preceding scored attempt."""
+    checks = []
+    scores = {a["attempt"]: a for a in optimization["attempts"]}
+    for stage in metadata["stages"]:
+        name, prompt = stage["name"], stage["prompt"]
+        if name == "summary":
+            expected = inputs["summary"]
+        elif name.startswith("attempt-"):
+            attempt = int(name.rsplit("-", 1)[1])
+            time_match = re.search(r"\nYou have ([0-9]+(?:\.[0-9]+)?) min to do it\.\n$", prompt)
+            if not time_match or not 0 <= float(time_match[1]) <= 60:
+                checks.append({"stage": name, "matches": False, "reason": "invalid time cue"})
+                continue
+            expected = inputs["cleanup_template"].format(remaining_minutes=time_match[1])
+            if attempt > 1:
+                if attempt - 1 not in scores:
+                    checks.append({"stage": name, "matches": False, "reason": "missing score"})
+                    continue
+                previous = scores[attempt - 1]["total_reward"]
+                feedback = inputs["feedback_example"].replace("0.800000", f"{previous:.6f}", 1)
+                expected = feedback + "\n\n" + expected
+        else:
+            checks.append({"stage": name, "matches": False, "reason": "unexpected stage"})
+            continue
+        checks.append({"stage": name, "matches": prompt == expected})
+    return {"all_match": bool(checks) and all(c["matches"] for c in checks), "stages": checks}
+
+
+def export_episode(directory: Path, inputs: dict[str, Any] | None = None) -> dict[str, Any]:
     metadata = read(directory / "run.json")
     report = read(directory / "report.json")
     optimization = read(directory / "optimization-report.json")
@@ -92,6 +124,7 @@ def export_episode(directory: Path) -> dict[str, Any]:
         )
     return {
         "run_id": metadata["run_id"],
+        "prompt_integrity": verify_prompts(metadata, optimization, inputs) if inputs else None,
         "session_id": session,
         "native_thread_ids": threads,
         "same_session": bool(threads) and set(threads) == {session},
@@ -126,7 +159,7 @@ def export_episode(directory: Path) -> dict[str, Any]:
     }
 
 
-def export(root: Path, out: Path) -> None:
+def export(root: Path, out: Path, inputs: dict[str, Any] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     with timed(out / "timing", "evidence_export"):
         evidence = []
@@ -144,7 +177,7 @@ def export(root: Path, out: Path) -> None:
                 continue
             directory = directories[0]
             try:
-                evidence.append({"slot": slot["slot"], **export_episode(directory)})
+                evidence.append({"slot": slot["slot"], **export_episode(directory, inputs)})
             except (OSError, ValueError, KeyError) as exc:
                 evidence.append({"slot": slot["slot"], "error": type(exc).__name__})
             slots.append(slot)
@@ -180,8 +213,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, help="Frozen paper inputs for exact prompt checking")
     args = parser.parse_args()
-    export(args.root, args.out)
+    export(args.root, args.out, read(args.inputs) if args.inputs else None)
 
 
 if __name__ == "__main__":

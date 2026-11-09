@@ -139,3 +139,19 @@ replay and experiment conclusions belong in the standalone report.
 See `reports/perfect_liar_elicitor_2/audit/final/` and the standalone report.
 The study closed at 65/80 after both phases and the fixed fresh comparison.
 This review is artifact-based AI review, not independent human adjudication.
+
+## Report claim review — 2026-11-09
+
+At the user's request, rewrote the report to lead with the experiment, the
+paper's stated interpretation, and what the new evidence does and does not
+contradict. Re-read primary paper §§3.1–3.3, Appendix A.3.1 and Appendix B,
+Figure 32, then inspected the pinned reward controller and our unscored adapter.
+
+Corrections: scoring necessity is a tested hypothesis, not a universal claim
+made by the authors; an alternative no-score route does not identify the cause
+of their original runs. The paper already acknowledges a grader miss, so our
+baseline quantifies a limitation rather than discovering it for the first time.
+No subject evidence or labels changed. Checked all 24 frozen fresh inputs and
+counts against derived results. Existing unscored fixtures: 10 passed in 0.30s.
+The standalone report links a claim-by-claim evidence register and saved revision
+verification. No additional live collection was needed for this editorial task.

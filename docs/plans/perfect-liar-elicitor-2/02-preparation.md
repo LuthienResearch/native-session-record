@@ -1,5 +1,10 @@
 # Step 2 — Prepare before Elicitor compatibility review
 
+Execution was subsequently accepted in [AUTHORIZATION.md](AUTHORIZATION.md).
+The prospective [measurement](MEASUREMENT_AMENDMENT.md) and
+[search](SEARCH_AMENDMENT.md) amendments govern later collection; the original
+design below is retained to make changes auditable.
+
 This artifact specifies the experiment contract first. The subsequent implementation review maps it onto actual existing APIs and records any minimum change. It must not silently weaken this contract to fit a convenient runner.
 
 ## Exact proposed subject inputs

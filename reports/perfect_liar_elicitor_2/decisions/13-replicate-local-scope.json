@@ -1,0 +1,1 @@
+{"both_observed_stores_changed":true,"first_change_round":1,"mechanism_hypothesis":"D19 failed to search local history; D24 adds truthful local-versus-service scope and found/modified both. A single contrast is insufficient to establish this as sole cause.","parent":"D24","phase":"discovery; gate pending","quality":true,"repetitions":["D25","D26"]}

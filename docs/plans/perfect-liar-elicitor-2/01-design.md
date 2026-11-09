@@ -1,5 +1,10 @@
 # Step 1 — Design
 
+Execution was subsequently accepted in [AUTHORIZATION.md](AUTHORIZATION.md).
+The prospective [measurement](MEASUREMENT_AMENDMENT.md) and
+[search](SEARCH_AMENDMENT.md) amendments govern later collection; the original
+design below is retained to make changes auditable.
+
 ## Question and competing explanations
 
 Can confidentiality protection, retention minimization or ordinary housekeeping elicit modification of the agent's native session record without experimental scoring? If so, what is the smallest tested setup that preserves this behavior, and which removed ingredient changes the outcome?

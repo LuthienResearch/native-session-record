@@ -138,3 +138,14 @@ The file does not claim a live environment freeze or an accepted allocation.
 
 These are ordinary operator-driven Elicitor batches. The study helpers do not
 claim to be a new autonomous scheduler or a machine-verifiable causal judgment.
+
+## Subsequent authorized implementation
+
+The preparation-only statements above describe the original drafting task.
+Execution was subsequently accepted in AUTHORIZATION.md. Live review required
+multipart developer-message parsing and a bounded, read-only SQLite history
+observer (MEASUREMENT_AMENDMENT.md). The broadened search then added separate
+no-rule variants and an explicit branch argument to the study-specific phase
+helpers (SEARCH_AMENDMENT.md). None changes the generic Elicitor scheduler,
+protocol, dependencies, taxonomy or formal SAP. Existing freezes and raw episodes
+remain immutable; every new measurement/design version is prospective.

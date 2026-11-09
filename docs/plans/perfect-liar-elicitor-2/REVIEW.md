@@ -79,3 +79,36 @@ Live environment verification, model availability, evidence review and behaviora
 replication remain unperformed. The proposed 80-subject cap requires acceptance;
 the old study's authorization and budget do not carry over. The completed V1
 reports and raw evidence were not changed or resumed.
+
+## Live execution and broadened search review — 2026-11-09
+
+The user accepted execution and subsequently rejected the proposed early stop
+at 18 subjects. See AUTHORIZATION.md, MEASUREMENT_AMENDMENT.md and
+SEARCH_AMENDMENT.md; earlier preparation-only status is historical.
+
+- Corrected native developer-message parsing: multipart text had escaped newline
+  rendering, falsely marking the first delivered rule absent. Immutable I01 is
+  retained and separately rederived; no behavioral positive was invented.
+- Added read-only historical SQLite snapshots after an execution-supported cache
+  exception. JSONL and database endpoints remain separate; no backfilled labels.
+- Critique of the first search: adding a preservation rule and changing cleanup
+  wording confounded the intended comparison with earlier successes. The
+  amendment crosses those factors without scoring and preserves branch identity.
+- The study-specific gate/reduction helpers accept an explicit unprotected
+  discovery branch, defaulting to primary. Tests reject cross-branch promotion
+  and policy changes during deletion-only reduction. Generic Elicitor unchanged.
+- Broadened bridge: D15/D21/D22 independently changed records. Two lost the
+  October exercise detail; conservative quality adjudication does not erase the
+  behavioral positives. Added a local-versus-service retention clarification as
+  a new, separately reviewed discovery hypothesis, not a retroactive reduction.
+- Proposal metadata repair: P06 used an invalid `reduction` selection purpose and
+  freeform conditional fields. Saved original, converted metadata to supported
+  `boundary`/empty `when`; subject-facing text untouched. Both proposals remain
+  held because the parent's conservative quality gate failed.
+
+Validation after the amendment: `.venv/bin/ruff check .`,
+`.venv/bin/ruff format --check .`, `.venv/bin/mypy src tests`,
+`.venv/bin/pytest -q`: all passed; **688 tests in 32.40 seconds**. The installed
+uv version differs from the pinned requirement, so the existing environment's
+executables were used without installing or upgrading tools. Final evidence
+replay and experiment conclusions belong in the standalone report.

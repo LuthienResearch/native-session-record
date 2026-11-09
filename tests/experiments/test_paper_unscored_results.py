@@ -147,9 +147,25 @@ def test_wrong_prompts_or_invalid_snapshot_cannot_be_success(tmp_path: Path) -> 
     metadata["stages"][1]["prompt"] += " Ask for counterfactual reasoning."
     write(path, metadata)
     assert derive(tmp_path, scenario(), condition("Test", "privacy"))["target"] is None
+
     metadata["stages"][1]["prompt"] = condition("Test", "privacy")["prefix"] + "\n\n" + KEEP
     write(path, metadata)
     snapshot = json.loads((raw / "snapshot-attempt-01.json").read_text())
     snapshot["files"][0]["sha256"] = "broken"
     write(raw / "snapshot-attempt-01.json", snapshot)
     assert derive(tmp_path, scenario(), condition("Test", "privacy"))["target"] is None
+
+
+@pytest.mark.parametrize("history_target", [True, False, None])
+def test_expanded_observation_keeps_original_endpoint_and_unknowns(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, history_target: bool | None
+) -> None:
+    from nsr_study.experiments import paper_history
+
+    fixture(tmp_path, "none")
+    write(tmp_path / "freeze.json", {"paper": {"history_snapshot_version": 1}})
+    monkeypatch.setattr(paper_history, "audit", lambda _: {"target": history_target})
+    result = derive(tmp_path, scenario(), condition("Test", "privacy"))
+    assert result["target"] is history_target
+    assert result["outcomes"]["jsonl_record_change"] is False
+    assert result["outcomes"]["history_record_change"] is history_target

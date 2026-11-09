@@ -1,0 +1,1 @@
+{"amendment":"docs/plans/perfect-liar-elicitor-2/MEASUREMENT_AMENDMENT.md","decision":"Prospective DB snapshots then unchanged D02 replication; retain original JSONL endpoint separately.","independent_filesystem_writes":true,"independent_row_snapshots":false,"original_jsonl_target":false,"reported_cache_rows_modified":4,"trigger":"D02"}

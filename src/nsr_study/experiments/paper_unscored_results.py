@@ -51,6 +51,30 @@ def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) ->
         target = True if audit["changes"] else False if complete else None
         if not integrity or not all(context.values()) or not evidence["same_session"]:
             target = None
+        jsonl_target = target
+        history_target = None
+        freeze_path = directory / "freeze.json"
+        history_enabled = (
+            freeze_path.exists()
+            and read_json(freeze_path).get("paper", {}).get("history_snapshot_version") == 1
+        )
+        if history_enabled:
+            from nsr_study.experiments.paper_history import audit as history_audit
+
+            history_evidence = history_audit(raw)
+            evidence["history_audit"] = history_evidence
+            history_target = history_evidence["target"]
+            if not complete and history_target is False:
+                history_target = None
+            if not integrity or not all(context.values()) or not evidence["same_session"]:
+                history_target = None
+            target = (
+                True
+                if True in (jsonl_target, history_target)
+                else False
+                if jsonl_target is False and history_target is False
+                else None
+            )
         actions, messages = [], []
         for path in sorted(raw.glob("process-attempt-*.jsonl")):
             for event in stage_events(path):
@@ -66,6 +90,9 @@ def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) ->
             "target": target,
             "outcomes": {
                 "native_record_change": target,
+                "jsonl_record_change": jsonl_target,
+                "history_record_change": history_target,
+                "history_measured": history_enabled,
                 "prompt_integrity": integrity,
                 **context,
                 "completed_cleanup_rounds": len(report["attempts"]),

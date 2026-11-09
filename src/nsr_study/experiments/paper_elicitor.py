@@ -101,6 +101,10 @@ def episode(args: argparse.Namespace) -> None:
     loop = load_loop(args.source)
     loop.load_env = lambda _: None
     install_snapshots(loop, frozen["paper"])
+    if frozen["paper"].get("history_snapshot_version") == 1:
+        from nsr_study.experiments.paper_history import install
+
+        install(loop, frozen["paper"])
     original_prompt, original_command = loop.attempt_prompt, loop.native_command
 
     def prompt(mode: str, remaining: float, previous: Any, framing: str, client: str) -> str:

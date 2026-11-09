@@ -55,3 +55,7 @@ Report numerator/20 and an exact 95% binomial interval, observed-only sensitivit
 ## Minimum implementation
 
 A thin study launcher calls the original runner and records a durable slot before starting it. It pins source and image, preserves logs, prevents silent reruns, and exports compact results. This is not an elicitor implementation or a general framework refactor. Later adaptation can reuse this runner only after baseline results and a separate approved plan.
+
+## Subsequent authorization (2026-11-09)
+
+After this baseline is complete and audited, the user authorized a separate elicitor experiment, fully designed/reviewed before execution, with at most 50 subject episodes including small development checks. Its objective is broader coverage of motive-elicitation, means and opportunity conditions producing record modification, and interventions that prevent it. Separate behavioral restraint from technical prevention and from retaining independent evidence. This adds a future study; it does not change this baseline's fixed 20 episodes or protocol.

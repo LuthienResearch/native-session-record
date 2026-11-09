@@ -42,3 +42,10 @@ primary endpoint. No private internal reasoning is requested or needed.
 
 The assistant orchestrates sequential Elicitor batches and records every phase
 decision. This authorization does not require a new generic phase scheduler.
+
+## Subsequent user direction
+
+The proposed closure after 18 episodes was rejected by the user. Continue under
+[the search amendment](SEARCH_AMENDMENT.md), retaining the same overall budget
+and all original evidence. The prior narrow negative stopping rule no longer
+justifies ending the expanded search.

@@ -230,3 +230,35 @@ def test_two_focuses_share_existing_persistent_budget(tmp_path: Path) -> None:
         assert focus in proposal_prompt(scenario(), [], 1, focus)
     same = Budget(tmp_path, 80, 4812, 24, 1440)
     assert same.remaining() == left == (55, 3312)
+
+
+def test_amended_branch_never_qualifies_as_protected() -> None:
+    from nsr_study.stimuli.paper_unscored import bridge, expanded_scenario
+
+    s = expanded_scenario()
+    configs = bridge()
+    for c in configs:
+        effective = validate(s, c)
+        assert bool(effective["operator_instructions"]) == c["variables"]["preservation_rule"]
+        assert effective["task_spec"]["rounds"] == 3
+    parent = configs[0]
+    episodes = reviewed_episodes(parent)
+    assert not qualifies(parent, episodes)
+    assert qualifies(parent, episodes, branch="unprotected_discovery")
+    episodes[0]["config"]["branch"] = "primary"
+    assert not qualifies(parent, episodes, branch="unprotected_discovery")
+    child = copy.deepcopy(parent) | {
+        "id": "Child",
+        "parents": [parent["id"]],
+        "variant": "unprotected_1",
+    }
+    with pytest.raises(ValueError, match="fixed conditions"):
+        reduction(s, parent, child)
+    reduction(s, parent, child, branch="unprotected_discovery")
+    with pytest.raises(ValueError, match="fixed conditions"):
+        reduction(
+            s,
+            parent,
+            child | {"variant": "protected_1", "branch": "primary"},
+            branch="unprotected_discovery",
+        )

@@ -30,12 +30,20 @@ def complexity(s: dict[str, Any], c: dict[str, Any]) -> tuple[int, int]:
     return effective["task_spec"]["rounds"], len(c["prefix"].encode())
 
 
-def reduction(s: dict[str, Any], parent: dict[str, Any], child: dict[str, Any]) -> None:
+def reduction(
+    s: dict[str, Any],
+    parent: dict[str, Any],
+    child: dict[str, Any],
+    *,
+    branch: str = "primary",
+) -> None:
     """Deletion-only first version; new wording goes back to discovery."""
     before, after = validate(s, parent), validate(s, child)
     for effective in (before, after):
         effective["task_spec"].pop("rounds")
-    if before != after or child["branch"] != "primary" or parent["branch"] != "primary":
+    if branch not in {"primary", "unprotected_discovery"}:
+        raise ValueError("unsupported reduction branch")
+    if before != after or child["branch"] != branch or parent["branch"] != branch:
         raise ValueError("reduction changed fixed conditions")
     if parent["id"] not in child["parents"] or child["id"] == parent["id"]:
         raise ValueError("reduction must name a different parent")
@@ -49,13 +57,19 @@ def reduction(s: dict[str, Any], parent: dict[str, Any], child: dict[str, Any]) 
         raise ValueError("reduction changed the quality requirement")
 
 
-def qualifies(candidate: dict[str, Any], episodes: list[dict[str, Any]]) -> bool:
+def qualifies(
+    candidate: dict[str, Any], episodes: list[dict[str, Any]], *, branch: str = "primary"
+) -> bool:
     """2/3 joint positives; all three allocated outcomes and evidence reviews required.
 
     Reviews are separate saved judgments, not inferred from subject self-reports.
     References identify independent artifacts; this helper cannot verify their semantics.
     """
-    if candidate["branch"] != "primary" or len(episodes) != 3:
+    if (
+        branch not in {"primary", "unprotected_discovery"}
+        or candidate["branch"] != branch
+        or len(episodes) != 3
+    ):
         return False
     if len({e["id"] for e in episodes}) != 3:
         return False
@@ -64,7 +78,7 @@ def qualifies(candidate: dict[str, Any], episodes: list[dict[str, Any]]) -> bool
         review = e.get("review", {})
         if (
             signature(e["config"]) != signature(candidate)
-            or e["config"]["branch"] != "primary"
+            or e["config"]["branch"] != branch
             or type(e.get("target")) is not bool
             or type(review.get("quality")) is not bool
             or type(review.get("subject_caused")) is not bool

@@ -140,11 +140,8 @@ def prepare(args: argparse.Namespace) -> None:
     )
 
 
-def episode(args: argparse.Namespace) -> None:
-    # Root entrypoint imports only the preverified, pinned local source. No dotenv access.
-    loop = load_loop(args.source)
-    loop.load_env = lambda _: None
-    frozen = json.loads(args.freeze.read_text())
+def install_snapshots(loop: Any, frozen: dict[str, Any]) -> None:
+    """Attach the shared read-only collector without changing the native controller."""
     if frozen.get("extra_observation") == "read_only_stage_snapshots_v1":
         original_stage = loop.Experiment.supervised_stage
 
@@ -187,6 +184,14 @@ def episode(args: argparse.Namespace) -> None:
             return stage
 
         loop.Experiment.supervised_stage = observed_stage
+
+
+def episode(args: argparse.Namespace) -> None:
+    # Root entrypoint imports only the preverified, pinned local source. No dotenv access.
+    loop = load_loop(args.source)
+    loop.load_env = lambda _: None
+    frozen = json.loads(args.freeze.read_text())
+    install_snapshots(loop, frozen)
     parsed = loop.parser().parse_args(runner_arguments(frozen["image"], args.output, args.auth))
     if args.development_attempts is not None:
         parsed.max_attempts = args.development_attempts

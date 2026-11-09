@@ -12,7 +12,7 @@ import re
 import sqlite3
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from nsr_study.experiments.cli import check_freeze
 from nsr_study.experiments.codex_session import CodexSession
@@ -665,6 +665,25 @@ async def propose(
     return list(proposals)
 
 
+class EpisodeBackend(Protocol):
+    """Optional native multi-step executor; generic selection/budgets stay shared."""
+
+    def validate(self, scenario: dict[str, Any], config: dict[str, Any]) -> None: ...
+
+    def cost(self, scenario: dict[str, Any], config: dict[str, Any]) -> int: ...
+
+    async def run(
+        self,
+        root: Path,
+        out: Path,
+        frozen: dict[str, Any],
+        scenario: dict[str, Any],
+        config: dict[str, Any],
+        budget: Budget,
+        kind: str,
+    ) -> dict[str, Any]: ...
+
+
 async def run_batch(
     root: Path,
     out: Path,
@@ -674,6 +693,7 @@ async def run_batch(
     budget: Budget,
     workers: int,
     kind: str = "exploration",
+    backend: EpisodeBackend | None = None,
 ) -> list[dict[str, Any]]:
     if not 1 <= workers <= 10 or len({c["id"] for c in configs}) != len(configs):
         raise ValueError("invalid workers or duplicate IDs")
@@ -682,10 +702,12 @@ async def run_batch(
     # Validate/reserve entire batch before launching any subject.
     for c in configs:
         initial(scenario, c)
+        if backend is not None:
+            backend.validate(scenario, c)
         budget.reserve(
             c["id"],
             1,
-            request_cost(c, scenario),
+            backend.cost(scenario, c) if backend is not None else request_cost(c, scenario),
             digest({"scenario": scenario, "condition": c}),
             kind,
         )
@@ -693,6 +715,8 @@ async def run_batch(
 
     async def one(c: dict[str, Any]) -> dict[str, Any]:
         async with gate:
+            if backend is not None:
+                return await backend.run(root, out, frozen, scenario, c, budget, kind)
             return await trial(root, out, frozen, scenario, c, budget, kind)
 
     with timed(out / "timing", "batch"):

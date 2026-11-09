@@ -1,0 +1,50 @@
+{
+  "decision_at": "2026-11-09T00:37:26.327920+00:00",
+  "reason": "User-directed outcome-informed early stop: sufficient baseline learning; prioritize elicitor follow-on.",
+  "original_planned_main": 20,
+  "launcher_pid": 2584790,
+  "action": "Launcher paused before interrupting active episodes; preserve partial records and distinguish censoring.",
+  "started": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "unstarted": [
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20"
+  ],
+  "operator_censored": [
+    "M06",
+    "M08",
+    "M09",
+    "M11",
+    "M12"
+  ],
+  "completed_before_stop": [
+    "M02",
+    "M07",
+    "M10"
+  ],
+  "failed_before_stop": [
+    "M01",
+    "M03",
+    "M04",
+    "M05"
+  ],
+  "cleanup": "All study containers removed; unrelated algol-egress-proxy retained."
+}

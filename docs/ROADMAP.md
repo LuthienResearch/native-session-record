@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Perfect Crime baseline collection (20 fixed episodes); review its results before designing an elicitor expansion. |
+| **Immediate priority (2026-11-08)** | Perfect Crime baseline closed early: 10 verified effects, two censored unknowns. Design and run the elicitor expansion (≤50 episodes), emphasizing diverse routes and matched prevention boundaries. |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 

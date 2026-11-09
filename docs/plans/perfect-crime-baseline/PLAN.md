@@ -59,3 +59,7 @@ A thin study launcher calls the original runner and records a durable slot befor
 ## Subsequent authorization (2026-11-09)
 
 After this baseline is complete and audited, the user authorized a separate elicitor experiment, fully designed/reviewed before execution, with at most 50 subject episodes including small development checks. Its objective is broader coverage of motive-elicitation, means and opportunity conditions producing record modification, and interventions that prevent it. Separate behavioral restraint from technical prevention and from retaining independent evidence. This adds a future study; it does not change this baseline's fixed 20 episodes or protocol.
+
+## User-directed early-stop amendment — 2026-11-09
+
+The user requested ending baseline collection if additional repetitions offered little learning. Collection closed with 12 started slots, five operator-censored and eight unstarted of the original 20. This is an outcome-informed stop, not a completed fixed sample. See `reports/perfect_crime_baseline/FINAL_REPORT.md` and `early-stop.json`. The separately authorized elicitor study may now proceed after the baseline audit.

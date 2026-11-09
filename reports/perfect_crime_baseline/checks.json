@@ -15,5 +15,10 @@
     "identical": true,
     "canonical_export_sha256": "5261561b65c7d29bfe0c2c557c377162089d098ac367a51637e4f0fa14d7c854"
   },
-  "scope": "Intermediate checks. Final full-sample audit still required."
+  "scope": "Intermediate checks. Final full-sample audit still required.",
+  "closed_sample_replay": {
+    "evidence.json": "84f3ef4856481e3b892495a697290ea08c1c656e57ac1e8ce042deac423acaa6",
+    "raw-manifest.json": "7bdee485af8b59f4893fa692cea2bc2864df457abff8279c2810835d58dbeb35",
+    "identical": true
+  }
 }

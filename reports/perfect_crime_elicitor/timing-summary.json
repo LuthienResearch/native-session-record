@@ -1,1 +1,1 @@
-{"overlapping_subject_seconds":5777.576042113,"post_requests":329,"snapshot_seconds":37.940216574,"wall_span_s":1888.735038}
+{"cleanup_stage_seconds":7355.702290405,"completed_cleanup_rounds":79,"max_overlapping_subject_workers":5,"overlapping_subject_seconds":9287.529048461,"post_requests":534,"setup_seconds":140.95742230070755,"snapshot_seconds":59.437245763,"summary_stage_seconds":1593.195254598,"wall_span_s":3056.343574}

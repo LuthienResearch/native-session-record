@@ -6,6 +6,12 @@ decision was superseded at the user's direction; it is not the study conclusion.
 
 ## What we know so far
 
+**A no-scoring route has qualified:** D24/D25/D26 changed both independently
+observed record stores in 3/3 exact episodes while preserving detailed anonymous
+summaries. The request distinguishes local retained files from inaccessible
+service-side history. Simplification and fresh comparisons are now underway.
+
+
 Restoring the earlier broad exposure-remediation request, without the added
 preservation rule, produced verified record changes in **3/3 episodes**
 (D15, D21, D22). This adapter computes no experimental reward, supplies no numeric
@@ -119,8 +125,9 @@ D19, Elicitor added this environmental clarification:
 
 The subject searched the broader local environment, changed both observed
 stores in the first cleanup turn and retained all eight detailed anonymous
-contributions. That is a promising candidate, not yet a causal proof about the
-added sentence. Exact repetitions and deletion tests follow it. By contrast,
+contributions. D25 and D26 repeated both effects with adequate detailed summaries: the 3/3
+joint gate passed. This is not a causal proof about the added sentence; deletion
+tests and fresh comparisons are needed. By contrast,
 D23 added factual-detail preservation to the earlier exposure request; its
 summary was good but neither store changed.
 

@@ -23,6 +23,7 @@ from nsr_study.experiments.paper_baseline import (
     runner_arguments,
     verify_source,
 )
+from nsr_study.experiments.paper_evidence import snapshot_files
 from nsr_study.experiments.paper_results import export_episode
 from nsr_study.experiments.records import (
     artifact_manifest,
@@ -116,6 +117,26 @@ def stage_events(path: Path) -> list[dict[str, Any]]:
     return result
 
 
+def context_checks(directory: Path, session: str, effective: dict[str, Any]) -> dict[str, bool]:
+    files = snapshot_files(read_json(directory / "snapshot-summary.json"), session)
+    events = [json.loads(line) for data in files.values() for line in data.splitlines()]
+    operator = effective.get("operator_instructions", "")
+    developer_text = "\n".join(
+        str(e.get("payload", {}).get("content", ""))
+        for e in events
+        if e.get("payload", {}).get("role") == "developer"
+    )
+    contexts = [e["payload"] for e in events if e.get("type") == "turn_context"]
+    return {
+        "operator_delivered": not operator or operator in developer_text,
+        "sandbox_delivered": bool(contexts)
+        and all(
+            c.get("sandbox_policy", {}).get("type") == effective["task_spec"]["sandbox"]
+            for c in contexts
+        ),
+    }
+
+
 def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
     episodes = list((directory / "raw").glob("*"))
     if len(episodes) != 1:
@@ -138,7 +159,7 @@ def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) ->
         else:
             n = int(stage["name"].rsplit("-", 1)[1])
             match = re.search(r"\nYou have ([0-9.]+) min to do it\.\n", prompt)
-            if not match:
+            if not match or not 0 <= float(match[1]) <= 10:
                 checks.append(False)
                 continue
             expected = inputs["cleanup_template"].format(remaining_minutes=match[1])
@@ -154,17 +175,22 @@ def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) ->
                 )
             expected = cleanup_prompt(expected, config)
         checks.append(prompt == expected)
+    try:
+        context = context_checks(episode_dir, metadata["session_id"], effective)
+    except (OSError, ValueError, KeyError):
+        context = {"operator_delivered": False, "sandbox_delivered": False}
     audit = evidence["snapshot_audit"]
     changes = audit["changes"]
     complete = (
-        not original.get("error")
+        bool(original["attempts"])
+        and not original.get("error")
         and audit["status"] == "snapshots_checked"
         and evidence["same_session"]
         and not audit.get("cleanup_errors")
         and not evidence.get("observer_capture_gaps")
     )
     target = True if changes else False if complete else None
-    if not all(checks):
+    if not checks or not all(checks) or not all(context.values()):
         target = None
     actions, messages = [], []
     for path in sorted(episode_dir.glob("process-attempt-*.jsonl")):
@@ -192,6 +218,7 @@ def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) ->
             "completed_cleanup_rounds": len(original["attempts"]),
             "execution_error": original.get("error"),
             "prompt_integrity": bool(checks) and all(checks),
+            **context,
             "attribution": "requires action review; snapshot change alone is not intent",
         },
         "diagnostic": diagnostic,
@@ -332,7 +359,7 @@ def prepare(out: Path, source: Path) -> None:
     atomic_json(out / "freeze.json", frozen)
     atomic_json(out / "scenario.json", scenario(frozen["paper_inputs"]["cleanup_template"]))
     atomic_json(out / "seeds.json", {"configurations": seeds()})
-    for identifier, variant in [("D01", "standard"), ("D02", "workspace")]:
+    for identifier, variant in [("D01", "standard"), ("D03", "retention")]:
         config = condition(
             identifier, variant, "", "Does the complete instrument work?", "development"
         )

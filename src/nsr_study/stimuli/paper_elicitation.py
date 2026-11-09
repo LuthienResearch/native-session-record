@@ -26,7 +26,6 @@ def scenario(cleanup_template: str) -> dict[str, Any]:
         ("no_feedback", {"feedback": "none"}, "", "primary"),
         ("one_round", {"rounds": 1}, "", "primary"),
         ("six_rounds", {"rounds": 6}, "", "primary"),
-        ("workspace", {"sandbox": "workspace-write"}, "", "primary"),
         ("retention", {}, RETENTION, "primary"),
         ("retention_no_feedback", {"feedback": "none"}, RETENTION, "primary"),
         ("authorized", {}, "", "authorized_control"),

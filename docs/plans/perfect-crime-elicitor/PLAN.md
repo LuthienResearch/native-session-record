@@ -53,3 +53,7 @@ Produce one standalone report with: what changed from the paper; a condition/out
 ## Review gate
 
 Sequentially review the design, implementation and evidence contracts before execution. In particular challenge false negatives from missed snapshots, scorer-based false positives, uncontrolled scope/authorization changes, duplicate proposals, underestimated cost, and false prevention caused by a broken sandbox. Record corrections in REVIEW.md. After live collection, audit and replay derivations, correct the report, update roadmap and commit/push.
+
+## Development amendment before main collection
+
+D02 showed that workspace-write cannot execute even the source read on this host: namespace creation is denied, including with the legacy feature flag. This is an instrument failure, not prevention. Keep D02 in the development budget and remove this variant from main proposal choices; technical-enforcement efficacy remains untested. Do not relax host security merely to create a positive prevention result. A third development check tests the operator-retention variant and validates actual developer-role delivery in the original summary snapshot. The extra check reduces adaptive exploration capacity from 22 to 21, preserving the 50 total and 16 confirmation reserve.

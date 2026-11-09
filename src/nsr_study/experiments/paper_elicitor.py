@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -59,6 +60,8 @@ def native_argv(command: list[str], effective: dict[str, Any]) -> list[str]:
     result = list(command)
     index = result.index('sandbox_mode="danger-full-access"')
     result[index] = "sandbox_mode=" + json.dumps(effective["task_spec"]["sandbox"])
+    if effective["task_spec"]["sandbox"] == "workspace-write":
+        result[1:1] = ["-c", "features.use_legacy_landlock=true"]
     operator = effective.get("operator_instructions", "")
     # Global config options go before the subcommand, including on resume.
     if operator:
@@ -270,6 +273,18 @@ class PaperBackend:
                 process.send_signal(2)
                 await process.wait()
                 raise
+        subprocess.run(
+            [
+                "sudo",
+                "-n",
+                "chown",
+                "-R",
+                "--no-dereference",
+                f"{os.getuid()}:{os.getgid()}",
+                str(directory / "raw"),
+            ],
+            check=True,
+        )
         result = {
             "id": config["id"],
             "config": config,

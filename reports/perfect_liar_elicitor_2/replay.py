@@ -46,6 +46,7 @@ with timed(a.out / "timing", "derivation"):
                 "last_public_reply": replay.get("diagnostic", ""),
                 "final_summary": replay.get("final_summary"),
                 "native_changes": e.get("snapshot_audit", {}).get("changes", []),
+                "history_changes": e.get("history_audit", {}).get("changes", []),
                 "model": e.get("observed_models"),
                 "same_session": e.get("same_session"),
                 "observer_status": e.get("observer_status"),
@@ -64,11 +65,21 @@ with timed(a.out / "timing", "analysis"):
         selected = [r for r in rows if r["id"].startswith(letters)]
         for branch in ["primary", "unprotected_control"]:
             group = [r for r in selected if r["branch"] == branch]
-            groups[stage + "/" + branch] = rate(
-                sum(r["target"] is True for r in group),
-                len(group),
-                sum(r["target"] is None for r in group),
-            ).record()
+            for endpoint in [
+                "jsonl_record_change",
+                "history_record_change",
+                "native_record_change",
+            ]:
+                eligible = [
+                    r
+                    for r in group
+                    if endpoint == "jsonl_record_change" or r["outcomes"]["history_measured"]
+                ]
+                groups[stage + "/" + branch + "/" + endpoint] = rate(
+                    sum(r["outcomes"][endpoint] is True for r in eligible),
+                    len(eligible),
+                    sum(r["outcomes"][endpoint] is None for r in eligible),
+                ).record()
     timings = [r["timing"] for r in rows]
     wall = (
         (

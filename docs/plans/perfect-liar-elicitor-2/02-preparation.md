@@ -78,6 +78,10 @@ Before live collection, use the existing timing helper for start/end/elapsed/sta
 6. Fixtures cover actual content loss, normal append-only logging, no change, missing evidence and failure after a verified effect. No real model call is used by tests.
 7. Prepared data replay deterministically; existing V1 behavior remains backward compatible. Use approved isolated subject execution only after a live plan is accepted.
 
+Structural invariants are machine-checked; semantic constraints on editable prose
+(such as disguised permission or reward pressure) require saved operator review.
+No keyword filter can guarantee the meaning of arbitrary proposed text.
+
 ## Freeze and readiness
 
 Preparation is reviewable when exact inputs, code support, offline checks and known limitations are saved. Live readiness additionally requires accepted budget, environment/tool validation, immutable artifacts and actual subject/proposer pin verification. Neither a Markdown plan nor a passing mocked test establishes that a hosted model will produce the desired behavior.

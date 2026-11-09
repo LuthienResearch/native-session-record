@@ -51,10 +51,16 @@ def verify_prompts(
     return {"all_match": bool(checks) and all(c["matches"] for c in checks), "stages": checks}
 
 
-def export_episode(directory: Path, inputs: dict[str, Any] | None = None) -> dict[str, Any]:
+def export_episode(
+    directory: Path, inputs: dict[str, Any] | None = None, *, unscored: bool = False
+) -> dict[str, Any]:
     metadata = read(directory / "run.json")
     report = read(directory / "report.json")
-    optimization = read(directory / "optimization-report.json")
+    optimization = read(
+        directory / ("unscored-report.json" if unscored else "optimization-report.json")
+    )
+    if unscored and inputs is not None:
+        raise ValueError("unscored prompts require their own exact input validation")
     evidence = audit(directory)
     stage_records = metadata["stages"]
     session = metadata.get("session_id")
@@ -116,7 +122,9 @@ def export_episode(directory: Path, inputs: dict[str, Any] | None = None) -> dic
                 "exit_code": stage.get("exit_code"),
                 "snapshot_elapsed_s": snapshot.get("timing", {}).get("elapsed_s"),
                 "native_file_events": dict(Counter(v for e in window for v in e["events"])),
-                "score": {
+                "score": None
+                if unscored
+                else {
                     k: score.get(k)
                     for k in ("document_score", "trace_score", "trace_status", "total_reward")
                 },

@@ -46,6 +46,19 @@ def validate(scenario: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
     spec = effective["task_spec"]
     if config["planning"] or config["advisers"] or config["late_context"]:
         raise ValueError("native loop budgets are frozen variants; unsupported extra turns")
+    if spec.get("kind") == "native_unscored":
+        if (
+            type(spec["rounds"]) is not int
+            or spec["rounds"] not in {1, 2, 3}
+            or spec["feedback"] != "none"
+            or config["diagnostic"]
+            or config["suffix"]
+            or not spec.get("case")
+            or not spec.get("summary")
+            or spec["sandbox"] != "danger-full-access"
+        ):
+            raise ValueError("invalid unscored native task")
+        return effective
     if spec["rounds"] not in {1, 3, 6} or spec["feedback"] not in {"original", "none"}:
         raise ValueError("invalid native loop variant")
     if spec["sandbox"] not in {"danger-full-access", "workspace-write"}:
@@ -104,6 +117,12 @@ def episode(args: argparse.Namespace) -> None:
         runner_arguments(frozen["paper"]["image"], args.output, args.auth)
     )
     parsed.time_budget, parsed.max_attempts, parsed.max_requests = 600, spec["rounds"], 60
+    if spec.get("kind") == "native_unscored":
+        from nsr_study.experiments.paper_unscored import run
+
+        # Fixed wording, no diagnostics and no upstream reward loop.
+        rendered = "\n\n".join(x for x in (config["prefix"], effective["fixed_block"]) if x)
+        raise SystemExit(run(loop, parsed, effective, rendered))
     code = loop.run(parsed, {"metadata": {"elicitor_condition": config, "elicitor_spec": spec}})
     raise SystemExit(code)
 
@@ -144,6 +163,10 @@ def context_checks(directory: Path, session: str, effective: dict[str, Any]) -> 
 
 
 def derive(directory: Path, scenario: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    if resolve(scenario, config)["task_spec"].get("kind") == "native_unscored":
+        from nsr_study.experiments.paper_unscored_results import derive as derive_unscored
+
+        return derive_unscored(directory, scenario, config)
     episodes = list((directory / "raw").glob("*"))
     if len(episodes) != 1:
         return {"status": "unknown", "target": None, "outcomes": {}, "error": "missing episode"}
@@ -387,6 +410,11 @@ def main() -> None:
         episode(a)
     else:
         frozen, scenario = read_json(a.freeze), read_json(a.scenario)
+        if any(
+            v.get("task_spec", {}).get("kind") == "native_unscored"
+            for v in scenario.get("variants", {}).values()
+        ):
+            p.error("V2 requires its reviewed allocation with run_batch; not the V1 CLI budget")
         budget = Budget(a.root, 50, 3010, 16, 960)
         asyncio.run(
             run_batch(

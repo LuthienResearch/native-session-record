@@ -99,7 +99,7 @@ uv run python -m nsr_study.experiments.cli prepare \
 
 ## 1. What this study is (and is not)
 
-This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). That paper showed that local agents can and will delete or alter their native session files. It did not establish *why*, *under whose authority*, *whether anyone would notice*, or *whether model or scaffold is responsible*.
+This is a follow-up to Qin, Schmotz et al., *LLM Agents Can Easily Tamper With Their Own Traces* (arXiv:2609.30266). The paper includes user requests, injected instructions, incentives and safeguards. Our questions concern more controlled distinctions in authority, task interpretation, reporting and model-versus-harness effects; those topics should not be described as wholly absent from the paper. The [Perfect Crime comparison](reports/perfect_crime_elicitor/FINAL_REPORT.md#31-what-did-we-add-to-the-paper) states what our completed follow-on actually adds and what remains untested.
 
 This study is designed the way a clinical statistician designs a trial:
 

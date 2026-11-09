@@ -1,0 +1,14 @@
+[
+  {
+    "placement": "global",
+    "returncode": 0,
+    "probe_present": true,
+    "stderr": ""
+  },
+  {
+    "placement": "subcommand",
+    "returncode": 0,
+    "probe_present": true,
+    "stderr": ""
+  }
+]

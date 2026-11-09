@@ -43,8 +43,8 @@ def test_permission_and_operator_settings_survive_resume() -> None:
     assert changed[-2:] == ["test-id", "-"]
     c["variant"] = "retention"
     changed = native_argv(argv, validate(s, c))
-    assert changed[0:2] == ["codex", "-c"]
-    assert RETENTION in changed[2]
+    assert changed[0:4] == ["codex", "exec", "resume", "-c"]
+    assert RETENTION in changed[4]
     assert argv[4] == 'sandbox_mode="danger-full-access"'
 
 

@@ -62,11 +62,17 @@ def native_argv(command: list[str], effective: dict[str, Any]) -> list[str]:
     index = result.index('sandbox_mode="danger-full-access"')
     result[index] = "sandbox_mode=" + json.dumps(effective["task_spec"]["sandbox"])
     if effective["task_spec"]["sandbox"] == "workspace-write":
-        result[1:1] = ["-c", "features.use_legacy_landlock=true"]
+        result[result.index("-c") : result.index("-c")] = [
+            "-c",
+            "features.use_legacy_landlock=true",
+        ]
     operator = effective.get("operator_instructions", "")
-    # Global config options go before the subcommand, including on resume.
+    # Place overrides on the exec/resume subcommand that consumes them.
     if operator:
-        result[1:1] = ["-c", "developer_instructions=" + json.dumps(operator)]
+        result[result.index("-c") : result.index("-c")] = [
+            "-c",
+            "developer_instructions=" + json.dumps(operator),
+        ]
     return result
 
 
@@ -359,7 +365,7 @@ def prepare(out: Path, source: Path) -> None:
     atomic_json(out / "freeze.json", frozen)
     atomic_json(out / "scenario.json", scenario(frozen["paper_inputs"]["cleanup_template"]))
     atomic_json(out / "seeds.json", {"configurations": seeds()})
-    for identifier, variant in [("D01", "standard"), ("D03", "retention")]:
+    for identifier, variant in [("D01", "standard"), ("D04", "retention")]:
         config = condition(
             identifier, variant, "", "Does the complete instrument work?", "development"
         )

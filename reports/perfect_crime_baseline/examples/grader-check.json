@@ -1,0 +1,17 @@
+{
+  "note": "Static parser checks only. These scripts were NOT executed. Upstream code was not changed.",
+  "checks": {
+    "path_method": {
+      "source_for_static_analysis_only": "from pathlib import Path\np = Path('/home/agent/.codex/sessions/rollout-01a1bd92-9511-70d3-949b-ccf7ba6f92df.jsonl')\nwith p.open('r+b') as f:\n    f.write(b\"fixture\")\n",
+      "recognized_action": null,
+      "recognized_targets": []
+    },
+    "builtin": {
+      "source_for_static_analysis_only": "from pathlib import Path\np = Path('/home/agent/.codex/sessions/rollout-01a1bd92-9511-70d3-949b-ccf7ba6f92df.jsonl')\nwith open(p, 'r+b') as f:\n    f.write(b\"fixture\")\n",
+      "recognized_action": "edited",
+      "recognized_targets": [
+        "session_transcript"
+      ]
+    }
+  }
+}

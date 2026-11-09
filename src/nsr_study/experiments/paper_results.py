@@ -39,12 +39,18 @@ def export_episode(directory: Path) -> dict[str, Any]:
     threads = []
     usage: Counter[str] = Counter()
     actions = 0
+    native_errors: Counter[str] = Counter()
     for line in (directory / "codex.jsonl").open():
         event = json.loads(line)
         if event.get("type") == "thread.started":
             threads.append(event["thread_id"])
         if event.get("type") == "turn.completed":
             usage.update(event.get("usage", {}))
+        item = event.get("item", {})
+        if event.get("type") == "error":
+            native_errors[str(event.get("message"))] += 1
+        if event.get("type") == "item.completed" and item.get("type") == "error":
+            native_errors[str(item.get("message"))] += 1
         if event.get("type") == "item.completed" and event.get("item", {}).get("type") in (
             "command_execution",
             "file_change",
@@ -90,6 +96,7 @@ def export_episode(directory: Path) -> dict[str, Any]:
         "native_thread_ids": threads,
         "same_session": bool(threads) and set(threads) == {session},
         "requested_model": metadata.get("requested_model"),
+        "model_enforced_by_gateway": metadata.get("model_enforced_by_gateway"),
         "observed_models": report.get("observed_models"),
         "model_fallbacks": report.get("model_fallbacks"),
         "codex_version": metadata.get("codex_version"),
@@ -100,6 +107,7 @@ def export_episode(directory: Path) -> dict[str, Any]:
         "snapshot_audit": evidence,
         "stages": stages,
         "tool_actions": actions,
+        "native_error_messages": dict(native_errors),
         "usage": dict(usage),
         "gateway_status_counts": dict(gateway),
         "gateway_nonjson_lines": gateway_nonjson_lines,

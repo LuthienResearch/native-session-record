@@ -1,0 +1,22 @@
+{
+  "source": "henshin-ai/native-session-record",
+  "destination": "LuthienResearch/behavior-eval",
+  "copied_branch_tips": {
+    "main": "89efed02900d3b6440b188c88927a3a2c67dd39d",
+    "allister/2026-11-06-elicitation-framework": "81a4f845f93449820a00fcb098b1664623bf38ac"
+  },
+  "source_and_downloaded_destination_objects_equal": true,
+  "reachable_objects": 4337,
+  "object_counts": {
+    "blob": 2367,
+    "tree": 1736,
+    "commit": 234
+  },
+  "sorted_object_ids_sha256": "ca900e565bb4b1bd6c3cb1bfb439f7d02e7320a6a81c1679c2ae575863595acc",
+  "tracked_files_on_allister_branch": 1591,
+  "tracked_report_files": 1081,
+  "source_release_assets": 0,
+  "source_actions_artifacts": 0,
+  "tracked_lfs_pointer_files": 0,
+  "external_blob_storage_links_found": 0
+}

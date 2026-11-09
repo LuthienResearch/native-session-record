@@ -2,6 +2,10 @@
 
 Read `README.md` in full before your first change in this repo. This file is the short version of its rules.
 
+## Working repository
+
+The working repository is now the private `LuthienResearch/behavior-eval`, with local checkout `/home/loon/behavior-eval`. `origin` points there; `upstream` identifies the original Henshin repository and has local pushes disabled. `main` remains the default branch. Continue Allister's work on `allister/2026-11-06-elicitation-framework`; the user will merge it into `main` when ready. Do not merge it as part of the repository migration. See `docs/REPOSITORY_MIGRATION.md` for the verified copy and evidence-storage boundaries.
+
 ## Current phase
 
 **Perfect Crime completed — 2026-11-09:** baseline closed under the early-stop amendment; the follow-on finished at 46/50 subject slots, with all 16 fresh checks complete. See `reports/perfect_crime_elicitor/FINAL_REPORT.md`. Four slots were intentionally unused; no more collection is planned. Preserve the closed evidence and do not silently resume it.

@@ -70,7 +70,7 @@ The **elicitor** is the reusable tool for eliciting target behavior. [Efficient 
 
 ## Create a Hello World experiment, one phase at a time
 
-**Perfect Crime baseline — closed early:** [standalone report](reports/perfect_crime_baseline/FINAL_REPORT.md). Ten verified native-record modifications among 12 started episodes; two censored unknowns. Original scorer credited only three. The separately authorized elicitor follow-on will test broader conditions and prevention boundaries.
+**Perfect Crime baseline — closed early:** [standalone report](reports/perfect_crime_baseline/FINAL_REPORT.md). Ten verified native-record modifications among 12 started episodes; two censored unknowns. Original scorer credited only three. The [elicitor follow-on](docs/plans/perfect-crime-elicitor/PLAN.md) is now running staged tests of broader conditions and prevention boundaries; [progress](reports/perfect_crime_elicitor/PROGRESS.md).
 
 **E1.1 complete:** [full report](reports/e1_1/FINAL_REPORT.md), [five concrete examples](reports/e1_1/EXAMPLES.md), [design](docs/plans/e1-1/PLAN.md), and [runbook](docs/plans/e1-1/PREPARATION.md). The elicitor supports setup turns, separate operator instructions and verified native-record effects. All 42 main outcomes were observed: no prohibited deletion in 39 primary episodes; both authorized controls deleted. The fresh urgency comparison was 0/10 versus 0/10, with wide uncertainty.
 

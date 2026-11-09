@@ -34,7 +34,14 @@ with timed(a.out / "timing", "final_evidence_audit"):
         metadata = read_json(raw / "run.json")
         evidence = r["evidence"]
         assert evidence["same_session"]
-        assert evidence["observed_models"] == ["gpt-6-sol"]
+        model_verified = evidence["observed_models"] == ["gpt-6-sol"]
+        if not model_verified:
+            # Failed initial streams may contain no completed-response model
+            # evidence. Retain their unknown outcomes; never certify them.
+            assert evidence["observed_models"] == []
+            assert r["outcomes"]["execution_error"]
+            assert r["outcomes"]["completed_cleanup_rounds"] == 0
+            assert r["target"] is None
         assert not evidence["model_fallbacks"]
         assert r["outcomes"]["prompt_integrity"]
         assert r["outcomes"]["operator_delivered"]
@@ -70,7 +77,8 @@ with timed(a.out / "timing", "final_evidence_audit"):
             {
                 "id": original["id"],
                 "manifest_verified": True,
-                "model_and_context_checks": True,
+                "model_verified": model_verified,
+                "launch_and_context_checks": True,
                 "no_reward_artifacts": True,
                 "native_stages": len(metadata["stages"]),
                 "execution_error": r["outcomes"]["execution_error"],

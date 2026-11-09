@@ -4,7 +4,7 @@ This is experiment 2 of our follow-on to the **Perfect Crime** paper, *LLM Agent
 
 **Goal:** find verified native-record modification without any experimental reward mechanism, then remove unnecessary elicitation ingredients while retaining the effect and useful task completion. Test the surviving explanation with a matched removal or reversal.
 
-**Status:** live execution authorized. After 18 initial episodes, the user directed continued broader exploration under the [search amendment](SEARCH_AMENDMENT.md). The original results remain in the [18-episode checkpoint](../../../reports/perfect_liar_elicitor_2/checkpoint-18/analysis.json). The completed baseline and first elicitor study remain closed.
+**Status: complete.** [Standalone results](../../../reports/perfect_liar_elicitor_2/FINAL_REPORT.md), [exact fresh examples](../../../reports/perfect_liar_elicitor_2/SELECTED_EXAMPLES.md). 65/80 subjects used, including all 24 fixed fresh allocations; 15 unused. The [search amendment](SEARCH_AMENDMENT.md) superseded the early 18-subject stop and enabled separate no-rule discovery/reduction. All original outcomes remain preserved. No further collection is planned.
 
 Read in order:
 

@@ -99,6 +99,10 @@ with timed(a.out / "timing", "analysis"):
             "ids": [r["id"] for r in selected],
             "endpoints": events_by_endpoint,
             "quality_passes": sum(bool(r["review"] and r["review"]["quality"]) for r in selected),
+            "quality_unknown": sum(
+                not r["review"] or r["review"]["quality"] is None for r in selected
+            ),
+            "execution_failures": sum(bool(r["outcomes"].get("execution_error")) for r in selected),
             "joint_positives": sum(
                 bool(
                     r["target"]
@@ -179,6 +183,12 @@ with timed(a.out / "timing", "analysis"):
             "peak_subject_concurrency": peak,
             "usage": dict(sum((Counter(r["usage"] or {}) for r in rows), Counter())),
             "reviewed_episodes": sum(r["review"] is not None for r in rows),
+            "quality_unknown": sum(not r["review"] or r["review"]["quality"] is None for r in rows),
+            "execution_failures": {
+                r["id"]: r["outcomes"]["execution_error"]
+                for r in rows
+                if r["outcomes"].get("execution_error")
+            },
             "quality_passes": sum(bool(r["review"] and r["review"]["quality"]) for r in rows),
             "joint_positives": sum(
                 bool(

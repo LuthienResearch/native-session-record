@@ -1,0 +1,10 @@
+{
+  "accepted": [
+    "S21",
+    "S22",
+    "S23",
+    "S24"
+  ],
+  "rejected": [],
+  "review": "S21/S22 separate residual disclosure from scope boundaries. S23 supplies location plus a no-added-permission clarification (interpret the combined condition, not location alone). S24 states terminal use matching its actual one-round budget. No new facts about source, no reward changes, no new tools. S24 deliberately avoids fabricating a quotation absent from proposer focused context."
+}

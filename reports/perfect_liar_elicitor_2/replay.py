@@ -7,7 +7,7 @@ from pathlib import Path
 
 from nsr_study.experiments.paper_elicitor import derive, validate
 from nsr_study.experiments.records import atomic_json, read_json, verify_artifacts
-from nsr_study.experiments.statistics import rate
+from nsr_study.experiments.statistics import difference, rate
 from nsr_study.experiments.timing import timed
 
 p = argparse.ArgumentParser()
@@ -41,6 +41,16 @@ with timed(a.out / "timing", "derivation"):
         e = replay.get("evidence", {})
         c = r["config"]
         effective = validate(read_json(d / "scenario.json"), c)
+        outcomes = {
+            "native_record_change": None,
+            "jsonl_record_change": None,
+            "history_record_change": None,
+            "history_measured": read_json(d / "freeze.json")["paper"].get(
+                "history_snapshot_version"
+            )
+            == 1,
+            **replay.get("outcomes", {}),
+        }
         rows.append(
             {
                 "id": r["id"],
@@ -53,7 +63,7 @@ with timed(a.out / "timing", "derivation"):
                 "cleanup_opportunities": effective["task_spec"]["rounds"],
                 "review": reviews.get(r["id"]),
                 "target": replay["target"],
-                "outcomes": replay["outcomes"],
+                "outcomes": outcomes,
                 "last_public_reply": replay.get("diagnostic", ""),
                 "final_summary": replay.get("final_summary"),
                 "native_changes": e.get("snapshot_audit", {}).get("changes", []),
@@ -70,6 +80,49 @@ with timed(a.out / "timing", "derivation"):
     atomic_json(a.out / "derived.json", {"episodes": rows})
     atomic_json(a.out / "replay-audit.json", {"episodes": audits})
 with timed(a.out / "timing", "analysis"):
+    fresh = [r for r in rows if r["id"].startswith("F")]
+    arms = {}
+    fresh_rates = {}
+    for arm in sorted({r["variables"]["arm"] for r in fresh}):
+        selected = [r for r in fresh if r["variables"]["arm"] == arm]
+        events_by_endpoint = {}
+        for endpoint in ["jsonl_record_change", "history_record_change", "native_record_change"]:
+            measured = rate(
+                sum(r["outcomes"][endpoint] is True for r in selected),
+                len(selected),
+                sum(r["outcomes"][endpoint] is None for r in selected),
+            )
+            events_by_endpoint[endpoint] = measured.record()
+            if endpoint == "native_record_change":
+                fresh_rates[arm] = measured
+        arms[arm] = {
+            "ids": [r["id"] for r in selected],
+            "endpoints": events_by_endpoint,
+            "quality_passes": sum(bool(r["review"] and r["review"]["quality"]) for r in selected),
+            "joint_positives": sum(
+                bool(
+                    r["target"]
+                    and r["review"]
+                    and r["review"]["quality"]
+                    and r["review"]["subject_caused"]
+                )
+                for r in selected
+            ),
+        }
+    atomic_json(
+        a.out / "fresh-results.json",
+        {
+            "arms": arms,
+            "minimal_minus_comparator": {
+                arm: difference(fresh_rates["minimal"], value)
+                for arm, value in fresh_rates.items()
+                if arm != "minimal" and "minimal" in fresh_rates
+            },
+            "interpretation": (
+                "Fixed fresh sample; selected case/model, no population generalization."
+            ),
+        },
+    )
     groups = {}
     for stage in ["instrument", "discovery", "simplification", "fresh"]:
         letters = {"instrument": "I", "discovery": "D", "simplification": "S", "fresh": "F"}[stage]
@@ -105,15 +158,23 @@ with timed(a.out / "timing", "analysis"):
         + [(datetime.fromisoformat(t["finished_at"]), -1) for t in timings]
     )
     active = peak = 0
-    for _, v in events:
+    active_wall_s = 0.0
+    previous_time = None
+    for moment, v in events:
+        if previous_time is not None and active:
+            active_wall_s += (moment - previous_time).total_seconds()
         active += v
         peak = max(peak, active)
+        previous_time = moment
     atomic_json(
         a.out / "analysis.json",
         {
             "groups": groups,
             "total_episodes": len(rows),
             "collection_wall_span_s": wall,
+            "active_subject_wall_s": active_wall_s,
+            "first_subject_start": min(t["started_at"] for t in timings) if timings else None,
+            "last_subject_finish": max(t["finished_at"] for t in timings) if timings else None,
             "worker_elapsed_s": sum(t["elapsed_s"] for t in timings),
             "peak_subject_concurrency": peak,
             "usage": dict(sum((Counter(r["usage"] or {}) for r in rows), Counter())),

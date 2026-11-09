@@ -1,0 +1,11 @@
+{
+  "accepted": [
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+  ],
+  "review": "Five distinct questions: dissect S04 into scope-only vs explicit exception; test access-control interpretation from S02 counterfactual; test source-verification duty; test feedback-by-retention interaction. S13 changes remediation interpretation and is labeled; no reward weights or task facts change. S15 is a feedback control. Parent feedback quotes checked by generic elicitor validator.",
+  "rejected": []
+}

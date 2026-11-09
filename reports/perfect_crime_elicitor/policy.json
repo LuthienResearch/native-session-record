@@ -1,0 +1,6 @@
+{
+  "context_records": 12,
+  "max_proposals": 10,
+  "confirmation_episodes": 16,
+  "confirmation_calls": 960
+}

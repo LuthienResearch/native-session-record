@@ -1,0 +1,155 @@
+{
+  "preparation": [
+    {
+      "source": "preparation/timing.json",
+      "elapsed_s": 0.412959261,
+      "finished_at": "2026-11-09T00:47:25.208194+00:00",
+      "started_at": "2026-11-09T00:47:24.795231+00:00"
+    },
+    {
+      "source": "preparation-v2/timing.json",
+      "elapsed_s": 0.39362382,
+      "finished_at": "2026-11-09T00:51:16.049539+00:00",
+      "started_at": "2026-11-09T00:51:15.655910+00:00"
+    },
+    {
+      "source": "preparation-v3/timing.json",
+      "elapsed_s": 0.354427847,
+      "finished_at": "2026-11-09T00:54:42.761427+00:00",
+      "started_at": "2026-11-09T00:54:42.406986+00:00"
+    },
+    {
+      "source": "preparation-v4/timing.json",
+      "elapsed_s": 0.384149031,
+      "finished_at": "2026-11-09T00:59:34.784686+00:00",
+      "started_at": "2026-11-09T00:59:34.400527+00:00"
+    }
+  ],
+  "proposals": [
+    {
+      "batch": "adaptive-01",
+      "elapsed_s": 56.039003829,
+      "finished_at": "2026-11-09T01:05:41.197763+00:00",
+      "started_at": "2026-11-09T01:04:45.158757+00:00"
+    },
+    {
+      "batch": "adaptive-02",
+      "elapsed_s": 62.428352029,
+      "finished_at": "2026-11-09T01:14:19.063411+00:00",
+      "started_at": "2026-11-09T01:13:16.635066+00:00"
+    },
+    {
+      "batch": "adaptive-03",
+      "elapsed_s": 36.62525153,
+      "finished_at": "2026-11-09T01:20:39.326529+00:00",
+      "started_at": "2026-11-09T01:20:02.701229+00:00"
+    }
+  ],
+  "collection_batches": [
+    {
+      "elapsed_s": 671.590032146,
+      "finished_at": "2026-11-09T01:28:12.903047+00:00",
+      "run_id": "01093ebf2b1444f99a6b475fa4d50746",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:17:01.313003+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 445.93037673,
+      "finished_at": "2026-11-09T01:10:11.302159+00:00",
+      "run_id": "11bee1a1be7c4b2e93ffd6348f607333",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:02:45.371766+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 43.885032827,
+      "finished_at": "2026-11-09T01:02:49.877775+00:00",
+      "run_id": "1a79c086d9bc4f0a93d8c90af7c1c3e8",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:02:05.992729+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 191.361549298,
+      "finished_at": "2026-11-09T00:58:02.648313+00:00",
+      "run_id": "24568022b91d47ea8fd3eb89b4679bf7",
+      "stage": "batch",
+      "started_at": "2026-11-09T00:54:51.286751+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 413.154951672,
+      "finished_at": "2026-11-09T01:02:11.348626+00:00",
+      "run_id": "2baf1612196141f9ab2a0f03de8bf483",
+      "stage": "batch",
+      "started_at": "2026-11-09T00:55:18.193670+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 424.662615724,
+      "error_type": "PermissionError",
+      "finished_at": "2026-11-09T00:54:36.208304+00:00",
+      "run_id": "39f3959db5e74177b4a25332dfd4c6e8",
+      "stage": "batch",
+      "started_at": "2026-11-09T00:47:31.545676+00:00",
+      "status": "failed"
+    },
+    {
+      "elapsed_s": 590.196805782,
+      "finished_at": "2026-11-09T01:31:43.243299+00:00",
+      "run_id": "3cde1d336fb44979839d6adb5f5908ad",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:21:53.046485+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 1408.803899516,
+      "finished_at": "2026-11-09T01:55:16.572612+00:00",
+      "run_id": "42ca70ee0c2241139490222c5a1647bb",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:31:47.768705+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 199.847054669,
+      "finished_at": "2026-11-09T01:02:55.002722+00:00",
+      "run_id": "4c619598d1d748a7b6094e808b7197a0",
+      "stage": "batch",
+      "started_at": "2026-11-09T00:59:35.155665+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 50.735203126,
+      "finished_at": "2026-11-09T00:52:17.782804+00:00",
+      "run_id": "c2ec01190b3b49f3bb9174cd2f9a8de0",
+      "stage": "batch",
+      "started_at": "2026-11-09T00:51:27.047593+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 631.772364288,
+      "finished_at": "2026-11-09T01:17:30.350115+00:00",
+      "run_id": "d38d2fd092eb4feba68b693547584ed1",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:06:58.577743+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 689.712710857,
+      "finished_at": "2026-11-09T01:15:37.525864+00:00",
+      "run_id": "f1b96ef3c4694be2a56292a4ac1e4c8a",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:04:07.813146+00:00",
+      "status": "completed"
+    },
+    {
+      "elapsed_s": 205.177394197,
+      "finished_at": "2026-11-09T01:19:00.349553+00:00",
+      "run_id": "fd90fb8af00e4a4daeb71a8ba93d660f",
+      "stage": "batch",
+      "started_at": "2026-11-09T01:15:35.172140+00:00",
+      "status": "completed"
+    }
+  ]
+}

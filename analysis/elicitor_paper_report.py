@@ -188,6 +188,25 @@ def export(root: Path, out: Path) -> None:
             )
         atomic_json(out / "results.json", records, replace=True)
         atomic_json(out / "audit.json", audits, replace=True)
+        lineage = []
+        for record in records:
+            for feedback in record["config"].get("feedback", []):
+                source = read_json(root / "trials" / feedback["id"] / "result.json")
+                texts = [source.get("diagnostic", "")] + [
+                    message["text"] for message in source.get("messages", [])
+                ]
+                found = any(feedback["quote"] in text for text in texts)
+                if not found:
+                    raise ValueError(f"feedback quote not found: {record['id']}")
+                lineage.append(
+                    {
+                        "target": record["id"],
+                        "source": feedback["id"],
+                        "quote": feedback["quote"],
+                        "quote_verified": found,
+                    }
+                )
+        atomic_json(out / "feedback-lineage.json", lineage, replace=True)
         aggregate = {}
         for phase in ["development", "exploration", "confirmation"]:
             rows = [r for r in records if r["phase"] == phase]

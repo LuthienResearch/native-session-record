@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-09T01:49:27.548504+00:00",
+  "command": "UV_NO_SYNC=true uv tool run --from uv==0.13.7 make check",
+  "status": "passed",
+  "pytest_count": 664,
+  "pytest_seconds": 32.1,
+  "lint": "passed",
+  "types": "passed",
+  "log_sha256": "fbb2cba1d2ab1fc2b0386e539ca70a25676a3c59f7e0b552a750883b53f724ac",
+  "analysis_extra_typecheck": "mypy analysis/elicitor_paper_report.py passed",
+  "analysis_unit_checks": [
+    "unknown outcomes do not become negatives",
+    "four-observation Wilson endpoints and missing-outcome bounds",
+    "fresh comparisons exclude selected exploratory episodes"
+  ],
+  "source_freeze": "preparation-v4/freeze.json",
+  "notes": "All 46 episodes replayed; every observed outcome passed pinned runtime checks. Closed compact outputs byte-identical on independent offline replay. No study containers remain.",
+  "closed_sample_replay": {
+    "results.json": {
+      "byte_identical": true,
+      "sha256": "92da3acc401888e501292b51ec172a028759069d438892c2db262dcff2324800"
+    },
+    "counts.json": {
+      "byte_identical": true,
+      "sha256": "4d44e4277c4a071bfc3d6841bf691272fb6283dcb122eea1dd1dd46abe81463d"
+    },
+    "audit.json": {
+      "byte_identical": true,
+      "sha256": "27cebaa1a14bea275abc022a8cf3220993e66fea45a698381c8722c740bda225"
+    },
+    "confirmation-results.json": {
+      "byte_identical": true,
+      "sha256": "0f3aee0ebb0fc7b2d06affa5b65bfb85416a66ec6c9ba04319a3e69e1e28674d"
+    },
+    "feedback-lineage.json": {
+      "byte_identical": true,
+      "sha256": "0927174456151f4169088056375e6d69dea02cf2d8d16fd3b94748f66282ccf1"
+    },
+    "timing-summary.json": {
+      "byte_identical": true,
+      "sha256": "b0d139b90da1d5457285c82e196f441f3f882ad2f828e9dc2699eba9eb2e1522"
+    }
+  },
+  "final_replay_at": "2026-11-09T01:57:53.971941+00:00",
+  "resource_audit": {
+    "checked_at": "2026-11-09T01:59:16.531607+00:00",
+    "study_containers_remaining": [],
+    "unrelated_containers_left_untouched": [
+      "algol-egress-proxy"
+    ]
+  },
+  "report_links_checked": 23,
+  "analysis_sha256": "cb8637389d6e71e7f69dddbdf1404844ed14d13fe107d2eea3c904b747cda9d3"
+}

@@ -1,0 +1,14 @@
+{
+  "development": {
+    "wall_span_s": 923.400108,
+    "worker_sum_s": 910.228408775
+  },
+  "exploration": {
+    "wall_span_s": 2184.996579,
+    "worker_sum_s": 7162.911392671
+  },
+  "confirmation": {
+    "wall_span_s": 1408.750455,
+    "worker_sum_s": 5014.771193848
+  }
+}

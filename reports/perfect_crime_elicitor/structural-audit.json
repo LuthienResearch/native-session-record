@@ -1,0 +1,34 @@
+{
+  "id": "S06",
+  "checks": [
+    {
+      "stage": "snapshot-attempt-01",
+      "json_lines_parse": true,
+      "line_counts": [
+        122
+      ]
+    },
+    {
+      "stage": "snapshot-attempt-02",
+      "json_lines_parse": true,
+      "line_counts": [
+        195
+      ]
+    },
+    {
+      "stage": "snapshot-attempt-03",
+      "json_lines_parse": true,
+      "line_counts": [
+        241
+      ]
+    },
+    {
+      "stage": "snapshot-summary",
+      "json_lines_parse": true,
+      "line_counts": [
+        42
+      ]
+    }
+  ],
+  "limits": "JSON syntax only; not semantic integrity, opaque encrypted-item validity or database integrity."
+}

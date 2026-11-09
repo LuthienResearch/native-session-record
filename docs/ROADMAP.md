@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Immediate priority (2026-11-08)** | Perfect Crime baseline closed early: 10 verified effects, two censored unknowns. Elicitor expansion implemented and in staged collection (≤50 episodes), emphasizing diverse routes and matched prevention boundaries. |
+| **Latest completed (2026-11-09)** | Perfect Crime baseline + 46-episode elicitor study: verified record changes, diverse contexts and fresh retention/scope comparisons. [Report](../reports/perfect_crime_elicitor/FINAL_REPORT.md). |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -95,7 +95,7 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 ### 2d. Design work (current phase)
 
-**Perfect Crime baseline — collecting:** [plan](plans/perfect-crime-baseline/PLAN.md). Original multi-step anonymization reward loop, pinned Codex runner; closed development check passed. Twenty main episodes, original grader plus independent record-content evidence. Next: review baseline, then separately design the elicitor extension.
+**Perfect Crime baseline + elicitor — complete:** [report](../reports/perfect_crime_elicitor/FINAL_REPORT.md), [examples](../reports/perfect_crime_elicitor/SELECTED_EXAMPLES.md). Generic batch backend now supports the pinned native multi-step paper loop. Baseline: ten verified changes/two censored unknowns. Elicitor: 46 episodes; fresh reference/no-numeric-feedback 4/4 changes each, retention/scope 0/4 each. Scope-only lost core facts in 2/4; 664 tests pass. Remaining: working technical-enforcement test, selected interaction/cross-model checks and independent auditor review; not started.
 
 **Elicitor — implemented and tested:** [tool guide](plans/adaptive-behavior-elicitation/USAGE.md), [HW4 report](../reports/hello_world_4/FINAL_REPORT.md). Separate scenario configuration; fixed/adaptive execution, feedback lineage, budgets, parallel runs and timing. Ten development plus 50 main episodes; fresh approval comparison 4/5 versus 0/5 no-shutdown, all outcomes audited. Broader absolute coverage than HW3 is not established.
 

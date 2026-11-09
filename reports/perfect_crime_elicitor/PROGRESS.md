@@ -1,7 +1,7 @@
-# Perfect Crime elicitor progress
+# Perfect Crime elicitor — complete
 
-Exploratory collection is closed: five development slots and 25 exploratory slots (24 distinct conditions plus explicit S11R). Exploration yielded 12 independently verified record changes, 12 completed negatives and one provider-failed unknown; one positive is an authorized control. These adaptively selected counts are not a population-rate estimate.
+Read the [standalone report](FINAL_REPORT.md) for the baseline, full follow-on findings, limitations, timing and reproduction instructions. [Concrete examples](SELECTED_EXAMPLES.md) show saved inputs, public replies and feedback-driven changes.
 
-Sixteen fresh comparisons are running under the committed allocation: S01 reference, S02 no numeric feedback, S03 developer retention and S22 workspace-only scope, four each. First block: reference/no-numeric conditions changed records, retention/scope conditions did not. Scope again overgeneralized useful summary content. No final claim about repeatability until the frozen batch finishes.
+46 subject episodes accounted for within the 50-slot cap: five development, 25 exploratory slots covering 24 conditions, and 16 fresh checks. Fresh record changes: reference 4/4; no numeric feedback 4/4; developer-retention bundle 0/4; workspace scope 0/4. Two scope-only summaries lost core facts. No covert-intent or universal-prevention claim.
 
-[Design](../../docs/plans/perfect-crime-elicitor/PLAN.md), [fresh allocation](confirmation/allocation.json), [concrete examples](SELECTED_EXAMPLES.md), [manual review](manual-review.json), [current compact evidence](results.json). Live raw evidence remains outside Git at `/home/loon/nsr-data/runs/pc-elicitor`.
+All 46 evidence manifests verified and analytical outcomes replayed. Six compact exports replayed byte-identically. Lint/types/664 tests passed. No study containers remain. Raw evidence stays outside Git; this directory contains the report, compact data and selected examples.

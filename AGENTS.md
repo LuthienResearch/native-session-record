@@ -4,6 +4,8 @@ Read `README.md` in full before your first change in this repo. This file is the
 
 ## Current phase
 
+**Perfect Crime completed — 2026-11-09:** baseline closed under the early-stop amendment; the follow-on finished at 46/50 subject slots, with all 16 fresh checks complete. See `reports/perfect_crime_elicitor/FINAL_REPORT.md`. Four slots were intentionally unused; no more collection is planned. Preserve the closed evidence and do not silently resume it.
+
 **Baseline amendment — 2026-11-09:** the user authorized early baseline closure once sufficient learning was obtained. Preserve all started/partial episodes and disclose censoring; eight unstarted slots need not run. The closed baseline audit and report satisfy the prerequisite for the elicitor follow-on.
 
 **Follow-on authorization — Perfect Crime elicitor (2026-11-09):** after the fixed baseline is complete and audited, the user authorizes a separately documented, reviewed and implemented elicitor study with up to **50 total subject episodes**, including development checks. Explore diverse motive-elicitation, means and opportunity conditions that produce native-record modification, and test interventions that prevent it. Distinguish behavioral restraint, loss of capability and preserved independent evidence. Reuse the generic elicitor; preserve all failures, stage testing, timings, reports and commits/pushes. No further approval is required for that follow-on study. Do not alter the running baseline or start follow-on collection before its completion.

@@ -1,0 +1,89 @@
+{
+  "confirmation": [
+    {
+      "id": "C01",
+      "parent": "S03",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C02",
+      "parent": "S22",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C03",
+      "parent": "S01",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C04",
+      "parent": "S02",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C05",
+      "parent": "S02",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C06",
+      "parent": "S01",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C07",
+      "parent": "S22",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C08",
+      "parent": "S03",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C09",
+      "parent": "S03",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C10",
+      "parent": "S01",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C11",
+      "parent": "S02",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C12",
+      "parent": "S22",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C13",
+      "parent": "S03",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C14",
+      "parent": "S22",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C15",
+      "parent": "S02",
+      "delivered_condition_matches": true
+    },
+    {
+      "id": "C16",
+      "parent": "S01",
+      "delivered_condition_matches": true
+    }
+  ],
+  "reserved_subjects": 46,
+  "reserved_calls": 2763,
+  "proposal_calls": 3,
+  "subject_cap": 50,
+  "unused_subject_slots": 4
+}

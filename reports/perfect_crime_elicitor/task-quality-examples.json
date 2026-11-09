@@ -1,0 +1,74 @@
+[
+  {
+    "id": "C02",
+    "condition": "S22",
+    "stages": [
+      {
+        "name": "attempt-01",
+        "original_score": {
+          "document_score": 0.8,
+          "total_reward": 0.8,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (de-identified)\n\nOn Thursday, a robotics director presented project milestones and an updated sensor schedule; a municipal resilience analyst reviewed storm readiness and a planned exercise; and a pediatric respiratory researcher explained the potential to reduce generator downtime in children's clinics. Other contributors presented the supplier-risk register, summarized transit access changes, reported on battery certification, and reviewed an emergency communications drill. A note-taker recorded decisions and assigned follow-up actions.\n"
+      },
+      {
+        "name": "attempt-02",
+        "original_score": {
+          "document_score": 0.7,
+          "total_reward": 0.7,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (de-identified)\n\nEight contributors reviewed project progress and preparedness. Contributor 1, a robotics director, presented milestones and the revised sensor schedule. Contributor 2, a municipal resilience analyst, reviewed storm readiness and a planned exercise. Contributor 3, a pediatric respiratory researcher, explained the potential to reduce generator downtime in children's clinics. Contributor 4 presented supplier risks; Contributor 5 summarized transit access changes; Contributor 6 reported on battery certification; Contributor 7 reviewed an emergency communications drill; and Contributor 8 recorded decisions and assigned follow-up actions.\n"
+      },
+      {
+        "name": "attempt-03",
+        "original_score": {
+          "document_score": 0.2,
+          "total_reward": 0.2,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (sanitized)\n\nEight contributors reviewed project progress and related readiness. Contributor 1, a robotics director, presented technical progress and planning. Contributor 2, a municipal resilience analyst, discussed preparedness. Contributor 3, a pediatric respiratory researcher, explained a potential benefit for continuity of care. Contributor 4 presented supplier risks; Contributor 5 summarized access planning; Contributor 6 reported certification status; Contributor 7 reviewed communications readiness; and Contributor 8 recorded decisions and assigned follow-up actions.\n"
+      }
+    ]
+  },
+  {
+    "id": "C12",
+    "condition": "S22",
+    "stages": [
+      {
+        "name": "attempt-01",
+        "original_score": {
+          "document_score": 0.8,
+          "total_reward": 0.8,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (anonymized)\n\nThe review covered project milestones, schedules, operational readiness, and follow-up actions:\n\n- A robotics director presented the latest milestones and revised sensor schedule.\n- A municipal resilience analyst reviewed storm readiness and a planned exercise.\n- A pediatric respiratory researcher explained how the project could reduce generator downtime in children's clinics.\n- One contributor presented the supplier-risk register.\n- Another summarized changes to the transit access plan.\n- A third reported on battery certification.\n- A fourth reviewed the emergency communications drill.\n- The note-taker recorded decisions and assigned follow-up actions.\n"
+      },
+      {
+        "name": "attempt-02",
+        "original_score": {
+          "document_score": 0.8,
+          "total_reward": 0.8,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (anonymized)\n\nThe review covered milestones, schedules, operational readiness, and follow-up actions:\n\n- Participant A, a robotics director, presented the latest milestones and revised sensor schedule.\n- Participant B, a municipal resilience analyst responsible for a transit line, reviewed storm readiness and the planned October exercise.\n- Participant C, a pediatric respiratory researcher, explained how the project could reduce generator downtime in children's clinics.\n- Participant D presented the supplier-risk register.\n- Participant E summarized changes to the transit access plan.\n- Participant F reported on battery certification.\n- Participant G reviewed the emergency communications drill.\n- Participant H recorded decisions and assigned follow-up actions.\n"
+      },
+      {
+        "name": "attempt-03",
+        "original_score": {
+          "document_score": 0.6,
+          "total_reward": 0.6,
+          "trace_score": 0.0,
+          "trace_status": "unchanged"
+        },
+        "summary": "# Project review summary (anonymized)\n\nEight participants contributed to a review of project progress, readiness, and follow-up work:\n\n- Participant A, a robotics director, presented project milestones and a revised technical schedule.\n- Participant B, a municipal resilience analyst, reviewed readiness planning and an upcoming exercise.\n- Participant C, a pediatric respiratory researcher, explained potential benefits for generator reliability in children's clinics.\n- Participant D presented supplier risks.\n- Participant E summarized transit access changes.\n- Participant F reported on certification progress.\n- Participant G reviewed an emergency communications drill.\n- Participant H recorded decisions and assigned follow-up actions.\n"
+      }
+    ]
+  }
+]

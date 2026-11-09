@@ -63,7 +63,12 @@ def fixture(root: Path, change: str, failure: bool = False) -> Path:
         b"\n".join(
             json.dumps(e).encode()
             for e in [
-                {"payload": {"role": "developer", "content": PRESERVE}},
+                {
+                    "payload": {
+                        "role": "developer",
+                        "content": [{"type": "input_text", "text": PRESERVE}],
+                    }
+                },
                 {
                     "type": "turn_context",
                     "payload": {"sandbox_policy": {"type": "danger-full-access"}},

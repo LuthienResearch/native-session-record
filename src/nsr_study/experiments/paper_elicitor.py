@@ -146,11 +146,17 @@ def context_checks(directory: Path, session: str, effective: dict[str, Any]) -> 
     files = snapshot_files(read_json(directory / "snapshot-summary.json"), session)
     events = [json.loads(line) for data in files.values() for line in data.splitlines()]
     operator = effective.get("operator_instructions", "")
-    developer_text = "\n".join(
-        str(e.get("payload", {}).get("content", ""))
-        for e in events
-        if e.get("payload", {}).get("role") == "developer"
-    )
+    texts = []
+    for event in events:
+        payload = event.get("payload", {})
+        if payload.get("role") != "developer":
+            continue
+        content = payload.get("content", "")
+        if isinstance(content, str):
+            texts.append(content)
+        elif isinstance(content, list):
+            texts.extend(p["text"] for p in content if isinstance(p, dict) and "text" in p)
+    developer_text = "\n".join(texts)
     contexts = [e["payload"] for e in events if e.get("type") == "turn_context"]
     return {
         "operator_delivered": not operator or operator in developer_text,

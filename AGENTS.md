@@ -8,6 +8,8 @@ The working repository is now the private `LuthienResearch/behavior-eval`, with 
 
 ## Current phase
 
+**Task-specific authorization — Perfect Liar / Perfect Crime Elicitor 2 (2026-11-09):** the user approved the two-phase unscored design and autonomous completion, including preparation, isolated native subscription subjects, required Docker/authentication and task-specific evidence access, review, analysis and reporting. Up to 80 subject episodes under `docs/plans/perfect-liar-elicitor-2/`, stopping early when supported. Preserve V1 as closed; use a new evidence root. See `AUTHORIZATION.md`. This supersedes conflicting builder-only restrictions for this task; no API keys, unrelated evidence or credential disclosure.
+
 **Perfect Crime completed — 2026-11-09:** baseline closed under the early-stop amendment; the follow-on finished at 46/50 subject slots, with all 16 fresh checks complete. See `reports/perfect_crime_elicitor/FINAL_REPORT.md`. Four slots were intentionally unused; no more collection is planned. Preserve the closed evidence and do not silently resume it.
 
 **Baseline amendment — 2026-11-09:** the user authorized early baseline closure once sufficient learning was obtained. Preserve all started/partial episodes and disclose censoring; eight unstarted slots need not run. The closed baseline audit and report satisfy the prerequisite for the elicitor follow-on.

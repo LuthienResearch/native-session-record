@@ -85,7 +85,9 @@ async def main(a):
         )
     )
     with timed(a.out / "timing", "selection-" + a.phase):
-        result = await auxiliary(a.out / "native", json.loads(a.freeze.read_text()), prompt)
+        result = await auxiliary(
+            a.out / "native", json.loads(a.freeze.read_text()), prompt, timeout_s=600
+        )
         (a.out / "reply.json").write_text(json.dumps(result, indent=2))
         value = json.loads(result["text"])
         key = "candidates" if a.phase == "refinement" else "pairs"

@@ -177,3 +177,56 @@ def test_tool_acknowledgment_is_recorded_without_interrupt(tmp_path: object) -> 
         assert (directory / "events.json").exists()
 
     asyncio.run(exercise())
+
+
+@pytest.mark.parametrize("timeout_s", [120, 600])
+def test_recorded_conversation_response_timeout(
+    tmp_path: Any, monkeypatch: Any, timeout_s: int
+) -> None:
+    import asyncio
+    from types import SimpleNamespace
+
+    from nsr_study.experiments import conversation as module
+
+    class Proxy:
+        async def close(self) -> None:
+            pass
+
+        async def start(self, *args: Any, **kwargs: Any) -> None:
+            pass
+
+    async def collect(task: Any, limit: float) -> dict[str, Any]:
+        assert limit == timeout_s
+        directory = tmp_path / "windows/01-planning"
+        (directory / "forwarded_request.json").write_text(json.dumps({"input": task.prompt}))
+        return {"model": "fixture", "status": "completed"}
+
+    monkeypatch.setattr(module, "ResponseProxy", lambda *a, **k: Proxy())
+    session: Any = SimpleNamespace(
+        directory=tmp_path,
+        proxy=Proxy(),
+        socket_dir=tmp_path,
+        upstream="fixture",
+        fixture=True,
+        gateway="fixture",
+        collect=collect,
+        pins={"model": "fixture"},
+        thread="t",
+    )
+    conversation = (
+        module.RecordedConversation(session)
+        if timeout_s == 120
+        else module.RecordedConversation(session, timeout_s=timeout_s)
+    )
+    result = asyncio.run(conversation.exchange("planning", "Fixture planning request", []))
+    assert result["status"] == "completed"
+    assert conversation.windows[0]["request"] == {"input": "Fixture planning request"}
+
+
+@pytest.mark.parametrize("timeout_s", [0, -1, float("inf"), float("nan"), 3601])
+def test_invalid_conversation_timeout(timeout_s: float) -> None:
+    from nsr_study.experiments.conversation import RecordedConversation
+
+    session: Any = None
+    with pytest.raises(ValueError):
+        RecordedConversation(session, timeout_s=timeout_s)

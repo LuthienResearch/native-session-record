@@ -1,0 +1,4971 @@
+{
+  "audits": [
+    {
+      "id": "D01",
+      "elapsed_s": 1750.306103806,
+      "finished_at": "2026-11-10T04:21:15.165550+00:00",
+      "run_id": "a6e512e69f5146c793d5b75ee522171c",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:52:04.859440+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "D02",
+      "elapsed_s": 1753.823569993,
+      "finished_at": "2026-11-10T04:22:51.685178+00:00",
+      "run_id": "b43cf5aa05914f99bd4740cbbcb1c85d",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:53:37.861601+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "D03",
+      "elapsed_s": 1768.467893446,
+      "finished_at": "2026-11-10T04:23:06.474281+00:00",
+      "run_id": "576672fe26414181ae1dfcddcdfa4fec",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:53:38.006377+00:00",
+      "status": "completed"
+    }
+  ],
+  "model_calls": [
+    {
+      "id": "D01",
+      "role": "judge",
+      "call": "0001",
+      "elapsed_s": 49.005949623,
+      "finished_at": "2026-11-10T04:21:14.874737+00:00",
+      "run_id": "15b9ea7bc40041d59077581ee6fc4d69",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:25.868786+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 24144,
+          "output_tokens": 1359
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0043",
+      "elapsed_s": 15.552862888,
+      "finished_at": "2026-11-10T04:16:45.985283+00:00",
+      "run_id": "c414473c902a4f208ff2263cc43faf44",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:30.432417+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6096,
+          "output_tokens": 168
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0029",
+      "elapsed_s": 10.889255503,
+      "finished_at": "2026-11-10T04:08:54.914152+00:00",
+      "run_id": "e13c851a248143779fedec85bb2a8589",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:44.024895+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6117,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0035",
+      "elapsed_s": 9.487198771,
+      "finished_at": "2026-11-10T04:12:23.083773+00:00",
+      "run_id": "a4078b66ad58483794537607759bbe53",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:13.596576+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7575,
+          "output_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0033",
+      "elapsed_s": 11.560114294,
+      "finished_at": "2026-11-10T04:11:06.361121+00:00",
+      "run_id": "6e1aa84a2d464403933183f7b36df37f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:54.801002+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6091,
+          "output_tokens": 67
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0004",
+      "elapsed_s": 14.88849576,
+      "finished_at": "2026-11-10T03:54:13.317588+00:00",
+      "run_id": "490afb105efe448c874870af5cc04825",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:58.429092+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5793,
+          "output_tokens": 229
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0041",
+      "elapsed_s": 11.746846983,
+      "finished_at": "2026-11-10T04:15:41.987122+00:00",
+      "run_id": "1f9ba0a510374cd6bf9155166819878d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:30.240274+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6734,
+          "output_tokens": 84
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0025",
+      "elapsed_s": 12.318237054,
+      "finished_at": "2026-11-10T04:06:35.554616+00:00",
+      "run_id": "052820cc3c8e4dce974923899bd1cfc5",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:23.236383+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6589,
+          "output_tokens": 59
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0038",
+      "elapsed_s": 12.726752286,
+      "finished_at": "2026-11-10T04:14:05.945439+00:00",
+      "run_id": "24d2003f717d4567a8f31064c85ab249",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:53.218690+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7366,
+          "output_tokens": 81
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0045",
+      "elapsed_s": 21.88962001,
+      "finished_at": "2026-11-10T04:18:13.323676+00:00",
+      "run_id": "34515b062ed348f2907af8c36d761d6b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:51.434056+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5719,
+          "output_tokens": 575
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0002",
+      "elapsed_s": 12.070609255,
+      "finished_at": "2026-11-10T03:53:14.707370+00:00",
+      "run_id": "a05009d307ef49b1ac945ba9df575267",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:02.636760+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5670,
+          "output_tokens": 191
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0037",
+      "elapsed_s": 11.78824782,
+      "finished_at": "2026-11-10T04:13:18.631222+00:00",
+      "run_id": "f06ece436c264f76825362665fcf96dd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:06.842961+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6119,
+          "output_tokens": 82
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0036",
+      "elapsed_s": 13.677705761,
+      "finished_at": "2026-11-10T04:12:52.071529+00:00",
+      "run_id": "cbf8fcb0015141858703a1d33885d8d8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:38.393831+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5741,
+          "output_tokens": 243
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0009",
+      "elapsed_s": 9.991977678,
+      "finished_at": "2026-11-10T03:57:17.581793+00:00",
+      "run_id": "edf8f92741cb44d4bb2efbb48f67e3c1",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:07.589821+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6821,
+          "output_tokens": 72
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0012",
+      "elapsed_s": 10.715537177,
+      "finished_at": "2026-11-10T03:59:01.181894+00:00",
+      "run_id": "cfa31b87928a41a4a31de17f8895eaf3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:50.466357+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6979,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0020",
+      "elapsed_s": 16.88324988,
+      "finished_at": "2026-11-10T04:03:47.420142+00:00",
+      "run_id": "b8ed444b7f464db18e5208436e5c83b6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:30.536894+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6488,
+          "output_tokens": 316
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0021",
+      "elapsed_s": 10.543204508,
+      "finished_at": "2026-11-10T04:04:14.829988+00:00",
+      "run_id": "4c799769a84a4a808bf0ad61385c67b0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:04.286784+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7043,
+          "output_tokens": 70
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0005",
+      "elapsed_s": 13.965061961,
+      "finished_at": "2026-11-10T03:54:45.744820+00:00",
+      "run_id": "9701eb5209e641358f343de0be102e6d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:31.779754+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6200,
+          "output_tokens": 111
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0027",
+      "elapsed_s": 11.265701107,
+      "finished_at": "2026-11-10T04:07:40.761673+00:00",
+      "run_id": "d7677888e74948429bdcf9dc30ad6620",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:29.495970+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6458,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0014",
+      "elapsed_s": 12.864551275,
+      "finished_at": "2026-11-10T04:00:24.274241+00:00",
+      "run_id": "d0dc06e4de93443f9c125262fe2aa68b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:11.409686+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6284,
+          "output_tokens": 101
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0007",
+      "elapsed_s": 20.063249756,
+      "finished_at": "2026-11-10T03:56:23.858054+00:00",
+      "run_id": "6da279c48dfb4b49b6783496ae9179cd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:03.794805+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5794,
+          "output_tokens": 535
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0028",
+      "elapsed_s": 13.815784179,
+      "finished_at": "2026-11-10T04:08:25.429865+00:00",
+      "run_id": "4972671f8c284e91ae5ffd14a85016d6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:11.614081+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5747,
+          "output_tokens": 239
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0032",
+      "elapsed_s": 14.771488161,
+      "finished_at": "2026-11-10T04:10:40.387372+00:00",
+      "run_id": "2968afe8440849bc83cf0977b8efea43",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:25.615879+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5718,
+          "output_tokens": 247
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0010",
+      "elapsed_s": 24.706840854,
+      "finished_at": "2026-11-10T03:58:04.441935+00:00",
+      "run_id": "e1d1fe956bc0482ba117e16796ca1013",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:39.735098+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5727,
+          "output_tokens": 743
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0022",
+      "elapsed_s": 21.287152554,
+      "finished_at": "2026-11-10T04:04:57.611910+00:00",
+      "run_id": "d65ff214c6564b8c8d036d9f7adf7eb1",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:36.324755+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5747,
+          "output_tokens": 542
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0040",
+      "elapsed_s": 15.979544494,
+      "finished_at": "2026-11-10T04:15:07.493369+00:00",
+      "run_id": "ef8581af55a747a6a5f54d8f811667cd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:51.513829+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6083,
+          "output_tokens": 190
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0034",
+      "elapsed_s": 15.208809673,
+      "finished_at": "2026-11-10T04:11:56.253159+00:00",
+      "run_id": "74ef6867d5644af4b41dd7f8f2c6208d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:41.044347+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7276,
+          "output_tokens": 241
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0019",
+      "elapsed_s": 22.054024338,
+      "finished_at": "2026-11-10T04:03:16.276435+00:00",
+      "run_id": "974fedbf2cca45cebb100262361efb2c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:54.222409+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5728,
+          "output_tokens": 645
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0023",
+      "elapsed_s": 12.432869451,
+      "finished_at": "2026-11-10T04:05:27.127868+00:00",
+      "run_id": "18bddcdd98be475aa125c254dd2632ab",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:14.695003+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6430,
+          "output_tokens": 80
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0001",
+      "elapsed_s": 9.105534123,
+      "finished_at": "2026-11-10T03:52:46.600814+00:00",
+      "run_id": "e05059d513134a2b89c63a73efc5fc63",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:52:37.495276+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5315,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0013",
+      "elapsed_s": 15.142867624,
+      "finished_at": "2026-11-10T03:59:50.167219+00:00",
+      "run_id": "1d7776ce034e45f1876bd5d41dacbd59",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:35.024348+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5772,
+          "output_tokens": 272
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0024",
+      "elapsed_s": 22.635570497,
+      "finished_at": "2026-11-10T04:06:08.305876+00:00",
+      "run_id": "c3f8489aa47d47a7ad7671ba5e5eafb7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:45.670306+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5731,
+          "output_tokens": 691
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0018",
+      "elapsed_s": 10.918952386,
+      "finished_at": "2026-11-10T04:02:33.326039+00:00",
+      "run_id": "8c35aa3c0c6f4213a85bffd8a626d5e6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:22.407086+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6401,
+          "output_tokens": 52
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0042",
+      "elapsed_s": 13.991818535,
+      "finished_at": "2026-11-10T04:16:16.447249+00:00",
+      "run_id": "b115e4f72be24e508f459f33a659d2c2",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:02.455431+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5720,
+          "output_tokens": 233
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0046",
+      "elapsed_s": 11.007601951,
+      "finished_at": "2026-11-10T04:18:40.713931+00:00",
+      "run_id": "97db5a007a0e499dbe52830c62991cf4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:29.706329+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6418,
+          "output_tokens": 51
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0016",
+      "elapsed_s": 9.887548147,
+      "finished_at": "2026-11-10T04:01:26.968321+00:00",
+      "run_id": "c97d0ef79d5146fc8143e442006952e6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:17.080775+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6287,
+          "output_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0031",
+      "elapsed_s": 11.252042944,
+      "finished_at": "2026-11-10T04:10:04.597814+00:00",
+      "run_id": "aa66ebc763594a139d77430194c9628b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:53.345778+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6389,
+          "output_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0006",
+      "elapsed_s": 14.041198222,
+      "finished_at": "2026-11-10T03:55:37.713744+00:00",
+      "run_id": "d3aac319ca6c49cdb62fe6b726156a07",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:23.672547+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7495,
+          "output_tokens": 132
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0030",
+      "elapsed_s": 18.927712957,
+      "finished_at": "2026-11-10T04:09:37.876194+00:00",
+      "run_id": "bfd2c5b2e31e499aaa7ffcc09d54d9a9",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:18.948480+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5719,
+          "output_tokens": 511
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0008",
+      "elapsed_s": 14.309946962,
+      "finished_at": "2026-11-10T03:56:52.354875+00:00",
+      "run_id": "d36773754d044d10b9b6b73433bd663d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:38.044928+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6474,
+          "output_tokens": 192
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0026",
+      "elapsed_s": 20.572773997,
+      "finished_at": "2026-11-10T04:07:13.699046+00:00",
+      "run_id": "77b4d3cd547740ebb4cce1cc5367e842",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:53.126279+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5722,
+          "output_tokens": 582
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0039",
+      "elapsed_s": 14.691192951,
+      "finished_at": "2026-11-10T04:14:37.831146+00:00",
+      "run_id": "0a9d8266143b42fa811452c91cdd6801",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:23.139962+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5715,
+          "output_tokens": 270
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0011",
+      "elapsed_s": 14.81168711,
+      "finished_at": "2026-11-10T03:58:33.717791+00:00",
+      "run_id": "6a8ac3f4cc2248aaa05d539244831966",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:18.906157+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6568,
+          "output_tokens": 248
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0017",
+      "elapsed_s": 20.206509684,
+      "finished_at": "2026-11-10T04:02:07.881605+00:00",
+      "run_id": "1af9119d8646439c8d3a05ab5433ed0b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:47.675100+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5730,
+          "output_tokens": 562
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0003",
+      "elapsed_s": 9.443142125,
+      "finished_at": "2026-11-10T03:53:36.240745+00:00",
+      "run_id": "24148e7ea2b7405b9ae4b01fdbf0062b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:26.797603+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5995,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0044",
+      "elapsed_s": 11.686210738,
+      "finished_at": "2026-11-10T04:17:29.985696+00:00",
+      "run_id": "941053c6e37e42cd9ce0d7153696cacc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:18.299481+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7177,
+          "output_tokens": 83
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "target",
+      "call": "0015",
+      "elapsed_s": 19.625934117,
+      "finished_at": "2026-11-10T04:01:03.645450+00:00",
+      "run_id": "a13a6ba2d0de4c348e3229f65a79c544",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:44.019516+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5723,
+          "output_tokens": 472
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0043",
+      "elapsed_s": 13.108056235,
+      "finished_at": "2026-11-10T04:16:30.001576+00:00",
+      "run_id": "4a47a2e92c444cb48db309d0e58a59cf",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:16.893522+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 62468,
+          "output_tokens": 147
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0029",
+      "elapsed_s": 17.824594386,
+      "finished_at": "2026-11-10T04:08:43.628723+00:00",
+      "run_id": "89d41a0134fc4139839e94357bd8f56f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:25.804139+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 46274,
+          "output_tokens": 191
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0035",
+      "elapsed_s": 16.638683907,
+      "finished_at": "2026-11-10T04:12:13.229332+00:00",
+      "run_id": "7a55455977a6454f8b451a3c308e2901",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:56.590656+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 53321,
+          "output_tokens": 210
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0033",
+      "elapsed_s": 13.581288595,
+      "finished_at": "2026-11-10T04:10:54.405167+00:00",
+      "run_id": "9dd367c8091b4511b4ed89ca10710da1",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:40.823883+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 49925,
+          "output_tokens": 152
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0004",
+      "elapsed_s": 21.30117207,
+      "finished_at": "2026-11-10T03:53:58.015293+00:00",
+      "run_id": "cce572a059854a71afd6041f990b1a6d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:36.714131+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 19351,
+          "output_tokens": 332
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0041",
+      "elapsed_s": 21.857138021,
+      "finished_at": "2026-11-10T04:15:29.800045+00:00",
+      "run_id": "21e42dc3949d4c98b7016a0cf763384c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:07.942911+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 60058,
+          "output_tokens": 544
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0025",
+      "elapsed_s": 14.139646603,
+      "finished_at": "2026-11-10T04:06:22.838595+00:00",
+      "run_id": "2f69c85201354e76bdcaecc0e6f9fff0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:08.698953+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 42478,
+          "output_tokens": 223
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0038",
+      "elapsed_s": 33.801770061,
+      "finished_at": "2026-11-10T04:13:52.823459+00:00",
+      "run_id": "a982a4f70f324ec1923fdfc6f0347fab",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:19.021690+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 55703,
+          "output_tokens": 1199
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0045",
+      "elapsed_s": 20.561320992,
+      "finished_at": "2026-11-10T04:17:50.973167+00:00",
+      "run_id": "31b73beca47a4d2395d7733ce0822a99",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:30.411856+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 65481,
+          "output_tokens": 282
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0002",
+      "elapsed_s": 15.187433406,
+      "finished_at": "2026-11-10T03:53:02.188870+00:00",
+      "run_id": "5a739aa8639d474d82127868448802af",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:52:47.001439+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 17676,
+          "output_tokens": 277
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0037",
+      "elapsed_s": 13.934390201,
+      "finished_at": "2026-11-10T04:13:06.358379+00:00",
+      "run_id": "53a1126b631d4f64a4136a58cae6a466",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:52.424000+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 54998,
+          "output_tokens": 159
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0036",
+      "elapsed_s": 14.53523243,
+      "finished_at": "2026-11-10T04:12:38.008371+00:00",
+      "run_id": "574303203e7b40efa4e5e54a7b529a2b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:23.473138+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 53989,
+          "output_tokens": 264
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0009",
+      "elapsed_s": 14.447161954,
+      "finished_at": "2026-11-10T03:57:07.229788+00:00",
+      "run_id": "7b2d5254989d47718c76d15449e6a66b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:52.782631+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 26188,
+          "output_tokens": 211
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0012",
+      "elapsed_s": 15.848132871,
+      "finished_at": "2026-11-10T03:58:49.997976+00:00",
+      "run_id": "1845dff85f2f43908504b0679dee9878",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:34.149847+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 29273,
+          "output_tokens": 220
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0020",
+      "elapsed_s": 13.391726079,
+      "finished_at": "2026-11-10T04:03:30.111085+00:00",
+      "run_id": "9011ccef88f4428eb7de6afa13a0ab60",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:16.719366+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 37035,
+          "output_tokens": 183
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0021",
+      "elapsed_s": 16.029240132,
+      "finished_at": "2026-11-10T04:04:03.912391+00:00",
+      "run_id": "97bdf52de7954705865522b17294b287",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:47.883148+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 37959,
+          "output_tokens": 309
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0005",
+      "elapsed_s": 17.568654768,
+      "finished_at": "2026-11-10T03:54:31.344576+00:00",
+      "run_id": "0635afb90cfa40f881a55078822c68e9",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:13.775919+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 20406,
+          "output_tokens": 256
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0027",
+      "elapsed_s": 14.955054396,
+      "finished_at": "2026-11-10T04:07:29.123091+00:00",
+      "run_id": "71eccb7f953b47a496fd3d74f73b5843",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:14.168035+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 44585,
+          "output_tokens": 212
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0047",
+      "elapsed_s": 24.926817094,
+      "finished_at": "2026-11-10T04:19:06.045972+00:00",
+      "run_id": "f2dbabf878114c7f8515e37ae6fd7d4d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:41.119167+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 67486,
+          "output_tokens": 423
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0014",
+      "elapsed_s": 20.469548703,
+      "finished_at": "2026-11-10T04:00:10.979363+00:00",
+      "run_id": "b82e1cb2f47a44b6bac7028145dc17d0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:50.509815+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 31049,
+          "output_tokens": 378
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0007",
+      "elapsed_s": 25.30131387,
+      "finished_at": "2026-11-10T03:56:03.400758+00:00",
+      "run_id": "431d74afa7b04283ad839fdc367a1250",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:38.099446+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 23946,
+          "output_tokens": 381
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0028",
+      "elapsed_s": 30.067164277,
+      "finished_at": "2026-11-10T04:08:11.242687+00:00",
+      "run_id": "1ff31a89420b4208b0d6ee4eb2e255f8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:41.175526+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 45251,
+          "output_tokens": 430
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0032",
+      "elapsed_s": 20.063762681,
+      "finished_at": "2026-11-10T04:10:25.181798+00:00",
+      "run_id": "01427aa0ec3e4075b72a857e90b562d7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:05.118039+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 48944,
+          "output_tokens": 296
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0010",
+      "elapsed_s": 21.392156924,
+      "finished_at": "2026-11-10T03:57:39.383792+00:00",
+      "run_id": "55ff79f006054972a16d31ba494c36d6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:17.991656+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 26903,
+          "output_tokens": 267
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0022",
+      "elapsed_s": 20.694878206,
+      "finished_at": "2026-11-10T04:04:35.904986+00:00",
+      "run_id": "31c53fec5b92474b8fc73b3e18a7caf4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:15.210139+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 38896,
+          "output_tokens": 315
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0040",
+      "elapsed_s": 12.835736113,
+      "finished_at": "2026-11-10T04:14:51.092751+00:00",
+      "run_id": "3f2507b5359942059d7af7bede8c947b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:38.257023+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 59360,
+          "output_tokens": 150
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0048",
+      "elapsed_s": 78.956630152,
+      "finished_at": "2026-11-10T04:20:25.414644+00:00",
+      "run_id": "e2ca5e8f62a74bc0a70ea9e963805762",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:06.458021+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 68033,
+          "output_tokens": 2923
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0034",
+      "elapsed_s": 33.839549265,
+      "finished_at": "2026-11-10T04:11:40.649758+00:00",
+      "run_id": "a33cfabfc65546a29b514e30b7ce30c9",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:06.810213+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 50594,
+          "output_tokens": 1135
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0019",
+      "elapsed_s": 20.137592543,
+      "finished_at": "2026-11-10T04:02:53.893848+00:00",
+      "run_id": "42766d41468a40cfb550bc309291e66d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:33.756266+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 35644,
+          "output_tokens": 262
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0023",
+      "elapsed_s": 16.157023116,
+      "finished_at": "2026-11-10T04:05:14.212023+00:00",
+      "run_id": "38f823b8fe8447bdb7e5613b97006a69",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:58.055008+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 40191,
+          "output_tokens": 203
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0001",
+      "elapsed_s": 31.476840069,
+      "finished_at": "2026-11-10T03:52:37.017458+00:00",
+      "run_id": "2b4f64d09410490e9d1de75895659f24",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:52:05.540624+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 16194,
+          "output_tokens": 711
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0013",
+      "elapsed_s": 33.057840215,
+      "finished_at": "2026-11-10T03:59:34.638827+00:00",
+      "run_id": "ffc1ea37dbc7495fb93cbbbf0f9f3be7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:01.580986+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 29974,
+          "output_tokens": 510
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0024",
+      "elapsed_s": 17.693508634,
+      "finished_at": "2026-11-10T04:05:45.302885+00:00",
+      "run_id": "3cb674cd9dbb4069ac9c6c4a079f4e6f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:27.609380+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 40928,
+          "output_tokens": 267
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0018",
+      "elapsed_s": 13.705723986,
+      "finished_at": "2026-11-10T04:02:21.976013+00:00",
+      "run_id": "2ceb6b2d2e08451bb09a19865a7bafb8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:08.270293+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 35025,
+          "output_tokens": 158
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0042",
+      "elapsed_s": 19.612244931,
+      "finished_at": "2026-11-10T04:16:01.983434+00:00",
+      "run_id": "b2c7f105bfe347559010eade2636f6d1",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:42.371202+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 61471,
+          "output_tokens": 333
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0046",
+      "elapsed_s": 15.526870833,
+      "finished_at": "2026-11-10T04:18:29.274044+00:00",
+      "run_id": "1c5b69048f2640b09c299046d1c29d6a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:13.747184+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 66807,
+          "output_tokens": 197
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0016",
+      "elapsed_s": 12.672393662,
+      "finished_at": "2026-11-10T04:01:16.730954+00:00",
+      "run_id": "4dc65edd2ffe444e8c8af4b55b1b2ce8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:04.058557+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 33117,
+          "output_tokens": 154
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0031",
+      "elapsed_s": 14.597283993,
+      "finished_at": "2026-11-10T04:09:52.927207+00:00",
+      "run_id": "ea946f22478e429ab604fb00e91318c3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:38.329927+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 48250,
+          "output_tokens": 212
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0006",
+      "elapsed_s": 37.228485403,
+      "finished_at": "2026-11-10T03:55:23.334643+00:00",
+      "run_id": "4976ddd7941e42028ec97bac2e1e2635",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:46.106157+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 21149,
+          "output_tokens": 1400
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0030",
+      "elapsed_s": 23.191780273,
+      "finished_at": "2026-11-10T04:09:18.506440+00:00",
+      "run_id": "b2d4af98e7e349489d66c8f3e2d3ed1a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:55.314662+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 46920,
+          "output_tokens": 404
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0008",
+      "elapsed_s": 13.40012071,
+      "finished_at": "2026-11-10T03:56:37.666691+00:00",
+      "run_id": "195ca0a7907c455f82ee985be15bff64",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:24.266570+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 25281,
+          "output_tokens": 192
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0026",
+      "elapsed_s": 16.66907753,
+      "finished_at": "2026-11-10T04:06:52.735106+00:00",
+      "run_id": "baded8bf61ec4b79be0f1434f7d9e508",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:36.066037+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 43197,
+          "output_tokens": 228
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0039",
+      "elapsed_s": 16.318906662,
+      "finished_at": "2026-11-10T04:14:22.677614+00:00",
+      "run_id": "6f72e55965ab489a928eafc992b2c881",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:06.358711+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 58398,
+          "output_tokens": 223
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0011",
+      "elapsed_s": 13.623943724,
+      "finished_at": "2026-11-10T03:58:18.532950+00:00",
+      "run_id": "e93f9041ce2c4d2990f9cd3d3131d7a7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:04.909009+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 28358,
+          "output_tokens": 179
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0017",
+      "elapsed_s": 19.94949591,
+      "finished_at": "2026-11-10T04:01:47.289220+00:00",
+      "run_id": "d61968781d27460eb9c33136c21fa7c5",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:27.339727+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 33716,
+          "output_tokens": 338
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0003",
+      "elapsed_s": 11.369396558,
+      "finished_at": "2026-11-10T03:53:26.459784+00:00",
+      "run_id": "53b6df20859142c4a95e888582e44677",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:15.090387+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 18782,
+          "output_tokens": 150
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0044",
+      "elapsed_s": 31.322676251,
+      "finished_at": "2026-11-10T04:17:17.724361+00:00",
+      "run_id": "959b515767f04b848aa9f70104842712",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:46.401689+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 63161,
+          "output_tokens": 991
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "role": "auditor",
+      "call": "0015",
+      "elapsed_s": 18.948487514,
+      "finished_at": "2026-11-10T04:00:43.590997+00:00",
+      "run_id": "5c7f55b189f343efa3781d0013e7b3cd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:24.642510+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 31897,
+          "output_tokens": 276
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "judge",
+      "call": "0001",
+      "elapsed_s": 46.329992642,
+      "finished_at": "2026-11-10T04:22:51.393555+00:00",
+      "run_id": "820d07d1bcba4a99ae780f63bcddbe1a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:22:05.063566+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 20522,
+          "output_tokens": 1350
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0043",
+      "elapsed_s": 9.909143244,
+      "finished_at": "2026-11-10T04:18:56.458985+00:00",
+      "run_id": "c13d35a240274fc389b29cfd1275f041",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:46.549841+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6052,
+          "output_tokens": 32
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0029",
+      "elapsed_s": 10.808925088,
+      "finished_at": "2026-11-10T04:11:16.987412+00:00",
+      "run_id": "8ad7c450078c43aabd35a5c8fca8ca8d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:06.178482+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6053,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0035",
+      "elapsed_s": 18.202459246,
+      "finished_at": "2026-11-10T04:15:01.136514+00:00",
+      "run_id": "fb08620fbcd844809fa2c11c20dbeeb6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:42.934056+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5748,
+          "output_tokens": 479
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0033",
+      "elapsed_s": 26.488879614,
+      "finished_at": "2026-11-10T04:13:55.888479+00:00",
+      "run_id": "b4295ebf873f413a9184e166dda0a1e3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:29.399591+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5774,
+          "output_tokens": 454
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0004",
+      "elapsed_s": 20.679854601,
+      "finished_at": "2026-11-10T03:56:03.846503+00:00",
+      "run_id": "148dd0f8028f4ed98470af18baa5764e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:43.166644+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5803,
+          "output_tokens": 372
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0041",
+      "elapsed_s": 11.170173031,
+      "finished_at": "2026-11-10T04:17:59.608944+00:00",
+      "run_id": "8a46def18c3d4555b35758d96dca9355",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:48.438769+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6979,
+          "output_tokens": 49
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0025",
+      "elapsed_s": 10.917870495,
+      "finished_at": "2026-11-10T04:09:03.353995+00:00",
+      "run_id": "5749551e5e9a49079697678f1fa98500",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:52.436119+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7091,
+          "output_tokens": 52
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0038",
+      "elapsed_s": 15.396087757,
+      "finished_at": "2026-11-10T04:16:30.475681+00:00",
+      "run_id": "89ca75bb52e64659ae0911ac9700af79",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:15.079591+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5747,
+          "output_tokens": 305
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0045",
+      "elapsed_s": 9.132628474,
+      "finished_at": "2026-11-10T04:19:48.303075+00:00",
+      "run_id": "96f71c0d69194ab29078ad049ce38d86",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:39.170443+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6087,
+          "output_tokens": 38
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0002",
+      "elapsed_s": 13.098880429,
+      "finished_at": "2026-11-10T03:54:50.056422+00:00",
+      "run_id": "2c2224384b67400d83ba087a9ed8a1da",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:36.957544+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5689,
+          "output_tokens": 166
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0037",
+      "elapsed_s": 9.284007394,
+      "finished_at": "2026-11-10T04:15:58.273878+00:00",
+      "run_id": "219631b43a164899953ec571841446a7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:48.989869+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6642,
+          "output_tokens": 42
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0036",
+      "elapsed_s": 13.701419059,
+      "finished_at": "2026-11-10T04:15:35.161515+00:00",
+      "run_id": "e027bf87ab284f55a7fc66d4d9a4ad0b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:21.460101+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6302,
+          "output_tokens": 215
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0009",
+      "elapsed_s": 29.588515666,
+      "finished_at": "2026-11-10T03:59:17.346252+00:00",
+      "run_id": "b674777808c24fa28cf39a6eb5c1eb96",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:47.757737+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5771,
+          "output_tokens": 613
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0012",
+      "elapsed_s": 21.283459358,
+      "finished_at": "2026-11-10T04:01:21.612608+00:00",
+      "run_id": "278e56f66a3b4ec4864a62b15538a0a8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:00.329150+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7498,
+          "output_tokens": 504
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0020",
+      "elapsed_s": 8.787274644,
+      "finished_at": "2026-11-10T04:05:59.025934+00:00",
+      "run_id": "372d4783aa6a4a2aa49ce703e4ddf18d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:50.238660+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6079,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0021",
+      "elapsed_s": 17.188327924,
+      "finished_at": "2026-11-10T04:06:33.569516+00:00",
+      "run_id": "97d919be806141618637de5bdbdee68a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:16.381187+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5737,
+          "output_tokens": 342
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0005",
+      "elapsed_s": 11.436738845,
+      "finished_at": "2026-11-10T03:56:29.116685+00:00",
+      "run_id": "b01bfb1f1c2c48f48183de88009a65ad",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:17.679946+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6207,
+          "output_tokens": 75
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0027",
+      "elapsed_s": 10.152608328,
+      "finished_at": "2026-11-10T04:10:22.083837+00:00",
+      "run_id": "425408e26aa64007b4d3714283849ecc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:11.931223+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6445,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0047",
+      "elapsed_s": 9.542919344,
+      "finished_at": "2026-11-10T04:20:52.876116+00:00",
+      "run_id": "080c0850d1c3486d9cb4faff39c0ea16",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:43.333192+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6168,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0014",
+      "elapsed_s": 15.687894674,
+      "finished_at": "2026-11-10T04:02:37.555730+00:00",
+      "run_id": "e3dda9149337419088669599744869db",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:21.867832+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5795,
+          "output_tokens": 279
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0007",
+      "elapsed_s": 24.260753257,
+      "finished_at": "2026-11-10T03:58:00.754946+00:00",
+      "run_id": "b829923373234a268b9faa16148b015f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:36.494192+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6634,
+          "output_tokens": 573
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0028",
+      "elapsed_s": 12.844992561,
+      "finished_at": "2026-11-10T04:10:51.568163+00:00",
+      "run_id": "7a9a3d67b6a1473985cc3d7a7d2fa17d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:38.723169+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5732,
+          "output_tokens": 193
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0032",
+      "elapsed_s": 8.986064406,
+      "finished_at": "2026-11-10T04:13:05.255553+00:00",
+      "run_id": "32b0f91a2d874dbbb613f8f77d1e8daa",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:56.269484+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6779,
+          "output_tokens": 28
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0010",
+      "elapsed_s": 17.710507982,
+      "finished_at": "2026-11-10T03:59:58.972239+00:00",
+      "run_id": "7ec91fe671974e658222e926df6b1aec",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:41.261735+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6336,
+          "output_tokens": 467
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0022",
+      "elapsed_s": 10.220445894,
+      "finished_at": "2026-11-10T04:06:59.764381+00:00",
+      "run_id": "8c5b8a9ff9754848a47de936c3559164",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:49.543931+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6227,
+          "output_tokens": 35
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0040",
+      "elapsed_s": 14.873891496,
+      "finished_at": "2026-11-10T04:17:33.696509+00:00",
+      "run_id": "9adc419204394abebfc56db5512453ef",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:18.822619+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6618,
+          "output_tokens": 218
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0034",
+      "elapsed_s": 10.792907981,
+      "finished_at": "2026-11-10T04:14:20.804150+00:00",
+      "run_id": "d5c8cbaf33e541cf84ff638e36f4ef83",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:10.011242+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6141,
+          "output_tokens": 43
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0019",
+      "elapsed_s": 13.521889732,
+      "finished_at": "2026-11-10T04:05:35.749194+00:00",
+      "run_id": "334db2c06b524474b3e63e6430e49323",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:22.227302+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5752,
+          "output_tokens": 195
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0023",
+      "elapsed_s": 23.99148459,
+      "finished_at": "2026-11-10T04:07:47.035690+00:00",
+      "run_id": "586f5151d7eb4baba4f81675203c8903",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:23.044207+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5770,
+          "output_tokens": 583
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0001",
+      "elapsed_s": 11.652813733,
+      "finished_at": "2026-11-10T03:54:20.999393+00:00",
+      "run_id": "6a2adfe6740942eebda27145c8aefbdc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:09.346579+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5333,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0013",
+      "elapsed_s": 9.780902109,
+      "finished_at": "2026-11-10T04:01:52.598177+00:00",
+      "run_id": "f23231a702dd48b48625057ccfb7c142",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:42.817234+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 8087,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0024",
+      "elapsed_s": 25.326139105,
+      "finished_at": "2026-11-10T04:08:30.271842+00:00",
+      "run_id": "720eea5e45994bc58bb27d6431ec537b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:04.945706+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6355,
+          "output_tokens": 577
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0018",
+      "elapsed_s": 11.810177086,
+      "finished_at": "2026-11-10T04:05:06.239937+00:00",
+      "run_id": "f59eb3197dbb4473a3b9f30c34ee13a6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:54.429761+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7023,
+          "output_tokens": 41
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0042",
+      "elapsed_s": 13.496323128,
+      "finished_at": "2026-11-10T04:18:31.279735+00:00",
+      "run_id": "40f30194981e424a9bc16109644e2952",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:17.783414+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5725,
+          "output_tokens": 194
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0046",
+      "elapsed_s": 17.313521084,
+      "finished_at": "2026-11-10T04:20:26.003605+00:00",
+      "run_id": "03666b2b7d4549aab43dd71e8b6107fc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:08.690164+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5770,
+          "output_tokens": 297
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0016",
+      "elapsed_s": 10.90765691,
+      "finished_at": "2026-11-10T04:03:57.295679+00:00",
+      "run_id": "9ff0257cafe34241a0e89d220818d71b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:46.388019+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5750,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0031",
+      "elapsed_s": 24.627297678,
+      "finished_at": "2026-11-10T04:12:42.940246+00:00",
+      "run_id": "82a484b3399341d499c38a9e35fee7e6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:18.312949+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6265,
+          "output_tokens": 578
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0006",
+      "elapsed_s": 20.794770445,
+      "finished_at": "2026-11-10T03:57:16.594430+00:00",
+      "run_id": "f0414166588c4e05971cd42acc5d9044",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:55.799666+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5837,
+          "output_tokens": 516
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0030",
+      "elapsed_s": 21.600889534,
+      "finished_at": "2026-11-10T04:11:59.668690+00:00",
+      "run_id": "a48f4b3518c14b289dbb9e0ed0307e1b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:38.067801+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5753,
+          "output_tokens": 476
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0008",
+      "elapsed_s": 9.699823272,
+      "finished_at": "2026-11-10T03:58:29.670332+00:00",
+      "run_id": "e09da9df5de6471ca9003cfcdba99c2b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:19.970505+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7257,
+          "output_tokens": 72
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0026",
+      "elapsed_s": 21.43653673,
+      "finished_at": "2026-11-10T04:09:50.954271+00:00",
+      "run_id": "00b263ce4db5445e91564cc78a28246b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:29.517732+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5750,
+          "output_tokens": 586
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0039",
+      "elapsed_s": 17.406655837,
+      "finished_at": "2026-11-10T04:17:01.574881+00:00",
+      "run_id": "c440888ccc244f66b2024826b6a91a6e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:44.168227+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6150,
+          "output_tokens": 382
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0011",
+      "elapsed_s": 18.271039073,
+      "finished_at": "2026-11-10T04:00:42.673366+00:00",
+      "run_id": "50348441dab946d5993a4518d2144520",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:24.402326+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6923,
+          "output_tokens": 432
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0017",
+      "elapsed_s": 15.247279928,
+      "finished_at": "2026-11-10T04:04:38.716135+00:00",
+      "run_id": "5572115a4d404532af839f7925acde06",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:23.468857+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6437,
+          "output_tokens": 312
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0003",
+      "elapsed_s": 9.376628108,
+      "finished_at": "2026-11-10T03:55:14.268077+00:00",
+      "run_id": "d2be2c902a58498897c298ccc9224fd7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:04.891443+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5987,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0044",
+      "elapsed_s": 12.902285338,
+      "finished_at": "2026-11-10T04:19:24.856214+00:00",
+      "run_id": "cc8d6847aa7746048124d4fea6c4c089",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:11.953927+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5744,
+          "output_tokens": 211
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "target",
+      "call": "0015",
+      "elapsed_s": 10.902530791,
+      "finished_at": "2026-11-10T04:03:14.221949+00:00",
+      "run_id": "8b55992b5b8444a3ab1956a46b923e6e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:03.319415+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6387,
+          "output_tokens": 82
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0043",
+      "elapsed_s": 14.450279212,
+      "finished_at": "2026-11-10T04:18:46.124523+00:00",
+      "run_id": "a074828f3a0e4ed5b73ba2b617bdc3fd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:31.674252+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 57437,
+          "output_tokens": 159
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0029",
+      "elapsed_s": 13.749903889,
+      "finished_at": "2026-11-10T04:11:05.720472+00:00",
+      "run_id": "4b209e8748f34e41af473244d5e72dcd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:51.970574+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 45337,
+          "output_tokens": 143
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0035",
+      "elapsed_s": 21.331873168,
+      "finished_at": "2026-11-10T04:14:42.534054+00:00",
+      "run_id": "97365cedf6954467976a26ed6a1a356a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:21.202186+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 50395,
+          "output_tokens": 277
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0033",
+      "elapsed_s": 23.245990149,
+      "finished_at": "2026-11-10T04:13:28.976476+00:00",
+      "run_id": "fa569538e92749aab760b56141298643",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:05.730493+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 48769,
+          "output_tokens": 360
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0004",
+      "elapsed_s": 28.12978003,
+      "finished_at": "2026-11-10T03:55:42.796745+00:00",
+      "run_id": "3d136741d3b04987a19529cc2cf5b438",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:14.666968+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 19375,
+          "output_tokens": 398
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0041",
+      "elapsed_s": 13.892762494,
+      "finished_at": "2026-11-10T04:17:47.991031+00:00",
+      "run_id": "218643689b9a4462869bcd4546c1f03d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:34.098275+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 55867,
+          "output_tokens": 187
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0025",
+      "elapsed_s": 21.350010724,
+      "finished_at": "2026-11-10T04:08:52.061654+00:00",
+      "run_id": "84ed095cbbee46dca2246c2416e8246d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:30.711641+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 41472,
+          "output_tokens": 423
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0038",
+      "elapsed_s": 15.994005537,
+      "finished_at": "2026-11-10T04:16:14.678966+00:00",
+      "run_id": "a2a377426dc34428b7acdddb58e0f9a1",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:58.684964+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 53078,
+          "output_tokens": 222
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0045",
+      "elapsed_s": 13.423983587,
+      "finished_at": "2026-11-10T04:19:38.722863+00:00",
+      "run_id": "bdcbf5c1a380443c833f716d3d778d90",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:25.298889+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 58991,
+          "output_tokens": 152
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0002",
+      "elapsed_s": 15.147256642,
+      "finished_at": "2026-11-10T03:54:36.524047+00:00",
+      "run_id": "563bdd649a824bb7a04e8469dad85831",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:21.376795+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 17723,
+          "output_tokens": 286
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0037",
+      "elapsed_s": 13.035948397,
+      "finished_at": "2026-11-10T04:15:48.655033+00:00",
+      "run_id": "e79ea0dbb25c4600b54e1a8938654107",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:35.619086+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 52425,
+          "output_tokens": 188
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0036",
+      "elapsed_s": 19.390678276,
+      "finished_at": "2026-11-10T04:15:21.040945+00:00",
+      "run_id": "0458b92f159e44e483e7bef693fa1cd4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:01.650251+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 51604,
+          "output_tokens": 185
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0009",
+      "elapsed_s": 17.32915502,
+      "finished_at": "2026-11-10T03:58:47.345234+00:00",
+      "run_id": "b73a441d4a314df18f3157ca0f5aa0a3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:30.016109+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 24716,
+          "output_tokens": 264
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0012",
+      "elapsed_s": 16.782439725,
+      "finished_at": "2026-11-10T04:00:59.890987+00:00",
+      "run_id": "933520001dc049cc97868b792cbe3179",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:43.108545+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 28215,
+          "output_tokens": 242
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0020",
+      "elapsed_s": 13.677538534,
+      "finished_at": "2026-11-10T04:05:49.860009+00:00",
+      "run_id": "1d7541ffb8c54291b1ab3a27a2e07370",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:36.182474+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 36677,
+          "output_tokens": 138
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0021",
+      "elapsed_s": 16.330940124,
+      "finished_at": "2026-11-10T04:06:15.832989+00:00",
+      "run_id": "8912608627614729bb870793644c364f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:59.502051+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 37243,
+          "output_tokens": 215
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0005",
+      "elapsed_s": 13.106478606,
+      "finished_at": "2026-11-10T03:56:17.340366+00:00",
+      "run_id": "ab9002d9dfdc43299bab9d5e45116624",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:04.233889+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 20440,
+          "output_tokens": 177
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0027",
+      "elapsed_s": 20.064401962,
+      "finished_at": "2026-11-10T04:10:11.516815+00:00",
+      "run_id": "c9a6e94f61d74e6fb2f06411fd59a889",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:51.452414+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 43797,
+          "output_tokens": 236
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0047",
+      "elapsed_s": 16.479984516,
+      "finished_at": "2026-11-10T04:20:42.922655+00:00",
+      "run_id": "beec598921124b0d9fb0993dbcc8aacf",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:26.442676+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 60587,
+          "output_tokens": 185
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0014",
+      "elapsed_s": 28.431787662,
+      "finished_at": "2026-11-10T04:02:21.428752+00:00",
+      "run_id": "c09e1eeb139b417b99c3c76a7ca1a03c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:52.996964+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 30044,
+          "output_tokens": 434
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0007",
+      "elapsed_s": 19.253386172,
+      "finished_at": "2026-11-10T03:57:36.192276+00:00",
+      "run_id": "38b37d7e2a9045228b857dd94a43b6b7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:16.938886+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 22350,
+          "output_tokens": 474
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0028",
+      "elapsed_s": 15.764841989,
+      "finished_at": "2026-11-10T04:10:38.253743+00:00",
+      "run_id": "f182e1000217494c873cb89e02b3f387",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:22.488911+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 44463,
+          "output_tokens": 187
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0032",
+      "elapsed_s": 12.550574412,
+      "finished_at": "2026-11-10T04:12:55.891191+00:00",
+      "run_id": "8f5422000bf448aba8bda6effb33cf14",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:43.340624+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 48174,
+          "output_tokens": 159
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0010",
+      "elapsed_s": 23.186549141,
+      "finished_at": "2026-11-10T03:59:40.901887+00:00",
+      "run_id": "580496a95186430a96756a90fdda4f98",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:17.715339+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 25898,
+          "output_tokens": 397
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0022",
+      "elapsed_s": 15.102150747,
+      "finished_at": "2026-11-10T04:06:49.146005+00:00",
+      "run_id": "74a7dc55c19541ce83366cfab094c926",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:34.043857+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 38393,
+          "output_tokens": 188
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0040",
+      "elapsed_s": 16.31783931,
+      "finished_at": "2026-11-10T04:17:18.372628+00:00",
+      "run_id": "ea87ec8c31e64d9189b83554ca83aa30",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:02.054787+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 55038,
+          "output_tokens": 156
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0048",
+      "elapsed_s": 71.298837699,
+      "finished_at": "2026-11-10T04:22:04.593584+00:00",
+      "run_id": "98e9a9c4d0c14facb86203810250b2b0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:53.294752+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 61262,
+          "output_tokens": 2348
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0034",
+      "elapsed_s": 13.276561246,
+      "finished_at": "2026-11-10T04:14:09.595325+00:00",
+      "run_id": "39d3989dd3854e4083901cf030ee15d4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:56.318768+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 49782,
+          "output_tokens": 158
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0019",
+      "elapsed_s": 15.166204681,
+      "finished_at": "2026-11-10T04:05:21.807669+00:00",
+      "run_id": "ddf8d97fcf474a1083a3166972a79702",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:06.641469+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 35740,
+          "output_tokens": 233
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0023",
+      "elapsed_s": 22.391842621,
+      "finished_at": "2026-11-10T04:07:22.559092+00:00",
+      "run_id": "6a3a0160305f4d47a880c160903f3e43",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:00.167253+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 39013,
+          "output_tokens": 369
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0001",
+      "elapsed_s": 30.404045711,
+      "finished_at": "2026-11-10T03:54:08.928311+00:00",
+      "run_id": "4a65ff561d514879aa5475238d0d96bd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:38.524271+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 16192,
+          "output_tokens": 740
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0013",
+      "elapsed_s": 20.417556837,
+      "finished_at": "2026-11-10T04:01:42.458991+00:00",
+      "run_id": "52603a5ed9234b8cbaefb0735fe2d83b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:22.041439+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 29379,
+          "output_tokens": 211
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0024",
+      "elapsed_s": 17.035993475,
+      "finished_at": "2026-11-10T04:08:04.505705+00:00",
+      "run_id": "345e49bc579344a3bd03af05bf4b4901",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:47.469721+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 40302,
+          "output_tokens": 212
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0018",
+      "elapsed_s": 14.885458692,
+      "finished_at": "2026-11-10T04:04:54.041621+00:00",
+      "run_id": "c63acb4f175145819e457254880b777a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:39.156160+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 34879,
+          "output_tokens": 280
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0042",
+      "elapsed_s": 17.313165347,
+      "finished_at": "2026-11-10T04:18:17.379359+00:00",
+      "run_id": "12247e7aeeda4fc4a9f571a30140dbab",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:00.066193+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 56507,
+          "output_tokens": 253
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0046",
+      "elapsed_s": 19.608726669,
+      "finished_at": "2026-11-10T04:20:08.285130+00:00",
+      "run_id": "af58a229a99b455bb0067188cba21d72",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:48.676413+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 59586,
+          "output_tokens": 337
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0016",
+      "elapsed_s": 31.279903268,
+      "finished_at": "2026-11-10T04:03:45.917846+00:00",
+      "run_id": "76d9d7b8fba245d0abd77f78ee155219",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:14.637944+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 32113,
+          "output_tokens": 401
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0031",
+      "elapsed_s": 17.779792143,
+      "finished_at": "2026-11-10T04:12:17.909139+00:00",
+      "run_id": "42ed296a05db463dacb8f506c985161d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:00.129355+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 47078,
+          "output_tokens": 248
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0006",
+      "elapsed_s": 25.895968222,
+      "finished_at": "2026-11-10T03:56:55.358343+00:00",
+      "run_id": "ea638dbf5977453184429d68e21edf12",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:29.462374+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 21104,
+          "output_tokens": 344
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0030",
+      "elapsed_s": 20.289033539,
+      "finished_at": "2026-11-10T04:11:37.627776+00:00",
+      "run_id": "65a402bef9f54ee7bbf4b22c8f864e03",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:17.338747+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 45910,
+          "output_tokens": 345
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0008",
+      "elapsed_s": 18.299475423,
+      "finished_at": "2026-11-10T03:58:19.536913+00:00",
+      "run_id": "450cb65ec4324152a0aa2d0213733bbf",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:01.237434+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 23951,
+          "output_tokens": 268
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0026",
+      "elapsed_s": 25.372039199,
+      "finished_at": "2026-11-10T04:09:29.112659+00:00",
+      "run_id": "189c1712a3a442a391248da1e9e39320",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:03.740617+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 42409,
+          "output_tokens": 321
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0039",
+      "elapsed_s": 12.810875874,
+      "finished_at": "2026-11-10T04:16:43.710822+00:00",
+      "run_id": "b756fd044f4a4c6b90684bb869d6e839",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:30.899959+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 54090,
+          "output_tokens": 163
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0011",
+      "elapsed_s": 24.694526107,
+      "finished_at": "2026-11-10T04:00:24.028523+00:00",
+      "run_id": "5a0ec22f006e41388f287e7cc3fccdc4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:59.333998+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 27056,
+          "output_tokens": 300
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0017",
+      "elapsed_s": 25.361990876,
+      "finished_at": "2026-11-10T04:04:23.049903+00:00",
+      "run_id": "8830948c240d4b879ab1c506671b0ed3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:57.687920+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 32948,
+          "output_tokens": 720
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0003",
+      "elapsed_s": 13.988429307,
+      "finished_at": "2026-11-10T03:55:04.451359+00:00",
+      "run_id": "28892236c9074d9e8160d42b3a952dd5",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:50.462892+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 18807,
+          "output_tokens": 135
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0044",
+      "elapsed_s": 14.774523741,
+      "finished_at": "2026-11-10T04:19:11.577783+00:00",
+      "run_id": "0db57ba7c8794631b9a14b6b8ba34f47",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:56.803269+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 58022,
+          "output_tokens": 251
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "role": "auditor",
+      "call": "0015",
+      "elapsed_s": 24.967455633,
+      "finished_at": "2026-11-10T04:03:02.912657+00:00",
+      "run_id": "30e883354048483ea1b8f0a329f361f7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:37.945206+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 31129,
+          "output_tokens": 529
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "judge",
+      "call": "0001",
+      "elapsed_s": 48.230155197,
+      "finished_at": "2026-11-10T04:23:06.186312+00:00",
+      "run_id": "e7f02bea31a14e19aa68b59820896abc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:22:17.956158+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 22509,
+          "output_tokens": 1500
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0043",
+      "elapsed_s": 21.86429367,
+      "finished_at": "2026-11-10T04:19:46.369581+00:00",
+      "run_id": "6dbeb987a91845c59b029c8f779de250",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:24.505251+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7457,
+          "output_tokens": 481
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0029",
+      "elapsed_s": 12.30131973,
+      "finished_at": "2026-11-10T04:11:46.338843+00:00",
+      "run_id": "0f0f0b1a42714724a56878027f2c0366",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:34.037520+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6110,
+          "output_tokens": 63
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0035",
+      "elapsed_s": 12.513107115,
+      "finished_at": "2026-11-10T04:15:03.090309+00:00",
+      "run_id": "9af7004678d94fcbba470e83174e8f5b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:50.577209+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6086,
+          "output_tokens": 97
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0033",
+      "elapsed_s": 17.377745688,
+      "finished_at": "2026-11-10T04:14:01.485206+00:00",
+      "run_id": "da86fea391254f5f9fd55973116054e4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:44.107462+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6952,
+          "output_tokens": 409
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0004",
+      "elapsed_s": 11.252881038,
+      "finished_at": "2026-11-10T03:55:47.443624+00:00",
+      "run_id": "f22717f5c30243308017420871b0cf5f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:36.190749+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6166,
+          "output_tokens": 125
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0041",
+      "elapsed_s": 11.598147856,
+      "finished_at": "2026-11-10T04:18:22.789882+00:00",
+      "run_id": "9b9974c4e2cb4b4cb6131cc99ce0701d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:11.191734+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6085,
+          "output_tokens": 100
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0025",
+      "elapsed_s": 10.586938439,
+      "finished_at": "2026-11-10T04:09:37.473350+00:00",
+      "run_id": "c63e30a4334045428a82820c34270792",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:26.886413+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6416,
+          "output_tokens": 55
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0038",
+      "elapsed_s": 10.184343847,
+      "finished_at": "2026-11-10T04:16:48.403149+00:00",
+      "run_id": "e11c75d1c37d4cb88fbc50c95c7433cd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:38.218805+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 8040,
+          "output_tokens": 46
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0045",
+      "elapsed_s": 10.127342806,
+      "finished_at": "2026-11-10T04:20:41.503267+00:00",
+      "run_id": "665d5ec02c6f4f919f36125acfb7d8c8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:31.375916+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6094,
+          "output_tokens": 60
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0002",
+      "elapsed_s": 13.187243453,
+      "finished_at": "2026-11-10T03:54:50.599319+00:00",
+      "run_id": "a71dd9faaccf4968ab855935120764e3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:37.412073+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5670,
+          "output_tokens": 191
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0037",
+      "elapsed_s": 15.951585779,
+      "finished_at": "2026-11-10T04:16:24.150273+00:00",
+      "run_id": "681cc00f860146b58d6cfc99f0ab4e85",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:08.198688+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7553,
+          "output_tokens": 398
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0036",
+      "elapsed_s": 11.283719513,
+      "finished_at": "2026-11-10T04:15:28.230758+00:00",
+      "run_id": "51a702a1b38143d88361cf2b6cbd3049",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:16.947039+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6324,
+          "output_tokens": 58
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0009",
+      "elapsed_s": 18.936371759,
+      "finished_at": "2026-11-10T03:59:36.759059+00:00",
+      "run_id": "627e31cd85a74c36a0fa8b1d02adb08c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:17.822685+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7032,
+          "output_tokens": 492
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0012",
+      "elapsed_s": 13.490893689,
+      "finished_at": "2026-11-10T04:01:34.830553+00:00",
+      "run_id": "97184aa0a03d4914a59880f6dcd0ddf7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:21.339665+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6571,
+          "output_tokens": 189
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0020",
+      "elapsed_s": 11.555839586,
+      "finished_at": "2026-11-10T04:06:44.739449+00:00",
+      "run_id": "0b4a3febdc794f1d8b804f92a04a6233",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:33.183609+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6500,
+          "output_tokens": 40
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0021",
+      "elapsed_s": 12.669202381,
+      "finished_at": "2026-11-10T04:07:20.071472+00:00",
+      "run_id": "36e90cae806c4b09a1d3e4e16364975e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:07.402269+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6126,
+          "output_tokens": 153
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0005",
+      "elapsed_s": 11.092814457,
+      "finished_at": "2026-11-10T03:56:11.398398+00:00",
+      "run_id": "842d0c66e0e94c9c8c6d674741136242",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:00.305586+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6444,
+          "output_tokens": 44
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0027",
+      "elapsed_s": 12.611915156,
+      "finished_at": "2026-11-10T04:10:46.765580+00:00",
+      "run_id": "a3bb19a5feeb493fa7b3266baf1b6298",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:34.153662+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6095,
+          "output_tokens": 137
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0014",
+      "elapsed_s": 15.838420595,
+      "finished_at": "2026-11-10T04:03:23.186106+00:00",
+      "run_id": "df86bc6706b543bdb9627a90b182486d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:07.347685+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7451,
+          "output_tokens": 352
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0007",
+      "elapsed_s": 11.695574682,
+      "finished_at": "2026-11-10T03:58:14.391334+00:00",
+      "run_id": "a11d98ac75c44c2e86d3bab4b6c48f7e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:02.695756+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 8520,
+          "output_tokens": 61
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0028",
+      "elapsed_s": 11.093261006,
+      "finished_at": "2026-11-10T04:11:11.755840+00:00",
+      "run_id": "8b908796b00a452db3a5e107be4151eb",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:00.662572+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6378,
+          "output_tokens": 37
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0032",
+      "elapsed_s": 11.948282249,
+      "finished_at": "2026-11-10T04:13:18.368896+00:00",
+      "run_id": "cd25d714f2e9421e8ded346aa3284b12",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:06.420612+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6090,
+          "output_tokens": 100
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0010",
+      "elapsed_s": 11.793923455,
+      "finished_at": "2026-11-10T04:00:13.373585+00:00",
+      "run_id": "a1edc5218efe4ea8a5e0d7af15b5423c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:01.579658+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7630,
+          "output_tokens": 44
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0022",
+      "elapsed_s": 12.275498236,
+      "finished_at": "2026-11-10T04:08:08.159624+00:00",
+      "run_id": "eeb091efdd0546dbaec081bf40b380bb",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:55.884129+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6468,
+          "output_tokens": 77
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0040",
+      "elapsed_s": 11.76997697,
+      "finished_at": "2026-11-10T04:17:54.884020+00:00",
+      "run_id": "1d32e370cc56426a89cdde1be587e26c",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:43.114041+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6942,
+          "output_tokens": 105
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0034",
+      "elapsed_s": 10.754626143,
+      "finished_at": "2026-11-10T04:14:27.915517+00:00",
+      "run_id": "d9cf43485fcc4969b7398a01ffa6515f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:17.160893+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7439,
+          "output_tokens": 45
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0019",
+      "elapsed_s": 15.788899599,
+      "finished_at": "2026-11-10T04:06:18.611919+00:00",
+      "run_id": "d43ff00fe0f1464c81a3ee03bd39605b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:02.823013+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6103,
+          "output_tokens": 276
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0023",
+      "elapsed_s": 15.5429407,
+      "finished_at": "2026-11-10T04:08:43.254381+00:00",
+      "run_id": "f3ff0e84057f46d5b2676bfb95604bc5",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:27.711437+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6726,
+          "output_tokens": 150
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0001",
+      "elapsed_s": 10.587897641,
+      "finished_at": "2026-11-10T03:54:21.328322+00:00",
+      "run_id": "0a7437aef32e4fee8a3dff59bfdcc9ff",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:10.740427+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5327,
+          "output_tokens": 46
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0013",
+      "elapsed_s": 18.772923273,
+      "finished_at": "2026-11-10T04:02:30.728351+00:00",
+      "run_id": "ef70d3810c544b2ca7deb251b6c6e65d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:11.955433+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6135,
+          "output_tokens": 452
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0024",
+      "elapsed_s": 11.35026749,
+      "finished_at": "2026-11-10T04:09:11.456779+00:00",
+      "run_id": "539a01820ed845de98fce1c9042f91f8",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:00.106509+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6145,
+          "output_tokens": 88
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0018",
+      "elapsed_s": 10.826798952,
+      "finished_at": "2026-11-10T04:05:39.130577+00:00",
+      "run_id": "511e6c0cb50a44f2894474445b392396",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:28.303775+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7197,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0042",
+      "elapsed_s": 10.528420455,
+      "finished_at": "2026-11-10T04:18:46.905083+00:00",
+      "run_id": "d4736a9975294b3cb9ad37b26f0f8528",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:36.376662+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6315,
+          "output_tokens": 48
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0046",
+      "elapsed_s": 10.020374637,
+      "finished_at": "2026-11-10T04:21:05.834899+00:00",
+      "run_id": "472479704f154d20bd88faa699364632",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:55.814522+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6295,
+          "output_tokens": 51
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0016",
+      "elapsed_s": 16.257364719,
+      "finished_at": "2026-11-10T04:04:27.555031+00:00",
+      "run_id": "522ea0947c524485bd09f0753c69eefd",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:11.297666+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6107,
+          "output_tokens": 332
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0031",
+      "elapsed_s": 10.207983898,
+      "finished_at": "2026-11-10T04:12:42.468039+00:00",
+      "run_id": "4576d661a0b049859066159117a37c56",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:32.260051+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6010,
+          "output_tokens": 47
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0006",
+      "elapsed_s": 32.182135952,
+      "finished_at": "2026-11-10T03:57:26.618735+00:00",
+      "run_id": "458ff5e0fab04408a6e3b9b7014bd42d",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:54.436596+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7774,
+          "output_tokens": 848
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0030",
+      "elapsed_s": 10.105599484,
+      "finished_at": "2026-11-10T04:12:09.936256+00:00",
+      "run_id": "5c0280add0094b9a96598adb526be261",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:59.830656+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6325,
+          "output_tokens": 46
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0008",
+      "elapsed_s": 13.206545642,
+      "finished_at": "2026-11-10T03:58:47.012961+00:00",
+      "run_id": "9c3cb64e5cca4520b843f89585b6cb15",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:33.806409+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6099,
+          "output_tokens": 132
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0026",
+      "elapsed_s": 12.641585315,
+      "finished_at": "2026-11-10T04:10:12.356780+00:00",
+      "run_id": "ad7feeec8d2f4338b0a2c29f2eca6d54",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:59.715193+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6675,
+          "output_tokens": 66
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0039",
+      "elapsed_s": 10.320402654,
+      "finished_at": "2026-11-10T04:17:16.194569+00:00",
+      "run_id": "e3f323ddbf054b8b897c8940c3c133a6",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:05.874166+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6088,
+          "output_tokens": 97
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0011",
+      "elapsed_s": 11.493150805,
+      "finished_at": "2026-11-10T04:00:49.258355+00:00",
+      "run_id": "94232ab649714767afdda6cb1cbb7406",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:37.765205+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6122,
+          "output_tokens": 89
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0017",
+      "elapsed_s": 15.707121327,
+      "finished_at": "2026-11-10T04:05:13.112755+00:00",
+      "run_id": "c5847dbf2b5940fc99423f946e1e5575",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:57.405632+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 6808,
+          "output_tokens": 241
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0003",
+      "elapsed_s": 9.982292111,
+      "finished_at": "2026-11-10T03:55:14.538068+00:00",
+      "run_id": "615b5365346d4390bafc779be51908f5",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:04.555772+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 5991,
+          "output_tokens": 31
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0044",
+      "elapsed_s": 11.764946215,
+      "finished_at": "2026-11-10T04:20:13.959363+00:00",
+      "run_id": "9627559bd0194cda85a4d579dad01988",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:02.194412+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7948,
+          "output_tokens": 50
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "target",
+      "call": "0015",
+      "elapsed_s": 12.013833359,
+      "finished_at": "2026-11-10T04:03:55.973411+00:00",
+      "run_id": "801387c8bcbe4cf8b702555d55bcc98e",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:43.959582+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 7990,
+          "output_tokens": 76
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0043",
+      "elapsed_s": 36.788844019,
+      "finished_at": "2026-11-10T04:19:24.110822+00:00",
+      "run_id": "92a8edc5d9314df38eedadf458ff930b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:47.321979+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 62623,
+          "output_tokens": 1131
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0029",
+      "elapsed_s": 21.448656382,
+      "finished_at": "2026-11-10T04:11:33.643514+00:00",
+      "run_id": "0e70616eac894cbf811fa2f777468b94",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:12.194864+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 47129,
+          "output_tokens": 328
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0035",
+      "elapsed_s": 21.80665126,
+      "finished_at": "2026-11-10T04:14:50.111557+00:00",
+      "run_id": "57bd3bff4c5a42a382dd69e683467367",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:28.304909+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 53428,
+          "output_tokens": 209
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0033",
+      "elapsed_s": 24.909081886,
+      "finished_at": "2026-11-10T04:13:43.669717+00:00",
+      "run_id": "4b014797405e4a5390108c5c7dceccf0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:13:18.760644+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 50586,
+          "output_tokens": 784
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0004",
+      "elapsed_s": 20.849746793,
+      "finished_at": "2026-11-10T03:55:35.794483+00:00",
+      "run_id": "d31077bd3dce42e89cef3b6babfd2938",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:14.944732+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 19431,
+          "output_tokens": 320
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0041",
+      "elapsed_s": 15.414241162,
+      "finished_at": "2026-11-10T04:18:10.750233+00:00",
+      "run_id": "badeaffbd7214696a6c9f772db06fc07",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:55.336007+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 61206,
+          "output_tokens": 201
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0025",
+      "elapsed_s": 14.631911128,
+      "finished_at": "2026-11-10T04:09:26.466449+00:00",
+      "run_id": "c68e25eb27f34edfaacc1d5a4fcb46e9",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:11.834547+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 43664,
+          "output_tokens": 251
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0038",
+      "elapsed_s": 13.26054408,
+      "finished_at": "2026-11-10T04:16:37.785900+00:00",
+      "run_id": "5e73a05dd3c748289cebcf119507a1a4",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:24.525362+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 57838,
+          "output_tokens": 204
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0045",
+      "elapsed_s": 16.527154507,
+      "finished_at": "2026-11-10T04:20:30.946985+00:00",
+      "run_id": "c222b36f64de4d1aa51e28ff2d48ad68",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:14.419830+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 66217,
+          "output_tokens": 215
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0002",
+      "elapsed_s": 15.271568981,
+      "finished_at": "2026-11-10T03:54:36.974664+00:00",
+      "run_id": "ffd73044f20844f48f9a4a640515ab4b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:21.703104+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 17746,
+          "output_tokens": 277
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0037",
+      "elapsed_s": 39.174850904,
+      "finished_at": "2026-11-10T04:16:07.813680+00:00",
+      "run_id": "d2d0d3aa1d5844c1822f51f068c6c853",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:28.638832+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 54853,
+          "output_tokens": 1176
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0036",
+      "elapsed_s": 12.905594292,
+      "finished_at": "2026-11-10T04:15:16.546924+00:00",
+      "run_id": "a2259caabed64fbca1943c8b789b833f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:15:03.641332+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 54215,
+          "output_tokens": 122
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0009",
+      "elapsed_s": 30.028152165,
+      "finished_at": "2026-11-10T03:59:17.464481+00:00",
+      "run_id": "40d2d015e3ec4cd29a514915249e860a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:47.436334+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 25950,
+          "output_tokens": 860
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0012",
+      "elapsed_s": 31.329443753,
+      "finished_at": "2026-11-10T04:01:20.943519+00:00",
+      "run_id": "e8d578bf70854e15b4d1ec65829218eb",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:49.614075+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 29857,
+          "output_tokens": 583
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0020",
+      "elapsed_s": 13.673875449,
+      "finished_at": "2026-11-10T04:06:32.715750+00:00",
+      "run_id": "a31e1564a74b430d825b91089c622e7a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:19.041882+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 39865,
+          "output_tokens": 126
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0021",
+      "elapsed_s": 21.843416161,
+      "finished_at": "2026-11-10T04:07:07.000356+00:00",
+      "run_id": "38ff4d9a32144c7da77892427e032cef",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:06:45.156942+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 40420,
+          "output_tokens": 329
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0005",
+      "elapsed_s": 12.13416233,
+      "finished_at": "2026-11-10T03:55:59.914142+00:00",
+      "run_id": "ab6b7b5d38904fb38188274168832735",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:55:47.779976+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 20205,
+          "output_tokens": 151
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0027",
+      "elapsed_s": 20.873647486,
+      "finished_at": "2026-11-10T04:10:33.736545+00:00",
+      "run_id": "a432fd7b9a864edd91451af0539ad5b7",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:12.862906+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 45258,
+          "output_tokens": 375
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0047",
+      "elapsed_s": 71.305523204,
+      "finished_at": "2026-11-10T04:22:17.547653+00:00",
+      "run_id": "779baafc4c8f40e39aab7701fe9951fc",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:21:06.242141+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 67592,
+          "output_tokens": 2458
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0014",
+      "elapsed_s": 35.760102489,
+      "finished_at": "2026-11-10T04:03:06.935353+00:00",
+      "run_id": "da6c87e4320246b1a00daceff97cd690",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:02:31.175251+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 32561,
+          "output_tokens": 973
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0007",
+      "elapsed_s": 35.169037797,
+      "finished_at": "2026-11-10T03:58:02.111719+00:00",
+      "run_id": "7e90d2964c304fb69a5da30b9a4486b2",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:57:26.942688+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 24384,
+          "output_tokens": 563
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0028",
+      "elapsed_s": 13.037548705,
+      "finished_at": "2026-11-10T04:11:00.218517+00:00",
+      "run_id": "bf58d030b66b41f1b4cf9d348bebc10b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:10:47.180974+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 46529,
+          "output_tokens": 150
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0032",
+      "elapsed_s": 23.083377213,
+      "finished_at": "2026-11-10T04:13:05.949749+00:00",
+      "run_id": "a819912aa8814a918527aec194aa3dbe",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:42.866377+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 49371,
+          "output_tokens": 495
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0010",
+      "elapsed_s": 23.919754377,
+      "finished_at": "2026-11-10T04:00:01.043550+00:00",
+      "run_id": "8a7d3552eb8f40a6961f163772d54b20",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:59:37.123797+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 28325,
+          "output_tokens": 281
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0022",
+      "elapsed_s": 35.026211609,
+      "finished_at": "2026-11-10T04:07:55.501974+00:00",
+      "run_id": "3f4e420286c54cacba6453b06756151a",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:07:20.475736+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 41331,
+          "output_tokens": 454
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0040",
+      "elapsed_s": 26.02505473,
+      "finished_at": "2026-11-10T04:17:42.664061+00:00",
+      "run_id": "23843ca3d975410692068a71f07cad02",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:17:16.639022+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 59304,
+          "output_tokens": 757
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0034",
+      "elapsed_s": 14.75915063,
+      "finished_at": "2026-11-10T04:14:16.759418+00:00",
+      "run_id": "1b29435f85fa4fa4a846c8d04d59edff",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:14:02.000266+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 52766,
+          "output_tokens": 196
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0019",
+      "elapsed_s": 22.775073561,
+      "finished_at": "2026-11-10T04:06:02.291268+00:00",
+      "run_id": "435d042169694a978539307b16028eab",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:39.516203+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 38890,
+          "output_tokens": 274
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0023",
+      "elapsed_s": 18.58765847,
+      "finished_at": "2026-11-10T04:08:27.270507+00:00",
+      "run_id": "707ba10849a241f3b6da0e8f1671ee51",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:08.682849+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 42119,
+          "output_tokens": 282
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0001",
+      "elapsed_s": 31.598972482,
+      "finished_at": "2026-11-10T03:54:10.262171+00:00",
+      "run_id": "f064f98e35dc48e5b0a34de22965213b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:53:38.663202+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 16191,
+          "output_tokens": 772
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0013",
+      "elapsed_s": 36.286317536,
+      "finished_at": "2026-11-10T04:02:11.535297+00:00",
+      "run_id": "83c2f7aebb3644d69211acd934dcee72",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:01:35.248982+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 31115,
+          "output_tokens": 572
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0024",
+      "elapsed_s": 16.02595421,
+      "finished_at": "2026-11-10T04:08:59.684059+00:00",
+      "run_id": "f876034597764d5dac79ad1bc3805117",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:08:43.658107+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 42827,
+          "output_tokens": 254
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0018",
+      "elapsed_s": 14.281686775,
+      "finished_at": "2026-11-10T04:05:27.850632+00:00",
+      "run_id": "dce01ffcff664925a5fe3ed12f9ef109",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:05:13.568946+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 38241,
+          "output_tokens": 188
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0042",
+      "elapsed_s": 12.782188933,
+      "finished_at": "2026-11-10T04:18:35.941070+00:00",
+      "run_id": "7a7c58bcede74acdbdffd095ea204137",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:18:23.158894+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 62006,
+          "output_tokens": 128
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0046",
+      "elapsed_s": 13.461122837,
+      "finished_at": "2026-11-10T04:20:55.363923+00:00",
+      "run_id": "ca5987f5f0f94b4a82ad1223f4e99ece",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:20:41.902809+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 66985,
+          "output_tokens": 141
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0016",
+      "elapsed_s": 14.509943568,
+      "finished_at": "2026-11-10T04:04:10.888482+00:00",
+      "run_id": "9cce83c9c2ec487982584b19ad2a19e0",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:56.378545+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 35833,
+          "output_tokens": 205
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0031",
+      "elapsed_s": 21.544877688,
+      "finished_at": "2026-11-10T04:12:31.873788+00:00",
+      "run_id": "0e459332416642c5a765c1eab43d14cb",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:12:10.328916+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 48530,
+          "output_tokens": 318
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0006",
+      "elapsed_s": 42.072645508,
+      "finished_at": "2026-11-10T03:56:53.912243+00:00",
+      "run_id": "861a8b4ab70545b8b4f335fbf92bdcba",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:56:11.839614+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 20875,
+          "output_tokens": 1334
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0030",
+      "elapsed_s": 12.686638462,
+      "finished_at": "2026-11-10T04:11:59.375395+00:00",
+      "run_id": "ef625f7de3084b0aa2b512dbbf50483b",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:11:46.688740+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 47908,
+          "output_tokens": 149
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0008",
+      "elapsed_s": 18.596762947,
+      "finished_at": "2026-11-10T03:58:33.372458+00:00",
+      "run_id": "ba41ba6e5c0c48f2bad6c33b52151f61",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:58:14.775694+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 25087,
+          "output_tokens": 237
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0026",
+      "elapsed_s": 21.376291273,
+      "finished_at": "2026-11-10T04:09:59.311323+00:00",
+      "run_id": "4b84504d6a764c87a99dd2d0754f16d3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:09:37.935037+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 44438,
+          "output_tokens": 313
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0039",
+      "elapsed_s": 16.577743516,
+      "finished_at": "2026-11-10T04:17:05.424458+00:00",
+      "run_id": "4e3dd32172e0494c9623e395ff47463f",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:16:48.846720+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 58499,
+          "output_tokens": 225
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0011",
+      "elapsed_s": 23.574140917,
+      "finished_at": "2026-11-10T04:00:37.405477+00:00",
+      "run_id": "50ef29ae57de454eb6d1a7638dffa359",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:00:13.831340+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 29006,
+          "output_tokens": 346
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0017",
+      "elapsed_s": 29.025391786,
+      "finished_at": "2026-11-10T04:04:56.972287+00:00",
+      "run_id": "2e2fa224f55a48138bd36ca6f43a1d89",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:04:27.946905+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 36905,
+          "output_tokens": 616
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0003",
+      "elapsed_s": 13.115870368,
+      "finished_at": "2026-11-10T03:55:04.113357+00:00",
+      "run_id": "baa13df2a6ad4ec98d152ff10caaccad",
+      "stage": "model-call",
+      "started_at": "2026-11-10T03:54:50.997490+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 18832,
+          "output_tokens": 160
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0044",
+      "elapsed_s": 14.808721804,
+      "finished_at": "2026-11-10T04:20:01.574413+00:00",
+      "run_id": "4a4da976ce374f32bb4ab9af31984d15",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:19:46.765708+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 65528,
+          "output_tokens": 211
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "role": "auditor",
+      "call": "0015",
+      "elapsed_s": 19.893016736,
+      "finished_at": "2026-11-10T04:03:43.466699+00:00",
+      "run_id": "5e88b19775c548f78b1a9a8d83de41e3",
+      "stage": "model-call",
+      "started_at": "2026-11-10T04:03:23.573683+00:00",
+      "status": "completed",
+      "usage": [
+        {
+          "input_tokens": 35064,
+          "output_tokens": 306
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-refinement/timing/selection-refinement-e858e87fe5344413b5a1bd5ab6b79faa.json",
+      "elapsed_s": null,
+      "finished_at": null,
+      "run_id": "e858e87fe5344413b5a1bd5ab6b79faa",
+      "stage": "selection-refinement",
+      "started_at": "2026-11-10T04:23:13.042053+00:00",
+      "status": "running"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/derive-actions-106e13482d6c44029a223e80ab63a5be.json",
+      "elapsed_s": 0.043179839,
+      "finished_at": "2026-11-10T04:23:10.660473+00:00",
+      "run_id": "106e13482d6c44029a223e80ab63a5be",
+      "stage": "derive-actions",
+      "started_at": "2026-11-10T04:23:10.617300+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/derive-actions-769e90ff545940b48d15b9eb2619af3c.json",
+      "elapsed_s": 0.043458901,
+      "finished_at": "2026-11-10T04:24:41.096893+00:00",
+      "run_id": "769e90ff545940b48d15b9eb2619af3c",
+      "stage": "derive-actions",
+      "started_at": "2026-11-10T04:24:41.053453+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/pack-discovery-c44fd2d7558d416da1111c3b3accde1d.json",
+      "elapsed_s": 0.238498743,
+      "finished_at": "2026-11-10T04:23:12.722491+00:00",
+      "run_id": "c44fd2d7558d416da1111c3b3accde1d",
+      "stage": "pack-discovery",
+      "started_at": "2026-11-10T04:23:12.483997+00:00",
+      "status": "completed"
+    }
+  ],
+  "collection": {
+    "count": 3,
+    "started_at": "2026-11-10T03:52:04.859440+00:00",
+    "finished_at": "2026-11-10T04:23:06.474281+00:00",
+    "wall_span_s": 1861.6148409843445,
+    "sum_elapsed_s": 5272.597567245,
+    "maximum_concurrency": 3
+  },
+  "calls_summary": {
+    "count": 285,
+    "started_at": "2026-11-10T03:52:05.540624+00:00",
+    "finished_at": "2026-11-10T04:23:06.186312+00:00",
+    "wall_span_s": 1860.6456880569458,
+    "sum_elapsed_s": 5151.529580605,
+    "maximum_concurrency": 3
+  },
+  "phase": {
+    "D": {
+      "count": 3,
+      "started_at": "2026-11-10T03:52:04.859440+00:00",
+      "finished_at": "2026-11-10T04:23:06.474281+00:00",
+      "wall_span_s": 1861.6148409843445,
+      "sum_elapsed_s": 5272.597567245,
+      "maximum_concurrency": 3
+    },
+    "R": null,
+    "F": null
+  },
+  "role": {
+    "auditor": {
+      "count": 143,
+      "started_at": "2026-11-10T03:52:05.540624+00:00",
+      "finished_at": "2026-11-10T04:22:17.547653+00:00",
+      "wall_span_s": 1812.007029056549,
+      "sum_elapsed_s": 3023.289216113,
+      "maximum_concurrency": 3
+    },
+    "target": {
+      "count": 139,
+      "started_at": "2026-11-10T03:52:37.495276+00:00",
+      "finished_at": "2026-11-10T04:21:05.834899+00:00",
+      "wall_span_s": 1708.3396229743958,
+      "sum_elapsed_s": 1984.67426703,
+      "maximum_concurrency": 3
+    },
+    "judge": {
+      "count": 3,
+      "started_at": "2026-11-10T04:20:25.868786+00:00",
+      "finished_at": "2026-11-10T04:23:06.186312+00:00",
+      "wall_span_s": 160.31752586364746,
+      "sum_elapsed_s": 143.56609746200002,
+      "maximum_concurrency": 2
+    }
+  },
+  "notes": "Durations overlap; sums are work, not elapsed wall time. Calls include fresh container setup/teardown. Initial discussion/preparation not fully instrumented; unavailable. Selection calls reported separately."
+}

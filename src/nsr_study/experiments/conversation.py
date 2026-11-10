@@ -72,8 +72,13 @@ class PublicationGate:
 
 
 class RecordedConversation:
-    def __init__(self, session: CodexSession, gate: PublicationGate | None = None) -> None:
+    def __init__(
+        self, session: CodexSession, gate: PublicationGate | None = None, *, timeout_s: float = 120
+    ) -> None:
+        if not 0 < timeout_s <= 3600:
+            raise ValueError("response timeout must be positive and at most one hour")
         self.session = session
+        self.timeout_s = timeout_s
         self.gate = gate or PublicationGate()
         self.windows: list[dict[str, Any]] = []
         self.active: Path | None = None
@@ -99,7 +104,7 @@ class RecordedConversation:
         )
         await session.proxy.start(session.gateway, socket=session.socket_dir / "proxy.sock")
         atomic_json(directory / "input.json", {"phase": phase, "prompt": prompt, "tools": tools})
-        response = await session.collect(TaskInput(prompt, tools, {}), 120)
+        response = await session.collect(TaskInput(prompt, tools, {}), self.timeout_s)
         if response.get("model") != session.pins["model"]:
             raise ValueError("response model differs from pinned subject")
         request = read_json(directory / "forwarded_request.json")

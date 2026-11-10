@@ -247,11 +247,13 @@ async def exchange(
     return response
 
 
-async def auxiliary(directory: Path, frozen: dict[str, Any], prompt: str) -> dict[str, Any]:
+async def auxiliary(
+    directory: Path, frozen: dict[str, Any], prompt: str, *, timeout_s: float = 120
+) -> dict[str, Any]:
     directory.mkdir(parents=True, exist_ok=False)
     timer = Timer()
     s = session_for(directory, frozen)
-    conv = RecordedConversation(s, PublicationGate(set(), set()))
+    conv = RecordedConversation(s, PublicationGate(set(), set()), timeout_s=timeout_s)
     try:
         await asyncio.wait_for(s.start(TaskInput(prompt, [], {})), 90)
         response = await exchange(conv, "planning", prompt, [])

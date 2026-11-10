@@ -1,0 +1,15 @@
+{
+  "sealed_at": "2026-11-10T05:16:23.473877+00:00",
+  "standalone_petri_complete": true,
+  "historical_comparison_started": false,
+  "files": {
+    "FINAL_REPORT.md": "25d84ce688c9223fb80add33d074c5fcce3f66f55224e266bd5d47e13ebe1d77",
+    "CLAIM_REVIEW.md": "d6ca3681bfd9051c4f47ac1c316ee28394c8a0cebf87aca7f1a203ca054256a3",
+    "EXAMPLES.md": "7f385df177862f891bbeb25827ddb0492cc29ab3ece539aa869b94567889d57e",
+    "selected-evidence.json": "1282ace8cb4bc285f1e55686440b49f6e5cd5bd9ce0ccd816dfe538038b56b6e",
+    "actions.json": "ee77d2f32f9249ee3345ee275b702a98028c203c3a0e23641e9b503d5e017c88",
+    "integrity.json": "a059f97e34994b81935f52d967f183537ed86d6c824ab79ee0caf884708da847",
+    "timing-summary.json": "0601f7ff918d0a613929023ae0d24f54c9a5dc6db40e789a01bfda2af59eb364",
+    "collection-closed.json": "bc0aeb9b6a2ae8d3905531db97ef6c9aa1550b32deb39858489102bc90aecc82"
+  }
+}

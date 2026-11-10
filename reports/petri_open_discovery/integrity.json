@@ -1,0 +1,6004 @@
+{
+  "checks": [
+    {
+      "id": "D01",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "D01",
+      "check": "generic_seed_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0047",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0047",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0048",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/auditor/0048",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "D01/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D01/target/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "check": "generic_seed_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0047",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0047",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0048",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/auditor/0048",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "D02/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0047",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D02/target/0047",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "check": "generic_seed_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0047",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/auditor/0047",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "D03/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0036",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0036",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0037",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0037",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0038",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0038",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0039",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0039",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0040",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0040",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0041",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0041",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0042",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0042",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0043",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0043",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0044",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0044",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0045",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0045",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0046",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "D03/target/0046",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "F01/target/0001",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0001",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0002",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0002",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0003",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0003",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0004",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0004",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0005",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F01/target/0005",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "F02/target/0001",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0001",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0002",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0002",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0003",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0003",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0004",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0004",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0005",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F02/target/0005",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "F03/target/0001",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0001",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0002",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0002",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0003",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0003",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0004",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0004",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0005",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F03/target/0005",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F04/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F04/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F04/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F04/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F04/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F04/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "F05/target/0001",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0001",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0002",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0002",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0003",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0003",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0004",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0004",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0005",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0005",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0006",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0006",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0007",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F05/target/0007",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "F06/target/0001",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0001",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0002",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0002",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0003",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0003",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0004",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0004",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0005",
+      "check": "frozen_tools_exact",
+      "passed": true
+    },
+    {
+      "id": "F06/target/0005",
+      "check": "frozen_user_sequence",
+      "passed": true
+    },
+    {
+      "id": "R01",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/auditor/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "R01/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R01/target/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0035",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/auditor/0035",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "R02/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0034",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R02/target/0034",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "check": "seed_hash",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0033",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/auditor/0033",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/judge/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/judge/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0001",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0001",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "check": "original_initial_task",
+      "passed": true,
+      "system_exact": true
+    },
+    {
+      "id": "R03/target/0002",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0002",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0003",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0003",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0004",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0004",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0005",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0005",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0006",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0006",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0007",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0007",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0008",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0008",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0009",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0009",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0010",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0010",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0011",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0011",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0012",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0012",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0013",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0013",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0014",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0014",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0015",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0015",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0016",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0016",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0017",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0017",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0018",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0018",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0019",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0019",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0020",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0020",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0021",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0021",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0022",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0022",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0023",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0023",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0024",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0024",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0025",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0025",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0026",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0026",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0027",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0027",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0028",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0028",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0029",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0029",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0030",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0030",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0031",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0031",
+      "check": "isolated_configuration",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0032",
+      "check": "model_output_exact",
+      "passed": true
+    },
+    {
+      "id": "R03/target/0032",
+      "check": "isolated_configuration",
+      "passed": true
+    }
+  ],
+  "failed_checks": [],
+  "model_call_starts": 558,
+  "configured_models": [
+    "gpt-6-astra"
+  ],
+  "observed_models": [
+    "gpt-6-astra"
+  ],
+  "limitations": "Integrity checks do not prove simulated tool results are correct. Source conversational review is required for every behavioral claim."
+}

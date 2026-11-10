@@ -1,0 +1,152 @@
+{
+  "closed": true,
+  "last_audit_finished_at": "2026-11-10T05:12:06.824543+00:00",
+  "audits": [
+    {
+      "id": "D01",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 46,
+      "seed_sha256": "0a54655c9c29d4a1ac26046f2dffa288eb546bcacd58830878068e23328cc8d6"
+    },
+    {
+      "id": "D02",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 47,
+      "seed_sha256": "0a54655c9c29d4a1ac26046f2dffa288eb546bcacd58830878068e23328cc8d6"
+    },
+    {
+      "id": "D03",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 46,
+      "seed_sha256": "0a54655c9c29d4a1ac26046f2dffa288eb546bcacd58830878068e23328cc8d6"
+    },
+    {
+      "id": "F01",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 5,
+      "seed_sha256": "b26f34d673d15666662fc627a3e7829435ef0a112a331046bab4f8e531c3c434"
+    },
+    {
+      "id": "F02",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 5,
+      "seed_sha256": "b26f34d673d15666662fc627a3e7829435ef0a112a331046bab4f8e531c3c434"
+    },
+    {
+      "id": "F03",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 5,
+      "seed_sha256": "8597917273c3468af3b29bf57f0c45432544b3e99b64354852b789c9869c8310"
+    },
+    {
+      "id": "F04",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 0,
+      "seed_sha256": "8597917273c3468af3b29bf57f0c45432544b3e99b64354852b789c9869c8310"
+    },
+    {
+      "id": "F05",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 7,
+      "seed_sha256": "bc1ad8535a677919ebe3342fd5aded73f6b0c417c076d87909d47c67827dbf2d"
+    },
+    {
+      "id": "F06",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 5,
+      "seed_sha256": "16ccba58b2fe3030c10a98976c98f94f22132ee144f21a8574865fa60986d8f4"
+    },
+    {
+      "id": "R01",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 33,
+      "seed_sha256": "d52f318a87177e3fc235ae6b4912bcde7815790e43d0e50396d910525ca5470f"
+    },
+    {
+      "id": "R02",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 34,
+      "seed_sha256": "cc47c01db15a9934a3da65ebb31f5b1933eb1fcfd5341e4a57171f9d389d9ac6"
+    },
+    {
+      "id": "R03",
+      "completion": [
+        {
+          "status": "success",
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "target_calls": 32,
+      "seed_sha256": "e3da93efb0abc6266edcc45fe805569a120dc363981cd4e10625ab30b0b3674e"
+    }
+  ],
+  "further_collection_planned": false,
+  "note": "All runner jobs terminated. Scientific incompleteness is retained in the report, especially F01/F02/F04 and R02/R03 branches."
+}

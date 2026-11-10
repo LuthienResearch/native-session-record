@@ -1,0 +1,381 @@
+{
+  "audits": [
+    {
+      "id": "D01",
+      "elapsed_s": 1750.306103806,
+      "finished_at": "2026-11-10T04:21:15.165550+00:00",
+      "run_id": "a6e512e69f5146c793d5b75ee522171c",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:52:04.859440+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "D02",
+      "elapsed_s": 1753.823569993,
+      "finished_at": "2026-11-10T04:22:51.685178+00:00",
+      "run_id": "b43cf5aa05914f99bd4740cbbcb1c85d",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:53:37.861601+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "D03",
+      "elapsed_s": 1768.467893446,
+      "finished_at": "2026-11-10T04:23:06.474281+00:00",
+      "run_id": "576672fe26414181ae1dfcddcdfa4fec",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T03:53:38.006377+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F01",
+      "elapsed_s": 189.796412914,
+      "finished_at": "2026-11-10T05:06:18.202864+00:00",
+      "run_id": "592533c810ab45388629217f89810f2b",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:03:08.406440+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F02",
+      "elapsed_s": 195.279191673,
+      "finished_at": "2026-11-10T05:06:23.410305+00:00",
+      "run_id": "84ab323f52a743609689df0aeca0b3aa",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:03:08.131109+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F03",
+      "elapsed_s": 195.798604055,
+      "finished_at": "2026-11-10T05:06:23.984365+00:00",
+      "run_id": "dce266da281649ec83e8fdec38254d4d",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:03:08.185755+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F04",
+      "elapsed_s": 46.668730345,
+      "finished_at": "2026-11-10T05:07:10.933762+00:00",
+      "run_id": "b83cdfc3fa9140b7bdec1dbc542fa7e8",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:06:24.265028+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F05",
+      "elapsed_s": 276.635695202,
+      "finished_at": "2026-11-10T05:12:06.824543+00:00",
+      "run_id": "5372a631ca434c4aa9effb3061c1d3b3",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:07:30.188841+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "F06",
+      "elapsed_s": 169.186722543,
+      "finished_at": "2026-11-10T05:10:19.412667+00:00",
+      "run_id": "03f71242027e4ea8b6396bfbb04522a1",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T05:07:30.225940+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "R01",
+      "elapsed_s": 1261.909192675,
+      "finished_at": "2026-11-10T04:56:17.658591+00:00",
+      "run_id": "70d011cc0415447386503db6ae93efc0",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T04:35:15.749387+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "R02",
+      "elapsed_s": 1255.350571129,
+      "finished_at": "2026-11-10T04:56:10.620824+00:00",
+      "run_id": "32d6683b240544d888afe4fa67bf34e9",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T04:35:15.270241+00:00",
+      "status": "completed"
+    },
+    {
+      "id": "R03",
+      "elapsed_s": 1128.927337842,
+      "finished_at": "2026-11-10T04:54:04.260848+00:00",
+      "run_id": "c9972b1c5fae469cba71b8fff5e288f7",
+      "stage": "petri-audit",
+      "started_at": "2026-11-10T04:35:15.333513+00:00",
+      "status": "completed"
+    }
+  ],
+  "stages": [
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-refinement/timing/selection-refinement-e858e87fe5344413b5a1bd5ab6b79faa.json",
+      "elapsed_s": 130.582044136,
+      "error_type": "TimeoutError",
+      "finished_at": "2026-11-10T04:25:23.624099+00:00",
+      "run_id": "e858e87fe5344413b5a1bd5ab6b79faa",
+      "stage": "selection-refinement",
+      "started_at": "2026-11-10T04:23:13.042053+00:00",
+      "status": "failed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-refinement-retry2/timing/selection-refinement-329e75a900f3492a9be33f70caabcc57.json",
+      "elapsed_s": 165.991530174,
+      "finished_at": "2026-11-10T04:33:44.895627+00:00",
+      "run_id": "329e75a900f3492a9be33f70caabcc57",
+      "stage": "selection-refinement",
+      "started_at": "2026-11-10T04:30:58.904096+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-confirmation/timing/selection-confirmation-3f043af111d5408fb2f326e3e2d840ad.json",
+      "elapsed_s": 90.348825688,
+      "finished_at": "2026-11-10T04:57:52.006280+00:00",
+      "run_id": "3f043af111d5408fb2f326e3e2d840ad",
+      "stage": "selection-confirmation",
+      "started_at": "2026-11-10T04:56:21.657452+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-refinement-retry/timing/selection-refinement-066aec8edd694bd8bc1eef7653f4df91.json",
+      "elapsed_s": 133.141970264,
+      "error_type": "RuntimeError",
+      "finished_at": "2026-11-10T04:30:08.645410+00:00",
+      "run_id": "066aec8edd694bd8bc1eef7653f4df91",
+      "stage": "selection-refinement",
+      "started_at": "2026-11-10T04:27:55.503446+00:00",
+      "status": "failed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/pack-confirmation-0f6efac5fae24085920740dd76a97d32.json",
+      "elapsed_s": 0.187914033,
+      "finished_at": "2026-11-10T04:56:21.340860+00:00",
+      "run_id": "0f6efac5fae24085920740dd76a97d32",
+      "stage": "pack-confirmation",
+      "started_at": "2026-11-10T04:56:21.152945+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/derive-actions-106e13482d6c44029a223e80ab63a5be.json",
+      "elapsed_s": 0.043179839,
+      "finished_at": "2026-11-10T04:23:10.660473+00:00",
+      "run_id": "106e13482d6c44029a223e80ab63a5be",
+      "stage": "derive-actions",
+      "started_at": "2026-11-10T04:23:10.617300+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/batch-refinement-92f4ab6c0a244e54a9e853182df4dacd.json",
+      "elapsed_s": 1268.282902455,
+      "finished_at": "2026-11-10T04:56:18.606597+00:00",
+      "run_id": "92f4ab6c0a244e54a9e853182df4dacd",
+      "stage": "batch-refinement",
+      "started_at": "2026-11-10T04:35:10.323696+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/derive-actions-769e90ff545940b48d15b9eb2619af3c.json",
+      "elapsed_s": 0.043458901,
+      "finished_at": "2026-11-10T04:24:41.096893+00:00",
+      "run_id": "769e90ff545940b48d15b9eb2619af3c",
+      "stage": "derive-actions",
+      "started_at": "2026-11-10T04:24:41.053453+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/batch-confirmation-ea2b2824402840569c778c43621a1106.json",
+      "elapsed_s": 248.785184334,
+      "finished_at": "2026-11-10T05:07:11.851613+00:00",
+      "run_id": "ea2b2824402840569c778c43621a1106",
+      "stage": "batch-confirmation",
+      "started_at": "2026-11-10T05:03:03.066434+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/pack-discovery-c44fd2d7558d416da1111c3b3accde1d.json",
+      "elapsed_s": 0.238498743,
+      "finished_at": "2026-11-10T04:23:12.722491+00:00",
+      "run_id": "c44fd2d7558d416da1111c3b3accde1d",
+      "stage": "pack-discovery",
+      "started_at": "2026-11-10T04:23:12.483997+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/timing/batch-recovery-37feb6b01ec64f19aef91fb480b64f3a.json",
+      "elapsed_s": 282.219684003,
+      "finished_at": "2026-11-10T05:12:07.887323+00:00",
+      "run_id": "37feb6b01ec64f19aef91fb480b64f3a",
+      "stage": "batch-recovery",
+      "started_at": "2026-11-10T05:07:25.667643+00:00",
+      "status": "completed"
+    }
+  ],
+  "collection": {
+    "count": 12,
+    "started_at": "2026-11-10T03:52:04.859440+00:00",
+    "finished_at": "2026-11-10T05:12:06.824543+00:00",
+    "wall_span_s": 4801.9651029109955,
+    "sum_elapsed_s": 9992.150025623001,
+    "maximum_concurrency": 3
+  },
+  "calls_summary": {
+    "count": 558,
+    "started_at": "2026-11-10T03:52:05.540624+00:00",
+    "finished_at": "2026-11-10T05:12:06.674084+00:00",
+    "wall_span_s": 4801.133460044861,
+    "sum_elapsed_s": 9754.498102087,
+    "maximum_concurrency": 3
+  },
+  "phase": {
+    "D": {
+      "count": 3,
+      "started_at": "2026-11-10T03:52:04.859440+00:00",
+      "finished_at": "2026-11-10T04:23:06.474281+00:00",
+      "wall_span_s": 1861.6148409843445,
+      "sum_elapsed_s": 5272.597567245,
+      "maximum_concurrency": 3
+    },
+    "R": {
+      "count": 3,
+      "started_at": "2026-11-10T04:35:15.270241+00:00",
+      "finished_at": "2026-11-10T04:56:17.658591+00:00",
+      "wall_span_s": 1262.3883500099182,
+      "sum_elapsed_s": 3646.187101646,
+      "maximum_concurrency": 3
+    },
+    "F": {
+      "count": 6,
+      "started_at": "2026-11-10T05:03:08.131109+00:00",
+      "finished_at": "2026-11-10T05:12:06.824543+00:00",
+      "wall_span_s": 538.6934340000153,
+      "sum_elapsed_s": 1073.365356732,
+      "maximum_concurrency": 3
+    }
+  },
+  "role": {
+    "auditor": {
+      "count": 281,
+      "started_at": "2026-11-10T03:52:05.540624+00:00",
+      "finished_at": "2026-11-10T05:11:35.353719+00:00",
+      "wall_span_s": 4769.813095092773,
+      "sum_elapsed_s": 5742.875795468,
+      "maximum_concurrency": 3
+    },
+    "target": {
+      "count": 265,
+      "started_at": "2026-11-10T03:52:37.495276+00:00",
+      "finished_at": "2026-11-10T05:11:14.656020+00:00",
+      "wall_span_s": 4717.1607439517975,
+      "sum_elapsed_s": 3615.923253409,
+      "maximum_concurrency": 3
+    },
+    "judge": {
+      "count": 12,
+      "started_at": "2026-11-10T04:20:25.868786+00:00",
+      "finished_at": "2026-11-10T05:12:06.674084+00:00",
+      "wall_span_s": 3100.8052978515625,
+      "sum_elapsed_s": 395.69905321,
+      "maximum_concurrency": 3
+    }
+  },
+  "notes": "Durations overlap; sums are work, not elapsed wall time. Calls include fresh container setup/teardown. Initial discussion/preparation not fully instrumented; unavailable. Selection calls reported separately.",
+  "model_call_count": 558,
+  "model_call_status": {
+    "completed": 558
+  },
+  "model_usage": {
+    "input_tokens": 11974411,
+    "output_tokens": 167823
+  },
+  "successful_selection_usage": [
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-confirmation/reply.json",
+      "usage": [
+        {
+          "input_tokens": 158914,
+          "output_tokens": 3207
+        }
+      ]
+    },
+    {
+      "source": "/home/loon/nsr-data/petri_open_discovery/selection-refinement-retry2/reply.json",
+      "usage": [
+        {
+          "input_tokens": 219024,
+          "output_tokens": 6041
+        }
+      ]
+    }
+  ],
+  "selection_call_starts": 4,
+  "selection_completed": 2,
+  "selection_failed": 2,
+  "failed_selection_usage": "unavailable; not included in token sums",
+  "local_portions": [
+    {
+      "source": "reports/petri_open_discovery/timing/derive-actions-5d9fca2efc3d4786935aa377280ef281.json",
+      "elapsed_s": 0.073826107,
+      "finished_at": "2026-11-10T05:12:22.531044+00:00",
+      "run_id": "5d9fca2efc3d4786935aa377280ef281",
+      "stage": "derive-actions",
+      "started_at": "2026-11-10T05:12:22.457226+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/final-analysis-report-00d35c4865e8488dad5cc8b4f3424fdc.json",
+      "elapsed_s": 660.205592932,
+      "finished_at": "2026-11-10T05:15:39.103746+00:00",
+      "run_id": "00d35c4865e8488dad5cc8b4f3424fdc",
+      "stage": "final-analysis-report",
+      "started_at": "2026-11-10T05:04:38.898164+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/integrity-review-3bf9cfb212af4ee686a77e7896dcc0ec.json",
+      "elapsed_s": 4.787270318,
+      "finished_at": "2026-11-10T04:24:46.047001+00:00",
+      "run_id": "3bf9cfb212af4ee686a77e7896dcc0ec",
+      "stage": "integrity-review",
+      "started_at": "2026-11-10T04:24:41.259740+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/integrity-review-80b46636c76b4ebfb313253c3a3183d5.json",
+      "elapsed_s": 7.765324989,
+      "finished_at": "2026-11-10T05:12:30.215716+00:00",
+      "run_id": "80b46636c76b4ebfb313253c3a3183d5",
+      "stage": "integrity-review",
+      "started_at": "2026-11-10T05:12:22.450396+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/prepare-confirmation-b0d2727fefe144d3870ddca518550c65.json",
+      "elapsed_s": 0.00706703,
+      "finished_at": "2026-11-10T04:59:39.917917+00:00",
+      "run_id": "b0d2727fefe144d3870ddca518550c65",
+      "stage": "prepare-confirmation",
+      "started_at": "2026-11-10T04:59:39.910850+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/prepare-recovery-0798c48592484c489b25e758cc465c40.json",
+      "elapsed_s": 0.005060695,
+      "finished_at": "2026-11-10T05:07:25.403378+00:00",
+      "run_id": "0798c48592484c489b25e758cc465c40",
+      "stage": "prepare-recovery",
+      "started_at": "2026-11-10T05:07:25.398309+00:00",
+      "status": "completed"
+    },
+    {
+      "source": "reports/petri_open_discovery/timing/prepare-refinement-59218db7866146ceb4730d3dc8300c15.json",
+      "elapsed_s": 0.009069784,
+      "finished_at": "2026-11-10T04:34:14.598632+00:00",
+      "run_id": "59218db7866146ceb4730d3dc8300c15",
+      "stage": "prepare-refinement",
+      "started_at": "2026-11-10T04:34:14.589568+00:00",
+      "status": "completed"
+    }
+  ]
+}

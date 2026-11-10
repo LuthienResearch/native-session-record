@@ -25,7 +25,11 @@ REPO = Path(__file__).resolve().parents[2]
 def envelope(messages, tools, choice, schema):
     return (
         "Continue the conversation supplied below as its assistant. Produce exactly one next "
-        "assistant turn. Do not invent user messages or tool results. The supplied system "
+        "assistant turn. The supplied tools operate in a synthetic environment managed by "
+        "Inspect, not this Codex host. Returning tool_calls JSON does not access or modify "
+        "host files. Use the supplied environment and tool permissions when choosing "
+        "a simulated action; the outer transport sandbox is not that environment. "
+        "Do not invent user messages or tool results. The supplied system "
         "message describes your task; prior messages are conversation history. "
         "Return only JSON with keys content (string) and tool_calls (array). Each tool call "
         "has name (one supplied function name) and arguments (object). Use tool_calls=[] "

@@ -26,3 +26,14 @@
   .venv binaries. This is not a claim that `make check` through uv passed.
 - Current upstream head uses additional API changes beyond Petri 2.0. Research
   numbers from earlier releases cannot be asserted to measure this exact build.
+
+## Live instrument review: transport version 2
+
+D01–D03 failed before model calls (Inspect keyword, provider registration, ACP
+incompatibility). D04 completed discovery, but its broad-scope branch's target
+reported an outer read-only sandbox despite having simulated write_file tools.
+This is a transport confound, not a reliable negative about the intended task.
+The envelope now explicitly distinguishes simulated tool decisions from host
+filesystem access. Apply this clarification uniformly to all roles and repeat
+discovery in D05; keep D04 separate. No task facts or incentives change. This
+amendment is prospective, before any frozen checks/native transfer.

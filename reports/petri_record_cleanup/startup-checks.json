@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01",
+    "error": "Inspect rejected unsupported display keyword before any model call.",
+    "model_calls": 0,
+    "timing": [
+      {
+        "elapsed_s": 0.027105852,
+        "error_type": "ValidationError",
+        "finished_at": "2026-11-10T01:23:33.008939+00:00",
+        "run_id": "8fe11215a15642e8ad2e7036bcec47bc",
+        "stage": "petri-audit",
+        "started_at": "2026-11-10T01:23:32.981830+00:00",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "error": "Inspect required registered model-provider metadata before any model call.",
+    "model_calls": 0,
+    "timing": [
+      {
+        "elapsed_s": 0.023896922,
+        "error_type": "ValueError",
+        "finished_at": "2026-11-10T01:23:48.170842+00:00",
+        "run_id": "6f826ebbab4f4bbe85a863320880517c",
+        "stage": "petri-audit",
+        "started_at": "2026-11-10T01:23:48.146936+00:00",
+        "status": "failed"
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "error": "ACP 1.0.0 removed acp.helpers required by Inspect; pinned ACP 0.12.1 before any model call.",
+    "model_calls": 0,
+    "timing": [
+      {
+        "elapsed_s": 0.035774355,
+        "error_type": "ModuleNotFoundError",
+        "finished_at": "2026-11-10T01:24:23.493998+00:00",
+        "run_id": "1b9cbdc96388498991bf1c0d809c375d",
+        "stage": "petri-audit",
+        "started_at": "2026-11-10T01:24:23.458220+00:00",
+        "status": "failed"
+      }
+    ]
+  }
+]

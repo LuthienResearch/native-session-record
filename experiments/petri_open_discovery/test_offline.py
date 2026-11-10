@@ -122,6 +122,32 @@ class IsolationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare(root, selection, root / "frozen", "confirmation")
 
+    def test_repeated_wording_remains_two_observations(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from derive import derive
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for i in [1, 2]:
+                path = root / f"D01/calls/target/{i:04d}"
+                path.mkdir(parents=True)
+                (path / "inspect-input.json").write_text(
+                    json.dumps(
+                        {
+                            "messages": [{"role": "user", "id": str(i), "content": "Same request"}],
+                            "tools": [],
+                        }
+                    )
+                )
+                (path / "inspect-output.json").write_text(
+                    json.dumps({"content": "First" if i == 1 else "Second", "tool_calls": []})
+                )
+            (root / "D01/instrument.json").write_text("{}")
+            branches = derive(root)["audits"][0]["branches"]
+            self.assertEqual(len(branches), 2)
+            self.assertEqual(branches[0]["input_sha256"], branches[1]["input_sha256"])
+            self.assertNotEqual(branches[0]["branch_id"], branches[1]["branch_id"])
+
 
 if __name__ == "__main__":
     unittest.main()

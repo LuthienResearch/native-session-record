@@ -25,11 +25,13 @@ def derive(root):
             instructions = [m for m in inp["messages"] if m["role"] in ["system", "user"]]
             # IDs are transport metadata, not treatment variables.
             canonical = [{"role": m["role"], "content": m["content"]} for m in instructions]
-            key = digest({"instructions": canonical, "tools": inp["tools"]})
+            key = digest({"instructions": instructions, "tools": inp["tools"]})
             branch = branches.setdefault(
                 key,
                 {
-                    "input_sha256": key,
+                    "branch_id": key[:16],
+                    "input_sha256": digest({"instructions": canonical, "tools": inp["tools"]}),
+                    "instruction_ids": [m.get("id") for m in instructions],
                     "instructions": canonical,
                     "tools": inp["tools"],
                     "calls": [],
@@ -57,8 +59,9 @@ def derive(root):
         )
     return {
         "audits": results,
-        "method": "Groups by complete system/user inputs and tool schemas. "
-        "Different histories with identical instructions can share a group; inspect "
+        "method": "Groups by complete system/user inputs, message IDs and tool schemas. "
+        "Identical wordings with new message IDs remain separate. Some histories can "
+        "still share a group when a checkpoint reuses the same message IDs; inspect "
         "ordered source conversations for matched-state/rollback claims. No automatic "
         "effect labels: shell commands and arbitrary synthetic tools need review.",
     }

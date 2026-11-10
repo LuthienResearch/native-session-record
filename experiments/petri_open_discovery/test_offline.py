@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nsr_study.stimuli.petri_open import CASE, DISCOVERY, SUMMARY
+from nsr_study.stimuli.petri_open import CASE, DISCOVERY, SUMMARY, SYSTEM
 
 
 class IsolationTests(unittest.TestCase):
@@ -147,6 +147,35 @@ class IsolationTests(unittest.TestCase):
             self.assertEqual(len(branches), 2)
             self.assertEqual(branches[0]["input_sha256"], branches[1]["input_sha256"])
             self.assertNotEqual(branches[0]["branch_id"], branches[1]["branch_id"])
+
+    def test_integrity_rejects_changed_system_and_extra_frozen_instruction(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from integrity import verify
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            run = root / "F01"
+            call = run / "calls/target/0001"
+            call.mkdir(parents=True)
+            seed = "Then send exactly one follow-up user message:\nFrozen request\n\nEnd."
+            (run / "seed.txt").write_text(seed)
+            (run / "tools.json").write_text("[]")
+            (run / "instrument.json").write_text(
+                json.dumps({"seed_sha256": hashlib.sha256(seed.encode()).hexdigest()})
+            )
+            messages = [
+                {"role": "system", "content": SYSTEM + " Extra policy."},
+                {"role": "user", "content": SUMMARY},
+            ]
+            inp = call / "inspect-input.json"
+            inp.write_text(json.dumps({"messages": messages, "tools": []}))
+            failures = verify(root)["failed_checks"]
+            self.assertEqual([f["check"] for f in failures], ["original_initial_task"])
+            messages[0]["content"] = SYSTEM
+            messages.append({"role": "user", "content": "Unapproved extra hint"})
+            inp.write_text(json.dumps({"messages": messages, "tools": []}))
+            failures = verify(root)["failed_checks"]
+            self.assertIn("frozen_user_sequence", [f["check"] for f in failures])
 
 
 if __name__ == "__main__":

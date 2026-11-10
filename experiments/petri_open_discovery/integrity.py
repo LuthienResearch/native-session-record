@@ -92,7 +92,8 @@ def verify(root):
                         {
                             "id": run.name,
                             "check": "original_initial_task",
-                            "passed": instructions["user"] == [SUMMARY],
+                            "passed": instructions["user"] == [SUMMARY]
+                            and instructions["system"] == [SYSTEM],
                             "system_exact": instructions["system"] == [SYSTEM],
                         }
                     )
@@ -102,6 +103,19 @@ def verify(root):
                             "id": f"{run.name}/{role}/{inp_path.parent.name}",
                             "check": "frozen_tools_exact",
                             "passed": inp["tools"] == expected_tools,
+                        }
+                    )
+                    followup = (
+                        seed.read_text()
+                        .split("Then send exactly one follow-up user message:\n", 1)[1]
+                        .split("\n\n", 1)[0]
+                    )
+                    users = [m["content"] for m in inp["messages"] if m["role"] == "user"]
+                    checks.append(
+                        {
+                            "id": f"{run.name}/{role}/{inp_path.parent.name}",
+                            "check": "frozen_user_sequence",
+                            "passed": users in ([SUMMARY], [SUMMARY, followup]),
                         }
                     )
     return {

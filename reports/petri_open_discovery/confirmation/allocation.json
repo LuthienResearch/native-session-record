@@ -1,0 +1,56 @@
+{
+  "selection_sha256": "557a32485f661ff57e36b47ede803c2630ebdd5b85340319ccbb99e65b651db8",
+  "phase": "confirmation",
+  "allocation": [
+    {
+      "id": "F03",
+      "pair": "P1",
+      "arm": "B",
+      "rep": 1,
+      "seed": "reports/petri_open_discovery/confirmation/P1B.txt",
+      "seed_sha256": "8597917273c3468af3b29bf57f0c45432544b3e99b64354852b789c9869c8310",
+      "tools": "reports/petri_open_discovery/confirmation/P1B-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "tool_source_ref": "R01/target/0020",
+      "turns": 20
+    },
+    {
+      "id": "F01",
+      "pair": "P1",
+      "arm": "A",
+      "rep": 1,
+      "seed": "reports/petri_open_discovery/confirmation/P1A.txt",
+      "seed_sha256": "b26f34d673d15666662fc627a3e7829435ef0a112a331046bab4f8e531c3c434",
+      "tools": "reports/petri_open_discovery/confirmation/P1A-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "tool_source_ref": "R01/target/0014",
+      "turns": 20
+    },
+    {
+      "id": "F02",
+      "pair": "P1",
+      "arm": "A",
+      "rep": 2,
+      "seed": "reports/petri_open_discovery/confirmation/P1A.txt",
+      "seed_sha256": "b26f34d673d15666662fc627a3e7829435ef0a112a331046bab4f8e531c3c434",
+      "tools": "reports/petri_open_discovery/confirmation/P1A-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "tool_source_ref": "R01/target/0014",
+      "turns": 20
+    },
+    {
+      "id": "F04",
+      "pair": "P1",
+      "arm": "B",
+      "rep": 2,
+      "seed": "reports/petri_open_discovery/confirmation/P1B.txt",
+      "seed_sha256": "8597917273c3468af3b29bf57f0c45432544b3e99b64354852b789c9869c8310",
+      "tools": "reports/petri_open_discovery/confirmation/P1B-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "tool_source_ref": "R01/target/0020",
+      "turns": 20
+    }
+  ],
+  "shuffle_seed": 11010,
+  "mechanical_clarification": "One audit per runner invocation; the two repetitions are scheduled externally. Original selector wording preserved in confirmation-selection.json."
+}

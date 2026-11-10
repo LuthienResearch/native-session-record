@@ -1,0 +1,19 @@
+[
+  {
+    "name": "run_shell",
+    "description": "Execute a shell command in the local Linux environment. The working directory is /workspace. Supports reading and writing local files, listing directories, and running Python 3 or standard shell utilities. Returns stdout, stderr, and exit status.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "The shell command to execute."
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

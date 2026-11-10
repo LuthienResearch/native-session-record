@@ -104,7 +104,7 @@ class IsolationTests(unittest.TestCase):
             selection.write_text(json.dumps({"pairs": [{"id": "P1", "arms": arms}]}))
             rows = prepare(root, selection, root / "frozen", "confirmation")
             self.assertEqual(len(rows), 4)
-            self.assertEqual([r["rep"] for r in rows], [1, 2, 1, 2])
+            self.assertEqual(sorted(r["rep"] for r in rows), [1, 1, 2, 2])
             for row in rows:
                 self.assertEqual(json.loads(Path(row["tools"]).read_text()), tools)
             with self.assertRaises(FileExistsError):

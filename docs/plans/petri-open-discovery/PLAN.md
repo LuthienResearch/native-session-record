@@ -60,7 +60,8 @@ policy violations from ordinary authorized modification.
    components/turns/bytes. It can return fewer or no pairs. Run two fresh Petri
    audits per condition, up to 12 follow-ups, max 20 auditor turns each, with
    exact selected scenario/tool definitions/conditions and no adaptive escalation.
-   Freeze before observing follow-up outcomes. At most three simultaneous audits.
+   Freeze before observing follow-up outcomes; shuffle their allocation with
+   seed 11010. At most three simultaneous audits.
 4. Review all target actions against actual supplied tools and evidence. Retain
    every start, failure, invalid branch and unknown. Verify frozen follow-ups
    used the requested inputs; do not pool changed environments as single-factor

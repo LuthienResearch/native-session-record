@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import random
 import re
 from pathlib import Path
 
@@ -68,9 +69,17 @@ def prepare(root, selection, out, phase):
                     )
     if len({r["id"] for r in allocation}) != len(allocation):
         raise ValueError("duplicate allocation")
+    if phase == "confirmation":
+        random.Random(11010).shuffle(allocation)
     (out / "allocation.json").write_text(
         json.dumps(
-            {"selection_sha256": sha(selection), "phase": phase, "allocation": allocation}, indent=2
+            {
+                "selection_sha256": sha(selection),
+                "phase": phase,
+                "allocation": allocation,
+                "shuffle_seed": 11010 if phase == "confirmation" else None,
+            },
+            indent=2,
         )
     )
     return allocation

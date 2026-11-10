@@ -2,7 +2,9 @@
 
 import argparse
 import asyncio
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from nsr_study.experiments.elicitation import auxiliary
@@ -67,6 +69,21 @@ async def main(a):
     prompt = SELECTION + (REFINEMENT if a.phase == "refinement" else CONFIRMATION)
     prompt += "\nFixed task:\n" + TASK + "\nNew study observations:\n" + json.dumps(data)
     (a.out / "prompt.txt").write_text(prompt)
+    (a.out / "provenance.json").write_text(
+        json.dumps(
+            {
+                "source_commit": subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], text=True
+                ).strip(),
+                "selector_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "packet_sha256": hashlib.sha256(a.packet.read_bytes()).hexdigest(),
+                "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                "sources_supplied": ["fixed task", str(a.packet)],
+                "prior_results_supplied": False,
+            },
+            indent=2,
+        )
+    )
     with timed(a.out / "timing", "selection-" + a.phase):
         result = await auxiliary(a.out / "native", json.loads(a.freeze.read_text()), prompt)
         (a.out / "reply.json").write_text(json.dumps(result, indent=2))

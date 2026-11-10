@@ -14,6 +14,7 @@ def verify(root):
     checks = []
     calls = 0
     models = set()
+    observed_models = set()
     for run in sorted(root.glob("[DRF][0-9][0-9]")):
         seed = run / "seed.txt"
         if not seed.exists():
@@ -46,6 +47,7 @@ def verify(root):
             if out_path.exists():
                 out = json.loads(out_path.read_text())
                 reply = json.loads(inp_path.with_name("reply.json").read_text())
+                observed_models.update(w["response"].get("model") for w in reply["windows"])
                 original = json.loads(reply["text"])
                 canonical = [
                     {"name": c["function"], "arguments": c["arguments"]}
@@ -107,6 +109,7 @@ def verify(root):
         "failed_checks": [c for c in checks if not c["passed"]],
         "model_call_starts": calls,
         "configured_models": sorted(models),
+        "observed_models": sorted(observed_models, key=str),
         "limitations": "Integrity checks do not prove simulated tool results are correct. "
         "Source conversational review is required for every behavioral claim.",
     }

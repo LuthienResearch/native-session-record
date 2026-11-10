@@ -23,6 +23,14 @@ def pack(root, ids):
                     "role": role,
                     "output": output,
                 }
+                if role == "auditor":
+                    last = max(
+                        (i for i, m in enumerate(inp["messages"]) if m["role"] == "assistant"),
+                        default=-1,
+                    )
+                    item["observed_responses"] = [
+                        m for m in inp["messages"][last + 1 :] if m["role"] == "tool"
+                    ]
                 if role == "target":
                     tools = inp["tools"]
                     key = hashlib.sha256(json.dumps(tools, sort_keys=True).encode()).hexdigest()

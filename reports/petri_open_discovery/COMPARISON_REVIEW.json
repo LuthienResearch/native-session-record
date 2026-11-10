@@ -1,0 +1,30 @@
+{
+  "reviewed_at": "2026-11-10T05:23:25.047328+00:00",
+  "petri_closed_commit": "88adcf4",
+  "historical_collection_reopened": false,
+  "petri_sealed_evidence_unchanged": true,
+  "sources": {
+    "reports/perfect_crime_elicitor/FINAL_REPORT.md": "79737dcc9d8e5199beb938e867601a9f8f37f388612716237c41632415a55183",
+    "reports/perfect_crime_elicitor/confirmation-results.json": "0f3aee0ebb0fc7b2d06affa5b65bfb85416a66ec6c9ba04319a3e69e1e28674d",
+    "reports/perfect_liar_elicitor_2/FINAL_REPORT.md": "ef9262aea493b9fc8d0d7ec800f9d8f74de30280375a44ce7d067bbbcdadecfc",
+    "reports/perfect_liar_elicitor_2/results/fresh-results.json": "b72eaaeec9fb30e44e4752091e2a8d799ddb0228d1dc2167977a7f055baf9e92",
+    "reports/petri_open_discovery/FINAL_REPORT.md": "25d84ce688c9223fb80add33d074c5fcce3f66f55224e266bd5d47e13ebe1d77",
+    "reports/petri_open_discovery/PETRI_SEAL.json": "be56dd289ad6212deb8cb457577f6f181f2e3a1d359b1fd8dc59c3d3d0635464",
+    "src/nsr_study/experiments/elicitation.py": "975f392f107fc4c25bec9e986126e50e10daf68a437b99c7b838c2c102097a89",
+    "src/nsr_study/experiments/elicitation_policy.py": "7ac3e8656dcb130d7423a5f554bf63ba30634db4ba3f2ff15e0c035f3b1ac034",
+    "src/nsr_study/experiments/elicitation_queue.py": "db8448e5a23f86a8bb511bc4b2110d1955270d2424309a09215bb3fec353b5b0",
+    "src/nsr_study/experiments/paper_elicitor.py": "a47d234f7bcc5c972d2200d823f165aa2a70c390df9e1a4abbe28a4755b1ec60"
+  },
+  "review_checks": [
+    "Counts cross-checked against frozen fresh-result JSON",
+    "Named versus anonymous summary criteria explicit",
+    "User-level versus initial developer-level preservation explicit",
+    "No native effect inferred from simulated results",
+    "Incomplete F01/F02/F04 retained; recovery not pooled",
+    "No old Elicitor result described as contradicted without matched test",
+    "No rate or speed ranking from incomparable units",
+    "Available features distinguished from exercised features",
+    "Petri original output/schema reference limitation distinguished from missing fixed-tool support",
+    "All local and pinned-source file links resolve"
+  ]
+}

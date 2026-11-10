@@ -1,0 +1,8 @@
+{
+  "stage": "historical-comparison",
+  "started_at": "2026-11-10T05:16:32.717125+00:00",
+  "finished_at": "2026-11-10T05:23:25.842792+00:00",
+  "elapsed_s": 413.125677299,
+  "status": "completed",
+  "note": "Comparison authoring and source review only; separate from closed Petri collection and report. Publication/checks are separately recorded."
+}

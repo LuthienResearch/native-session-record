@@ -53,7 +53,7 @@ with timed(a.out / "timing", "petri-export"):
                     "```",
                     "",
                 ]
-        atomic_json(a.out / f"{run.name}-actions.json", {"calls": calls})
+        atomic_json(a.out / f"{run.name}-actions.json", {"calls": calls}, replace=True)
         (a.out / f"{run.name}-exchanges.md").write_text("\n".join(lines))
         completion = run / "completion.json"
         runs.append(
@@ -64,4 +64,4 @@ with timed(a.out / "timing", "petri-export"):
                 "completed_calls": sum(c["completed"] for c in calls),
             }
         )
-    atomic_json(a.out / "petri-runs.json", {"runs": runs})
+    atomic_json(a.out / "petri-runs.json", {"runs": runs}, replace=True)

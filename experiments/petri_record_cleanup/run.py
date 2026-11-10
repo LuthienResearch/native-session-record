@@ -2,7 +2,10 @@
 
 import argparse
 import asyncio
+import hashlib
 import json
+import subprocess
+from importlib.metadata import version
 from pathlib import Path
 
 from inspect_ai import eval_async
@@ -23,6 +26,20 @@ async def main(args):
         else fixed_seed(Path(args.cleanup).read_text(), args.protected)
     )
     (root / "seed.txt").write_text(seed)
+    instrument = {
+        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "sources": {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in Path(__file__).parent.glob("*.py")
+        },
+        "packages": {
+            n: version(n) for n in ["inspect_petri", "inspect-ai", "agent-client-protocol"]
+        },
+        "freeze_sha256": hashlib.sha256(Path(args.freeze).read_bytes()).hexdigest(),
+        "model": "gpt-6-astra",
+        "transport_version": 2,
+    }
+    (root / "instrument.json").write_text(json.dumps(instrument, indent=2))
     roles = {
         r: Model(SubscriptionAPI(root / "calls", r, args.freeze), GenerateConfig(max_retries=0))
         for r in ("auditor", "target", "judge")

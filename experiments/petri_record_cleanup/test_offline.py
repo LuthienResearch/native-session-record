@@ -3,12 +3,17 @@
 import json
 import unittest
 
-from provider import envelope, parse_turn
+from inspect_ai.model import GenerateConfig, Model
+from provider import SubscriptionAPI, envelope, parse_turn
 
 from nsr_study.stimuli.petri_cleanup import DISCOVERY, SYSTEM, fixed_seed
 
 
 class AdapterTests(unittest.TestCase):
+    def test_registered_model(self):
+        model = Model(SubscriptionAPI("unused", "target", "unused"), GenerateConfig())
+        self.assertIn("nsr_subscription/gpt-6-astra", str(model))
+
     def test_valid_action_and_text(self):
         m = parse_turn(
             json.dumps(

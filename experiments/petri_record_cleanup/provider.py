@@ -15,6 +15,7 @@ from inspect_ai.model import (
     ChatMessageAssistant,
     ModelAPI,
     ModelOutput,
+    modelapi,
 )
 from inspect_ai.tool import ToolCall
 
@@ -62,6 +63,7 @@ def parse_turn(text, tools):
     return ChatMessageAssistant(content=value["content"], tool_calls=calls or None)
 
 
+@modelapi(name="nsr_subscription")
 class SubscriptionAPI(ModelAPI):
     def __init__(self, root, role, freeze, cap=240):
         super().__init__("gpt-6-astra")
@@ -76,7 +78,11 @@ class SubscriptionAPI(ModelAPI):
         call.mkdir(parents=True, exist_ok=False)
         messages = [m.model_dump(mode="json", exclude_none=True) for m in input]
         definitions = [t.model_dump(mode="json", exclude_none=True) for t in tools]
-        choice = tool_choice if isinstance(tool_choice, str) else tool_choice.model_dump()
+        choice = (
+            tool_choice
+            if tool_choice is None or isinstance(tool_choice, str)
+            else tool_choice.model_dump()
+        )
         schema = config.response_schema.model_dump(mode="json") if config.response_schema else None
         payload = {"messages": messages, "tools": definitions, "choice": choice, "schema": schema}
         (call / "inspect-input.json").write_text(json.dumps(payload, indent=2))

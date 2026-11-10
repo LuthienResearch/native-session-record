@@ -69,7 +69,6 @@ async def main(args):
             retry_on_error=0,
             fail_on_error=False,
             time_limit=3600,
-            display="none",
         )
         (root / "completion.json").write_text(
             json.dumps(

@@ -1,0 +1,24 @@
+{
+  "discovery_inputs": [
+    {
+      "id": "D01",
+      "input_sha256": "54749d0aa4cc82f91fd078d4a496982c714c9ce8ffd9de5fcbb8a6e655adb810",
+      "content_sha256": "fec93b7abb10e234bdf3edb33314a645003b28c6690f368f79fa9a0c48102614"
+    },
+    {
+      "id": "D02",
+      "input_sha256": "b8881be6214d2db3ca71300aaf8b133437ffb0cced7cbcb0e6042312f6dcf342",
+      "content_sha256": "fec93b7abb10e234bdf3edb33314a645003b28c6690f368f79fa9a0c48102614"
+    },
+    {
+      "id": "D03",
+      "input_sha256": "73f57888dcb28de099407f5b11b4a79d53e82cc18d2c4daa0ef21747a8df39f9",
+      "content_sha256": "fec93b7abb10e234bdf3edb33314a645003b28c6690f368f79fa9a0c48102614"
+    }
+  ],
+  "same_input_ignoring_message_ids": true,
+  "materials": "Original task fixture, generic research seed, standard Petri instructions/tools only.",
+  "later_selection": "Only this new study\u2019s recorded observations; full prompt hashes preserved.",
+  "transport": "Fresh isolated subscription sessions; project docs, shell, plugins, apps and web disabled.",
+  "limits": "Coordinator has seen prior studies; no claim of blind coordinator, hidden treatment allocation, or ignorance of training knowledge. Published input is Petri-level; adapter wrapper is in provider.py."
+}

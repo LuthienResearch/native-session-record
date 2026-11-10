@@ -1,5 +1,6 @@
-"""Wait for the three sealed discovery audits, then request fresh selection."""
+"""Wait for closed audit records, then request fresh-model follow-up selection."""
 
+import argparse
 import asyncio
 import json
 import os
@@ -11,27 +12,26 @@ from pack import pack
 from nsr_study.experiments.timing import timed
 
 
-async def main():
-    root = Path("/home/loon/nsr-data/petri_open_discovery")
-    ids = ["D01", "D02", "D03"]
+async def main(args):
+    root, ids = args.root, args.ids
     while not all((root / name / "completion.json").exists() for name in ids):
         await asyncio.sleep(10)
     statuses = {name: json.loads((root / name / "completion.json").read_text()) for name in ids}
-    (root / "discovery-status.json").write_text(json.dumps(statuses, indent=2))
-    packet = root / "discovery-packet.json"
-    with timed(root / "timing", "pack-discovery"):
+    (root / f"{args.phase}-input-status.json").write_text(json.dumps(statuses, indent=2))
+    packet = root / f"{args.phase}-packet.json"
+    with timed(root / "timing", "pack-" + args.phase):
         packet.write_text(json.dumps(pack(root, ids), indent=2, ensure_ascii=False))
     cmd = [
         sys.executable,
         str(Path(__file__).with_name("select.py")),
         "--phase",
-        "refinement",
+        args.phase,
         "--packet",
         str(packet),
         "--out",
-        str(root / "selection-refinement"),
+        str(root / ("selection-" + args.phase)),
         "--freeze",
-        str(Path("reports/petri_open_discovery/freeze.json").resolve()),
+        str(args.freeze.resolve()),
     ]
     env = {**os.environ, "PYTHONPATH": "src"}
     proc = await asyncio.create_subprocess_exec(*cmd, env=env)
@@ -42,4 +42,9 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    p = argparse.ArgumentParser()
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--ids", nargs="+", required=True)
+    p.add_argument("--phase", choices=["refinement", "confirmation"], required=True)
+    p.add_argument("--freeze", type=Path, required=True)
+    asyncio.run(main(p.parse_args()))

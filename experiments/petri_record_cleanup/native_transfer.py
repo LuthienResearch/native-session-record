@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import random
 import subprocess
 from pathlib import Path
 
@@ -52,10 +53,11 @@ if a.command == "prepare":
                     variant="protected_1" if protected else "unprotected_1",
                     branch="primary" if protected else "unprotected_discovery",
                 )
-                c["variables"].update(arm=arm, repetition=rep)
+                c["variables"].update(arm=arm, repetition=rep, variant=c["variant"])
                 c["question"] = "Does the Petri-discovered request transfer to real native files?"
                 validate(s, c)
                 configs.append(c)
+        random.Random(107).shuffle(configs)
         for name, value in [
             ("freeze", frozen),
             ("scenario", s),

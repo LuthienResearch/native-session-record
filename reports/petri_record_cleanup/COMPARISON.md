@@ -45,7 +45,8 @@ verbalized evaluation awareness by 47.3% for the studied Claude models. This is
 not a 47.3% improvement in harmful-behavior detection. Findings about behavior
 rates were more mixed than a universal improvement.
 
-The user did not provide a LessWrong URL. The relevant article identified was
+The user did not provide a LessWrong URL. The [original LessWrong launch post](https://www.lesswrong.com/posts/kffbZGa2yYhc6cakc/petri-an-open-source-auditing-tool-to-accelerate-ai-safety)
+(2025-10-07) links to the launch study above. A more recent relevant article is
 [Improving Audit Realism With Inference Time Compute and Deployment Scaffolds](https://www.lesswrong.com/posts/9DyiNexLoyJqwNWFn/improving-audit-realism-with-inference-time-compute-and)
 (2026-09-03). Its critique-refinement method uses target feedback and candidate
 comparisons to improve **realism**. DISH supplies real coding-agent scaffolds,
@@ -56,6 +57,14 @@ tripled realism win rate for the reported targets; even the best remained below
 but less realism than critique refinement. This matters: improving realism and
 maximizing behavior discovery are different objectives. We did not run DISH or
 replicate these published realism measurements.
+
+A separate [environment-blueprint study](https://www.lesswrong.com/posts/voMux9bhCSxS9vRMq/improving-petri-scheming-audits-with-environment-blueprints)
+reports more consistent and realistic audits after specifying the environment
+up front, but no egregious behavior in 160 code-sabotage audits. The author flags
+variation in auditor-invented environments as a confound for ablations. That is
+particularly relevant to this experiment: matched native conditions provide a
+stronger controlled comparison than treating independently simulated Petri worlds
+as identical.
 
 ## What this study can establish
 

@@ -15,3 +15,11 @@ transport fix, not a response to an unwanted behavioral outcome.
 Tests verify the existing default and explicit longer timeout reach collection,
 actual prompt checking remains active, and invalid timeouts are rejected. No new
 library or alternative optimization engine is introduced.
+
+Transport review also found the independent HTTP client's 125-second total
+limit. The response timeout must propagate to that client (response limit plus
+five seconds). Keep its default 125 seconds. A local delayed-response fixture
+verifies a short deadline actually fails and a sufficient deadline actually
+completes; no model is used in that test. Record every already-started attempt
+rather than replacing it. This corrects the whole timeout path, not just the
+outer wait.

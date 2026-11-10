@@ -145,7 +145,10 @@ class ResponseProxy:
         *,
         local_test: bool = False,
         tool_contracts: list[dict[str, Any]] | None = None,
+        request_timeout_s: float = 125,
     ) -> None:
+        if not 0 < request_timeout_s <= 3605:
+            raise ValueError("request timeout must be positive and at most 3605 seconds")
         parsed = urlsplit(upstream)
         if parsed.username or parsed.password or parsed.query or parsed.fragment:
             raise ValueError("upstream must be an origin/path without credentials or query")
@@ -159,6 +162,7 @@ class ResponseProxy:
         self.tools = tools
         self.tool_contracts = tool_contracts
         self.local_test = local_test
+        self.request_timeout_s = request_timeout_s
         self.writer = ProxyRecordWriter(directory / "proxy.jsonl")
         self.ready = asyncio.Event()
         self.response: dict[str, Any] | None = None
@@ -180,7 +184,7 @@ class ResponseProxy:
         )
         await site.start()
         self.session = aiohttp.ClientSession(
-            timeout=aiohttp.ClientTimeout(total=125), trust_env=False
+            timeout=aiohttp.ClientTimeout(total=self.request_timeout_s), trust_env=False
         )
         return 0 if socket else int(self.runner.addresses[0][1])
 

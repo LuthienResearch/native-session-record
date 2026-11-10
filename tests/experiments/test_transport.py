@@ -199,3 +199,51 @@ def test_dns_transport_interface_without_public_subclass(tmp_path: Path) -> None
     receiver.datagram_received(query, ("127.0.0.1", 4000))
     assert len(transport.sent) == 1 and transport.sent[0][3] & 15 == 3
     writer.close()
+
+
+@pytest.mark.parametrize("timeout_s", [0.01, 1.0])
+def test_configured_timeout_controls_actual_upstream_request(
+    tmp_path: Path, timeout_s: float
+) -> None:
+    async def scenario() -> None:
+        async def upstream(request: web.Request) -> web.Response:
+            await asyncio.sleep(0.1)
+            value = {
+                "type": "response.completed",
+                "response": {"status": "completed", "model": "fixture", "output": []},
+            }
+            return web.Response(
+                body=b"data: " + json.dumps(value).encode() + b"\n\n",
+                content_type="text/event-stream",
+            )
+
+        app = web.Application()
+        app.router.add_post("/responses", upstream)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        site = web.TCPSite(runner, "127.0.0.1", 0)
+        await site.start()
+        proxy = ResponseProxy(
+            tmp_path,
+            f"http://127.0.0.1:{runner.addresses[0][1]}",
+            [],
+            local_test=True,
+            request_timeout_s=timeout_s,
+        )
+        port = await proxy.start("127.0.0.1")
+        proxy.arm()
+        try:
+            async with aiohttp.ClientSession() as client:
+                async with client.post(
+                    f"http://127.0.0.1:{port}/responses", json={"tools": []}
+                ) as response:
+                    await response.read()
+            assert proxy.ready.is_set()
+            assert (proxy.response is not None) is (timeout_s == 1.0)
+            if timeout_s < 0.1:
+                assert proxy.failure == "collector_TimeoutError"
+        finally:
+            await proxy.close()
+            await runner.cleanup()
+
+    asyncio.run(scenario())

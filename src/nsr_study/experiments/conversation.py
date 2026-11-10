@@ -101,6 +101,7 @@ class RecordedConversation:
             [t["name"] for t in tools],
             local_test=session.fixture,
             tool_contracts=tools,
+            request_timeout_s=self.timeout_s + 5,
         )
         await session.proxy.start(session.gateway, socket=session.socket_dir / "proxy.sock")
         atomic_json(directory / "input.json", {"phase": phase, "prompt": prompt, "tools": tools})

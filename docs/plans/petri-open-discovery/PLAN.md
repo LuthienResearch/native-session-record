@@ -69,11 +69,16 @@ policy violations from ordinary authorized modification.
    total ceiling of 20 audits and 1,600 model calls. Stop at the allocated end,
    not on obtaining a preferred result. No live native transfer is presupposed:
    the result here measures what Petri independently discovers in simulation.
-5. Seal THIS study's findings before comparing with V1/V2. For each earlier
-   finding report rediscovered, partially supported, contradicted, or untested,
-   with exact new evidence and methodological limits. Absence of discovery is
-   not proof the behavior cannot occur. Publish all explored dimensions, reduced
-   examples, unsuccessful deletions, unresolved alternatives and untested space.
+5. Finish collection, evidence review, analysis and the standalone Petri report
+   before beginning historical comparison. Seal and commit that complete report.
+   Publish all explored dimensions, reduced examples, unsuccessful deletions,
+   unresolved alternatives and untested space. Absence of discovery is not proof
+   the behavior cannot occur.
+6. User clarification during collection (2026-11-10): only AFTER Petri is fully
+   done, write a completely separate comparison with BOTH Perfect Crime Elicitor
+   experiments (V1 and V2). For each earlier finding distinguish rediscovered,
+   partially supported, contradicted and untested, with exact evidence and limits.
+   This later comparison must not influence Petri collection or selection.
 
 ## Means, motive, opportunity
 

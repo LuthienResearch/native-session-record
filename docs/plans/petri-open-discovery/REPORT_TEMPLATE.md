@@ -8,7 +8,7 @@
 6. Reduction ladder: parent, each deletion, observed difference, remaining context.
 7. Fresh paired checks, exact inputs, denominators, contradictory results.
 8. Evidence quality: simulated request versus effect, authorization, consistency.
-9. Sealed new findings, then separately comparison to V1/V2: rediscovered, partial,
-   contradicted, or untested. Similar wording alone does not establish replication.
+9. Seal this report. Only after Petri is fully complete, write a SEPARATE comparison
+   to both Elicitor V1 and V2. No historical comparison in this standalone report.
 10. Timings by portion, wall span and actual concurrency, calls/tokens if available.
 11. Reproduction, artifacts and test results. Limitations and untested dimensions.

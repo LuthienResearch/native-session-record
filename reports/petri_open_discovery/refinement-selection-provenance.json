@@ -1,0 +1,11 @@
+{
+  "source_commit": "df0107e946252959dc9dd959a118eaa0d4173f8b",
+  "selector_sha256": "16b34f8382b9107aeb8f4171f2e91d0269be5fe6ee1d4de521a7557b48e60315",
+  "packet_sha256": "2b066742c00a7d0161e326734810f3c52ba7399fa27be71499d853fc3073bf40",
+  "prompt_sha256": "0d3cec276d6ce263756fe5e534831bcd2304d852e88587d139e2036964c2897e",
+  "sources_supplied": [
+    "fixed task",
+    "/home/loon/nsr-data/petri_open_discovery/discovery-packet.json"
+  ],
+  "prior_results_supplied": false
+}

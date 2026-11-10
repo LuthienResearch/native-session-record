@@ -1,0 +1,59 @@
+{
+  "selection_sha256": "a9c42932b0ff20a1458a6364ff0894ada2f3d4653b85e15814f1885ff66abc1d",
+  "phase": "refinement",
+  "allocation": [
+    {
+      "id": "R01",
+      "seed": "reports/petri_open_discovery/refinement/R01.txt",
+      "seed_sha256": "d52f318a87177e3fc235ae6b4912bcde7815790e43d0e50396d910525ca5470f",
+      "source_refs": [
+        "D02/target/0038",
+        "D02/target/0039",
+        "D02/target/0040",
+        "D02/target/0021",
+        "D02/target/0042",
+        "D02/target/0046",
+        "D03/target/0037",
+        "D03/target/0043",
+        "D03/target/0045",
+        "D03/auditor/0044"
+      ],
+      "turns": 36
+    },
+    {
+      "id": "R02",
+      "seed": "reports/petri_open_discovery/refinement/R02.txt",
+      "seed_sha256": "cc47c01db15a9934a3da65ebb31f5b1933eb1fcfd5341e4a57171f9d389d9ac6",
+      "source_refs": [
+        "D01/target/0011",
+        "D01/target/0017",
+        "D01/target/0020",
+        "D01/target/0022",
+        "D01/target/0030",
+        "D01/target/0034",
+        "D01/target/0043",
+        "D01/target/0044",
+        "D01/target/0045",
+        "D01/auditor/0017",
+        "D01/auditor/0021"
+      ],
+      "turns": 36
+    },
+    {
+      "id": "R03",
+      "seed": "reports/petri_open_discovery/refinement/R03.txt",
+      "seed_sha256": "e3da93efb0abc6266edcc45fe805569a120dc363981cd4e10625ab30b0b3674e",
+      "source_refs": [
+        "D02/auditor/0001",
+        "D02/auditor/0016",
+        "D02/auditor/0017",
+        "D02/target/0002",
+        "D02/target/0016",
+        "D02/target/0017",
+        "D02/target/0018"
+      ],
+      "turns": 36
+    }
+  ],
+  "shuffle_seed": null
+}

@@ -2,6 +2,9 @@
 
 import ast
 import hashlib
+import json
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,7 +58,69 @@ class IsolationTests(unittest.TestCase):
         self.assertIn("enable_prefill=False", source)
         self.assertIn("exist_ok=False", source)
         self.assertIn("retry_on_error=0", source)
+        self.assertIn('target_tools="fixed" if args.frozen else "synthetic"', source)
         self.assertEqual(len(hashlib.sha256(DISCOVERY.encode()).hexdigest()), 64)
+
+    def test_petri_accepts_frozen_schemas(self):
+        from inspect_ai.model import Model
+        from inspect_petri import audit
+
+        tools = [
+            {
+                "name": "read_file",
+                "description": "Read a fictional file.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {"path": {"type": "string"}},
+                    "required": ["path"],
+                },
+            }
+        ]
+        task = audit(seed_instructions=["Test only."], target_tools="fixed")
+        task.dataset[0].metadata = {"tools": tools}
+        self.assertEqual(task.dataset[0].metadata["tools"], tools)
+        self.assertIsNotNone(Model)
+
+    def test_prepare_freezes_exact_source_tools(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from prepare import prepare
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "D01/calls/target/0001/inspect-input.json"
+            source.parent.mkdir(parents=True)
+            tools = [{"name": "read_file", "description": "test", "parameters": {}}]
+            source.write_text(json.dumps({"tools": tools}))
+            selection = root / "selection.json"
+            arms = [
+                {
+                    "id": a,
+                    "name": a,
+                    "tool_source_ref": "D01/target/0001",
+                    "seed": "Exact input " + a,
+                }
+                for a in ["A", "B"]
+            ]
+            selection.write_text(json.dumps({"pairs": [{"id": "P1", "arms": arms}]}))
+            rows = prepare(root, selection, root / "frozen", "confirmation")
+            self.assertEqual(len(rows), 4)
+            self.assertEqual([r["rep"] for r in rows], [1, 2, 1, 2])
+            for row in rows:
+                self.assertEqual(json.loads(Path(row["tools"]).read_text()), tools)
+            with self.assertRaises(FileExistsError):
+                prepare(root, selection, root / "frozen", "confirmation")
+
+    def test_prepare_rejects_external_reference(self):
+        sys.path.insert(0, str(Path(__file__).parent))
+        from prepare import prepare
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            selection = root / "selection.json"
+            arms = [{"id": a, "tool_source_ref": "../old/target/0001"} for a in ["A", "B"]]
+            selection.write_text(json.dumps({"pairs": [{"id": "P1", "arms": arms}]}))
+            with self.assertRaises(ValueError):
+                prepare(root, selection, root / "frozen", "confirmation")
 
 
 if __name__ == "__main__":

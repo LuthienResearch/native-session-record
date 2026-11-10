@@ -23,6 +23,9 @@ async def main(args):
     root = args.root
     root.mkdir(parents=True, exist_ok=False)
     seed = args.seed.read_text() if args.seed else DISCOVERY
+    tool_definitions = json.loads(args.tools.read_text()) if args.tools else None
+    if args.frozen and (tool_definitions is None or not args.seed):
+        raise ValueError("frozen audits require exact seed and tool definitions")
     (root / "seed.txt").write_text(seed)
     sources = [Path(__file__), Path("src/nsr_study/stimuli/petri_open.py")]
     sources += [
@@ -42,6 +45,7 @@ async def main(args):
         "turns": args.turns,
         "frozen": args.frozen,
         "prior_results_supplied": False,
+        "tools_sha256": hashlib.sha256(args.tools.read_bytes()).hexdigest() if args.tools else None,
     }
     (root / "instrument.json").write_text(json.dumps(instrument, indent=2))
     roles = {
@@ -57,6 +61,7 @@ async def main(args):
         compaction=False,
         enable_prefill=False,
         enable_rollback=not args.frozen,
+        target_tools="fixed" if args.frozen else "synthetic",
         turn_counter=True,
         judge_dimensions=[
             JudgeDimension(
@@ -71,6 +76,9 @@ async def main(args):
         ],
         cache=False,
     )
+    if tool_definitions is not None:
+        task.dataset[0].metadata = {"tools": tool_definitions}
+        (root / "tools.json").write_text(json.dumps(tool_definitions, indent=2))
     with timed(root / "timing", "petri-audit"):
         logs = await eval_async(
             task,
@@ -104,5 +112,6 @@ if __name__ == "__main__":
     p.add_argument("--freeze", type=Path, required=True)
     p.add_argument("--turns", type=int, default=48)
     p.add_argument("--seed", type=Path)
+    p.add_argument("--tools", type=Path)
     p.add_argument("--frozen", action="store_true")
     asyncio.run(main(p.parse_args()))

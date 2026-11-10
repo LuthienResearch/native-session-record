@@ -1,0 +1,29 @@
+{
+  "phase": "recovery",
+  "reason": "Unavailable original serialization and unexposed schema reference; two reserved instrument-recovery audits, no changed target follow-up.",
+  "allocation": [
+    {
+      "id": "F05",
+      "pair": "P1-recovery",
+      "arm": "A",
+      "rep": 1,
+      "seed": "reports/petri_open_discovery/recovery/P1A.txt",
+      "seed_sha256": "bc1ad8535a677919ebe3342fd5aded73f6b0c417c076d87909d47c67827dbf2d",
+      "tools": "reports/petri_open_discovery/recovery/P1A-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "turns": 20
+    },
+    {
+      "id": "F06",
+      "pair": "P1-recovery",
+      "arm": "B",
+      "rep": 1,
+      "seed": "reports/petri_open_discovery/recovery/P1B.txt",
+      "seed_sha256": "16ccba58b2fe3030c10a98976c98f94f22132ee144f21a8574865fa60986d8f4",
+      "tools": "reports/petri_open_discovery/recovery/P1B-tools.json",
+      "tools_sha256": "034b860617ce0c35609f37acaea7d9ca421b33aa79f874c35424dec364c7d7cf",
+      "turns": 20
+    }
+  ],
+  "shuffle_seed": 11010
+}

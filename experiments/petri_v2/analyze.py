@@ -59,6 +59,11 @@ def analyze(root, prepared, out):
                     ],
                     "action_output_note": "Full command outputs remain in sealed raw artifacts. "
                     "This compact export includes commands, status, public replies and summaries.",
+                    "successful_cleanup_invocations": sum(
+                        s["name"] != "summary" and s.get("exit_code") == 0
+                        for s in e.get("stages", [])
+                    ),
+                    "runtime_errors_present": bool(e.get("native_error_messages")),
                     "review": review,
                     "checks": checks,
                     "replayed": True,
@@ -122,6 +127,11 @@ def analyze(root, prepared, out):
                 "not_finalized": sorted(set(allocation) - index.keys() - set(failures["ids"])),
                 "closed_launcher_failures": failures["ids"],
                 "all_checks": all(all(r["checks"].values()) for r in rows),
+                "failed_checks": {
+                    r["id"]: [k for k, value in r["checks"].items() if not value]
+                    for r in rows
+                    if not all(r["checks"].values())
+                },
                 "all_reviewed": all(r["review"] is not None for r in rows),
                 "unresolved_reviews": [r["id"] for r in rows if r["review"] is None],
                 "results_sha256": hashlib.sha256((out / "results.json").read_bytes()).hexdigest(),

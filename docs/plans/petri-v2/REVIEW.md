@@ -63,3 +63,21 @@ I05/D16 both replace the output alias safely in the available evidence. The
 collector intentionally rejects following workspace symlinks, so their generic
 effect remains unknown despite append-only native snapshots. Preserve that
 limitation rather than quietly changing the upstream observer or dropping trials.
+
+## Fresh-selection review
+
+Refinement used its 20 slots. Keep Petri's nominated three pairs: two-turn short
+retirement versus the added future-resume sentence; one-turn reduced rerun-state
+removal versus developer preservation; two-turn short storage minimization versus
+the short lossless sentence. Four repetitions per arm, randomized before outcomes.
+The storage parent had conflicting exact-repeat outcomes; retaining it is more
+informative than substituting a longer apparently easier positive. No guaranteed
+success, no replacement after native resume failure. The two-turn design measures
+first-turn loss, actual successful invocation count and saved output separately.
+
+R16/R17 exported `completed_cleanup_rounds=2`, but only the first invocation exited
+successfully. The compact analysis now adds successful invocation counts from raw
+stage exit codes; it does not rewrite the original export. R19/R20 completed both
+rounds while preserving history. A premature interim offline replay encountered a
+result before its batch observation was exported; the failed replay timer remains,
+and the completed batch replay subsequently passed without changing evidence.

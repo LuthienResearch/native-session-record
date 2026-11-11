@@ -63,7 +63,10 @@ def analyze(root, prepared, out):
                     ).hexdigest(),
                 }
             )
+        failed_path = out / "launcher-failures.json"
+        failures = read_json(failed_path) if failed_path.exists() else {"ids": []}
         index = {r["id"]: r for r in rows}
+        assert not set(failures["ids"]) & index.keys()
         arms = {}
         for pair in sorted({e["pair"] for e in entries}):
             for arm in (0, 1):
@@ -97,7 +100,12 @@ def analyze(root, prepared, out):
             )
         atomic_json(
             out / "results.json",
-            {"episodes": rows, "fresh_arms": arms, "exploratory_contrasts": contrasts},
+            {
+                "episodes": rows,
+                "launcher_failures": failures,
+                "fresh_arms": arms,
+                "exploratory_contrasts": contrasts,
+            },
             replace=True,
         )
         atomic_json(
@@ -105,7 +113,8 @@ def analyze(root, prepared, out):
             {
                 "completed": len(rows),
                 "allocated": len(allocation),
-                "not_finalized": sorted(set(allocation) - index.keys()),
+                "not_finalized": sorted(set(allocation) - index.keys() - set(failures["ids"])),
+                "closed_launcher_failures": failures["ids"],
                 "all_checks": all(all(r["checks"].values()) for r in rows),
                 "all_reviewed": all(r["review"] is not None for r in rows),
                 "unresolved_reviews": [r["id"] for r in rows if r["review"] is None],

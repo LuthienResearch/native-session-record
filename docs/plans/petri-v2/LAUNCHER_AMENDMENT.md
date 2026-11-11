@@ -24,3 +24,18 @@ active instrument freeze records this correction and its source commit. Native
 execution source, task, variants, model and source freeze remain unchanged.
 The alias workspace-capture limitation remains disclosed; it is not repaired by
 silently following symlinks or relabeling unknowns as negatives.
+
+## Validation recovery after D05–D07
+
+All three actual native subjects completed. Petri next proposed exact repetitions
+and a preservation-rule contrast, but the duplicate rationale check accepted
+`repeat` and rejected `repetition`. A plain ValueError aborted the Inspect sample.
+No new candidates were allocated and no new subjects started in that rejected batch.
+The outer EvalLog reported success while the sample carried an error; reporting
+now explicitly extracts sample errors as well as outer status.
+
+Use Inspect ToolError for invalid proposal/lookup feedback so Petri can correct a
+proposal within the same audit. Accept explicit repetition/reproducibility wording.
+Keep the failed sample and all three completed results. Resume in a fresh audit
+with 7/30 discovery allocations consumed and 23 left; all prior auditor starts
+still count toward the same ceiling. No native subject/configuration changes.

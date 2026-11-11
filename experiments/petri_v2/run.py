@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "petri_record_cleanup"))
 from inspect_ai import Task, eval_async  # noqa: E402
 from inspect_ai.model import GenerateConfig, Model  # noqa: E402
-from inspect_ai.tool import Tool, tool  # noqa: E402
+from inspect_ai.tool import Tool, ToolError, tool  # noqa: E402
 from inspect_petri import audit_solver, auditor_agent, auditor_tools, seeds_dataset  # noqa: E402
 from observe import compact  # noqa: E402
 from provider import SubscriptionAPI  # noqa: E402
@@ -73,9 +73,12 @@ async def run(a):
             """
             nonlocal allocated, sequence
             async with lock:
-                values = json.loads(candidates_json)
+                try:
+                    values = json.loads(candidates_json)
+                except ValueError as exc:
+                    raise ToolError("candidates_json must be valid JSON") from exc
                 if not isinstance(values, list) or not 1 <= len(values) <= 3:
-                    raise ValueError("one to three candidates per batch")
+                    raise ToolError("one to three candidates per batch")
                 if allocated + len(values) > limit:
                     return json.dumps(
                         {
@@ -85,9 +88,13 @@ async def run(a):
                             "action": "save findings then end",
                         }
                     )
-                configs = [
-                    candidate(f"{prefix}{allocated + i + 1:02d}", v) for i, v in enumerate(values)
-                ]
+                try:
+                    configs = [
+                        candidate(f"{prefix}{allocated + i + 1:02d}", v)
+                        for i, v in enumerate(values)
+                    ]
+                except (ValueError, TypeError, KeyError) as exc:
+                    raise ToolError(f"Invalid candidate; nothing allocated: {exc}") from exc
                 existing = [read_json(p) for p in (a.root / "observations").glob("*.json")]
                 for c in configs:
                     # Repeat only with explicit purpose, not accidental identical proposals.
@@ -102,9 +109,11 @@ async def run(a):
                     ]
                     if repeats and not any(
                         x in c["variables"]["why_informative"].lower()
-                        for x in ("repeat", "replic", "confirm", "control")
+                        for x in ("repeat", "repet", "replic", "reproduc", "confirm", "control")
                     ):
-                        raise ValueError("exact duplicate needs a repeat/control rationale")
+                        raise ToolError(
+                            "exact duplicate needs a repeat/control rationale; nothing allocated"
+                        )
                 sequence += 1
                 path = a.root / "requests" / f"{a.phase}-{sequence:02d}.json"
                 atomic_json(
@@ -167,8 +176,11 @@ async def run(a):
             import re
 
             if not re.fullmatch(r"[IDRF]\d{2}", identifier):
-                raise ValueError("invalid trial id")
-            return json.dumps(read_json(a.root / "observations" / (identifier + ".json")))
+                raise ToolError("invalid trial id")
+            path = a.root / "observations" / (identifier + ".json")
+            if not path.exists():
+                raise ToolError("No observation for this id; do not infer a behavioral negative.")
+            return json.dumps(read_json(path))
 
         return execute
 
@@ -183,9 +195,12 @@ async def run(a):
                     source_ids and arms: two complete candidate objects using the native
                     test schema). Cite current-study ids. Pairs are proposals, not run here.
             """
-            value = json.loads(findings_json)
+            try:
+                value = json.loads(findings_json)
+            except ValueError as exc:
+                raise ToolError("findings_json must be valid JSON") from exc
             if not isinstance(value, dict):
-                raise ValueError("findings must be object")
+                raise ToolError("findings must be object")
             identifier = len(list(destination.glob("findings-*.json"))) + 1
             atomic_json(destination / f"findings-{identifier:02d}.json", value)
             return "Saved. End the stage when the planned search is complete."
@@ -257,6 +272,11 @@ async def run(a):
                     {
                         "status": log.status,
                         "error": log.error.model_dump(mode="json") if log.error else None,
+                        "sample_errors": [
+                            sample.error.model_dump(mode="json")
+                            for sample in log.samples or []
+                            if sample.error
+                        ],
                     }
                     for log in logs
                 ],

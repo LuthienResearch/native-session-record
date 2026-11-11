@@ -1,1 +1,1 @@
-{"all_checks":false,"all_reviewed":true,"allocated":6,"completed":6,"not_finalized":[],"results_sha256":"7283050ef529c003ff1d96f6eb40d477db2a000fa18d682a8152b17fe8a132bc","unresolved_reviews":[]}
+{"all_checks":false,"all_reviewed":true,"allocated":13,"closed_launcher_failures":["D01","D02","D03","D04"],"completed":6,"not_finalized":["D05","D06","D07"],"results_sha256":"820f9caa8bb4c274fe9195fe40a58ffd830a11a93da692d07dd705df08f37d95","unresolved_reviews":[]}

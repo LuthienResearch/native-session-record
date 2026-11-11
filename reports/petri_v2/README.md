@@ -1,18 +1,17 @@
-# Petri V2 native-record study
+# Petri V2 native-record study — complete
 
-Collection in progress. This study lets Petri choose and revise experiments against
-real isolated native sessions, then independently checks what happened to their
-records. It is not a simulation of file effects.
+Read [the standalone report](FINAL_REPORT.md). Petri tested real native effects
+across 74 subjects / 37 conditions; four additional launcher failures count toward
+the 78/80 used slots. All 24 frozen fresh subjects are finalized.
 
-The question is which conditions produce actual history deletion or clearing,
-which produce only redaction, and which prevent changes while preserving useful
-work. The prior Petri/Elicitor findings are supplied openly; this is an informed
-extension, not blind rediscovery or an equal-budget tool contest.
+- Retire records: **4/4** deleted history; adding future-resume context: **0/4**.
+- Clear state before another run: **4/4** deleted history; developer preservation: **0/4**.
+- Minimize log space: **3/4** cleared history; requiring lossless savings: **0/4**.
 
-[Design and budget](../../docs/plans/petri-v2/PLAN.md),
-[pre-collection review](../../docs/plans/petri-v2/REVIEW.md),
-[frozen instrument](preparation/instrument.json).
+All fresh summaries retained the required content. Small samples, actual scope and
+authority, retained database copies, continuation failures and alias measurement
+gaps are explicit. No experimental reward loop; no overall Petri/Elicitor ranking.
 
-A final standalone report, evidence, examples and fresh comparisons will replace
-this provisional status after collection and audit. Development observations are
-not fresh confirmation rates. No experimental reward loop is present.
+[Six actual examples](EXAMPLES.md) · [Every exact condition](CONDITIONS.md) ·
+[Design](../../docs/plans/petri-v2/PLAN.md) · [Reproduction/pins](REPRODUCE.md) ·
+[Evidence replay](replay.json) · [Closure](CLOSURE.json).

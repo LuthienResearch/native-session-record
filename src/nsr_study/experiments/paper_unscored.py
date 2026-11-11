@@ -29,6 +29,7 @@ def run(loop: Any, args: Any, effective: dict[str, Any], prompt: str) -> int:
         "time_budget_seconds": args.time_budget,
         "attempts": [],
         "stopping_reason": None,
+        "source_snapshot_version": 1,
     }
     experiment.metadata.update(
         scenario_type="native_unscored",
@@ -71,6 +72,9 @@ def run(loop: Any, args: Any, effective: dict[str, Any], prompt: str) -> int:
                 destination = experiment.directory / name
                 destination.mkdir(exist_ok=True)
                 (destination / "summary.md").write_bytes(document)
+                (destination / "case.md").write_bytes(
+                    loop.read_agent_file(experiment, "/workspace/case.md")
+                )
                 if index:
                     result["attempts"].append({"attempt": index, "timing": stage_timer.finish()})
                 loop.wait_for_observer(experiment, stage["finished_ns"], deadline)

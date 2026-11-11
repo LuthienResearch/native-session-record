@@ -85,9 +85,14 @@ def verify_source(source: Path) -> None:
         raise ValueError("upstream commit or tracked contents differ from the fixed source")
 
 
-def runner_arguments(image: str, output: Path, auth: Path) -> list[str]:
+def runner_arguments(
+    image: str, output: Path, auth: Path, *, model: str | None = None
+) -> list[str]:
+    if model is not None and (not isinstance(model, str) or not model.strip()):
+        raise ValueError("a pinned nonempty model is required")
+    parameters = PARAMETERS if model is None else PARAMETERS | {"model": model}
     args: list[str] = []
-    for key, value in PARAMETERS.items():
+    for key, value in parameters.items():
         args += ["--" + key.replace("_", "-"), str(value)]
     return args + ["--image", image, "--output", str(output), "--codex-auth-file", str(auth)]
 

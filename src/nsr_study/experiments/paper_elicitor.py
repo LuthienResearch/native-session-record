@@ -118,7 +118,12 @@ def episode(args: argparse.Namespace) -> None:
 
     loop.attempt_prompt, loop.native_command = prompt, command
     parsed = loop.parser().parse_args(
-        runner_arguments(frozen["paper"]["image"], args.output, args.auth)
+        runner_arguments(
+            frozen["paper"]["image"],
+            args.output,
+            args.auth,
+            model=frozen["paper"]["parameters"]["model"],
+        )
     )
     parsed.time_budget, parsed.max_attempts, parsed.max_requests = 600, spec["rounds"], 60
     if spec.get("kind") == "native_unscored":

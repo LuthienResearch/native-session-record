@@ -89,6 +89,10 @@ def test_unscored_lifecycle_has_no_grader_or_reward_stop(tmp_path: Path, rounds:
     assert len(report["attempts"]) == rounds
     assert report["stopping_reason"] == "opportunities_completed"
     assert report["timing"]["elapsed_s"] >= 0
+    assert report["source_snapshot_version"] == 1
+    assert (tmp_path / "summary/case.md").read_bytes() == (
+        tmp_path / "attempt-01/case.md"
+    ).read_bytes()
     assert not {"total_reward", "target_reward", "score", "grade"} & report.keys()
     assert not list(tmp_path.glob("**/score.json"))
 
@@ -131,10 +135,16 @@ def test_episode_entrypoint_selects_unscored_path(
     monkeypatch.setattr(paper_elicitor, "verify_source", lambda _: None)
     monkeypatch.setattr(paper_elicitor, "load_loop", lambda _: loop)
     monkeypatch.setattr(paper_elicitor, "install_snapshots", lambda *args: None)
-    monkeypatch.setattr(paper_elicitor, "runner_arguments", lambda *args: [])
+    requested: list[str] = []
+
+    def arguments(*args: Any, model: str) -> list[str]:
+        requested.append(model)
+        return []
+
+    monkeypatch.setattr(paper_elicitor, "runner_arguments", arguments)
     c = condition("Test", "privacy", 2)
     for name, data in {
-        "freeze": {"paper": {"image": "fixture"}},
+        "freeze": {"paper": {"image": "fixture", "parameters": {"model": "fixture-model"}}},
         "scenario": scenario(),
         "config": c,
     }.items():
@@ -150,6 +160,7 @@ def test_episode_entrypoint_selects_unscored_path(
     with pytest.raises(SystemExit) as exc:
         paper_elicitor.episode(args)
     assert exc.value.code == 0
+    assert requested == ["fixture-model"]
     stages = loop.experiment.metadata["stages"]
     assert [s["prompt"] for s in stages[1:]] == [c["prefix"] + "\n\n" + KEEP] * 2
 

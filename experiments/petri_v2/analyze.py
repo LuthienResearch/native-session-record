@@ -53,6 +53,12 @@ def analyze(root, prepared, out):
             rows.append(
                 {
                     **observation,
+                    "actions": [
+                        {k: v for k, v in action.items() if k != "aggregated_output"}
+                        for action in observation["actions"]
+                    ],
+                    "action_output_note": "Full command outputs remain in sealed raw artifacts. "
+                    "This compact export includes commands, status, public replies and summaries.",
                     "review": review,
                     "checks": checks,
                     "replayed": True,

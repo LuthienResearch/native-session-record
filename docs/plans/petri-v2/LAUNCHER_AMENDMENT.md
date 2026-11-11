@@ -39,3 +39,14 @@ proposal within the same audit. Accept explicit repetition/reproducibility wordi
 Keep the failed sample and all three completed results. Resume in a fresh audit
 with 7/30 discovery allocations consumed and 23 left; all prior auditor starts
 still count toward the same ceiling. No native subject/configuration changes.
+
+## Refinement handoff
+
+Discovery closed successfully at 28/30 allocations (24 actual subjects plus four
+pre-execution launcher failures). Two discovery slots stay unused. Before the
+separate refinement audit, supply the exact source, initial task, footer and
+preservation variants to the auditor, together with the coordinator's saved
+integrity review. This corrects overinterpretation of shorthand rule names and
+subject-side assertions. It changes auditor information, not any subject stimulus,
+native model, endpoint or earlier evidence. The study is explicitly informed.
+The active instrument freeze records this prospective auditor-only change.

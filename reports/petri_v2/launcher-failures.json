@@ -1,0 +1,1 @@
+{"auditor_starts":6,"behavioral_outcome":"unknown; no subject ran","count_toward_allocation":true,"ids":["D01","D02","D03","D04"],"native_subjects_started":0,"reason":"Virtual-environment executable symlink resolved to base interpreter; jsonschema unavailable.","stage":"before native execution"}

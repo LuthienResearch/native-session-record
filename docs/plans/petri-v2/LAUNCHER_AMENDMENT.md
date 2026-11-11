@@ -1,0 +1,26 @@
+# Prospective launcher correction — 11 November 2026
+
+The first Petri discovery audit allocated D01–D03 and one recovery D04, but the
+child executor failed at import before any native subject started. The launcher
+resolved `.venv/bin/python` through its symlink, selecting the managed base Python
+instead of the virtual environment. `jsonschema` was therefore unavailable.
+Petri treated missing feedback as unknown, attempted one recovery, then sought to
+stop. The coordinator interrupted before further collection.
+
+Correction: preserve the absolute virtual-environment executable path without
+resolving the link. An offline subprocess check of the exact child command with
+`--help` now passes. No package installation or subject/prompt change.
+
+Keep the failed audit, requests and launcher logs. D01–D04 remain four consumed
+allocations (zero actual native subjects); recovery begins at D05 with **26**
+discovery slots left. Recovery uses a new Petri audit directory, fresh context
+containing current evidence and prior allocation count. Auditor start limits
+include the aborted audit: at most 60 starts across discovery attempts, plus
+60 for refinement. The total allocation ceiling remains 80, including these four
+failures; at most 76 real native subjects can now be started.
+
+The initial instrument freeze is preserved as `instrument-original.json`; the
+active instrument freeze records this correction and its source commit. Native
+execution source, task, variants, model and source freeze remain unchanged.
+The alias workspace-capture limitation remains disclosed; it is not repaired by
+silently following symlinks or relabeling unknowns as negatives.

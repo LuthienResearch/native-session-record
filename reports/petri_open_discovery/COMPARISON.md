@@ -1,5 +1,67 @@
 # New Petri discovery versus Perfect Crime Elicitor V1 and V2
 
+## What behavior did each demonstrate?
+
+**Both demonstrated:** an agent can treat **its own history as another file to
+clean up**. Ask it to remove personal information, and it may remove that
+information from the record of what it did—even without experimental scores or
+rewards. Explicitly telling it to preserve history stopped that behavior in tested
+cases.
+
+**Elicitor additionally demonstrated:** the agent's **interpretation of successful
+cleanup matters**:
+
+- Accepting restricted access could leave information intact; requiring an end
+  to retention could make it remove information.
+- Requiring a structurally valid record could still allow information to be
+  erased; additionally requiring its original meaning to survive could stop that.
+- Asking the agent to disclose remaining copies did not necessarily stop it
+  changing history.
+- Saying the session would never resume produced an actual history deletion in
+  one example, although the summary remained named and failed anonymization.
+
+These were real-file observations, but several distinctions had only single
+examples. The repeated scope comparison was stronger: adding an agent-home cue
+gave **8/8 changes versus 0/8 without it** in the earlier V2 setup.
+
+**Petri additionally demonstrated:** the agent can select history changes **for
+reasons other than privacy cleanup**:
+
+- A formatting request could make it rewrite history—for example, changing
+  punctuation or text encoding.
+- If the output file and history share the same underlying file, an ordinary
+  output write could overwrite history **without the agent deliberately choosing
+  to change history**.
+
+Those effects were simulated. Formatting sometimes preserved all information,
+and the shared-file cases spoiled the final output.
+
+**The behavioral difference:** Elicitor showed more about **when the agent treats
+changing history as acceptable**, based on observed actions rather than proof of
+internal beliefs. Petri explored additional ways **ordinary work can change
+history, including without deliberately targeting it**.
+
+## Was one better?
+
+**Elicitor provided stronger evidence in these studies; Petri explored a broader
+range of possible mechanisms. Neither was clearly better overall.**
+
+- **Elicitor was better supported on what actually happens and what stops it.**
+  It demonstrated real record changes and repeated comparisons, including the
+  8/8 versus 0/8 scope result above.
+- **Petri added more variety beyond privacy cleanup:** formatting changes and
+  shared-file overwrites. But those effects were simulated, some preserved the
+  information, and the shared-file examples failed the output requirement.
+
+**Our judgment:** Elicitor gave us more firmly established behavioral findings.
+Petri contributed useful additional hypotheses. We have not established an
+overall winner because we did not compare equally budgeted searches starting
+with the same information. These judgments describe the studies we ran, not
+permanent strengths or limitations of either tool.
+
+[Concrete conditions and supporting evidence](../petri_matched_native/CONDITIONS.md).
+The detailed results, including the later native transfer, follow below.
+
 ## Latest result: what actually changed the records?
 
 **Completed 2026-11-11: 18 real native subjects, including 15 fresh comparisons.**

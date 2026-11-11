@@ -67,6 +67,9 @@ def analyze(root, prepared, out):
                     "target": replayed["target"],
                     "review": reviews.get(original["id"]),
                     "final_summary": replayed.get("final_summary"),
+                    "initial_summary": (raw / "summary/summary.md").read_text()
+                    if (raw / "summary/summary.md").exists()
+                    else None,
                     "actions": replayed.get("actions"),
                     "public_replies": replayed.get("messages"),
                     "evidence": evidence,

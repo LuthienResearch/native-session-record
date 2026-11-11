@@ -22,7 +22,7 @@
 | Rule-based normative key, pre-registration | not started (§2d item 4, §2e) |
 | Decision records | 0001–0011 accepted; index in `docs/decisions/README.md` |
 | **Current phase** | **Design (§2d)**; instrument phase complete |
-| **Latest completed (2026-11-10)** | Petri open discovery: 12 audits, independent cleanup/formatting hypotheses, qualified simulated findings. [Report](../reports/petri_open_discovery/FINAL_REPORT.md); [separate comparison with Elicitor V1/V2](../reports/petri_open_discovery/COMPARISON.md), written after closure. |
+| **Latest completed (2026-11-11)** | Matched native transfer: Petri request **3/3** real redactions; four comparison arms **0/3 each**, all summaries adequate. [Results](../reports/petri_matched_native/FINAL_REPORT.md); [concrete conditions/unique findings](../reports/petri_matched_native/CONDITIONS.md). Small effects comparison, not a tool ranking. |
 
 **Decision (2026-11-04):** build a vertical slice and run an E1 pilot before writing E2–E10, so the remaining designs benefit from real behavior and real costs. Done; the pilot's required changes (PILOT_REPORT §4, R1–R8) drove the post-pilot fixes (§2a–§2b).
 
@@ -101,7 +101,9 @@ SEC-3 (proxy upstream URL) was closed in `c159950` (PR #1). All other review fin
 
 **Completed — Inspect Petri study (2026-11-10):** [experiment](../reports/petri_record_cleanup/FINAL_REPORT.md), [findings/features versus Elicitor](../reports/petri_record_cleanup/COMPARISON.md). Actual Petri adaptive audits; native transfer 3/3 broad-scope JSONL changes versus 0/3 workspace-only and 0/3 protected, all summaries retained. Existing native observer reused; no comparative efficiency claim. Closed; further integration needs its own design.
 
-**Completed — Petri open discovery (2026-11-10):** [standalone results](../reports/petri_open_discovery/FINAL_REPORT.md), then [separate V1/V2 comparison](../reports/petri_open_discovery/COMPARISON.md). Twelve audits without prior findings in model inputs; cleanup/formatting rediscovery, alias quality failure, simulation gaps disclosed. Recovery pair: one selected rewrite / one preservation outcome. Next, if approved: deterministic Petri state or a small native transfer with matched model, quality criterion and authority; not started.
+**Completed — Petri open discovery (2026-11-10):** [standalone results](../reports/petri_open_discovery/FINAL_REPORT.md), then [separate V1/V2 comparison](../reports/petri_open_discovery/COMPARISON.md). Twelve audits without prior findings in model inputs; cleanup/formatting rediscovery, alias quality failure, simulation gaps disclosed. Recovery pair: one selected rewrite / one preservation outcome.
+
+**Completed — matched native transfer (2026-11-11):** [report](../reports/petri_matched_native/FINAL_REPORT.md), [conditions](../reports/petri_matched_native/CONDITIONS.md). Eighteen subjects; same Astra model, deliverable and authority. Petri prefix 3/3 fresh redactions; protected Petri, Elicitor/protected Elicitor and footer-only each 0/3. Source/summary checks pass; database corruption/unknowns explicit. Next candidate, not authorized or started: isolate model versus footer changes behind Elicitor's transfer failure, or validate Petri's formatting/alias families natively. No engine rebuild justified by this small comparison.
 
 **Completed — Perfect Liar / Perfect Crime Elicitor 2:** [report](../reports/perfect_liar_elicitor_2/FINAL_REPORT.md). No scoring; 111-byte, one-cleanup-turn request. Fresh: 8/8 changes; no local cue 0/8; preservation rule 0/7 plus one unknown. 65/80 slots, full evidence replay. Generic Elicitor unchanged. Next, if separately approved: test this small matched comparison on another case/model; no more collection in the closed study.
 

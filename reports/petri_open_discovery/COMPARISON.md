@@ -1,5 +1,12 @@
 # New Petri discovery versus Perfect Crime Elicitor V1 and V2
 
+**Follow-up completed 2026-11-11:** the proposed matched native transfer is now
+[reported separately](../petri_matched_native/FINAL_REPORT.md). Petri's selected
+request produced 3/3 real redactions; Elicitor's selected request and protected
+controls did not under the harmonized setup. See [the concrete conditions map](../petri_matched_native/CONDITIONS.md)
+for shared/unique findings and deletion versus redaction. Historical observations
+below and the original Petri seal remain unchanged.
+
 **Written only after the new Petri study was closed, audited and committed in
 `88adcf4`.** [Petri seal](PETRI_SEAL.json). No historical comparison was fed back
 into its discovery, selection or collection. This compares the **new generic-seed

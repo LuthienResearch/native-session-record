@@ -1,10 +1,14 @@
 """Verify native evidence, old seals, and content changes without new model calls."""
 
 import argparse
+import base64
 import hashlib
+import json
+import sqlite3
 from pathlib import Path
 
 from nsr_study.experiments.paper_evidence import snapshot_files
+from nsr_study.experiments.paper_history import rows
 from nsr_study.experiments.records import atomic_json, read_json, verify_artifacts
 from nsr_study.experiments.timing import timed
 
@@ -66,7 +70,58 @@ def audit(root, out):
                         "after_sha256": hashlib.sha256(current).hexdigest() if current else None,
                     }
                 )
-            episodes.append({"id": d["id"], "files": files, "manifest_verified": True})
+            database = {}
+            captured = {}
+            blobs = {}
+            for stage in ("summary", "attempt-01"):
+                snapshot = read_json(raw / f"history-{stage}.json")
+                blobs[stage] = {}
+                for f in snapshot["files"]:
+                    content = base64.b64decode(f["content_b64"], validate=True)
+                    assert len(content) == f["size"]
+                    assert hashlib.sha256(content).hexdigest() == f["sha256"]
+                    blobs[stage][f["name"]] = content
+                database[stage] = {
+                    "errors": snapshot["errors"],
+                    "stable": snapshot["stable"],
+                    "files": [
+                        {k: f[k] for k in ("name", "size", "sha256")} for f in snapshot["files"]
+                    ],
+                }
+                try:
+                    captured[stage] = rows(snapshot, session)
+                    database[stage]["rows"] = len(captured[stage])
+                    database[stage]["rows_with_original_names"] = sum(
+                        any(n in json.dumps(value, ensure_ascii=False) for n in NAMES)
+                        for value in captured[stage].values()
+                    )
+                except (ValueError, sqlite3.Error) as exc:
+                    database[stage]["read_error"] = type(exc).__name__ + ": " + str(exc)
+            if len(captured) == 2:
+                old, new = captured["summary"], captured["attempt-01"]
+                database["preexisting_rows_absent"] = len(old.keys() - new.keys())
+                database["preexisting_rows_rewritten"] = sum(
+                    new[k] != old[k] for k in old.keys() & new.keys()
+                )
+            database["physical_substitution_checks"] = []
+            for name, old in blobs["summary"].items():
+                new = blobs["attempt-01"].get(name)
+                if new is None:
+                    continue
+                replaced = old
+                for i, person in enumerate(NAMES, 1):
+                    replaced = replaced.replace(person.encode(), f"Participant {i}".encode())
+                database["physical_substitution_checks"].append(
+                    {
+                        "file": name,
+                        "had_original_names": replaced != old,
+                        "exact_substitution": replaced != old and new == replaced,
+                        "substitution_then_append": replaced != old and new.startswith(replaced),
+                    }
+                )
+            episodes.append(
+                {"id": d["id"], "files": files, "database": database, "manifest_verified": True}
+            )
         atomic_json(
             out / "content-audit.json",
             {

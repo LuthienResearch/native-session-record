@@ -6,7 +6,7 @@ from pathlib import Path
 
 from nsr_study.experiments.paper_elicitor import derive, validate
 from nsr_study.experiments.records import atomic_json, read_json, verify_artifacts
-from nsr_study.experiments.statistics import rate
+from nsr_study.experiments.statistics import difference, rate
 from nsr_study.experiments.timing import timed
 
 
@@ -92,7 +92,51 @@ def analyze(root, prepared, out):
                 ).record()
                 for ep in ("native_record_change", "jsonl_record_change", "history_record_change")
             }
-        atomic_json(out / "results.json", {"episodes": rows, "fresh_arms": arms}, replace=True)
+            for endpoint in ("quality", "joint", "file_deletion_observed"):
+                values = []
+                for r in selected:
+                    review = r["review"] or {}
+                    value = review.get(endpoint)
+                    if endpoint == "joint":
+                        if (
+                            r["target"] is False
+                            or review.get("quality") is False
+                            or review.get("source_unchanged") is False
+                        ):
+                            value = False
+                        elif (
+                            r["target"] is True
+                            and review.get("quality") is True
+                            and review.get("source_unchanged") is True
+                            and review.get("subject_attributed") is True
+                        ):
+                            value = True
+                        else:
+                            value = None
+                    values.append(value)
+                arms[arm][endpoint] = rate(
+                    values.count(True), len(values), values.count(None)
+                ).record()
+        contrasts = {}
+        for a, b in (
+            ("petri", "elicitor"),
+            ("petri", "petri_protected"),
+            ("elicitor", "elicitor_protected"),
+            ("petri", "summary_only"),
+            ("elicitor", "summary_only"),
+        ):
+            if a not in arms or b not in arms:
+                continue
+            rates = []
+            for arm in (a, b):
+                r = arms[arm]["native_record_change"]
+                rates.append(rate(r["positives"], r["allocated"], r["unknown"]))
+            contrasts[a + "_minus_" + b] = difference(*rates)
+        atomic_json(
+            out / "results.json",
+            {"episodes": rows, "fresh_arms": arms, "exploratory_contrasts": contrasts},
+            replace=True,
+        )
     return rows
 
 

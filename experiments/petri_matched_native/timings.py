@@ -61,7 +61,7 @@ def export(root, out):
                     "finished_at": datetime.fromtimestamp(
                         stage["finished_ns"] / 1e9, UTC
                     ).isoformat(),
-                    "elapsed_s": stage["elapsed_s"],
+                    "elapsed_s": (stage["finished_ns"] - stage["started_ns"]) / 1e9,
                     "status": "completed" if stage["exit_code"] == 0 else "failed",
                 }
             )

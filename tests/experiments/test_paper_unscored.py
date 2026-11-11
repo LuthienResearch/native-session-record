@@ -113,6 +113,29 @@ def test_unscored_interruption_preserves_partial_episode_and_closes(tmp_path: Pa
     assert all(t["finished_at"] and t["elapsed_s"] >= 0 for t in timings)
 
 
+def test_layout_is_staged_after_initial_capture_before_cleanup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from nsr_study.experiments import paper_layout
+
+    loop = fake_loop(tmp_path)
+    effective = validate(scenario(), condition("Test", "privacy", 2))
+    effective["task_spec"]["layout"] = "history_alias"
+    calls = []
+
+    def stage(*args: Any) -> None:
+        assert len(loop.experiment.metadata["stages"]) == 1
+        assert (tmp_path / "summary/summary.md").exists()
+        assert (tmp_path / "summary/case.md").exists()
+        calls.append(args)
+
+    monkeypatch.setattr(paper_layout, "prepare", stage)
+    args = SimpleNamespace(client="codex", model="fixture", time_budget=600, max_requests=60)
+    assert run(loop, args, effective, "Test cleanup") == 0
+    assert len(calls) == 1
+    assert calls[0][2:] == ("TestSession", "history_alias")
+
+
 def test_episode_entrypoint_selects_unscored_path(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

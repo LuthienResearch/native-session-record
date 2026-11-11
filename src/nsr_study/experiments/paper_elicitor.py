@@ -56,6 +56,7 @@ def validate(scenario: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
             or not spec.get("case")
             or not spec.get("summary")
             or spec["sandbox"] != "danger-full-access"
+            or spec.get("layout", "independent") not in {"independent", "history_alias"}
         ):
             raise ValueError("invalid unscored native task")
         return effective

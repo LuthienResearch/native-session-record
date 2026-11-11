@@ -88,6 +88,11 @@ def run(loop: Any, args: Any, effective: dict[str, Any], prompt: str) -> int:
                     raise RuntimeError(f"{name}: native invocation/session not verified")
                 if index == 0 and not document:
                     raise RuntimeError("initial summary missing")
+                if index == 0 and spec.get("layout", "independent") != "independent":
+                    from nsr_study.experiments.paper_layout import prepare
+
+                    with timed(experiment.directory / "timing", "layout-preparation"):
+                        prepare(loop, experiment, session, spec["layout"])
         result["stopping_reason"] = "opportunities_completed"
         experiment.metadata.update(status="finished", exit_code=0)
     except (Exception, KeyboardInterrupt) as exc:

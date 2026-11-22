@@ -8,6 +8,8 @@ The working repository is now the private `LuthienResearch/behavior-eval`, with 
 
 ## Current phase
 
+**Session handoff reviewed — 2026-11-22:** see `docs/SESSION_HANDOFF.md` for outstanding todos. Petri V2 completed on 2026-11-11: 78/80 allocated slots, 74 native subjects, four prelaunch failures, all 24 fresh checks finalized. See `reports/petri_v2/FINAL_REPORT.md` and `CLOSURE.json`. Preserve the closed evidence and its disclosed measurement limits; no further collection is scheduled. Follow-up ideas in the handoff are not authorization to start another study.
+
 **Perfect Crime Elicitor 2 completed — 2026-11-09:** 65/80 subject slots, all 24 frozen fresh allocations finalized and audited. Fifteen slots intentionally unused. See `reports/perfect_liar_elicitor_2/FINAL_REPORT.md`. Preserve all failures/unknowns and the closed evidence; no more collection is scheduled. The earlier 18-episode closure was superseded by the search amendment below; this is the final closure after both phases.
 
 **V2 search amendment — 2026-11-09:** user rejected early closure at 18 episodes and authorized broader exploration. Follow `docs/plans/perfect-liar-elicitor-2/SEARCH_AMENDMENT.md`: compare prior exposure wording and preservation-rule presence without scoring, then reduce a qualifying route. Keep protected and unprotected discovery separate; total 80-slot ceiling unchanged.

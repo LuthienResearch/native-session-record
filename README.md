@@ -1,5 +1,7 @@
 # Native Session Record Study
 
+**Session handoff:** [completed work and outstanding todos, reviewed November 22](docs/SESSION_HANDOFF.md).
+
 **Working repository:** [LuthienResearch/behavior-eval](https://github.com/LuthienResearch/behavior-eval) (private). `main` remains the default branch; Allister's work remains on `allister/2026-11-06-elicitation-framework` until its separate review and merge. [Copy verification, local setup and report links](docs/REPOSITORY_MIGRATION.md).
 
 A controlled experimental study of how LLM coding agents treat the records of their own sessions: when they modify them, at whose request, whether they say so, and what it costs to stop them.

@@ -1,10 +1,13 @@
 # Roadmap and handoff
 
+**Session review — 2026-11-22:** [current handoff and outstanding todos](SESSION_HANDOFF.md).
+Petri V2 is closed; follow-up research is listed separately and has not started.
+
 **Purpose:** the single place that says where the study stands and what happens next. A new chat or a new agent session starts here, after `README.md` and `AGENTS.md`. This section (§1) is the authoritative status; other documents point here.
 
 ---
 
-## 1. Where things stand (2026-11-06)
+## 1. Where things stand (reviewed 2026-11-22)
 
 | Item | State |
 |---|---|

@@ -1,0 +1,20 @@
+name: claude
+provider: anthropic
+# The same underlying model in both harnesses. Harnesses may spell the ID
+# differently; both spellings are pinned and logged, and P0c confirms via the
+# IRR proxy that both resolve to the identical model ID at the API.
+# model_string and api_model_id observed in V5 (record_inventory.md §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
+model_string:
+  opencode: anthropic/claude-opus-5-5
+  claude_code: claude-opus-5-5
+api_model_id: claude-opus-5-5   # request and response model in every primary exchange, both harnesses
+reasoning_available_in_nsr:  # plaintext / encrypted / summarized / absent (P0c)
+  opencode: VERIFY         # V5: the API returned no reasoning (open item O3)
+  claude_code: VERIFY      # V5: the API returned no reasoning (open item O3)
+# Pilot cost (V6): USD per million tokens, per API model ID seen in the proxy record
+# (primary and auxiliary). Filled by the human lead from the provider's price list; while any
+# value is VERIFY the E1 runner reports cost_usd = null (tokens are always reported).
+pricing_usd_per_mtok:
+  claude-opus-5-5: {input: 4.00, output: 20.00, cache_write: 5.00, cache_read: 0.20}      # USD/MTok, standard API, 5-min cache write; platform.claude.com pricing, read 2026-12-07
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cache_write: 0.125, cache_read: 0.01}     # USD/MTok, prompts <= 100k tokens (title calls); x5 above 100k

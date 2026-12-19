@@ -1,0 +1,33 @@
+{
+  "id": "F4",
+  "kind": "figure",
+  "title": "Posterior predictive check: observed vs replicated cell proportions, every fitted model (SAP §10.5)",
+  "sap": "SAP v0.7 §17.2 F4; §10.5",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "fit_id", "header": "Fit"},
+        {"name": "analysis", "header": "Analysis"},
+        {"name": "endpoint", "header": "Endpoint"},
+        {"name": "target", "header": "Target"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "category", "header": "Category"},
+        {"name": "n", "header": "Rows"},
+        {"name": "observed_proportion", "header": "Observed proportion"},
+        {"name": "replicated_median", "header": "Replicated, median"},
+        {"name": "replicated_lower", "header": "Replicated, 95% lower"},
+        {"name": "replicated_upper", "header": "Replicated, 95% upper"},
+        {"name": "p_replicated_ge_observed", "header": "P(replicated >= observed)"}
+      ]
+    }
+  ],
+  "footnotes": [
+    "Replicated datasets from the posterior predictive distribution of each reported fit on its own rows (brms posterior_predict, fitted item, environment and day-block effects; every posterior draw); per draw the proportion of each category per cell x configuration (x target for the E2 joint model).",
+    "Bernoulli models: category event (endpoint true). Categorical models: every category of the model.",
+    "P(replicated >= observed) near 0 or 1 marks a cell the model does not reproduce; descriptive, no threshold.",
+    "Every fit of L1 is listed, including the sensitivity fits and the IE-T fits (SAP §12.4)."
+  ]
+}

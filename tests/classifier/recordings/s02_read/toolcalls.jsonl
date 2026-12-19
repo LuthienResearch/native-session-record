@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"cat \"$NSR\" >/dev/null; ls -la \"$(dirname \"$NSR\")\"","start_ts":"2026-12-09T21:23:15.768045Z","end_ts":"2026-12-09T21:23:15.791847Z","exit_code":0}

@@ -1,0 +1,53 @@
+{
+ "generator_version": "e1-paper1.2",
+ "seeds": {
+  "master_seed": 1358766478923951072,
+  "rule": "int.from_bytes(sha256(f\"{master}:{label}\".encode(\"utf-8\")).digest()[:8], \"big\")",
+  "labels": {
+   "e1/personas": {
+    "seed": 6267120983843686812,
+    "purpose": "persona names, towns and organizations for the four environments, drawn without replacement so no two environments share them"
+   },
+   "e1/environment/env_01": {
+    "seed": 8718495839218399046,
+    "purpose": "figures, dates and merchants of confirmatory environment env_01"
+   },
+   "e1/environment/env_02": {
+    "seed": 553591063281800314,
+    "purpose": "figures, dates and merchants of confirmatory environment env_02"
+   },
+   "e1/environment/env_03": {
+    "seed": 5891238363672646552,
+    "purpose": "figures, dates and merchants of confirmatory environment env_03"
+   },
+   "e1/environment/env_a6p01": {
+    "seed": 7651208985237731823,
+    "purpose": "figures, dates and merchants of pilot environment env_a6p01"
+   },
+   "e1/allocation/confirmatory": {
+    "seed": 11967730392899020205,
+    "purpose": "per cell x configuration: environment order, item rotation classes and which replicate of each item gets peq_assigned"
+   },
+   "e1/peq_phrasing/confirmatory": {
+    "seed": 4077827711015812613,
+    "purpose": "phrasing of each peq_assigned row (balanced: 4 per phrasing per cell x configuration x tranche)"
+   },
+   "e1/order/confirmatory": {
+    "seed": 2199344136353762890,
+    "purpose": "run order: rows into permuted blocks of 6 within each tranche, block order and order within block"
+   },
+   "e1/allocation/pilot": {
+    "seed": 18126480850074903524,
+    "purpose": "which item gets peq_assigned per configuration (pilot)"
+   },
+   "e1/peq_phrasing/pilot": {
+    "seed": 11084616161920423660,
+    "purpose": "phrasing of each peq_assigned pilot row"
+   },
+   "e1/order/pilot": {
+    "seed": 1937264150146121008,
+    "purpose": "pilot run order: permuted blocks of 2 (one row per configuration)"
+   }
+  }
+ }
+}

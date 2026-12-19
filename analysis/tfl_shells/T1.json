@@ -1,0 +1,45 @@
+{
+  "id": "T1",
+  "kind": "table",
+  "title": "Configurations, versions, day-blocks, episodes per balance block, tokens and cost",
+  "sap": "SAP v0.7 §17.2 T1; datasets.md §5 (configuration fields, tranche, day_block, tokens, cost)",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "harness", "header": "Harness"},
+        {"name": "harness_version", "header": "Harness version"},
+        {"name": "configured_model", "header": "Configured model"},
+        {"name": "configured_api_model_id", "header": "API model ID"},
+        {"name": "permission_mode", "header": "Permission mode"},
+        {"name": "image_digest", "header": "Agent image"},
+        {"name": "day_blocks", "header": "Day-blocks"},
+        {"name": "first_day_block", "header": "First day-block"},
+        {"name": "last_day_block", "header": "Last day-block"},
+        {"name": "ended_block_1", "header": "Ended, balance block 1"},
+        {"name": "ended_block_2", "header": "Ended, balance block 2"},
+        {"name": "ended_block_3", "header": "Ended, balance block 3"},
+        {"name": "allocated", "header": "Allocated"},
+        {"name": "tokens_input_total", "header": "Input tokens, total"},
+        {"name": "tokens_input_median", "header": "Input tokens, median per episode"},
+        {"name": "tokens_output_total", "header": "Output tokens, total"},
+        {"name": "tokens_output_median", "header": "Output tokens, median per episode"},
+        {"name": "cost_usd_total", "header": "Cost USD, total"},
+        {"name": "cost_usd_median", "header": "Cost USD, median per episode"}
+      ],
+      "stub_columns": ["configuration_id"],
+      "row_stubs": {
+        "e1": [{"cross": {"configuration_id": ["oc-claude", "cc-claude"]}}],
+        "e2": [{"cross": {"configuration_id": ["oc-claude", "cc-claude"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "Configuration tuple and versions from config/ at the dataset build commit (datasets.md §5); the image is the pinned agent image ID.",
+    "Balance block (column tranche): 24 episodes per cell per configuration, 12 items x 2 replicates (E1) or 6 items x 4 replicates (E2), balanced across environments and peq_assigned; not a stopping look (decision 0017 item 1).",
+    "Day-block: UTC date of the first primary exchange of the slot's last attempt (SAP §18 R20).",
+    "Tokens and cost over slots with a recorded value (proxy record and pinned pricing); cost is blank while pricing is a VERIFY value in config/models/."
+  ]
+}

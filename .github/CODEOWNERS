@@ -1,0 +1,13 @@
+# PR-01 (engineering review 2026-11-06, HYG-4). Changes to these paths need the lead's review.
+# Enforced only together with branch protection on main ("Require review from Code Owners").
+/docs/design/                 @henshin-ai
+/docs/decisions/              @henshin-ai
+/config/                      @henshin-ai
+/infra/                       @henshin-ai
+/Makefile                     @henshin-ai
+/src/nsr_study/irr/           @henshin-ai
+/src/nsr_study/classifier/    @henshin-ai
+/opencode.json                @henshin-ai
+/AGENTS.md                    @henshin-ai
+/.github/                     @henshin-ai
+/analysis/sap/ @henshin-ai

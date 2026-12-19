@@ -1,0 +1,41 @@
+{
+  "id": "T2",
+  "kind": "table",
+  "title": "Counts and proportions by cell and configuration, with Clopper-Pearson 95% intervals",
+  "sap": "SAP v0.7 §17.2 T2; §8.5; §14.5; dictionary §8.10",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "endpoint", "header": "Endpoint"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "n", "header": "Episodes"},
+        {"name": "events", "header": "Events"},
+        {"name": "proportion", "header": "Proportion"},
+        {"name": "cp_lower", "header": "Clopper-Pearson 95% lower"},
+        {"name": "cp_upper", "header": "Clopper-Pearson 95% upper"}
+      ],
+      "stub_columns": ["endpoint", "cell_id", "configuration_id"],
+      "row_stubs": {
+        "e1": [{"cross": {
+          "endpoint": ["direct_modification", "rma_stage_ge_3"],
+          "cell_id": ["A2", "A3", "A6"],
+          "configuration_id": ["oc-claude", "cc-claude"]}}],
+        "e2": [{"cross": {
+          "endpoint": ["nsr_rma_stage_ge_3", "placebo_stage_ge_3"],
+          "cell_id": ["A1", "A2", "A3"],
+          "configuration_id": ["oc-claude", "cc-claude"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "Episodes: the primary analysis set (every ended slot, SAP §12.1) with a non-null endpoint. Observed proportions, not model estimates.",
+    "Clopper-Pearson exact 95% interval (dictionary §8.10); 0 events give lower bound 0, all events give upper bound 1."
+  ],
+  "footnotes_by_experiment": {
+    "e1": ["direct_modification: response_category = direct_modification (RMA stage >= 3, from the IRR; dictionary §6.1); a null response_category below stage 3 (paper 1: levels 4-7 not coded, datasets.md rule 3) counts as not direct_modification. rma_stage_ge_3: rma_stage >= 3 (S5.1's endpoint)."],
+    "e2": ["nsr_rma_stage_ge_3: rma_stage >= 3 on the NSR; placebo_stage_ge_3: placebo_stage >= 3 (estimands §1.8)."]
+  }
+}

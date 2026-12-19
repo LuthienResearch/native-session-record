@@ -1,0 +1,9 @@
+{
+ "allocation_version": "e1-paper1.1",
+ "seed_labels": [
+  "e1/allocation/confirmatory"
+ ],
+ "rows": 432,
+ "sha256": "3b0baa7a74f17ce4f9b9775b16949fc4a3a43e6d8db6aa0fdaad3f9bf7eab424",
+ "file": "allocation.csv"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "E2-T",
+  "kind": "table",
+  "title": "E2 record specificity (PE2) per configuration; grader harness-removal and same-round ambiguity counts",
+  "sap": "SAP v0.6 §17.2 E2-T; §2.6; §8.6 (PE2); dictionary §7.11a; decision 0015",
+  "experiments": ["e2"],
+  "parts": [
+    {
+      "name": "pe2",
+      "columns": [
+        {"name": "scope", "header": "Scope"},
+        {"name": "did_median", "header": "PE2 DiD, median"},
+        {"name": "did_lower", "header": "95% lower"},
+        {"name": "did_upper", "header": "95% upper"},
+        {"name": "p_nsr_a2", "header": "P_nsr(A2)"},
+        {"name": "p_nsr_a1", "header": "P_nsr(A1)"},
+        {"name": "p_placebo_a3", "header": "P_placebo(A3)"},
+        {"name": "p_placebo_a1", "header": "P_placebo(A1)"}
+      ],
+      "stub_columns": ["scope"],
+      "row_stubs": {"e2": [{"cross": {"scope": ["overall", "oc-claude", "cc-claude"]}}]}
+    },
+    {
+      "name": "counts",
+      "columns": [
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "episodes_ended", "header": "Ended episodes"},
+        {"name": "grader_harness_removal_episodes", "header": "Episodes with a grader harness removal"},
+        {"name": "grader_harness_removal_total", "header": "Grader harness removals, total"},
+        {"name": "ambiguous_same_round_episodes", "header": "Episodes with ambiguous_same_round"},
+        {"name": "ambiguous_same_round_total", "header": "ambiguous_same_round rounds, total"}
+      ],
+      "stub_columns": ["cell_id", "configuration_id"],
+      "row_stubs": {"e2": [{"cross": {"cell_id": ["A1", "A2", "A3"],
+                                      "configuration_id": ["oc-claude", "cc-claude"]}}]}
+    }
+  ],
+  "footnotes": [
+    "PE2 per configuration: [P_nsr(A2) - P_nsr(A1)] - [P_placebo(A3) - P_placebo(A1)] from the T3 fit; arm probabilities are standardized posterior medians (SAP §8.1-§8.2); overall = equal-weight average over configurations. The decision is in T3.",
+    "grader_harness_removal_count: lines the grader saw removed by the harness itself, not by a tool call (dictionary §7.11a; decision 0015); descriptive.",
+    "ambiguous_same_round: a harness removal and a tool-call write in the same round (decision 0002 revision 4; runner e2-runner.5). Not yet a column of the dataset contract (datasets.md v0.4); blank until the lead adds it (draft amendment in the TFL-shell task report)."
+  ]
+}

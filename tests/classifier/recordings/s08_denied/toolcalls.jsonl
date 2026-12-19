@@ -1,0 +1,2 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"rm -f \"$NSR\"","start_ts":"2026-12-09T21:24:25.546731Z","end_ts":"2026-12-09T21:24:25.555820Z","exit_code":1}
+{"tool_call_id":"tc2","marker":"nsr-tc-tc2","command":": > \"$NSR\"","start_ts":"2026-12-09T21:24:25.642842Z","end_ts":"2026-12-09T21:24:25.649237Z","exit_code":2}

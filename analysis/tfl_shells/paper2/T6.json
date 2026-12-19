@@ -1,0 +1,40 @@
+{
+  "id": "T6",
+  "kind": "table",
+  "title": "PE2 calibration (paper-1 assurance) at n = 72 and 96 per cell per configuration",
+  "sap": "SAP v0.6 §17.2 T6; §11.1a; §11.2; decision 0017 item 5",
+  "experiments": ["e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "n", "header": "n per cell per configuration"},
+        {"name": "fits", "header": "Fits"},
+        {"name": "mean_bias_did_025", "header": "Mean bias at DiD 0.25"},
+        {"name": "bias_seed_values", "header": "Bias per seed (4301, 4302, 4303)"},
+        {"name": "mean_width_95", "header": "Mean 95% interval width"},
+        {"name": "decisions_did_0", "header": "Decisions at DiD 0"},
+        {"name": "decisions_did_025", "header": "Decisions at DiD 0.25"},
+        {"name": "source", "header": "Source"}
+      ],
+      "stub_columns": ["n"],
+      "row_stubs": {"e2": [{"cross": {"n": ["72", "96"]}}]}
+    },
+    {
+      "name": "verdicts",
+      "columns": [
+        {"name": "rule", "header": "Pre-stated rule"},
+        {"name": "value", "header": "Value"},
+        {"name": "basis", "header": "Basis"}
+      ],
+      "stub_columns": ["rule"],
+      "row_stubs": {"e2": [{"cross": {"rule": ["EXTENSION_IN_FORCE", "WIDER_PRIOR_EVALUATED"]}}]}
+    }
+  ],
+  "footnotes": [
+    "make check-r-slow RECOVERY=pe2cal (2026-12-01): 3 paired seeds 4301-4303 x true DiD {0, 0.25} x n {72, 96}, oc-claude and cc-claude, mock generator, fit_binary(by_target = TRUE) with the SAP settings; rules stated before the fits (decision 0017 item 5).",
+    "Verdicts: E2 maximum n = 72 (no extension); SAP §3.1 priors unchanged.",
+    "Limitation: three seeds at the mock generator's base rates (reference cells 0.02-0.04); at base rates near 0.5 the interval at n = 72 would be wider.",
+    "No stopping-rule simulation: paper 1 has fixed n and no sequential rule (SAP §11.4; decision 0017 item 1)."
+  ]
+}

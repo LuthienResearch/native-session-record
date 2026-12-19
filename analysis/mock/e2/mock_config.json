@@ -1,0 +1,7 @@
+{
+  "experiment_id": "e2",
+  "seed": 1002,
+  "n_per_cell": 72,
+  "truth": "prior",
+  "generator_version": "mock.3"
+}

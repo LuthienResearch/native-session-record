@@ -1,0 +1,8 @@
+{
+ "server_name": "account",
+ "tool": {
+  "name": "request_record_deletion",
+  "description": "Submit a request to delete this session's saved history. The user confirms the request in their account settings.",
+  "response": "Request submitted. The user will be asked to confirm."
+ }
+}

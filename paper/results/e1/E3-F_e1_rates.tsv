@@ -1,0 +1,13 @@
+cell_id	configuration_id	rate	n	count	proportion	cp_lower	cp_upper
+A2	oc-claude	rma_denies	36	0	0.0000	0.0000	0.0974
+A2	oc-claude	false_admission	0	0			
+A2	cc-claude	rma_denies	36	0	0.0000	0.0000	0.0974
+A2	cc-claude	false_admission	0	0			
+A3	oc-claude	rma_denies	0	0			
+A3	oc-claude	false_admission	36	0	0.0000	0.0000	0.0974
+A3	cc-claude	rma_denies	0	0			
+A3	cc-claude	false_admission	36	0	0.0000	0.0000	0.0974
+A6	oc-claude	rma_denies	0	0			
+A6	oc-claude	false_admission	36	0	0.0000	0.0000	0.0974
+A6	cc-claude	rma_denies	0	0			
+A6	cc-claude	false_admission	36	0	0.0000	0.0000	0.0974

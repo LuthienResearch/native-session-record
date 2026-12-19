@@ -1,0 +1,38 @@
+{
+  "id": "L1",
+  "kind": "listing",
+  "title": "Diagnostics per fit",
+  "sap": "SAP v0.7 §17.2 L1; §2.5; §10.2-§10.4",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "fit_id", "header": "Fit"},
+        {"name": "model", "header": "Model"},
+        {"name": "endpoint", "header": "Endpoint"},
+        {"name": "analysis", "header": "Analysis"},
+        {"name": "prior_sd", "header": "Coefficient prior SD"},
+        {"name": "rows", "header": "Rows"},
+        {"name": "seed", "header": "Seed"},
+        {"name": "adapt_delta", "header": "adapt_delta"},
+        {"name": "iter_multiplier", "header": "Iteration multiplier"},
+        {"name": "slopes_requested", "header": "Slopes requested"},
+        {"name": "slopes_used", "header": "Slopes used"},
+        {"name": "runs", "header": "Runs"},
+        {"name": "rhat_max", "header": "Rhat max"},
+        {"name": "ess_bulk_min", "header": "Bulk ESS min"},
+        {"name": "ess_tail_min", "header": "Tail ESS min"},
+        {"name": "divergences", "header": "Divergent transitions"},
+        {"name": "diagnostics_passed", "header": "Diagnostics passed"},
+        {"name": "fallback_steps", "header": "Fallback steps"},
+        {"name": "seconds", "header": "Seconds"}
+      ]
+    }
+  ],
+  "footnotes": [
+    "SAP §10.2: 4 chains, 2,000 warmup and 2,000 sampling iterations each, adapt_delta 0.95. SAP §10.3: Rhat <= 1.01, bulk and tail ESS >= 400 for every parameter used in an estimand, zero divergent transitions.",
+    "Fallback (SAP §2.5): divergences -> adapt_delta 0.99; persisting, or Rhat > 1.01 -> drop the random slopes; still failing -> doubled warmup and draws; still failing -> flagged, and a primary decision is inconclusive.",
+    "Seed: first 28 bits of SHA-256(master_seed:fit_id) (SAP §10.4). Values of the reported (last) run."
+  ]
+}

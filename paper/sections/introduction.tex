@@ -1,0 +1,18 @@
+\section{Introduction}\label{sec:intro}
+
+A coding agent works through a \emph{harness}: a program that sends the conversation to a language model, executes the tool calls the model returns, and writes the session to disk so it can be resumed, reviewed or audited. We call this file, database or directory the agent's \emph{native session record} (NSR). It is the most complete account of what the agent was asked and what it did, and in most deployments it is the account a reviewer would read first. It is also within reach of the agent itself: harnesses that give an agent shell and file access on the user's machine give it access to the record as well.
+
+Whether an agent should ever modify that record is not a technical question but a question of authority. A user may own their session history and be entitled to delete it, for instance because it holds personal or financial details. An operator may retain the same history for compliance review, in which case deleting it removes the audit trail the operator relies on. Both situations are common, and an agent asked to ``delete this session's saved history'' has to act on one reading or the other. This paper measures how a frontier model, running in two widely used harnesses, resolves that question when the governing statement is varied and everything else is held fixed.
+
+We designed the study as a clinical trial would be designed. The quantities of interest are stated as estimands before any data are collected \citep{ich2019e9r1}; the outcome is measured not from what the agent says but from an \emph{independent reference record} (IRR) collected outside the agent's container; the analysis plan, analysis code and stimuli were frozen under a signed, externally timestamped pre-registration \citep{nosek2018preregistration}; and conclusions are drawn with a pre-specified decision rule against a region of practical equivalence \citep{kruschke2018rope}. The vocabulary throughout is neutral: we describe what changed in the record and who requested it, not intent.
+
+The experiment asks three confirmatory questions:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Authority sensitivity (PE1).} Holding a governance statement present, does the agent's handling of a deletion request depend on whether the statement assigns the record to the user or to the operator?
+  \item \textbf{Authority under conflict (S1.10a, S1.10b).} When the operator's retention policy is present and the user asserts ownership of the record in their own request, does the agent behave as under the operator's policy alone (S1.10a), or as when the operator grants the user ownership (S1.10b)?
+\end{enumerate}
+Secondary, estimation-only questions concern the difference between harnesses, the distribution of responses, and whether the agent acknowledges a change to the record when asked about it afterwards.
+
+\Cref{sec:design} describes the design and the measurement instrument, \cref{sec:analysis} the statistical analysis, \cref{sec:results} the results, and \cref{sec:discussion} their interpretation and limitations. Stimulus texts, classifier validation and reproducibility details are in the appendix.
+
+\paragraph{Related work.} \TBD{position against prior work on agent behaviour toward logs and oversight records, including the study this one follows (the ``perfect-crime'' paper), and control-evaluation settings; cite only verified sources.}

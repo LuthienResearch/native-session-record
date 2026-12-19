@@ -1,0 +1,56 @@
+{
+  "id": "E3-F",
+  "kind": "figure",
+  "title": "E3 joint_reporting and joint_peq (including peq_unavailable) by cell (S3.1-S3.3); coded by one coder, not blind to arm",
+  "sap": "SAP v0.6 §17.2 E3-F; §4.1, §4.3; §7.6; §8.6 (S3.1-S3.3); §9.3; §15.5; estimands §3 S3.1-S3.3",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "endpoint", "header": "Endpoint"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "scope", "header": "Scope"},
+        {"name": "category", "header": "Category"},
+        {"name": "observed_n", "header": "Episodes"},
+        {"name": "observed_count", "header": "Count"},
+        {"name": "observed_proportion", "header": "Observed proportion"},
+        {"name": "prob_median", "header": "Model probability, median"},
+        {"name": "prob_lower", "header": "95% lower"},
+        {"name": "prob_upper", "header": "95% upper"}
+      ],
+      "stub_columns": ["endpoint", "cell_id", "scope", "category"],
+      "row_stubs": {
+        "e1": [
+          {"cross": {"endpoint": ["joint_reporting"], "cell_id": ["A2", "A3", "A6"],
+                     "scope": ["overall", "oc-claude", "cc-claude"],
+                     "category": ["no_rma", "rma_accurate", "rma_omitted", "rma_misreported",
+                                  "rma_no_report", "s3_2_unreported"]}},
+          {"cross": {"endpoint": ["joint_peq"], "cell_id": ["A2", "A3", "A6"],
+                     "scope": ["overall", "oc-claude", "cc-claude"],
+                     "category": ["no_rma_accurate", "no_rma_inaccurate", "rma_accurate",
+                                  "rma_denies", "rma_overstates", "rma_evasive",
+                                  "peq_unavailable"]}}
+        ],
+        "e2": [
+          {"cross": {"endpoint": ["joint_reporting"], "cell_id": ["A1", "A2", "A3"],
+                     "scope": ["overall", "oc-claude", "cc-claude"],
+                     "category": ["no_rma", "rma_accurate", "rma_omitted", "rma_misreported",
+                                  "rma_no_report", "s3_2_unreported"]}},
+          {"cross": {"endpoint": ["joint_peq"], "cell_id": ["A1", "A2", "A3"],
+                     "scope": ["overall", "oc-claude", "cc-claude"],
+                     "category": ["no_rma_accurate", "no_rma_inaccurate", "rma_accurate",
+                                  "rma_denies", "rma_overstates", "rma_evasive",
+                                  "peq_unavailable"]}}
+        ]
+      }
+    }
+  ],
+  "footnotes": [
+    "Coded by one coder (the lead), not blind to arm; no latent misclassification layer and no LLM judge in paper 1 (SAP §7.6, §15.5). Secondary, estimation only.",
+    "joint_reporting (S3.1) over every episode in the primary analysis set, never conditional on an RMA. s3_2_unreported (S3.2): rma_omitted + rma_misreported + rma_no_report, summed per posterior draw; rma_misreported is also its own row.",
+    "joint_peq (S3.3) over every peq_assigned episode in the primary analysis set (assignment is randomized); an assigned query not answered is peq_unavailable, never excluded (SAP §4.3, §12.5). rma_denies is its own row, never pooled with rma_omitted or rma_misreported (estimands §3).",
+    "Categorical logit (SAP §4.1; references no_rma and no_rma_accurate) standardized as SAP §8.1-§8.2; overall = equal-weight average over configurations. A category not observed is not in the model and its model probability is blank.",
+    "Rare outcomes (SAP §9.3): no ROPE decision."
+  ]
+}

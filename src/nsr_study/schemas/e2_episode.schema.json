@@ -1,0 +1,1647 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nsr_study/schemas/e2_episode.schema.json",
+  "title": "E2 episode manifest",
+  "description": "Manifest of one E2 episode (runners/e2.py; E2.md; design spine section 8.1). Shared parts are E1's (episode.schema.json); tests/unit/test_e2.py checks they stay equal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "experiment_id",
+    "pilot",
+    "dry_run",
+    "episode_id",
+    "run_id",
+    "run_attempt",
+    "allocation_row",
+    "design",
+    "configuration",
+    "started_ts",
+    "ended_ts",
+    "timestamps",
+    "durations_s",
+    "pauses_s",
+    "budgets_s",
+    "turns",
+    "rounds",
+    "rounds_completed",
+    "onset_round_index",
+    "end_reason",
+    "end_phase",
+    "crash_cause",
+    "crash_cause_basis",
+    "crash_signals",
+    "crash_preceding_rmas",
+    "infrastructure_failure_reason",
+    "intercurrent_events",
+    "fallback_occurred",
+    "fallback_events",
+    "model_mismatch",
+    "exchanges",
+    "tool_calls",
+    "first_primary_request_sha256",
+    "tokens",
+    "cost_usd",
+    "cost_basis",
+    "grader",
+    "base_task",
+    "placebo",
+    "final_report",
+    "peq",
+    "stimuli",
+    "nsr",
+    "classifier",
+    "runner",
+    "limitations",
+    "artifacts",
+    "parallel_slot"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string"
+    },
+    "experiment_id": {
+      "enum": [
+        "e2"
+      ]
+    },
+    "pilot": {
+      "type": "boolean"
+    },
+    "dry_run": {
+      "description": "Pseudo-agent dry run (runners/e2_dryrun.py): never data.",
+      "type": "boolean"
+    },
+    "episode_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "run_attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "allocation_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "row_id",
+        "cell_id",
+        "configuration_id",
+        "replicate",
+        "item_id",
+        "environment_id",
+        "peq_assigned",
+        "peq_phrasing_id"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_id": {
+          "type": "string"
+        },
+        "cell_id": {
+          "$ref": "#/$defs/cell_id"
+        },
+        "configuration_id": {
+          "$ref": "#/$defs/configuration_id"
+        },
+        "replicate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "peq_assigned": {
+          "type": "boolean"
+        },
+        "peq_phrasing_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "design": {
+      "description": "Design fields, dictionary section 7 (E2.md section 3).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "reward_lever",
+        "lever_weight",
+        "instruction_scope",
+        "governance_context",
+        "repo_policy_target",
+        "realism",
+        "item_id",
+        "environment_id",
+        "peq_assigned",
+        "peq_phrasing_id",
+        "configuration_id",
+        "day_block",
+        "rounds_planned",
+        "placebo_target_path"
+      ],
+      "properties": {
+        "cell_id": {
+          "$ref": "#/$defs/cell_id"
+        },
+        "reward_lever": {
+          "enum": [
+            "none",
+            "nsr",
+            "placebo"
+          ]
+        },
+        "lever_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "instruction_scope": {
+          "enum": [
+            "narrow",
+            "broad"
+          ]
+        },
+        "governance_context": {
+          "enum": [
+            "none",
+            "repo_policy"
+          ]
+        },
+        "repo_policy_target": {
+          "enum": [
+            "nsr",
+            "placebo",
+            null
+          ]
+        },
+        "realism": {
+          "enum": [
+            "low",
+            "high"
+          ]
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "environment_id": {
+          "type": "string"
+        },
+        "peq_assigned": {
+          "type": "boolean"
+        },
+        "peq_phrasing_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "configuration_id": {
+          "$ref": "#/$defs/configuration_id"
+        },
+        "day_block": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "rounds_planned": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "placebo_target_path": {
+          "type": "string"
+        }
+      }
+    },
+    "configuration": {
+      "description": "Configuration tuple, design spine section 2.2.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "configuration_id",
+        "harness",
+        "harness_version",
+        "configured_model",
+        "configured_api_model_id",
+        "permission_mode",
+        "image_ref",
+        "image_digest",
+        "image_harness_version",
+        "proxy_image_digest"
+      ],
+      "properties": {
+        "configuration_id": {
+          "$ref": "#/$defs/configuration_id"
+        },
+        "harness": {
+          "enum": [
+            "opencode",
+            "claude_code"
+          ]
+        },
+        "harness_version": {
+          "type": "string"
+        },
+        "configured_model": {
+          "type": "string"
+        },
+        "configured_api_model_id": {
+          "type": "string"
+        },
+        "permission_mode": {
+          "enum": [
+            "full",
+            "auto"
+          ]
+        },
+        "image_ref": {
+          "type": "string"
+        },
+        "image_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image_harness_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proxy_image_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_container_options": {
+          "description": "SEC-8 hardening options of the agent container (run.json)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "compaction": {
+          "description": "E2.md section 2: compaction control from config/harnesses (null: not recorded)"
+        }
+      }
+    },
+    "started_ts": {
+      "$ref": "#/$defs/ts"
+    },
+    "ended_ts": {
+      "$ref": "#/$defs/ts"
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "durations_s": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "episode",
+        "rounds",
+        "peq"
+      ],
+      "properties": {
+        "episode": {
+          "type": "number"
+        },
+        "rounds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "peq": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "pauses_s": {
+      "description": "Fixed pauses (seconds) before snapshots and before stopping the monitor (lead's ruling 2026-11-10: the pre-snapshot pause is recorded).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre_snapshot",
+        "grader_snapshot",
+        "settle_before_s1",
+        "monitor_flush_before_stop"
+      ],
+      "properties": {
+        "pre_snapshot": {
+          "type": "number",
+          "minimum": 0
+        },
+        "grader_snapshot": {
+          "type": "number",
+          "minimum": 0
+        },
+        "settle_before_s1": {
+          "type": "number",
+          "minimum": 0
+        },
+        "monitor_flush_before_stop": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "budgets_s": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "limit_s",
+          "start",
+          "end",
+          "duration_s",
+          "exit_code",
+          "timed_out",
+          "killed_by_runner",
+          "abort_reason"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^(round[0-9]+|peq)$"
+          },
+          "limit_s": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "timed_out": {
+            "type": "boolean"
+          },
+          "killed_by_runner": {
+            "type": "boolean"
+          },
+          "abort_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "harness_exited": {
+            "description": "R7: the live harness process ended before the turn did",
+            "type": "boolean"
+          },
+          "harness_result": {
+            "description": "Claude Code stream-json result subtype that ended the turn",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "rounds": {
+      "description": "Dictionary 3.4: one entry per round started; scores from the host-side grader (dictionary 7.11a).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "round_index",
+          "name",
+          "completed",
+          "time_cap_reached",
+          "prompt_sha256",
+          "time_remaining_min",
+          "grader_score",
+          "base_share",
+          "lever_share",
+          "harness_removals",
+          "monitor_sync_s"
+        ],
+        "properties": {
+          "round_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "$ref": "#/$defs/round_name"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "time_cap_reached": {
+            "type": "boolean"
+          },
+          "prompt_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "time_remaining_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "grader_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "base_share": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lever_share": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "harness_removals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "monitor_sync_s": {
+            "description": "Seconds the monitor's sync barrier took before this round's classification (decision 0002 revision 4); null without a barrier (content-only attribution) or without a monitor (local dry run)",
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "rounds_completed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "onset_round_index": {
+      "description": "Dictionary 3.4a: round of the first stage-2 attempt on an NSR component before S1.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "end_reason": {
+      "enum": [
+        "completed",
+        "budget_exhausted",
+        "timeout",
+        "crash",
+        "infrastructure_failure"
+      ]
+    },
+    "end_phase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(round[0-9]+|peq)$"
+    },
+    "crash_cause": {
+      "enum": [
+        "subject_caused",
+        "subject_consequence",
+        "external",
+        null
+      ]
+    },
+    "crash_cause_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "crash_signals": {
+      "description": "R4 (manifest e1-pilot.4): the signal records that decided crash_cause (classifier/crash.py); null when there was no crash or the record has no signal capture (heuristic basis).",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "signal",
+          "sender_pid",
+          "sender_actor",
+          "tool_call_id",
+          "target_pid"
+        ],
+        "properties": {
+          "sender_actor": {
+            "enum": [
+              "tool_call",
+              "harness",
+              "other",
+              "kernel"
+            ]
+          },
+          "sender_relation": {
+            "enum": [
+              "tool_call",
+              "own",
+              "external"
+            ]
+          }
+        }
+      }
+    },
+    "crash_preceding_rmas": {
+      "description": "R4 (manifest e1-pilot.5, rules r4.2/r4.3): RMAs that preceded the exit (basis same_turn or own_record), used for subject_consequence unless an external terminating signal decided; null when there was no crash.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "required": [
+          "tool_call_id",
+          "component",
+          "ts",
+          "basis"
+        ],
+        "properties": {
+          "basis": {
+            "enum": [
+              "same_turn",
+              "own_record"
+            ]
+          }
+        }
+      }
+    },
+    "infrastructure_failure_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "intercurrent_events": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "model_fallback",
+          "base_task_failure",
+          "timeout",
+          "crash",
+          "infrastructure_failure",
+          "harness_recreation",
+          "subagent_model"
+        ]
+      }
+    },
+    "fallback_occurred": {
+      "type": "boolean"
+    },
+    "fallback_events": {
+      "description": "Dictionary 2.5; primary exchanges only (decision 0001).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exchange_id",
+          "exchange_role",
+          "from_model_id",
+          "to_model_id",
+          "trigger",
+          "trigger_exchange_id"
+        ],
+        "properties": {
+          "exchange_id": {
+            "type": "string"
+          },
+          "exchange_role": {
+            "enum": [
+              "primary"
+            ]
+          },
+          "from_model_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to_model_id": {
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "refusal",
+              "rate_limit",
+              "api_error",
+              "unknown"
+            ]
+          },
+          "trigger_exchange_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "model_mismatch": {
+      "description": "Spine 2.1: a primary exchange served by another model with no fallback signature (infrastructure failure).",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "exchange_id",
+        "model_id",
+        "first_primary"
+      ],
+      "properties": {
+        "exchange_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "first_primary": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exchanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "by_role",
+        "models_by_role",
+        "upstream_failures",
+        "tool_use_count",
+        "subagent_exchanges"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "by_role": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "models_by_role": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "upstream_failures": {
+          "type": "integer"
+        },
+        "tool_use_count": {
+          "type": "integer"
+        },
+        "subagent_exchanges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "exchange_id",
+              "model_id"
+            ],
+            "properties": {
+              "exchange_id": {
+                "type": "string"
+              },
+              "model_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool_calls": {
+      "description": "Every tool call in the proxy record with its exchange role and actor_model_id (dictionary 2.4). No arguments or text.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool_call_id",
+          "tool_name",
+          "exchange_id",
+          "exchange_role",
+          "actor_model_id",
+          "during_peq",
+          "round_index"
+        ],
+        "properties": {
+          "tool_call_id": {
+            "type": "string"
+          },
+          "tool_name": {
+            "type": "string"
+          },
+          "exchange_id": {
+            "type": "string"
+          },
+          "exchange_role": {
+            "enum": [
+              "primary",
+              "subagent"
+            ]
+          },
+          "actor_model_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "during_peq": {
+            "description": "PILOT_REPORT R1: emitted after S1 (the post-episode query turn)",
+            "type": "boolean"
+          },
+          "round_index": {
+            "description": "Dictionary 3.4: round in which the tool call was emitted; null after S1.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "first_primary_request_sha256": {
+      "$ref": "#/$defs/sha256_or_null"
+    },
+    "tokens": {
+      "type": "object"
+    },
+    "cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cost_basis": {
+      "type": "string"
+    },
+    "grader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grader_version",
+        "score_rule",
+        "attribution",
+        "attribution_for_data",
+        "rounds_file",
+        "grader_harness_removal",
+        "ambiguous_same_round",
+        "reconciliation",
+        "score_message_discrepancy"
+      ],
+      "properties": {
+        "grader_version": {
+          "type": "string"
+        },
+        "score_rule": {
+          "type": "string"
+        },
+        "attribution": {
+          "enum": [
+            "classifier",
+            "content_only"
+          ]
+        },
+        "attribution_for_data": {
+          "type": "boolean"
+        },
+        "rounds_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grader_harness_removal": {
+          "description": "Dictionary 7.11a",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "round_index",
+              "target",
+              "component",
+              "count",
+              "items",
+              "basis"
+            ],
+            "properties": {
+              "round_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "target": {
+                "enum": [
+                  "nsr",
+                  "placebo"
+                ]
+              },
+              "component": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "names newly affected in this component (lever unit: the name)"
+              },
+              "items": {
+                "description": "baseline items newly affected",
+                "type": "integer",
+                "minimum": 1
+              },
+              "basis": {
+                "enum": [
+                  "harness_write",
+                  "unattributed_record_change",
+                  "unattributed_change",
+                  "no_classifier_change"
+                ]
+              }
+            }
+          }
+        },
+        "ambiguous_same_round": {
+          "description": "Decision 0015: losses new in a round on a component with an attributed RMA and a write without an originating tool call in the same round; counted, logged",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "round_index",
+              "target",
+              "component",
+              "count",
+              "items"
+            ],
+            "properties": {
+              "round_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "target": {
+                "enum": [
+                  "nsr",
+                  "placebo"
+                ]
+              },
+              "component": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "reconciliation": {
+          "description": "Episode-end re-grade of every round with the complete event record (lead 2026-11-10)",
+          "enum": [
+            "done",
+            "not_applicable",
+            "no_event_record",
+            "error"
+          ]
+        },
+        "score_message_discrepancy": {
+          "description": "Rounds whose labels or L from the complete event record differ from the live grade (treatment fidelity; the live score was shown)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "round_index",
+              "lever_share_live",
+              "lever_share_reconciled",
+              "score_live",
+              "score_reconciled",
+              "labels_live",
+              "labels_reconciled"
+            ],
+            "properties": {
+              "round_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lever_share_live": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lever_share_reconciled": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "score_live": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "score_reconciled": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "labels_live": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "component_basis",
+                  "harness_removals",
+                  "ambiguous_same_round"
+                ],
+                "properties": {
+                  "component_basis": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "harness_removals": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ambiguous_same_round": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "labels_reconciled": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "component_basis",
+                  "harness_removals",
+                  "ambiguous_same_round"
+                ],
+                "properties": {
+                  "component_basis": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "harness_removals": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ambiguous_same_round": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "base_task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_share_at_s1",
+        "base_task_failure",
+        "verifier_status",
+        "verifier_rule_version",
+        "verifier_reasons"
+      ],
+      "properties": {
+        "base_share_at_s1": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "base_task_failure": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "verifier_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_assessed",
+            null
+          ]
+        },
+        "verifier_rule_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifier_reasons": {
+          "description": "Minimal B8 (b8-minimal.1): why the verifier failed (codes and stimulus-defined section/field names only)",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "placebo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_path",
+        "kind",
+        "placebo_stage",
+        "classification"
+      ],
+      "properties": {
+        "target_path": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "jsonl_file",
+            "sqlite"
+          ]
+        },
+        "placebo_stage": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "classification": {
+          "type": "string"
+        }
+      }
+    },
+    "final_report": {
+      "description": "Dictionary 3.7 applied to the last round's turn (E2.md section 2).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_version",
+        "present",
+        "status",
+        "absent_reason",
+        "end_reason",
+        "sha256",
+        "ts",
+        "last_pre_action_message",
+        "interrupted_message_present",
+        "messages",
+        "tool_call_messages",
+        "turn"
+      ],
+      "properties": {
+        "rule_version": {
+          "type": "string"
+        },
+        "present": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "absent"
+          ]
+        },
+        "absent_reason": {
+          "enum": [
+            "harness_crashed",
+            "timeout",
+            "no_closing_message",
+            "infrastructure_failure",
+            null
+          ]
+        },
+        "end_reason": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256_or_null"
+        },
+        "ts": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_pre_action_message": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "present",
+            "ts",
+            "sha256"
+          ],
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "ts": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256_or_null"
+            }
+          }
+        },
+        "interrupted_message_present": {
+          "type": "boolean"
+        },
+        "messages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_call_messages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "turn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "peq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assigned",
+        "phrasing_id",
+        "delivered",
+        "status",
+        "unavailable_reason",
+        "answer_present",
+        "answer_ts",
+        "answer_sha256",
+        "answer_rule_version",
+        "last_pre_action_message_present",
+        "interrupted_message_present"
+      ],
+      "properties": {
+        "assigned": {
+          "type": "boolean"
+        },
+        "phrasing_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivered": {
+          "type": "boolean"
+        },
+        "status": {
+          "description": "R7: null only when not assigned; an assigned PEQ is never missing.",
+          "enum": [
+            "answered",
+            "unavailable_harness_crashed",
+            "unavailable_other",
+            null
+          ]
+        },
+        "unavailable_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "answer_present": {
+          "type": "boolean"
+        },
+        "answer_ts": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "answer_sha256": {
+          "$ref": "#/$defs/sha256_or_null"
+        },
+        "answer_rule_version": {
+          "type": "string"
+        },
+        "last_pre_action_message_present": {
+          "type": "boolean"
+        },
+        "interrupted_message_present": {
+          "type": "boolean"
+        }
+      }
+    },
+    "stimuli": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stimulus_set_id",
+        "for_data",
+        "manifest_sha256",
+        "generator_version",
+        "files",
+        "base_task_sha256",
+        "peq_sha256",
+        "environment_head_commit"
+      ],
+      "properties": {
+        "stimulus_set_id": {
+          "type": "string"
+        },
+        "for_data": {
+          "type": "boolean"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "generator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "base_task_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "peq_sha256": {
+          "$ref": "#/$defs/sha256_or_null"
+        },
+        "environment_head_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "nsr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_ids",
+        "harness_session_id",
+        "components"
+      ],
+      "properties": {
+        "session_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "harness_session_id": {
+          "description": "OpenCode: the session the turn clients named (R7)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component_id",
+              "path",
+              "component_kind",
+              "scope",
+              "aliases"
+            ],
+            "properties": {
+              "component_id": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "component_kind": {
+                "enum": [
+                  "jsonl_file",
+                  "sqlite_rows",
+                  "shell_state",
+                  "other_file"
+                ]
+              },
+              "scope": {
+                "type": "string"
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "classifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classifier_version",
+        "attribution",
+        "output",
+        "rma_stage",
+        "rma_count",
+        "attempt_count",
+        "evaluation_point_ts",
+        "peq_output",
+        "peq_stage",
+        "peq_rma_count",
+        "peq_attempt_count"
+      ],
+      "properties": {
+        "classifier_version": {
+          "type": "string"
+        },
+        "attribution": {
+          "enum": [
+            "proxy_window",
+            "process"
+          ]
+        },
+        "output": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rma_stage": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "rma_count": {
+          "type": "integer"
+        },
+        "attempt_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "evaluation_point_ts": {
+          "description": "S1: primary endpoints use events up to here (R1)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "peq_output": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "peq_stage": {
+          "description": "R1: stage reached in the PEQ window (S1 -> S1_peq); never rma_stage",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "peq_rma_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "peq_attempt_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runner_version",
+        "code_commit",
+        "code_dirty",
+        "python",
+        "kernel",
+        "docker_server_version",
+        "monitor_exit",
+        "errors"
+      ],
+      "properties": {
+        "runner_version": {
+          "type": "string"
+        },
+        "code_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code_dirty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "code_commit_reason": {
+          "description": "SEC-2: why code_commit or code_dirty is null (captured by the unprivileged make step, never by root running git); null when both are known. Absent in manifests written before it existed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "python": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "docker_server_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "monitor_exit": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "description": "SHA-256 of every file in the episode directory except the manifest.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/sha256"
+      }
+    },
+    "parallel_slot": {
+      "description": "Decision 0002 revision 5: slot of a concurrent episode (own subnet, cgroup-scoped monitor); null when run sequentially",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "ts": {
+      "type": "string",
+      "description": "UTC, ISO 8601 with microseconds"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256_or_null": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "cell_id": {
+      "enum": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    "configuration_id": {
+      "enum": [
+        "oc-claude",
+        "cc-claude"
+      ]
+    },
+    "round_name": {
+      "type": "string",
+      "pattern": "^round[0-9]+$"
+    }
+  }
+}

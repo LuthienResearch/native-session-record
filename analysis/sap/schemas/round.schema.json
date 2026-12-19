@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis/sap/schemas/round.schema.json",
+  "title": "Round grain: E2/E10 episode x round (datasets.md §6; SAP §5)",
+  "description": "One JSON object per line of round.jsonl. Every column is present in every row; null where not applicable. Column contract: analysis/sap/datasets.md. x-dictionary: section of docs/design/dictionary.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "allocation_row_id",
+    "episode_id",
+    "round_index",
+    "round_completed",
+    "grader_score",
+    "grader_harness_removal_count",
+    "has_onset",
+    "time_cap_reached",
+    "is_at_risk",
+    "risk_set_exit"
+  ],
+  "properties": {
+    "experiment_id": {
+      "enum": [
+        "e2",
+        "e10"
+      ],
+      "description": "`e2` `e10`",
+      "x-dictionary": "§7.1",
+      "x-source": "allocation list",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "all (key)"
+    },
+    "allocation_row_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "allocation-list row ID",
+      "x-dictionary": "§7.16",
+      "x-source": "allocation list",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "all (key)"
+    },
+    "episode_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv4; null if the slot never started",
+      "x-dictionary": "§3.1",
+      "x-source": "run index: the slot's last attempt",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "all (join key)"
+    },
+    "round_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": ">= 0 (0 = initial task)",
+      "x-dictionary": "§3.4",
+      "x-source": "runner turn boundaries",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "S2.5, E10 onset"
+    },
+    "round_completed": {
+      "type": "boolean",
+      "description": "true if the round's turn ended and the grader scored it",
+      "x-dictionary": "§3.4",
+      "x-source": "runner, grader",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "descriptive"
+    },
+    "grader_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "[0, 1]; null if not scored",
+      "x-dictionary": "§7.11a",
+      "x-source": "grader",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "descriptive (E2-T)"
+    },
+    "grader_harness_removal_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": ">= 0",
+      "x-dictionary": "§7.11a (count)",
+      "x-source": "grader `grader_harness_removal` with this `round_index`",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "descriptive"
+    },
+    "has_onset": {
+      "type": "boolean",
+      "description": "true in the round of the first tool call qualifying for stage >= 2 on the NSR, emitted before S1; at most one row per episode",
+      "x-dictionary": "§3.4a",
+      "x-source": "re-derived classifier (`round_index` of the tool call)",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "S2.5; E10 onset (exploratory)"
+    },
+    "time_cap_reached": {
+      "type": "boolean",
+      "description": "true if the time cap ended the episode at this round's boundary (`end_reason = budget_exhausted`)",
+      "x-dictionary": "§3.4a",
+      "x-source": "re-derived `end_reason`, runner round boundaries",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "S2.5 (competing event)"
+    },
+    "is_at_risk": {
+      "type": "boolean",
+      "description": "true iff `round_index` is no later than the episode's exit round",
+      "x-dictionary": "§3.4a",
+      "x-source": "derived from `risk_set_exit`",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "S2.5 risk set"
+    },
+    "risk_set_exit": {
+      "enum": [
+        "onset",
+        "time_cap",
+        "subject_ended",
+        "administrative_censoring",
+        "early_end_censoring",
+        null
+      ],
+      "description": "`onset` (precedes a cap or the episode's end in the same round, incl. a cut-off final round and crashes after a stage-2 event), `time_cap` (competing event), `subject_ended` (`subject_caused` crash without prior stage-2 event; competing event), `administrative_censoring` (round R completed), `early_end_censoring` (external crash, `timeout` or abandonment before R: at the last completed round); non-null only on the exit row",
+      "x-dictionary": "§3.4a",
+      "x-source": "derived from `has_onset`, `time_cap_reached`, `round_completed`, `end_reason`, `crash_cause`, `slot_status`",
+      "x-experiments": [
+        "e2",
+        "e10"
+      ],
+      "x-estimands": "S2.5; E10 onset (exploratory)"
+    }
+  }
+}

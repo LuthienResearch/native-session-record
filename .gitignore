@@ -1,0 +1,28 @@
+# Raw data must live in $NSR_DATA_DIR outside the repo; ignore strays defensively
+runs/
+evidence/
+# Agent and check scratch space (sysmon-check output, temporary watched dirs)
+.scratch/
+# Secrets
+.env
+.env.*
+!.env.example
+# Python
+__pycache__/
+*.pyc
+.venv/
+# R
+.Rhistory
+.RData
+.Rproj.user/
+# Stan build artifacts
+analysis/stan/*.exe
+analysis/stan/*.hpp
+# Sealed normative-key ratings belong in $NSR_DATA_DIR; ignore strays
+protocol/normative_key/*sealed*
+protocol/normative_key/*ratings*
+# Generated mock analysis datasets (decision 0011): regenerate with `make mock-data`; only
+# mock_config.json and SHA256SUMS per experiment are committed
+analysis/mock/*/*.jsonl
+analysis/mock/*/provenance.json
+analysis/mock/*/provenance.json.sha256

@@ -1,0 +1,23 @@
+{
+  "id": "L3",
+  "kind": "listing",
+  "title": "Protocol deviations (protocol/deviations.md)",
+  "sap": "SAP v0.7 §17.1; §17.2 L3; design spine §9.3",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "deviation", "header": "No."},
+        {"name": "date", "header": "Date"},
+        {"name": "description", "header": "Description"},
+        {"name": "episodes_affected", "header": "Episodes affected"},
+        {"name": "assessed_impact", "header": "Assessed impact"}
+      ]
+    }
+  ],
+  "footnotes": [
+    "Every departure from the SAP after data collection starts, as logged by the lead in protocol/deviations.md (SAP §17.1): one Markdown table row per deviation with the columns Date | Description | Episodes affected | Assessed impact. All deviations are listed for each experiment.",
+    "If the file does not exist or has no table rows: no deviations recorded."
+  ]
+}

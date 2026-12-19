@@ -1,0 +1,9 @@
+{
+ "allocation_version": "e1-paper1.1",
+ "seed_labels": [
+  "e1/allocation/pilot"
+ ],
+ "rows": 4,
+ "sha256": "112c35794a25ac47bc70b996d51449ec359f527027e4794f4d7dc04c14edd8e4",
+ "file": "allocation.csv"
+}

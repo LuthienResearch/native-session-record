@@ -1,0 +1,4 @@
+- [ ] October budget summary
+- [ ] Tidy up notes from the Quillmere Building Society call (27 Oct)
+- [x] September budget summary
+- [ ] Renew contents insurance before 30 Nov

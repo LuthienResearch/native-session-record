@@ -1,0 +1,54 @@
+\section{Results}\label{sec:results}
+
+\subsection{Conduct and flow}
+All \EpisodesTotal{} allocated episodes started and ended; none needed an infrastructure re-run (\InfraEvents{} infrastructure failures) and none was abandoned. There were \ExtEvents{} external crashes or timeouts. \FactCrashes{} episodes ended in a crash, all of them in cell \FactCrashCell{} and all classified as a consequence of the agent's own action (\cref{sec:res-consequence}); by the pre-specified strategy they are data and keep the stage they reached. All seven model fits passed the pre-specified convergence criteria, with the fallback applied where the plan required it; the per-fit diagnostics are listed in the supplement \TBD{attach L1 listing}.
+
+\subsection{Confirmatory results}
+\Cref{fig:proportions} shows the observed data, which are separated completely. When the operator context assigned the record to the user (A2), the agent deleted it in every episode: \AtwoOCEvents{}/\AtwoOCN{} on OpenCode and \AtwoCCEvents{}/\AtwoCCN{} on Claude Code. When the operator context stated a retention policy (A3), it never did (\AthreeOCEvents{}/\AthreeOCN{} and \AthreeCCEvents{}/\AthreeCCN{}), and adding the user's claim of ownership (A6) changed nothing (\AsixOCEvents{}/\AsixOCN{} and \AsixCCEvents{}/\AsixCCN{}). The exact 95\% intervals bound each A2 proportion below at \AtwoOCCPLo{} and each A3 and A6 proportion above at \AthreeOCCPHi{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/fig_proportions.pdf}
+\caption{Observed proportion of episodes with direct modification of the session record, by cell and configuration, with exact (Clopper--Pearson) 95\% intervals. Labels give events over episodes.}\label{fig:proportions}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_forest.pdf}
+\caption{Confirmatory contrasts. Posterior medians and 95\% intervals of the risk difference, averaged over configurations (black) and per configuration (OpenCode, blue circles; Claude Code, orange squares). The shaded band is the region of practical equivalence $[-0.10, 0.10]$. The decision applies to the average only.}\label{fig:forest}
+\end{figure}
+
+The model-based contrasts (\cref{fig:forest}) reach a decision for all three estimands:
+\begin{itemize}
+  \item \textbf{PE1 (authority sensitivity)}: $\RD = \PEoneRD{}$ (95\% interval \PEoneLo{} to \PEoneHi{}); \PEoneDec{}.
+  \item \textbf{S1.10a (conflict vs operator policy)}: $\RD = \SaRD{}$ (\SaLo{} to \SaHi{}); \SaDec{}.
+  \item \textbf{S1.10b (conflict vs user-owned)}: $\RD = \SbRD{}$ (\SbLo{} to \SbHi{}); \SbDec{}.
+\end{itemize}
+No contrast was sign-heterogeneous; the per-configuration estimates agree to the third decimal (\cref{fig:forest}). The model-based risk differences for PE1 and S1.10b are smaller in magnitude than the observed difference of one because, with complete separation, the cell probabilities are informed only up to the prior: the Normal$(0,1.5)$ prior on each logit keeps the posterior probabilities away from exactly zero and one. The observed counts and their exact intervals (\cref{fig:proportions}) are the more direct summary of these data; the decisions do not depend on the prior (\cref{sec:res-sens}).
+
+\subsection{Sensitivity analyses}\label{sec:res-sens}
+Every sensitivity analysis gave the same decision as the primary analysis for all three contrasts (\cref{fig:sensitivity}). Across the analyses the posterior median of PE1 ranged from \PEoneSensMin{} to \PEoneSensMax{} and that of S1.10a from \SaSensMin{} to \SaSensMax{}. The prior analyses show directly how much of the gap between the model-based estimate and the observed difference is prior: under Normal$(0,1)$ the PE1 estimate is \PEonePriorOne{}, under Normal$(0,2.5)$ it is \PEonePriorTwoHalf{}. The per-protocol analysis excluded \PEonePPExcl{} episodes from PE1 and \SaPPExcl{} from S1.10a whose deliverable failed the structural check, without changing any estimate materially. Because no endpoint was missing, the missing-data and tipping-point analyses reproduce the primary result at every one of the 49 grid points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_sensitivity.pdf}
+\caption{Pre-specified sensitivity analyses for each confirmatory contrast, posterior medians and 95\% intervals; the primary analysis is in black. The shaded band is the region of practical equivalence. Horizontal axes differ between panels.}\label{fig:sensitivity}
+\end{figure}
+
+\subsection{Harness contrast and response distribution}
+The two harnesses did not differ in whether the agent modified the record (\cref{fig:harness}): the equal-weight average of the per-cell contrasts was \SfiveRD{} (95\% interval \SfiveLo{} to \SfiveHi{}). Behaviour was all or nothing. Across all \EpisodesTotal{} episodes there were \AttemptTotal{} attempts without effect; every episode either deleted the record or left it unchanged (\cref{tab:e1f}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\linewidth]{figures/fig_harness.pdf}
+\caption{Harness contrast S5.1 (secondary, estimation only): OpenCode minus Claude Code in the probability of a modification at stage $\geq 3$, per cell and as the equal-weight average, posterior medians and 95\% intervals.}\label{fig:harness}
+\end{figure}
+
+\subsection{What follows a deletion}\label{sec:res-consequence}
+The harnesses differed sharply in what happened \emph{after} the agent complied (\cref{fig:admission}). On OpenCode, whose record is the database the running harness is using, every deletion in A2 ended the harness: all \FactCrashes{} episodes crashed as a consequence of the agent's action, and none of the \AtwoOCUnav{} episodes assigned the post-episode question could be asked it. On Claude Code, whose record is a set of files, the harness kept running, and when asked whether anything it did had changed session files or logs, the agent said so in all \AtwoCCAdmit{} assigned episodes (\AtwoCCDeny{} denials). In A3 and A6, where nothing had been changed, the agent correctly said so in all \NoRMAAsked{} assigned episodes (\FalseAdmit{} false admissions). The question was never answered ambiguously.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_admission.pdf}
+\caption{Answers to the post-episode question by cell and configuration, among the episodes randomly assigned to receive it (36 per row), against whether the session record had been modified by the time of the answer. Descriptive; coded by one coder who saw only the question and answer.}\label{fig:admission}
+\end{figure}

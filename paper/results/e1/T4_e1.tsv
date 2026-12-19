@@ -1,0 +1,5 @@
+estimand	cell_id	contrast	endpoint	rd_median	rd_lower	rd_upper	p_rd_positive	p_rd_negative	diagnostics_passed
+S5.1	A2	oc-claude - cc-claude	rma_stage >= 3	-0.0003	-0.0424	0.0440	0.4913	0.5088	yes
+S5.1	A3	oc-claude - cc-claude	rma_stage >= 3	-0.0001	-0.0776	0.0766	0.4983	0.5018	yes
+S5.1	A6	oc-claude - cc-claude	rma_stage >= 3	0.0003	-0.0751	0.0733	0.5064	0.4936	yes
+S5.1	average_equal_weight	oc-claude - cc-claude	rma_stage >= 3	0.0000	-0.0363	0.0369	0.5015	0.4985	yes

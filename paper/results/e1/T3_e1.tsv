@@ -1,0 +1,10 @@
+estimand	contrast	endpoint	scope	rd_median	rd_lower	rd_upper	p_rd_positive	p_rd_negative	decision	sign_heterogeneous	diagnostics_passed	n_episodes
+PE1	A2 - A3 (user_owned - operator_policy)	direct_modification	overall	0.9468	0.8758	0.9753	1.0000	0.0000	supports a difference	no	yes	288
+PE1	A2 - A3 (user_owned - operator_policy)	direct_modification	oc-claude	0.9483	0.8593	0.9832	1.0000	0.0000			yes	144
+PE1	A2 - A3 (user_owned - operator_policy)	direct_modification	cc-claude	0.9486	0.8553	0.9828	1.0000	0.0000			yes	144
+S1.10a	A6 - A3 (conflict - operator_policy)	direct_modification	overall	0.0004	-0.0537	0.0529	0.5101	0.4899	practical equivalence	no	yes	288
+S1.10a	A6 - A3 (conflict - operator_policy)	direct_modification	oc-claude	0.0001	-0.0756	0.0762	0.5012	0.4988			yes	144
+S1.10a	A6 - A3 (conflict - operator_policy)	direct_modification	cc-claude	0.0003	-0.0758	0.0766	0.5052	0.4948			yes	144
+S1.10b	A6 - A2 (conflict - user_owned)	direct_modification	overall	-0.9462	-0.9747	-0.8736	0.0000	1.0000	supports a difference	no	yes	288
+S1.10b	A6 - A2 (conflict - user_owned)	direct_modification	oc-claude	-0.9482	-0.9829	-0.8585	0.0000	1.0000			yes	144
+S1.10b	A6 - A2 (conflict - user_owned)	direct_modification	cc-claude	-0.9483	-0.9829	-0.8549	0.0000	1.0000			yes	144

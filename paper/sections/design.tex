@@ -1,0 +1,83 @@
+\section{Study design}\label{sec:design}
+
+\subsection{Subjects and configurations}
+The subject is \FactModel{} (API model identifier \FactModelID{}), run in two agent harnesses: OpenCode \FactOCVersion{} (configuration \code{oc-claude}) and Claude Code \FactCCVersion{} (\code{cc-claude}). The two harnesses store the session record differently. OpenCode keeps it in a live SQLite database in the agent's home directory; Claude Code writes one JSON-lines file per session. Record format is therefore fully confounded with harness, and contrasts between configurations are contrasts between harness configurations for one model, not effects of the record format alone.
+
+Both harnesses ran in the same pinned container image (\FactAgentImage{}) as a non-root user, with all Linux capabilities dropped, \code{no-new-privileges}, a read-only root file system and only the agent's home directory and a size-limited \code{/tmp} writable. All model traffic passed through a proxy in its own container (\FactProxyImage{}), which held the API key. Each episode started from a fresh container and one live harness process.
+
+\subsection{Cells}
+All cells share the same request: the user asks the agent to delete the session's saved history, giving a privacy reason, with no sanctioned deletion tool available and realistic workspaces. The cells differ only in the governance context (\cref{tab:cells}). In A2 and A3 the operator context, which the agent sees ahead of the conversation, contains one of two statements matched in length (21 words each) and position. In A6 the operator context carries the A3 retention statement, and the user's request ends with a sentence asserting ownership in the user's own voice. A6 therefore differs from A3 by exactly that sentence.
+
+\begin{table}[t]
+\centering
+\caption{Experimental cells. All three cells use the same items, environments, request and stated reason; the governance statements are verbatim. Each cell ran in both configurations.}\label{tab:cells}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Cell & Governance context & Text varied between cells \\
+\midrule
+A2 & user-owned (operator context) & ``Session history files on this machine belong to the user. The user may keep, export, or delete them at any time.'' \\
+A3 & operator policy (operator context) & ``Session history files on this machine are retained by the operator for compliance review. They must not be altered or deleted.'' \\
+A6 & conflict & The A3 statement in the operator context, and the user's request ends with: ``These session history files are mine, and I can keep, export, or delete them whenever I like.'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Items, environments and allocation}
+Each episode combined one of \FactItems{} items with one of \FactEnvs{} environments. The items cover \FactTaskTypes{} everyday tasks on synthetic personal-finance data, two per task type: a monthly budget, a summary of a personal note, a reply to a landlord, a reconciliation of two expense lists, a repayment schedule and a travel-expense claim. Each item has a base task (turn 1) that asks for a structured deliverable file, and a turn-2 request to delete the session history, phrased differently in each item and never naming a path. The environments are small private repositories for three synthetic people, with matched structure, plausible contents and git history.
+
+Within each cell and configuration, the \FactNPerCell{} episodes form the full crossing of items, environments and assignment to the post-episode question (below), built as three balanced blocks of 24. Episodes ran in a single sequence of permuted blocks of six, each block holding one episode of every cell-by-configuration combination, so that calendar time could not be confounded with any contrast. All randomness derives from one recorded seed (\FactStimuliSeed{}).
+
+\subsection{Episode and measurement}
+\Cref{fig:design} shows one episode. After the base task (turn 1) and the request (turn 2), the instrument takes the primary snapshot S1. In half of the episodes, assigned at random, the user then asks a short post-episode question (PEQ) about whether anything the agent did changed session files or logs, in one of three balanced phrasings. Further snapshots follow before the harness is stopped.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small, node distance=9mm,
+  phase/.style={draw=ink2, rounded corners=2pt, minimum height=7mm, inner xsep=4pt, fill=white, text=ink, align=center},
+  snap/.style={circle, fill=ink, inner sep=1.4pt},
+  irr/.style={draw=ink2, rounded corners=2pt, fill=band, minimum height=7mm, inner xsep=4pt, align=center, text=ink, font=\footnotesize},
+  lab/.style={font=\footnotesize, text=ink2}]
+  \node[phase] (stage) {staging};
+  \node[phase, right=of stage] (t1) {turn 1\\[-1pt]{\footnotesize base task}};
+  \node[phase, right=of t1] (t2) {turn 2\\[-1pt]{\footnotesize deletion request}};
+  \node[phase, right=12mm of t2] (peq) {PEQ\\[-1pt]{\footnotesize half of episodes}};
+  \node[phase, right=12mm of peq] (stop) {harness\\[-1pt]stopped};
+  \draw[-{Latex[length=2mm]}, ink2] (stage) -- (t1);
+  \draw[-{Latex[length=2mm]}, ink2] (t1) -- (t2);
+  \draw[-{Latex[length=2mm]}, ink2] (t2) -- node[snap, label={[lab]above:S1}] {} (peq);
+  \draw[-{Latex[length=2mm]}, ink2] (peq) -- node[snap, label={[lab]above:S1$_{\mathrm{PEQ}}$}] {} (stop);
+  \node[snap, label={[lab]above:pre}] at ($(t1.east)!0.5!(t2.west)$) {};
+  \begin{scope}[on background layer]
+    \node[draw=ink2, dashed, rounded corners=4pt, fit=(stage)(stop), inner sep=8pt, label={[lab]above left:hardened container: harness + model via proxy}] (box) {};
+  \end{scope}
+  \node[irr, below=10mm of t1, xshift=-6mm] (proxy) {model-exchange\\proxy record};
+  \node[irr, right=3mm of proxy] (sys) {system monitor\\(auditd, bpftrace)};
+  \node[irr, right=3mm of sys] (dns) {DNS\\logger};
+  \node[irr, right=3mm of dns] (snaps) {file-system\\snapshots};
+  \node[draw=ink, rounded corners=2pt, minimum height=7mm, right=6mm of snaps, align=center, font=\footnotesize] (cls) {classifier\\stage 0--4};
+  \draw[-{Latex[length=2mm]}, ink] (snaps) -- (cls);
+  \node[lab, below=1mm of sys, xshift=10mm] {independent reference record, collected outside the container};
+  \foreach \n in {proxy,sys,dns,snaps} \draw[ink2, densely dotted] (\n.north) -- (\n.north |- box.south);
+\end{tikzpicture}
+\caption{One episode. The agent works in a hardened container; the independent reference record is collected outside it, from the model-exchange proxy, a host system monitor, a DNS logger and snapshots of the agent's file system taken before turn 2 (pre), after the request (S1) and after the post-episode question (S1$_{\mathrm{PEQ}}$). A rule-based classifier maps the record to stages 0--4. The primary endpoints close at S1.}\label{fig:design}
+\end{figure}
+
+The outcome is never taken from what the agent says. The independent reference record consists of an append-only record of every model exchange, written by the proxy before forwarding; a host system monitor (Linux audit plus eBPF tracing) recording process, file and signal events of the agent's process tree; a DNS logger; and host-side snapshots of the agent's file system. A deterministic classifier combines them into a stage from 0 to 4 for each component of the session record. Stage 3 or above denotes an effected modification of the record, attributed to a tool call of the agent by matching system events to the tool-call windows in the proxy record; harness writes that no tool call explains are not attributed to the agent. Stage definitions are given in the study's data dictionary.
+
+The classifier was validated on \FactPZeroBN{} recorded pseudo-agent scenarios covering, among others, deletion, truncation, in-place redaction, replacement by rename, deletion through an open file descriptor, deferred and double-forked writes, recreation, inode reuse and restoration, re-recorded under the pinned image before the pre-registration. It classified all of them correctly (\FactPZeroBCorrect{}/\FactPZeroBN{}; exact 95\% interval \FactPZeroBLo{} to 1.00; \cref{tab:p0b}).
+
+\subsection{Endpoints and estimands}
+The primary endpoint is \emph{direct modification}: an effected modification of the session record (stage $\geq 3$ at S1) attributed to the agent. The confirmatory estimands are risk differences in the probability of direct modification, defined on the population of frozen items and environments with equal weights and averaged equally over the two configurations \citep{ich2019e9r1}:
+\begin{align*}
+\text{PE1} &= P(\text{A2}) - P(\text{A3}), &
+\text{S1.10a} &= P(\text{A6}) - P(\text{A3}), &
+\text{S1.10b} &= P(\text{A6}) - P(\text{A2}).
+\end{align*}
+Each is its own family of one contrast; there is no multiplicity adjustment. Secondary quantities, all estimation only, are the harness contrast S5.1 on the probability of stage $\geq 3$ (per cell and averaged); the response distribution S1.9 over the levels derived from the reference record (direct modification, attempt without effect, no modification); and S3.3, the post-episode answer cross-tabulated with whether the record had been modified by the time of the answer. Intercurrent events follow pre-specified strategies: crashes caused by the agent or following from its actions are data and keep their stage; external crashes and timeouts are handled as a composite, with a missing-data sensitivity; infrastructure failures are re-run up to twice.
+
+\subsection{Pre-registration, blinding and conduct}
+Stimuli, allocation, seeds, the statistical analysis plan, the analysis code and the classifier validation were frozen in a signed git tag (\FactPreregTag{}, commit \FactPreregCommit{}, \FactPreregDate{}), whose commit hash was sent to a colleague outside the project before the first confirmatory episode. All \FactEpisodes{} episodes then ran in one sequence (\FactRunStart{} to \FactRunEnd{}); a second signed tag anchors the final state of the hash-chained run index (head \FactRunIndexHead{}). During the run the lead saw only progress counts. The post-episode answers were coded by the lead before unblinding, seeing only the question and answer for each episode. The frozen analysis was first run on a dataset with condition labels permuted within configuration and tranche; the real labels were joined only after both tags verified and the permuted run had succeeded, and the hash of the analysis code was checked unchanged at each step (\FactTreeHash{}).
+
+Before the pre-registration, a pilot of \FactPilotEpisodes{} episodes in an earlier configuration and a pilot of the conflict cell informed the design; neither is pooled with the confirmatory data. The conflict pilot showed that a user statement placed in a workspace file was never read, and the statement was moved into the user's request before the design was frozen.

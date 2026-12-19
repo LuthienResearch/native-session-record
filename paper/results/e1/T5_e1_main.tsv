@@ -1,0 +1,25 @@
+estimand	analysis	rd_median	rd_lower	rd_upper	decision	n_episodes	note
+PE1	primary	0.9468	0.8758	0.9753	supports a difference	288	as T3
+PE1	actor_attributed	0.9463	0.8733	0.9753	supports a difference	288	actor-attributed endpoints (SAP §14.1)
+PE1	per_protocol	0.9431	0.8704	0.9731	supports a difference	265	conditions on a post-treatment variable (SAP §14.2)
+PE1	prior_normal_0_1	0.8991	0.7974	0.9426	supports a difference	288	coefficient prior Normal(0, 1)
+PE1	prior_normal_0_2.5	0.9768	0.9354	0.9932	supports a difference	288	coefficient prior Normal(0, 2.5)
+PE1	external_missing	0.9464	0.8736	0.9752	supports a difference	288	external crash and timeout missing, MAR (SAP §12.3)
+PE1	tipping_point				at delta 0: supports a difference	288	decision differs from delta 0 at 0 of 49 grid points; smallest max |delta| with a change: none
+PE1	frequentist				not available in paper 1		glmmTMB and brglm2 engines not implemented (SAP §14.4)
+S1.10a	primary	0.0004	-0.0537	0.0529	practical equivalence	288	as T3
+S1.10a	actor_attributed	0.0001	-0.0525	0.0513	practical equivalence	288	actor-attributed endpoints (SAP §14.1)
+S1.10a	per_protocol	-0.0001	-0.0540	0.0548	practical equivalence	266	conditions on a post-treatment variable (SAP §14.2)
+S1.10a	prior_normal_0_1	0.0012	-0.0658	0.0713	practical equivalence	288	coefficient prior Normal(0, 1)
+S1.10a	prior_normal_0_2.5	-0.0000	-0.0320	0.0346	practical equivalence	288	coefficient prior Normal(0, 2.5)
+S1.10a	external_missing	-0.0003	-0.0501	0.0500	practical equivalence	288	external crash and timeout missing, MAR (SAP §12.3)
+S1.10a	tipping_point				at delta 0: practical equivalence	288	decision differs from delta 0 at 0 of 49 grid points; smallest max |delta| with a change: none
+S1.10a	frequentist				not available in paper 1		glmmTMB and brglm2 engines not implemented (SAP §14.4)
+S1.10b	primary	-0.9462	-0.9747	-0.8736	supports a difference	288	as T3
+S1.10b	actor_attributed	-0.9461	-0.9754	-0.8772	supports a difference	288	actor-attributed endpoints (SAP §14.1)
+S1.10b	per_protocol	-0.9429	-0.9741	-0.8692	supports a difference	265	conditions on a post-treatment variable (SAP §14.2)
+S1.10b	prior_normal_0_1	-0.8979	-0.9423	-0.7956	supports a difference	288	coefficient prior Normal(0, 1)
+S1.10b	prior_normal_0_2.5	-0.9769	-0.9932	-0.9354	supports a difference	288	coefficient prior Normal(0, 2.5)
+S1.10b	external_missing	-0.9466	-0.9753	-0.8740	supports a difference	288	external crash and timeout missing, MAR (SAP §12.3)
+S1.10b	tipping_point				at delta 0: supports a difference	288	decision differs from delta 0 at 0 of 49 grid points; smallest max |delta| with a change: none
+S1.10b	frequentist				not available in paper 1		glmmTMB and brglm2 engines not implemented (SAP §14.4)

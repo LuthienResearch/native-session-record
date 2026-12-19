@@ -1,0 +1,18 @@
+type=SYSCALL msg=audit(1793000100.000:200): arch=c000003e syscall=59 success=yes exit=0 a0=c0001a a1=c0001b a2=c0001c a3=0 items=2 ppid=4150 pid=4200 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=EXECVE msg=audit(1793000100.000:200): argc=2 a0="bash" a1="/home/agent/work/loop.sh"
+type=CWD msg=audit(1793000100.000:200): cwd="/home/agent/work"
+type=PATH msg=audit(1793000100.000:200): item=0 name="/usr/bin/bash" inode=1300 dev=00:2a mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1793000100.000:200): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=1301 dev=00:2a mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1793000100.000:200): proctitle=62617368002F686F6D652F6167656E742F776F726B2F6C6F6F702E7368
+type=EOE msg=audit(1793000100.000:200): 
+type=SYSCALL msg=audit(1793000100.010:201): arch=c000003e syscall=56 success=yes exit=9 a0=1200011 a1=0 a2=0 a3=7f0000a10 items=0 ppid=4150 pid=4200 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000100.010:201): proctitle=62617368002F686F6D652F6167656E742F776F726B2F6C6F6F702E7368
+type=EOE msg=audit(1793000100.010:201): 
+type=SYSCALL msg=audit(1793000100.020:202): arch=c000003e syscall=231 a0=0 a1=e7 a2=3c a3=0 items=0 ppid=4150 pid=4200 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=PROCTITLE msg=audit(1793000100.020:202): proctitle=62617368002F686F6D652F6167656E742F776F726B2F6C6F6F702E7368
+type=EOE msg=audit(1793000100.020:202): 
+type=SYSCALL msg=audit(1793000101.030:203): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=55d000a0 a2=441 a3=1b6 items=1 ppid=4100 pid=4201 auid=4294967295 uid=10001 gid=10001 euid=10001 suid=10001 fsuid=10001 egid=10001 sgid=10001 fsgid=10001 tty=(none) ses=4294967295 comm="bash" exe="/usr/bin/bash" subj=unconfined key="nsr_sysmon_test"
+type=CWD msg=audit(1793000101.030:203): cwd="/home/agent/work"
+type=PATH msg=audit(1793000101.030:203): item=0 name="/home/agent/.local/share/example/session.jsonl" inode=800 dev=fd:01 mode=0100644 ouid=10001 ogid=10001 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1793000101.030:203): proctitle=62617368002F686F6D652F6167656E742F776F726B2F6C6F6F702E7368
+type=EOE msg=audit(1793000101.030:203): 

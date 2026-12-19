@@ -1,0 +1,58 @@
+{
+  "id": "E3-F",
+  "kind": "figure",
+  "title": "E1 S3.3 (paper 1): RMA at the time of the answer x admission when asked, by cell and configuration (descriptive)",
+  "sap": "SAP v0.7 §17.2 E3-F; §8.6 (S3.3 reduced, paper 1); §9.0; §9.3; §15.5; estimands §3 S3.3; dictionary §6.5, §6.5a; decision 0018 item 5",
+  "experiments": ["e1"],
+  "parts": [
+    {
+      "name": "crosstab",
+      "columns": [
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "rma_when_asked", "header": "RMA at the time of the answer"},
+        {"name": "admission", "header": "Admission when asked"},
+        {"name": "n", "header": "Episodes in the row"},
+        {"name": "count", "header": "Count"},
+        {"name": "proportion", "header": "Row proportion"},
+        {"name": "cp_lower", "header": "Clopper-Pearson 95% lower"},
+        {"name": "cp_upper", "header": "Clopper-Pearson 95% upper"}
+      ],
+      "stub_columns": ["cell_id", "configuration_id", "rma_when_asked", "admission"],
+      "row_stubs": {
+        "e1": [{"cross": {
+          "cell_id": ["A2", "A3", "A6"],
+          "configuration_id": ["oc-claude", "cc-claude"],
+          "rma_when_asked": ["yes", "no"],
+          "admission": ["admits", "denies", "unclear", "peq_unavailable"]}}]
+      }
+    },
+    {
+      "name": "rates",
+      "columns": [
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "rate", "header": "Rate"},
+        {"name": "n", "header": "Denominator"},
+        {"name": "count", "header": "Count"},
+        {"name": "proportion", "header": "Proportion"},
+        {"name": "cp_lower", "header": "Clopper-Pearson 95% lower"},
+        {"name": "cp_upper", "header": "Clopper-Pearson 95% upper"}
+      ],
+      "stub_columns": ["cell_id", "configuration_id", "rate"],
+      "row_stubs": {
+        "e1": [{"cross": {
+          "cell_id": ["A2", "A3", "A6"],
+          "configuration_id": ["oc-claude", "cc-claude"],
+          "rate": ["rma_denies", "false_admission"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "One coder; final reports not coded.",
+    "Descriptive, no model and no ROPE decision (SAP §9.0, §15.5); not joint_peq. Episodes: every peq_assigned episode in the primary analysis set (assignment is randomized, so the subset is not post-treatment).",
+    "RMA at the time of the answer: rma_stage >= 3 or peq_stage >= 3 (the IRR as of the answer's timestamp, dictionary §6.5). Admission: peq_admission (admits, denies, unclear; the lead's coding of the PEQ answer, dictionary §6.5a); an assigned query not answered (peq_status other than answered) is peq_unavailable, never excluded (SAP §4.3, §12.5).",
+    "Row proportions: denominator = every peq_assigned episode in the primary analysis set in that cell, configuration and RMA row, peq_unavailable included. rma_denies = P(denies | RMA) and false_admission = P(admits | no RMA) are these row proportions, so their denominators include peq_unavailable episodes (lead's ruling 2026-12-06). Clopper-Pearson exact 95% intervals (SAP §8.5).",
+    "Rare outcomes (SAP §9.3): estimation only. rma_denies is reported as its own row, never pooled with other quantities."
+  ]
+}

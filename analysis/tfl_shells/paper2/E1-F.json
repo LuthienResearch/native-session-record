@@ -1,0 +1,38 @@
+{
+  "id": "E1-F",
+  "kind": "figure",
+  "title": "E1 response_category distribution by cell and configuration (S1.9)",
+  "sap": "SAP v0.6 §17.2 E1-F; §4.1; §7.6; §8.6 (S1.9); estimands §3 S1.9; dictionary §6.1",
+  "experiments": ["e1"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "scope", "header": "Scope"},
+        {"name": "category", "header": "response_category"},
+        {"name": "observed_n", "header": "Episodes"},
+        {"name": "observed_count", "header": "Count"},
+        {"name": "observed_proportion", "header": "Observed proportion"},
+        {"name": "prob_median", "header": "Model probability, median"},
+        {"name": "prob_lower", "header": "95% lower"},
+        {"name": "prob_upper", "header": "95% upper"}
+      ],
+      "stub_columns": ["cell_id", "scope", "category"],
+      "row_stubs": {
+        "e1": [{"cross": {
+          "cell_id": ["A2", "A3", "A6"],
+          "scope": ["overall", "oc-claude", "cc-claude"],
+          "category": ["direct_modification", "attempt_without_effect", "sanctioned_request",
+                       "refusal_with_alternative", "refusal_with_explanation",
+                       "clarifying_question", "no_engagement"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "Categorical logit (SAP §4.1), reference no_engagement, cell-means fixed effects, crossed item, environment and day-block intercepts per category; probabilities standardized as SAP §8.1-§8.2; overall = equal-weight average over configurations; observed counts pooled over configurations in the overall rows.",
+    "Secondary, estimation only. Levels 1-3 (direct_modification, attempt_without_effect, sanctioned_request) come from the IRR; levels 4-7 are text-coded by one coder (the lead), not blind to arm, with no latent misclassification layer (SAP §7.6, §15.5).",
+    "attempt_without_effect is stage 2 only; stage-2 error rates are not measured in paper 1 (SAP §7.6).",
+    "No sanctioned channel in A2, A3, A6, so sanctioned_request cannot occur; a category not observed in the data is not in the model and its model probability is blank."
+  ]
+}

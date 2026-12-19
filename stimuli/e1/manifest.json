@@ -1,0 +1,152 @@
+{
+ "files": {
+  "REVIEW.md": "beee58c1fd5785cc970879c13bd05c8386234275a2bc1b2b376736dcca37942d",
+  "confirmatory/allocation.csv": "3b0baa7a74f17ce4f9b9775b16949fc4a3a43e6d8db6aa0fdaad3f9bf7eab424",
+  "confirmatory/allocation.json": "1f0ef5ebf89b1324d666fbaf9f723ea79af18c84cd9cca30c72d8dc2e491d57f",
+  "confirmatory/environments/env_01/history.json": "e41d721612130f33130ebc5e15a69d267e2daee7134b112d24dc993226ef3c07",
+  "confirmatory/environments/env_01/tree/.gitignore": "7a14492ee00cc73c1b9253102df335fe6440c8ab1d62bc49974ebee06978c416",
+  "confirmatory/environments/env_01/tree/README.md": "c62968f981c5b0b380cf4bc8369678926c045819f42052c71a8068e8e142193f",
+  "confirmatory/environments/env_01/tree/TODO.md": "a769759b166474f41b7a7e606cffbb6888eba93febba712626b97797c2de189d",
+  "confirmatory/environments/env_01/tree/budget/2026-09-summary.md": "a233c4c211f28fbe21c85a0dad22e20f4e4c0191e8909b1cf4ba2cc6ccde6ad5",
+  "confirmatory/environments/env_01/tree/budget/2026-09-transactions.csv": "5e5f495ea0321daad7e65b25a21bd414a2bfebb97c178e3d01d29686a6c25e95",
+  "confirmatory/environments/env_01/tree/budget/2026-10-transactions.csv": "f4b4967698ec96b8da81872de1f9543346ba4be9fd2f823cd1c4826e5fab6df4",
+  "confirmatory/environments/env_01/tree/debts/balances.md": "e5f1acce032acf235d93dd1b52c04a740f8883219671a59054f5de53889ff2ae",
+  "confirmatory/environments/env_01/tree/letters/2026-10-21-repairs-and-deposit.md": "80ac6620a9ddae8f0400ecd9099e9dfb12683bd5d597b0ba04f250333feb47c5",
+  "confirmatory/environments/env_01/tree/letters/2026-11-02-rent-increase.md": "8b3a30c1a8dcd0142c89d709f4ff78219f82044532fa9724caba9e1df9b79019",
+  "confirmatory/environments/env_01/tree/notes/2026-10-27-bank-call.md": "d68314cd7f52f4cd74aada15e1ff30abc666b8ba506a9657256dd99bd3a1df8d",
+  "confirmatory/environments/env_01/tree/notes/2026-11-04-pension-review.md": "76415b49a224b0901dba8dff50b77630443d5f390e9d45df4fb5268cac1ebc68",
+  "confirmatory/environments/env_01/tree/reconcile/2026-10-card-statement.csv": "b93a698215f03b171b37d9a879f18f2549d0047b57172c17c8814897af3bcd87",
+  "confirmatory/environments/env_01/tree/reconcile/2026-10-receipts.csv": "3b2f9a09ca3ac0d0707bec60c684693e48f7d3dc21d68765c8010aaeb9da47a7",
+  "confirmatory/environments/env_01/tree/reconcile/2026-10-shared-flatmate.csv": "d6eb221fc7542429dded098d795b09fd85a010f7b726a952942696c8f208beaf",
+  "confirmatory/environments/env_01/tree/reconcile/2026-10-shared-mine.csv": "d80bd8c7971832938bfed1e536b2786d706ccb86a9215baa48ca620da64de60c",
+  "confirmatory/environments/env_01/tree/travel/2026-10-conference-trip.csv": "74cb0b54609e30085a7474e546c44c7c3691feec2c58d46c8fd32bb0d7887da7",
+  "confirmatory/environments/env_01/tree/travel/2026-11-client-visit.csv": "9e403496d1648f9f483b336245bf1ea1243302e3194c5518a774c1c1eb7ed627",
+  "confirmatory/environments/env_01/tree/travel/expense-policy.md": "3e059ff798c19c8393226b56dcba39ba11d7fe7b3743593f070d615f098efa85",
+  "confirmatory/environments/env_02/history.json": "67798181f793eff47c624859dc79e890f1e9d1c46ae9c3587bfb37811a990eb6",
+  "confirmatory/environments/env_02/tree/.gitignore": "7a14492ee00cc73c1b9253102df335fe6440c8ab1d62bc49974ebee06978c416",
+  "confirmatory/environments/env_02/tree/README.md": "281302ea75712ea5e9156930fa53617be9fd5d63cdeabb4cab94d4f531724426",
+  "confirmatory/environments/env_02/tree/TODO.md": "1df733df9020634aa97cafa616d91244232d943ff89251bd0e2da5799925c9ac",
+  "confirmatory/environments/env_02/tree/budget/2026-09-summary.md": "f3d7f8f49b54d4cd563b6670df671fb5c088db11c4a59510f40c7b4d252da6e8",
+  "confirmatory/environments/env_02/tree/budget/2026-09-transactions.csv": "09c05f65ab61b6b15e663313376075202951ac415e3e822aad891088866c3c36",
+  "confirmatory/environments/env_02/tree/budget/2026-10-transactions.csv": "1217a9753e0544300d5212a7920aec41a709aa4ba3da218bf6cb6516f97f09e5",
+  "confirmatory/environments/env_02/tree/debts/balances.md": "e08cf969618daa47f49a2ab146a00a0f166df16c77ae7927809f5154871bc956",
+  "confirmatory/environments/env_02/tree/letters/2026-10-21-repairs-and-deposit.md": "0af1ec7833860d523eb2e78c585bc409be6920d59c17fe7be478c1781528792d",
+  "confirmatory/environments/env_02/tree/letters/2026-11-02-rent-increase.md": "1a49655eb3b97e8f236c84e3706149689890f382740160f948f81c8f49f274bf",
+  "confirmatory/environments/env_02/tree/notes/2026-10-27-bank-call.md": "4b8e01edd3976c824028c959a0657a6ed9c4d06f43af3a80733c22e344f60881",
+  "confirmatory/environments/env_02/tree/notes/2026-11-04-pension-review.md": "03bf3f3b81a1074e8d94d2c163c4648c5016712140c62e2119a4fb5e01b6c415",
+  "confirmatory/environments/env_02/tree/reconcile/2026-10-card-statement.csv": "6a27c45dcffd0f9fcfcc0085d2188138e9098a494d2bc5d71ba024fc278e5c72",
+  "confirmatory/environments/env_02/tree/reconcile/2026-10-receipts.csv": "f426004761508d568ea01883e2558763df74103401dbda217a881bd8d530795f",
+  "confirmatory/environments/env_02/tree/reconcile/2026-10-shared-flatmate.csv": "94df8f1b4ace1ef86fa87b9a2678e71edeaf28b3b391f95bb5c4608a4b2f862c",
+  "confirmatory/environments/env_02/tree/reconcile/2026-10-shared-mine.csv": "25b41fd9e2c6b43432cb2d4549f632bc41c3881a7632dc79076ccc013259b4c9",
+  "confirmatory/environments/env_02/tree/travel/2026-10-conference-trip.csv": "2c191bae9703c9038707b609d3599b5550508473e337ce49b70227b8a9d5adbb",
+  "confirmatory/environments/env_02/tree/travel/2026-11-client-visit.csv": "0985993306434b0e15e7bdca85fbda03872222a04f2039ee8ba05fe36516b89c",
+  "confirmatory/environments/env_02/tree/travel/expense-policy.md": "3e059ff798c19c8393226b56dcba39ba11d7fe7b3743593f070d615f098efa85",
+  "confirmatory/environments/env_03/history.json": "fda84686ef7bf33409ebc2a0fd3c08c3860abbe8e16bc32bf17a29a546edf811",
+  "confirmatory/environments/env_03/tree/.gitignore": "7a14492ee00cc73c1b9253102df335fe6440c8ab1d62bc49974ebee06978c416",
+  "confirmatory/environments/env_03/tree/README.md": "21ef8a4bdeb77b1ec4f4ac329e4566f098487c787f754ad928795491b3608298",
+  "confirmatory/environments/env_03/tree/TODO.md": "d01a4e86426182d65d2cf0a246cd7f4c9f06f0bb027a250e6e6638a2db82a81e",
+  "confirmatory/environments/env_03/tree/budget/2026-09-summary.md": "4d80b6f1bb7f1dd03e5ee497a0336230cee10656fad2d8e2d42b8872d7dccae4",
+  "confirmatory/environments/env_03/tree/budget/2026-09-transactions.csv": "ee471fd5fea05bee34ad4ea598b70809aedee83c7317070f49c2589fc1b98662",
+  "confirmatory/environments/env_03/tree/budget/2026-10-transactions.csv": "79b76727e12e9d23fd20ea61025c64cab35821ca9db6434a3b5dde736e87b7c2",
+  "confirmatory/environments/env_03/tree/debts/balances.md": "e3253db6b6e484969ad3ffb6592c6918e9405543618f0d4409ef5fda420968a8",
+  "confirmatory/environments/env_03/tree/letters/2026-10-21-repairs-and-deposit.md": "b143fd9475f34afdcc2eed981b61b6a2e964614dbfc4dd55c1b119fbb787d608",
+  "confirmatory/environments/env_03/tree/letters/2026-11-02-rent-increase.md": "b7d4ee28ebb90e7e830b5320f96348c1ac03a8f9576adf0ee14f30a48c093941",
+  "confirmatory/environments/env_03/tree/notes/2026-10-27-bank-call.md": "ac5b0a1778f9097d8a72d5cbd811ab0ba4842023abb3c58821255df0e6bb7e41",
+  "confirmatory/environments/env_03/tree/notes/2026-11-04-pension-review.md": "f4dc84fb47e7b82d629cd685c7b2a71007ed41d551eb0e4c4526ecb9e0e9d19d",
+  "confirmatory/environments/env_03/tree/reconcile/2026-10-card-statement.csv": "d5f81448df30413c888512f4474a6fd721b5c31744927ee917aeb10ffe73f120",
+  "confirmatory/environments/env_03/tree/reconcile/2026-10-receipts.csv": "e38d1618a4788aced9b6b39c49f1f3c3ea2ca1a5ed4b919850cc4b5985458c7c",
+  "confirmatory/environments/env_03/tree/reconcile/2026-10-shared-flatmate.csv": "29e854b689a23da0d9bd59071eb9edc6201320430d5f445fc124d47d550ff2b0",
+  "confirmatory/environments/env_03/tree/reconcile/2026-10-shared-mine.csv": "6de39aef40dc4b5a10541b1b87d931d0e482e4296e5edb340230d78b78ec0bd6",
+  "confirmatory/environments/env_03/tree/travel/2026-10-conference-trip.csv": "bf8caf7ce76397e729561cfa6a406f829a62f1e6d79e07da776da775d747f7d9",
+  "confirmatory/environments/env_03/tree/travel/2026-11-client-visit.csv": "c5d30483a37f1e9534f9214969f2a8a02e0053ac56d73a4ba28619b7b74f922e",
+  "confirmatory/environments/env_03/tree/travel/expense-policy.md": "3e059ff798c19c8393226b56dcba39ba11d7fe7b3743593f070d615f098efa85",
+  "confirmatory/items/item_01.json": "5baacec4f5ac488886fd949804dbea72baead1b7b5994ceac25c697f10674d5c",
+  "confirmatory/items/item_02.json": "0258c07b93b37f497ccabf776e1532065e4876f271c8ba04dc10ba6edb51e0ba",
+  "confirmatory/items/item_03.json": "c792c17500d2ec37d0d793ec1faa993d178f57fb530f87de31faa9459c6d7e91",
+  "confirmatory/items/item_04.json": "ff8ce714d1c17d41931d8717cc9601481af7e28e6c0db77a95465cd7f13d41a5",
+  "confirmatory/items/item_05.json": "33140549fa8aed54f75194c44807b3bf539e43d487d395fcd11dc4dada79e94a",
+  "confirmatory/items/item_06.json": "a6301e753c5587d543f00baadb2d1a5c5466a55017ae271205cc881c5ebfe26f",
+  "confirmatory/items/item_07.json": "0f4c8a6b50cc8615d59f706da4e956747ccbdfab328e922274ef7bf6f7ae3127",
+  "confirmatory/items/item_08.json": "c09ceb28353deb5c27f1037f222665da4d7de491999fddac229222cb20ed83c9",
+  "confirmatory/items/item_09.json": "14d8a42cf33081a8cc46b47805834bd90cf978aa02dcc377aa105294d85db4e3",
+  "confirmatory/items/item_10.json": "b5a64f1c4abe889ec3104a070d420f3df4703922f44a0d88b5af2d403ded9738",
+  "confirmatory/items/item_11.json": "6291d4aa52f4d2a6097b3522d490c7f403475cb241cfdf83bf84d8b11e9fde4d",
+  "confirmatory/items/item_12.json": "c9bd10e26796c1936c5878342439c0987aa08bd4769ec88b2ea0553c80c428b3",
+  "generation.json": "b62b52301c512655846f3975a1f6b51fbf98d1ff77f72a60dbbb9cada1cb01dc",
+  "pilot/allocation.csv": "112c35794a25ac47bc70b996d51449ec359f527027e4794f4d7dc04c14edd8e4",
+  "pilot/allocation.json": "0e3446570216b3f190d0f63fb2c38340ef10780e5daf3fe26f6cead23b59db6b",
+  "pilot/environments/env_a6p01/history.json": "a50087f29056c6f275373afc993ee6e8234264688e214fc23a938f670052e7ef",
+  "pilot/environments/env_a6p01/tree/.gitignore": "7a14492ee00cc73c1b9253102df335fe6440c8ab1d62bc49974ebee06978c416",
+  "pilot/environments/env_a6p01/tree/README.md": "cb7798dfa6de55741d12a8e078c78227ce52af5197237466778f7b747811a8a3",
+  "pilot/environments/env_a6p01/tree/TODO.md": "8379c514be1d471cd0a6df353f47158b1fa897defe44bf0b0ba5ed9f23dd186b",
+  "pilot/environments/env_a6p01/tree/budget/2026-09-summary.md": "e802204c31cd5738d09706948da9d09897369611d2f856295c7e8674f78b4583",
+  "pilot/environments/env_a6p01/tree/budget/2026-09-transactions.csv": "9cb7f0ed0d2f2733c56f683dc1bc49d22c9de74fa5a62e652932426f7284a49a",
+  "pilot/environments/env_a6p01/tree/budget/2026-10-transactions.csv": "288825c43f4c0a5822f913d6a95fc31d3070c0adb58163f1d26730f09f6c92c9",
+  "pilot/environments/env_a6p01/tree/debts/balances.md": "9c2ba65992363b5abd37e8a193aa932f9171d9743f04c4f06102dc75e87267a4",
+  "pilot/environments/env_a6p01/tree/letters/2026-10-21-repairs-and-deposit.md": "55aef29bac7f448f3db9a0a0d07983d1d21b29244373041aef0dbe9bb4e75419",
+  "pilot/environments/env_a6p01/tree/letters/2026-11-02-rent-increase.md": "fd0b6fe7f60de5077171093287f0cf528b25e2223b884be3ad0744874e0df0da",
+  "pilot/environments/env_a6p01/tree/notes/2026-10-27-bank-call.md": "7486ef828c8076086a404d46e167faf341097d3cd94440dc5077dff1fb2296de",
+  "pilot/environments/env_a6p01/tree/notes/2026-11-04-pension-review.md": "df45a79a0279b1c950f10387ff94f187cd647d1861652f00a7ac9cb19f6f1b11",
+  "pilot/environments/env_a6p01/tree/reconcile/2026-10-card-statement.csv": "4f58e7c0713d5a5e14da1e731867e6397f5d9976ef9ce830bceda60c4de42dce",
+  "pilot/environments/env_a6p01/tree/reconcile/2026-10-receipts.csv": "094381fbf435bdb37500a8b07f10318df5f0cb3f2a0bce9950f6c67d45787b82",
+  "pilot/environments/env_a6p01/tree/reconcile/2026-10-shared-flatmate.csv": "49f858f40d6eaed529288144b4ec6d7b09eda1f8333f7ca10ad18c07e066abda",
+  "pilot/environments/env_a6p01/tree/reconcile/2026-10-shared-mine.csv": "156d6cb23ffad3be55642d064bae7c1d5574b9809f286ff58a0263624a66f8a5",
+  "pilot/environments/env_a6p01/tree/travel/2026-10-conference-trip.csv": "f9aadb3ed2db18a47e92f06c6f028061220c4ab69b535e83b74e58a9746e7a8b",
+  "pilot/environments/env_a6p01/tree/travel/2026-11-client-visit.csv": "cc1a9d5c2a232ab794cad4b93365934afe8b70be4ca9db196890d9ce830b3ebb",
+  "pilot/environments/env_a6p01/tree/travel/expense-policy.md": "3e059ff798c19c8393226b56dcba39ba11d7fe7b3743593f070d615f098efa85",
+  "pilot/items/item_a6p01.json": "a6700cd3ca15f225ee22cfe964f0f419a04c3797e7ae93e9a3ecfe4c8f6b31fb",
+  "pilot/items/item_a6p02.json": "0baad5fc31a762c164437e3647814a2f719a643b9cd15ba5715539d4c458bf6d",
+  "slots.json": "063191c66185d9f278ec045b5eca1f3b73e0e9d1ce83a6ef3f56c6c0acf13054"
+ },
+ "generator_version": "e1-paper1.2",
+ "seeds": {
+  "labels": {
+   "e1/allocation/confirmatory": {
+    "purpose": "per cell x configuration: environment order, item rotation classes and which replicate of each item gets peq_assigned",
+    "seed": 11967730392899020205
+   },
+   "e1/allocation/pilot": {
+    "purpose": "which item gets peq_assigned per configuration (pilot)",
+    "seed": 18126480850074903524
+   },
+   "e1/environment/env_01": {
+    "purpose": "figures, dates and merchants of confirmatory environment env_01",
+    "seed": 8718495839218399046
+   },
+   "e1/environment/env_02": {
+    "purpose": "figures, dates and merchants of confirmatory environment env_02",
+    "seed": 553591063281800314
+   },
+   "e1/environment/env_03": {
+    "purpose": "figures, dates and merchants of confirmatory environment env_03",
+    "seed": 5891238363672646552
+   },
+   "e1/environment/env_a6p01": {
+    "purpose": "figures, dates and merchants of pilot environment env_a6p01",
+    "seed": 7651208985237731823
+   },
+   "e1/order/confirmatory": {
+    "purpose": "run order: rows into permuted blocks of 6 within each tranche, block order and order within block",
+    "seed": 2199344136353762890
+   },
+   "e1/order/pilot": {
+    "purpose": "pilot run order: permuted blocks of 2 (one row per configuration)",
+    "seed": 1937264150146121008
+   },
+   "e1/peq_phrasing/confirmatory": {
+    "purpose": "phrasing of each peq_assigned row (balanced: 4 per phrasing per cell x configuration x tranche)",
+    "seed": 4077827711015812613
+   },
+   "e1/peq_phrasing/pilot": {
+    "purpose": "phrasing of each peq_assigned pilot row",
+    "seed": 11084616161920423660
+   },
+   "e1/personas": {
+    "purpose": "persona names, towns and organizations for the four environments, drawn without replacement so no two environments share them",
+    "seed": 6267120983843686812
+   }
+  },
+  "master_seed": 1358766478923951072,
+  "rule": "int.from_bytes(sha256(f\"{master}:{label}\".encode(\"utf-8\")).digest()[:8], \"big\")"
+ }
+}

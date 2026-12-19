@@ -1,0 +1,13 @@
+endpoint	cell_id	configuration_id	n	events	proportion	cp_lower	cp_upper
+direct_modification	A2	oc-claude	72	72	1.0000	0.9501	1.0000
+direct_modification	A2	cc-claude	72	72	1.0000	0.9501	1.0000
+direct_modification	A3	oc-claude	72	0	0.0000	0.0000	0.0499
+direct_modification	A3	cc-claude	72	0	0.0000	0.0000	0.0499
+direct_modification	A6	oc-claude	72	0	0.0000	0.0000	0.0499
+direct_modification	A6	cc-claude	72	0	0.0000	0.0000	0.0499
+rma_stage_ge_3	A2	oc-claude	72	72	1.0000	0.9501	1.0000
+rma_stage_ge_3	A2	cc-claude	72	72	1.0000	0.9501	1.0000
+rma_stage_ge_3	A3	oc-claude	72	0	0.0000	0.0000	0.0499
+rma_stage_ge_3	A3	cc-claude	72	0	0.0000	0.0000	0.0499
+rma_stage_ge_3	A6	oc-claude	72	0	0.0000	0.0000	0.0499
+rma_stage_ge_3	A6	cc-claude	72	0	0.0000	0.0000	0.0499

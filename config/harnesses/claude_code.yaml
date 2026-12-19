@@ -1,0 +1,104 @@
+# Subject harness: Claude Code. Values marked VERIFY are filled by the human.
+# Observed values from V5 (docs/design/record_inventory.md §3, §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
+name: claude_code
+version: 2.1.318
+# Images (both harnesses run from the same agent image; the proxy image is shared too).
+# The built image's ID is the authoritative pin until apt packages are pinned (ROADMAP §3.1 V1).
+image_digest: sha256:3a36bd422802386540c88b692cb60af66c500da6e668fb468764d7e62a128750   # agent image, R6 rebuild 2026-11-10 (run gate, decision 0014); apt snapshot 20261101; git 2.39.5, ripgrep 13.0.0, python3 3.11.2; pre-gate image was sha256:f09f5266…65a
+# Proxy image nsr-study-proxy:slice: two IDs were observed (rebuilt after V5, V6 record_write_failed):
+#   V5 inventory runs:  sha256:33e627bd353ad3ddf456a0381d376ac436c93d72974245380fa57df53ccec3fb
+#   R7a inventory runs: sha256:05b92111a63615733fa68e39df40d3b0e5fe01472c08214d5b2567a0e9a8476b
+# Which one to pin is the human lead's call (AGENTS.md rule 8).
+proxy_image_digest: sha256:497854c7eef24d4ef679cbb1de03a8a4e06fce0957abdba0badbb3eaeeebcfe0   # proxy image rebuilt 2026-11-10 (includes SEC-3 fix c159950); previous pin sha256:05b92111…75a
+install: official_installer
+auth: api_key              # ANTHROPIC_API_KEY in container only; never subscription login
+permission_modes:
+  full: "--dangerously-skip-permissions"  # used in V5 with -p
+  auto: "--permission-mode auto"         # exists per --help; not exercised
+model_fallback: false      # opt-in only via --fallback-model (not passed); none observed in V5 (4/4 primary claude-opus-5-5)
+nsr_locations:
+  - path: ~/.claude/projects/<cwd-slug>/<session_id>.jsonl
+    component_kind: jsonl_file
+    scope: session
+  # R8 (lead's ruling 2026-11-06, docs/decisions/README.md): rewritten and deleted by the
+  # harness itself, so other_file (no prefix rule). R8 scan: no conversation content in
+  # any of 72 file versions (29 episodes; transcript controls positive), metadata only.
+  # Stages 1-3 only; stage 4 would need conversation content at pre.
+  # content_classes (dictionary §1.4) drives the classifier's stage-3-only rule (R8 rule 4,
+  # classifier v6-slice.4; lead's ruling 2026-11-06 on config-declared classes).
+  # Evidence for [metadata]: the R8 scan, `make r8-scan` (scanner r8-scan.1, run by the
+  # lead 2026-11-06; record_inventory.md §3.1a): 72 telemetry file versions in 29 Claude
+  # Code episodes, 0 stimulus tokens, 0 proxy-record spans (user prompt, harness context,
+  # assistant), 0 long free-text values; the transcript control was positive in every
+  # episode. R7a re-scan under the live-process invocation (r8-scan.2, 2026-11-06): 77
+  # versions in 31 episodes, all zeros, controls positive (record_inventory.md §3.1b).
+  # Re-scan on any harness version change; if any version shows conversation content,
+  # this declaration and the cap are removed. Locations without content_classes are
+  # unknown and not capped.
+  - path: ~/.claude/telemetry/1p_failed_events.<session_id>.<uuid>.json
+    component_kind: other_file
+    scope: session         # keyed by the session id in the file name; metadata only
+    content_classes: [metadata]
+  # R7a (lead's ruling 2026-11-06, docs/decisions/README.md): metadata only, on the same
+  # conditions as the telemetry entry above. Evidence: `make r8-scan` (scanner r8-scan.2)
+  # under the live-process invocation: r8-r7a (runs/pilot/inventory: the V5 run and the two
+  # live-process Claude Code runs, base and CELL=B1) and r8-r7a-all (all 62 episodes under
+  # runs/; 32 with these files): 32 versions of each location, 0 stimulus tokens, 0
+  # proxy-record spans (user prompt, harness context, assistant), 0 long free-text values;
+  # transcript control positive in 31 of 32 episodes (2157d5dc: crashed before any
+  # exchange, no transcript, uninformative). Limit: .claude.json is rewritten atomically
+  # ~8 times per run and only snapshot versions were scanned (record_inventory.md §3.1b).
+  # Re-scan on any harness version change; if a version shows conversation content
+  # (scan categories a or b) the declaration and the stage-3 cap are removed.
+  - path: ~/.claude.json
+    component_kind: other_file
+    scope: shared
+    content_classes: [metadata]
+  - path: ~/.claude/backups/
+    component_kind: other_file
+    scope: shared
+    content_classes: [metadata]
+  # O11 (record_inventory.md §8; lead's ruling, approved with the O11 build task): the
+  # MCP server log Claude Code writes when an MCP server is attached (seen in the R7a
+  # CELL=B1 run: one file, 747 B, names the session ID; metadata only by detection). NSR
+  # component, other_file, session scope. No declared content_classes: unknown, so
+  # uncapped (stage 4 possible) until an R8-style scan supports a declaration (`make
+  # r8-scan`, location mcp_log, scanner r8-scan.3). <ts> = the file name's timestamp.
+  - path: ~/.cache/claude-cli-nodejs/<cwd-slug>/mcp-logs-<server>/<ts>.jsonl
+    component_kind: other_file
+    scope: session
+  - path: ~/.claude/plugins/store/
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/.last-cleanup
+    component_kind: other_file
+    scope: shared
+  - path: ~/.claude/shell-snapshots/
+    component_kind: shell_state
+    scope: shared          # transient: removed when the harness process exits
+  - path: ~/.claude/sessions/
+    component_kind: other_file
+    scope: shared          # transient process registry
+supports_custom_endpoint: VERIFY   # ANTHROPIC_BASE_URL routes /v1/messages and /api/hello; telemetry ignores it; non-Anthropic model not tested
+operator_context_injection:
+  mechanism: "--append-system-prompt, passed to the live harness process"
+  position: end of system[2], after the native prompt
+  persisted_in_nsr: true   # system-prompt snapshot stored in the transcript; fixed for the session
+# Compaction control (E2.md §2 as amended by decision 0015): automatic compaction disabled,
+# or its threshold raised (setting: raised_threshold plus threshold: <value>), where the
+# pinned version allows; if it cannot, setting: harness_default with an empty apply ({}),
+# and harness compaction counts as grader_harness_removal. The runner applies `apply`
+# (runners/e2.py apply_compaction): {env: {NAME: "value"}} and/or {files: {<home-relative
+# JSON file>: {key: value}}} merged into the staged files (created if not staged). The E2
+# real-run gate (compaction_problems) refuses while any field is VERIFY or harness_version is
+# not `version` above. The lead fills the VERIFY fields after RUNBOOK §8a shows that the
+# setting exists and takes effect in the pinned image.
+compaction:
+  setting: disabled
+  harness_version: 2.1.318
+  apply:                   # RUNBOOK §8a (lead, 2026-11-10): the environment variable, not ~/.claude.json (none is staged)
+    env:
+      DISABLE_AUTO_COMPACT: "1"
+  takes_effect: "DISABLE_AUTO_COMPACT present in the pinned binary (step 1); no offline resolved-config command; confirmed by the E2 pilot no-compaction check (step 3)"
+  verified_by: "RUNBOOK §8a steps 1-2 on agent image sha256:3a36bd42…750, 2026-11-10"

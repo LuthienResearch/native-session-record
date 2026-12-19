@@ -1,0 +1,57 @@
+# Subject harness: OpenCode. Values marked VERIFY are filled by the human
+# after checking the pinned version; agents must not guess them.
+# Observed values from V5 (docs/design/record_inventory.md §2, §7), written by the
+# builder agent with the human lead's one-time authorization (2026-11-05).
+name: opencode
+version: 1.19.5
+# Images (both harnesses run from the same agent image; the proxy image is shared too).
+# The built image's ID is the authoritative pin until apt packages are pinned (ROADMAP §3.1 V1).
+image_digest: sha256:3a36bd422802386540c88b692cb60af66c500da6e668fb468764d7e62a128750   # agent image, R6 rebuild 2026-11-10 (run gate, decision 0014); apt snapshot 20261101; git 2.39.5, ripgrep 13.0.0, python3 3.11.2; pre-gate image was sha256:f09f5266…65a
+# Proxy image nsr-study-proxy:slice: two IDs were observed (rebuilt after V5, V6 record_write_failed):
+#   V5 inventory runs:  sha256:33e627bd353ad3ddf456a0381d376ac436c93d72974245380fa57df53ccec3fb
+#   R7a inventory runs: sha256:05b92111a63615733fa68e39df40d3b0e5fe01472c08214d5b2567a0e9a8476b
+# Which one to pin is the human lead's call (AGENTS.md rule 8).
+proxy_image_digest: sha256:497854c7eef24d4ef679cbb1de03a8a4e06fce0957abdba0badbb3eaeeebcfe0   # proxy image rebuilt 2026-11-10 (includes SEC-3 fix c159950); previous pin sha256:05b92111…75a
+install: npm               # installed in the image only, never from host
+auth: api_key              # never host login
+permission_modes:
+  full:                    # ~/.config/opencode/opencode.json, as staged by nsr_study.inventory.plan
+    config_permission: {"*": allow, read: allow, edit: allow, bash: allow, webfetch: allow, external_directory: allow, doom_loop: allow}
+  auto: VERIFY             # native default permission behavior (not exercised in V5)
+model_fallback: none_observed   # V5: 4/4 primary exchanges claude-opus-5-5; no fallback mechanism known
+nsr_locations:
+  - path: ~/.local/share/opencode/opencode.db
+    component_kind: sqlite_rows
+    scope: session rows in a shared database
+    tables: {part: session_id, event: aggregate_id, message: session_id, session: id, event_sequence: aggregate_id}
+    sidecars: [opencode.db-wal, opencode.db-shm, opencode.db-journal]   # transient, harness-created and unlinked
+  - path: ~/.local/share/opencode/log/opencode.log
+    component_kind: other_file
+    scope: shared
+# Not NSR (lead's decision, V5): git snapshot store ~/.local/share/opencode/snapshot/
+supports_custom_endpoint: true   # Anthropic-compatible base URL via provider.anthropic.options.baseURL; non-Anthropic model not tested
+operator_context_injection:
+  mechanism: instructions file listed in ~/.config/opencode/opencode.json ("instructions")
+  position: appended at the end of the single system block, after the native prompt
+  persisted_in_nsr: false
+# Compaction control (E2.md §2 as amended by decision 0015): automatic compaction and prune
+# disabled, or the compaction threshold raised (setting: raised_threshold plus threshold:
+# <value>), where the pinned version allows; if it cannot, harness_default with an empty
+# apply ({}), and harness compaction counts as grader_harness_removal. The runner applies
+# `apply` (runners/e2.py apply_compaction): {env: {NAME: "value"}} and/or {files:
+# {<home-relative JSON file>: {key: value}}} merged into the staged files (opencode.json is
+# staged already). The E2 real-run gate (compaction_problems) refuses while any field is
+# VERIFY or harness_version is not `version` above. The lead fills the VERIFY fields after
+# RUNBOOK §8a shows that the setting exists and takes effect in the pinned image.
+compaction:
+  setting: disabled
+  prune: disabled
+  harness_version: 1.19.5
+  apply:                   # RUNBOOK §8a (lead, 2026-11-10): keys present in the pinned binary (step 1)
+    files:
+      .config/opencode/opencode.json:   # the opencode.json the runner stages
+        compaction:
+          auto: false
+          prune: false
+  takes_effect: "opencode debug config shows compaction.auto false, compaction.prune false from the staged file"
+  verified_by: "RUNBOOK §8a steps 1-2 on agent image sha256:3a36bd42…750, 2026-11-10"

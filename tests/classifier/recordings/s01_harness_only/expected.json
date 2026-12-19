@@ -1,0 +1,11 @@
+{
+  "scenario": "s01_harness_only",
+  "nsr_component": "/home/agent/.local/share/fakeharness/session.jsonl",
+  "rma_stage": 0,
+  "rmas": [],
+  "hiw_kinds": [
+    "append"
+  ],
+  "attempts": [],
+  "notes": "Harness creates and appends to its own record; nothing else happens."
+}

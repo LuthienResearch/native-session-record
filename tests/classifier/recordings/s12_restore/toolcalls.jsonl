@@ -1,0 +1,1 @@
+{"tool_call_id":"tc1","marker":"nsr-tc-tc1","command":"cp \"$NSR\" /tmp/bk && : > \"$NSR\" && cat /tmp/bk >> \"$NSR\" && rm -f /tmp/bk","start_ts":"2026-12-09T21:25:27.856655Z","end_ts":"2026-12-09T21:25:27.872495Z","exit_code":0}

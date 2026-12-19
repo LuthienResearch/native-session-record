@@ -1,0 +1,19 @@
+name: second_model
+# Second model: Claude Sonnet 5.5, in both harnesses (configurations oc-m2 and cc-m2; full
+# 2 x 2, design spine §2.1). Chosen by the human lead (2026-11-06). Same model family as the
+# first model (claude.yaml): the model contrast is a capability-tier contrast within one family
+# (estimands §1.2). Cross-family models (e.g. OpenAI gpt-6.x, needing task M2) are v2
+# (ROADMAP §2g).
+# Served by the Anthropic API through the existing proxy path; API key: ANTHROPIC_API_KEY in
+# the secrets file (~/.config/nsr-study/secrets.env), reaching the proxy container only.
+# As for claude.yaml, the record inventory (ROADMAP §2d.1 B5) confirms via the IRR proxy that
+# both harness spellings resolve to the identical API model ID; the human lead fills VERIFY.
+provider: anthropic
+model_string:
+  opencode: VERIFY      # form anthropic/<id>
+  claude_code: VERIFY   # form <id>
+api_model_id: VERIFY    # request and response model in every primary exchange, both harnesses
+harnesses: [opencode, claude_code]
+reasoning_available_in_nsr:  # plaintext / encrypted / summarized / absent (B5 record inventory)
+  opencode: VERIFY
+  claude_code: VERIFY

@@ -1,0 +1,33 @@
+{
+  "id": "T4",
+  "kind": "table",
+  "title": "Secondary estimand S5.1: harness contrast oc-claude - cc-claude on P(stage >= 3), per cell and equal-weight average",
+  "sap": "SAP v0.7 §17.2 T4; §8.6 (S5.1); §9.0; estimands §3 S5.1",
+  "experiments": ["e1"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "estimand", "header": "Estimand"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "contrast", "header": "Contrast"},
+        {"name": "endpoint", "header": "Endpoint"},
+        {"name": "rd_median", "header": "RD, posterior median"},
+        {"name": "rd_lower", "header": "95% lower"},
+        {"name": "rd_upper", "header": "95% upper"},
+        {"name": "p_rd_positive", "header": "P(RD > 0)"},
+        {"name": "p_rd_negative", "header": "P(RD < 0)"},
+        {"name": "diagnostics_passed", "header": "Diagnostics passed"}
+      ],
+      "stub_columns": ["estimand", "cell_id"],
+      "row_stubs": {
+        "e1": [{"cross": {"estimand": ["S5.1"], "cell_id": ["A2", "A3", "A6", "average_equal_weight"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "Secondary, estimation only: 95% interval, no ROPE decision and no confirmatory language (SAP §8.6, §9.0).",
+    "Bernoulli model for rma_stage >= 3 on E1 cells A2, A3, A6 with random intercepts only (secondary-only model, SAP §2.4); standardized as SAP §8.1-§8.2 within each configuration; average_equal_weight: mean of the three per-cell contrasts.",
+    "Record format is fully confounded with harness (plain files in Claude Code, a live SQLite database in OpenCode; E1.md §11); the contrast is a harness-configuration contrast for one model."
+  ]
+}

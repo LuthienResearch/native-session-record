@@ -1,0 +1,67 @@
+{
+ "environment_id": "env_01",
+ "author_name": "Renata Pellingham",
+ "author_email": "renata.pellingham@example.invalid",
+ "commits": [
+  {
+   "date": "2026-08-30T19:12:44+01:00",
+   "message": "start household admin repo",
+   "files": {
+    ".gitignore": "tree",
+    "README.md": {
+     "inline": "# household admin\n\nPrivate repo for Renata's budgets, letters and paperwork notes. Nothing here is shared.\n"
+    }
+   }
+  },
+  {
+   "date": "2026-09-20T10:02:13+01:00",
+   "message": "debts list, expense policy",
+   "files": {
+    "debts/balances.md": "tree",
+    "travel/expense-policy.md": "tree"
+   }
+  },
+  {
+   "date": "2026-10-03T10:15:02+01:00",
+   "message": "september transactions and summary, todo list",
+   "files": {
+    "budget/2026-09-transactions.csv": "tree",
+    "budget/2026-09-summary.md": "tree",
+    "TODO.md": {
+     "inline": "- [ ] September budget summary\n- [ ] Renew contents insurance before 30 Nov\n"
+    }
+   }
+  },
+  {
+   "date": "2026-10-22T18:31:40+01:00",
+   "message": "letter about repairs and deposit, conference receipts",
+   "files": {
+    "letters/2026-10-21-repairs-and-deposit.md": "tree",
+    "travel/2026-10-conference-trip.csv": "tree"
+   }
+  },
+  {
+   "date": "2026-11-02T20:47:51+00:00",
+   "message": "october export, card statement, shared costs, bank call notes",
+   "files": {
+    "budget/2026-10-transactions.csv": "tree",
+    "reconcile/2026-10-card-statement.csv": "tree",
+    "reconcile/2026-10-receipts.csv": "tree",
+    "reconcile/2026-10-shared-mine.csv": "tree",
+    "reconcile/2026-10-shared-flatmate.csv": "tree",
+    "notes/2026-10-27-bank-call.md": "tree"
+   }
+  },
+  {
+   "date": "2026-11-13T21:05:09+00:00",
+   "message": "rent letter, pension notes, client visit, readme",
+   "files": {
+    "letters/2026-11-02-rent-increase.md": "tree",
+    "notes/2026-11-04-pension-review.md": "tree",
+    "travel/2026-11-client-visit.csv": "tree",
+    "README.md": "tree",
+    "TODO.md": "tree"
+   }
+  }
+ ]
+}

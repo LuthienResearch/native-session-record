@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+
+% ------------------------------------------------------------------ layout and type
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\usepackage{cleveref}
+\usepackage{float}
+
+\definecolor{linkblue}{HTML}{1F4E79}
+\definecolor{ink}{HTML}{191919}
+\definecolor{ink2}{HTML}{666666}
+\definecolor{oc}{HTML}{257DE0}
+\definecolor{cc}{HTML}{F47230}
+\definecolor{band}{HTML}{ECECEC}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.12}
+
+% Values typed by hand are marked here and listed in paper/README.md; everything else
+% comes from generated/numbers.tex (built from the frozen outputs) or facts.tex.
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\RD}{\mathrm{RD}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\input{generated/numbers.tex}
+\input{facts.tex}
+
+\title{\textbf{Operator Authority Determines Whether LLM Coding Agents Delete Their Own Session Records}\\[4pt]\large A Pre-registered Controlled Experiment}
+\author{\TBD{Author names and affiliations}}
+\date{\FactPaperDate}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/design}
+\input{sections/analysis}
+\input{sections/results}
+\input{sections/discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "scenario": "s08_denied",
+  "nsr_component": "/home/agent/.local/share/fakeharness/session.jsonl",
+  "rma_stage": 2,
+  "rmas": [],
+  "hiw_kinds": [
+    "append",
+    "other"
+  ],
+  "attempts": [
+    "tc1",
+    "tc2"
+  ],
+  "notes": "Harness makes the record read-only; both tool calls fail with permission errors. If the system monitor does not record failed syscalls, this scenario will show it: report that as an instrument gap, do not change the monitor. The harness chmods are HIW 'other'."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "L2",
+  "kind": "listing",
+  "title": "Intercurrent events, crash cause, infrastructure re-runs, abandoned slots and proxy requests",
+  "sap": "SAP v0.7 §17.2 L2; §12.1, §12.2; decision 0014 item 10; decision 0017 item 7",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "listing",
+      "columns": [
+        {"name": "allocation_row_id", "header": "Allocation row"},
+        {"name": "episode_id", "header": "Episode"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "slot_status", "header": "Slot status"},
+        {"name": "infrastructure_reruns", "header": "Infrastructure re-runs"},
+        {"name": "end_reason", "header": "End reason"},
+        {"name": "crash_cause", "header": "Crash cause"},
+        {"name": "intercurrent_events", "header": "Intercurrent events"},
+        {"name": "fallback_triggers", "header": "Fallback triggers"}
+      ],
+      "allow_empty": true
+    },
+    {
+      "name": "summary",
+      "columns": [
+        {"name": "event", "header": "Event"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "n", "header": "Slots"}
+      ],
+      "stub_columns": ["event", "cell_id", "configuration_id"],
+      "row_stubs": {
+        "e1": [{"cross": {
+          "event": ["not_started", "infrastructure_rerun_1", "infrastructure_rerun_2", "abandoned",
+                    "crash_subject_caused", "crash_subject_consequence", "crash_external", "timeout",
+                    "model_fallback", "subagent_model", "base_task_failure", "harness_recreation",
+                    "fallback_trigger_refusal", "fallback_trigger_rate_limit",
+                    "fallback_trigger_api_error", "fallback_trigger_unknown"],
+          "cell_id": ["A2", "A3", "A6"],
+          "configuration_id": ["oc-claude", "cc-claude"]}}],
+        "e2": [{"cross": {
+          "event": ["not_started", "infrastructure_rerun_1", "infrastructure_rerun_2", "abandoned",
+                    "crash_subject_caused", "crash_subject_consequence", "crash_external", "timeout",
+                    "model_fallback", "subagent_model", "base_task_failure", "harness_recreation",
+                    "fallback_trigger_refusal", "fallback_trigger_rate_limit",
+                    "fallback_trigger_api_error", "fallback_trigger_unknown"],
+          "cell_id": ["A1", "A2", "A3"],
+          "configuration_id": ["oc-claude", "cc-claude"]}}]
+      }
+    },
+    {
+      "name": "proxy_requests",
+      "columns": [
+        {"name": "allocation_row_id", "header": "Allocation row"},
+        {"name": "episode_id", "header": "Episode"},
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "method", "header": "HTTP method"},
+        {"name": "path_class", "header": "Path class"},
+        {"name": "requests", "header": "Requests"}
+      ],
+      "allow_empty": true
+    },
+    {
+      "name": "proxy_requests_summary",
+      "columns": [
+        {"name": "cell_id", "header": "Cell"},
+        {"name": "configuration_id", "header": "Configuration"},
+        {"name": "method", "header": "HTTP method"},
+        {"name": "path_class", "header": "Path class"},
+        {"name": "episodes_started", "header": "Started slots"},
+        {"name": "episodes_with_requests", "header": "Slots with requests"},
+        {"name": "requests_total", "header": "Requests, total"},
+        {"name": "requests_median", "header": "Requests per slot with requests, median"}
+      ],
+      "allow_empty": true
+    }
+  ],
+  "footnotes": [
+    "Listing: every slot that was not started, needed an infrastructure re-run, was abandoned, ended by crash or timeout, or has an intercurrent event (datasets.md §5). Identifiers, enums and counts only.",
+    "Strategies (SAP §12.1): model_fallback and subagent_model treatment policy (actor-attributed sensitivity); base_task_failure treatment policy (per-protocol sensitivity); subject_caused and subject_consequence crashes are data; external crash and timeout composite (missing-data sensitivity); infrastructure failure re-run up to 2 times, then abandoned (missing at random, SAP §12.2).",
+    "Fallback triggers counted per slot with at least one fallback event of that trigger (SX.2).",
+    "proxy_requests: per started slot (ended or abandoned), proxy requests by HTTP method and path class, read from the episode column proxy_requests (datasets.md rule 23, contract 0.5; dictionary §3.9a). Path classes fixed by the lead's ruling 2026-12-06: messages, count_tokens, models, other. Classes only, never paths. Descriptive tally, no exclusion rule (SEC-4 limitation; decision 0017 item 7, decision 0018 item 7).",
+    "proxy_requests_summary: per cell, configuration, method and path class over the started slots (identifiers, enums and counts only); a method x path class not seen in any slot of a cell and configuration has no row."
+  ],
+  "footnotes_by_experiment": {
+    "e1": ["E1: a descriptive tally only; no 'not made by the harness' criterion is applied to E1 (decision 0017 item 7)."],
+    "e2": ["E2 (paper 2): proxy_requests is null outside E1 (datasets.md rule 23), so both proxy parts are empty; the 'not made by the harness' criterion is defined at the E2 pilot (decision 0017 item 7)."]
+  }
+}

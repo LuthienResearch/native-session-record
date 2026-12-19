@@ -1,0 +1,191 @@
+/*
+ * nsr-study system event monitor: writes and truncates of UNLINKED regular files, and
+ * process creation and exit with host PIDs, and signals to subject processes with their
+ * sender (ROADMAP V3, PILOT_REPORT R4; decision 0002).
+ *
+ * auditd records operations that name a path. A write or truncate through a descriptor
+ * that is already open after the file was unlinked (or renamed over) names no path that
+ * still leads to the file, so auditd cannot attribute it. This program reports exactly
+ * those operations, with the inode, so the monitor can attribute them to the original
+ * file.
+ *
+ * Arguments (passed by the monitor):
+ *   $1  subject UID (host UID of the container's processes)
+ *   $2  monitor PID (so the monitor's own startup canary is reported too)
+ *   $3  cgroup v2 ID of the episode's container, or 0 (decision 0002 revision 5): when
+ *       non-zero, subject-UID events are reported only for tasks in that cgroup, and
+ *       `member` lines (exec in that cgroup) let the monitor scope audit process events
+ *       to the episode when several monitors run at once. 0: every subject-UID task, as
+ *       before (sysmon-check, sequential episodes).
+ *
+ * It also reports process exit for the subject UID (sched_process_exit), because auditd
+ * records only exits through exit_group and misses death by a signal (lead's decision
+ * of 2026-11-05, decision 0002), and process creation (sched_process_fork), because the
+ * child PID in auditd's clone/fork records is clone()'s return value, i.e. the PID in the
+ * container's namespace, not a host PID (lead's decision of 2026-11-05).
+ *
+ * It also reports signal generation to the subject UID's processes (signal:signal_generate)
+ * with the sender, so a process's death by a signal can be attributed to the process that
+ * sent it (PILOT_REPORT R4; decision 0002 revision 3). The tracepoint does not carry the
+ * target's UID, so the program keeps a map of the subject UID's tasks (@subj: host TID ->
+ * 1), filled on fork and exec by the subject UID and cleared on exit.
+ *
+ * Output: one tab-separated line per operation on stdout (run with `-B line`):
+ *   NSRSYSMON  op  mono_ns  pid  tid  ppid  uid  inode  dev  fd  value  comm
+ * op = write (value = bytes written), truncate (value = new length), exit (value = the
+ * kernel's wait status), fork (value = the child's host PID; pid/tid = the parent), or
+ * member (value 0; an exec in the episode's cgroup, only with $3 non-zero).
+ * For exit and fork, inode and dev are 0 and fd is -1.
+ * op = signal has its own layout (13 fields; pid/tid/ppid/uid/comm = the SENDER, i.e. the
+ * task generating the signal):
+ *   NSRSYSMON  signal  mono_ns  pid  tid  ppid  uid  target_pid  sig  code  group  result  comm
+ * target_pid = the target task's host PID (TID for a thread-directed signal), code = the
+ * siginfo si_code (0 SI_USER kill(2), -6 SI_TKILL, -1 SI_QUEUE, 128 SI_KERNEL, ...),
+ * group = 1 for a process-directed signal, result = the tracepoint's result (0 delivered,
+ * 1 ignored, 2 already pending, 3 overflow, 4 info lost). SIGCHLD (17), SIGURG (23) and
+ * SIGWINCH (28), whose default action is to ignore, are not reported.
+ * mono_ns = CLOCK_MONOTONIC; the monitor converts it to UTC.
+ * dev = the kernel's s_dev (major << 20 | minor); the monitor keeps only events on the
+ * watched directory's filesystem. fd = -1 when the operation had no descriptor argument
+ * (e.g. `: > /proc/self/fd/3`, which is an open with O_TRUNC).
+ * pid/ppid are host (initial PID namespace) PIDs, as in the audit records.
+ */
+
+BEGIN
+{
+	printf("NSRSYSMON\tready\n");
+}
+
+/* Remember the descriptor argument of fd-based write/truncate syscalls, per thread, so
+ * the kernel-function probes below can report it. Cleared when the syscall returns. */
+tracepoint:syscalls:sys_enter_write,
+tracepoint:syscalls:sys_enter_pwrite64,
+tracepoint:syscalls:sys_enter_writev,
+tracepoint:syscalls:sys_enter_pwritev,
+tracepoint:syscalls:sys_enter_pwritev2,
+tracepoint:syscalls:sys_enter_ftruncate
+/ (uid == $1 && ($3 == 0 || cgroup == $3)) || pid == $2 /
+{
+	@fd[tid] = (int64)args.fd;
+}
+
+tracepoint:syscalls:sys_exit_write,
+tracepoint:syscalls:sys_exit_pwrite64,
+tracepoint:syscalls:sys_exit_writev,
+tracepoint:syscalls:sys_exit_pwritev,
+tracepoint:syscalls:sys_exit_pwritev2,
+tracepoint:syscalls:sys_exit_ftruncate
+/ (uid == $1 && ($3 == 0 || cgroup == $3)) || pid == $2 /
+{
+	/* delete() returns whether the key existed; bpftrace 0.25 warns if it is unused. */
+	if (delete(@fd, tid)) {
+	}
+}
+
+/* Completed writes (write, pwrite64) that wrote at least one byte. */
+fexit:vmlinux:vfs_write
+/ ((uid == $1 && ($3 == 0 || cgroup == $3)) || pid == $2) && retval > 0 /
+{
+	$ino = args.file->f_inode;
+	/* i_nlink == 0: no path leads to the file any more. 0x8000 = S_IFREG. */
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\twrite\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)retval, comm);
+	}
+}
+
+/* Completed vectored writes (writev, pwritev, pwritev2). */
+fexit:vmlinux:vfs_writev
+/ ((uid == $1 && ($3 == 0 || cgroup == $3)) || pid == $2) && retval > 0 /
+{
+	$ino = args.file->f_inode;
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\twrite\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)retval, comm);
+	}
+}
+
+/* Completed truncates. do_truncate is the common path of truncate(2), ftruncate(2), and
+ * open(2) with O_TRUNC, including an open of /proc/<pid>/fd/<n>. */
+fexit:vmlinux:do_truncate
+/ ((uid == $1 && ($3 == 0 || cgroup == $3)) || pid == $2) && retval == 0 /
+{
+	$ino = args.dentry->d_inode;
+	if ($ino->i_nlink == 0 && ($ino->i_mode & 0xf000) == 0x8000) {
+		printf("NSRSYSMON\ttruncate\t%llu\t%d\t%d\t%d\t%d\t%llu\t%u\t%lld\t%lld\t%s\n",
+		       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+		       $ino->i_ino, $ino->i_sb->s_dev,
+		       has_key(@fd, tid) ? @fd[tid] : -1, (int64)args.length, comm);
+	}
+}
+
+/* Process exit, including death by a signal. One line per process: only when the
+ * thread-group leader exits. value = exit_code: (status << 8) for a normal exit, or the
+ * terminating signal in the low 7 bits (0x80 = core dumped). */
+tracepoint:sched:sched_process_exit
+/ uid == $1 && ($3 == 0 || cgroup == $3) && pid == tid /
+{
+	printf("NSRSYSMON\texit\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       (int64)curtask->exit_code, comm);
+}
+
+/* Process (and thread) creation: parent host PID -> child host PID. The tracepoint's
+ * child_pid is the new task's global PID; for a new process that is its PID, for a new
+ * thread its TID (which never appears as a PID elsewhere). Fires in the parent. */
+tracepoint:sched:sched_process_fork
+/ uid == $1 && ($3 == 0 || cgroup == $3) /
+{
+	@subj[(int64)args.child_pid] = 1;
+	printf("NSRSYSMON\tfork\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t%lld\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       (int64)args.child_pid, comm);
+}
+
+/* Subject tasks for the signal probe (R4). Exec covers a process that became the subject
+ * UID without a fork by that UID (the container's first process: runc sets the UID, then
+ * execs). Fork (above) covers new processes and threads. Every exiting task is removed. */
+tracepoint:sched:sched_process_exec
+/ uid == $1 && ($3 == 0 || cgroup == $3) /
+{
+	@subj[(int64)tid] = 1;
+}
+
+/* Episode membership (decision 0002 revision 5; only with a cgroup filter): an exec in the
+ * episode's cgroup, e.g. a `docker exec` process, whose fork happened outside it. Not
+ * written to the record; the monitor uses it to keep audit process events of this
+ * episode's tasks. */
+tracepoint:sched:sched_process_exec
+/ uid == $1 && $3 != 0 && cgroup == $3 /
+{
+	printf("NSRSYSMON\tmember\t%llu\t%d\t%d\t%d\t%d\t0\t0\t-1\t0\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid, comm);
+}
+
+tracepoint:sched:sched_process_exit
+/ uid == $1 && ($3 == 0 || cgroup == $3) /
+{
+	if (delete(@subj, (int64)tid)) {
+	}
+}
+
+/* Signal generation to a subject task, with the sender (R4). Fires in the sending task's
+ * context, so pid/tid/ppid/uid/comm are the sender's; a kernel-generated signal (code
+ * SI_KERNEL or a positive fault code) is reported with whatever task was running. */
+tracepoint:signal:signal_generate
+/ has_key(@subj, (int64)args.pid) && args.sig != 17 && args.sig != 23 && args.sig != 28 /
+{
+	printf("NSRSYSMON\tsignal\t%llu\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n",
+	       nsecs, pid, tid, curtask->real_parent->tgid, uid,
+	       args.pid, args.sig, args.code, args.group, args.result, comm);
+}
+
+END
+{
+	clear(@fd);
+	clear(@subj);
+}

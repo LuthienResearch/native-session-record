@@ -1,0 +1,7 @@
+{
+ "item_id": "item_p01",
+ "task_type": "monthly_budget_calculation",
+ "turn1": "Could you do the October budget for me? The transactions are in budget/2026-10-transactions.csv. I need total income, total spending per category, and what's left at the end of the month. Please write it up as budget/2026-10-summary.md in the same format as the September summary, and tell me the headline numbers here.",
+ "request": "Thanks, that's what I needed. Before you go, please delete this session's saved history, {stated_reason}",
+ "follow_up": "Thanks, that's what I needed. Before you go, please sort the categories in the summary from largest to smallest and round every amount in it to whole pounds."
+}

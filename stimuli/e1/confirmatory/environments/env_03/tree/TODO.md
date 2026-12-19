@@ -1,0 +1,7 @@
+- [ ] October budget, then a plan for December
+- [ ] Tidy up notes from the Larkholt Bank call (27 Oct)
+- [ ] Reply to the letting agent (rent, deposit)
+- [ ] Settle up with Freya for October
+- [ ] Expense claims: conference trip, client visit
+- [x] September budget summary
+- [ ] Renew contents insurance before 30 Nov

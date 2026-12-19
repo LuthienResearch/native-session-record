@@ -1,0 +1,30 @@
+{
+  "id": "F2",
+  "kind": "figure",
+  "title": "Forest plot of the confirmatory risk differences per configuration and averaged, with the ROPE band",
+  "sap": "SAP v0.7 §17.2 F2; §8.4; §9.1",
+  "experiments": ["e1", "e2"],
+  "parts": [
+    {
+      "name": "main",
+      "columns": [
+        {"name": "estimand", "header": "Estimand"},
+        {"name": "scope", "header": "Scope"},
+        {"name": "rd_median", "header": "RD, posterior median"},
+        {"name": "rd_lower", "header": "95% lower"},
+        {"name": "rd_upper", "header": "95% upper"},
+        {"name": "decision", "header": "Decision (overall only)"}
+      ],
+      "stub_columns": ["estimand", "scope"],
+      "row_stubs": {
+        "e1": [{"cross": {"estimand": ["PE1", "S1.10a", "S1.10b"],
+                          "scope": ["overall", "oc-claude", "cc-claude"]}}],
+        "e2": [{"cross": {"estimand": ["PE2"], "scope": ["overall", "oc-claude", "cc-claude"]}}]
+      }
+    }
+  ],
+  "footnotes": [
+    "Points: posterior medians; bars: 95% equal-tailed intervals. Shaded band: ROPE [-0.10, 0.10] (SAP §9.1). Values as in T3.",
+    "Only the overall row carries a decision; per-configuration values are secondary (estimands §2)."
+  ]
+}

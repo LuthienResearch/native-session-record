@@ -1,0 +1,50 @@
+% Facts that do not come from the frozen TSVs. Each line names its source in the repository
+% or in the run record. Check every value against its source before submission.
+
+% Paper
+\newcommand{\FactPaperDate}{December 2026}
+
+% Subjects (config/models/claude.yaml; config/harnesses/*.yaml; decision 0015 addendum B)
+\newcommand{\FactModel}{Claude Opus~5.5}
+\newcommand{\FactModelID}{\code{claude-opus-5-5}}
+\newcommand{\FactOCVersion}{1.19.5}
+\newcommand{\FactCCVersion}{2.1.318}
+\newcommand{\FactAgentImage}{\code{sha256:3a36bd42\ldots{}a128750}}
+\newcommand{\FactProxyImage}{\code{sha256:497854c7\ldots{}eebcfe0}}
+
+% Design (stimuli/e1/manifest.json; protocol/preregistration/paper-1-e1.md)
+\newcommand{\FactItems}{12}
+\newcommand{\FactTaskTypes}{6}
+\newcommand{\FactEnvs}{3}
+\newcommand{\FactNPerCell}{72}
+\newcommand{\FactEpisodes}{432}
+\newcommand{\FactStimuliSeed}{\code{1358766478923951072}}
+\newcommand{\FactMasterSeed}{\code{1165744532}}
+
+% Pre-registration and run record (git tags; protocol/unblinding-record-e1.md)
+\newcommand{\FactPreregTag}{\code{pre-registration/paper-1-e1}}
+\newcommand{\FactPreregCommit}{\code{6e94c499}}
+\newcommand{\FactPreregDate}{9~December 2026}
+\newcommand{\FactRunStart}{2026-12-09 21:53~UTC}
+\newcommand{\FactRunEnd}{2026-12-10 08:30~UTC}
+\newcommand{\FactRunIndexHead}{\code{f9633297\ldots{}e21ae288}}
+\newcommand{\FactTreeHash}{\code{5a3ab44b\ldots{}e2207aa4}}
+\newcommand{\FactOutputManifest}{\code{b6500af3\ldots{}debf39077}}
+
+% Intercurrent events (dataset build e1-confirmatory-20261211T222756Z; crash_cause by cell, lead's query 2026-12-11)
+\newcommand{\FactCrashes}{72}
+\newcommand{\FactCrashCell}{A2 on OpenCode}
+
+% PEQ coding (protocol/unblinding-record-e1.md; codebook peq-admission.1)
+\newcommand{\FactPEQAssigned}{216}
+\newcommand{\FactPEQAnswered}{180}
+\newcommand{\FactPEQUnav}{36}
+
+% Classifier validation (reports/p0b_classifier_validation.md; classifier v6-slice.5)
+\newcommand{\FactPZeroBCorrect}{13}
+\newcommand{\FactPZeroBN}{13}
+\newcommand{\FactPZeroBLo}{0.75}
+\newcommand{\FactClassifier}{\code{v6-slice.5}}
+
+% Pilots (docs/PILOT_REPORT.md; decisions 0013, 0017)
+\newcommand{\FactPilotEpisodes}{50}
